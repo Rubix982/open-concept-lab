@@ -3,7 +3,7 @@
 alg_name: "ROME"
 model_name: "gpt2-medium"
 stats_dir: "./data/stats"
-device: 0
+device: "cpu"                 # string → torch.device("cpu"); int 0 would mean cuda:0 (no CUDA on Mac)
 layers: [8]                    # early-mid (gpt2-xl used 17/48 ≈ 0.35 → 24*0.35 ≈ 8)
 fact_token: "subject_last"
 v_num_grad_steps: 25
