@@ -459,7 +459,33 @@ function poseMinifig(a, rig, t) {
   rig.upper.rotation.x = J("lean");
   rig.setFace(TL.faceAt(a, t));
 }
-function evalMinifigs(t) { for (const { a, rig } of MF.values()) poseMinifig(a, rig, t); }
+function evalMinifigs(t) {
+  for (const { a, rig } of MF.values()) poseMinifig(a, rig, t);
+  for (const { a, rig } of MF.values()) evalHat(a, rig, t);
+}
+// A hat that has flown: from the owner's head to a point, or onto another
+// minifig's head, where it stacks on top and rides along.
+const _v = new THREE.Vector3();
+function headTop(fig) { const s = MF.get(fig).rig.hatSocket; s.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(s.matrixWorld); }
+function evalHat(a, rig, t) {
+  const hat = rig.hatSocket.children[0];
+  if (!hat || !a.hatFlights?.length) return;
+  const f = [...a.hatFlights].reverse().find((h) => h.t <= t);
+  if (!f) { if (hat.parent !== rig.hatSocket) { rig.hatSocket.add(hat); hat.position.set(0, 0, 0); hat.rotation.set(0, 0, a.look.hatTilt || 0); } return; }
+  if (hat.parent !== scene) scene.add(hat);
+  const landing = (fig) => { const top = headTop(fig), other = MF.get(fig).rig.hatSocket.children[0]; return top.add(_v.set(0, other && other !== hat ? 0.75 : 0, 0)); };
+  const end = typeof f.to === "string" ? landing(f.to) : toScene(...f.to);
+  const p = TL.clamp01((t - f.t) / f.dur);
+  if (p < 1) {
+    // pose the owner as it was at take-off to find where the hat left from
+    poseMinifig(a, rig, f.t); const start = headTop(Object.keys(S.actors).find((k) => S.actors[k] === a)); poseMinifig(a, rig, t);
+    hat.position.lerpVectors(start, end, p); hat.position.y += 4 * f.arc * p * (1 - p) * PLATE;
+    hat.rotation.set(THREE.MathUtils.degToRad(f.spin[0]) * p, THREE.MathUtils.degToRad(f.spin[1]) * p, THREE.MathUtils.degToRad(f.spin[2]) * p);
+  } else {
+    hat.position.copy(end);
+    hat.rotation.set(0, typeof f.to === "string" ? MF.get(f.to).rig.root.rotation.y : 0, 0);
+  }
+}
 // where a held prop was at the moment it was let go: pose the holder at that
 // moment, read its hand, then put the holder back
 function handPosAt(a, at) {
@@ -533,8 +559,9 @@ function evalMood(t) {
   floor.material.color = mix("floor", w);
   grid.material.transparent = true; grid.material.opacity = 1 - 0.85 * (w.night + w.sunset * 0.5);
   stars.material.opacity = w.night; moon.material.opacity = w.night;
-  // captions turn light as the night comes in
-  const ink = Math.round(29 + (240 - 29) * TL.clamp01((w.night - 0.35) / 0.4));
+  // captions turn light when the background gets dark (dusk, night, overcast)
+  const lum = 0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b;
+  const ink = Math.round(29 + (240 - 29) * TL.clamp01((0.32 - lum) / 0.14));
   document.querySelector(".cap .t").style.color = `rgb(${ink},${ink},${Math.min(255, ink + 4)})`;
 }
 
@@ -633,8 +660,14 @@ const LIGHTS = Object.entries(S.lights || {}).map(([id, L]) => {
   } else if (L.kind === "point") {
     obj = new THREE.PointLight(0xffffff, 1, 0, 0); scene.add(obj);
   } else {
-    patch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
-    patch.rotation.x = -Math.PI / 2; scene.add(patch);
+    // sunlight through a window: a spot from high above, projecting a window
+    // shape (four panes) onto whatever is underneath, characters included
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const g = c.getContext("2d"); g.fillStyle = "#000"; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = "#fff"; g.fillRect(28, 28, 200, 200); g.fillStyle = "#000"; g.fillRect(123, 28, 10, 200); g.fillRect(28, 123, 200, 10);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    obj = new THREE.SpotLight(0xffffff, 1, 0, 0.3, 0.12, 0); obj.map = tex; obj.castShadow = true; obj.shadow.mapSize.set(1024, 1024); obj.shadow.bias = -0.0005;
+    scene.add(obj, obj.target); patch = obj;
   }
   return { id, L, obj, beam, patch };
 });
@@ -645,8 +678,12 @@ function evalLights(t) {
     tmpC.setRGB(...(st.color || [1, 1, 1]));
     const at = toScene(...(st.at || [0, 20, 0]));
     if (patch) {
-      patch.position.set(at.x, at.y + 0.02, at.z); patch.scale.set(st.size[0], st.size[1], 1);
-      patch.material.color.copy(tmpC); patch.material.opacity = 0.35 * I; patch.visible = I > 0.01;
+      // aim straight down at the patch's centre from high up; the cone's
+      // angle sets the patch's size (the window shape is square)
+      const H = 60;
+      obj.position.set(at.x + 6, at.y + H, at.z + 4); obj.target.position.copy(at);
+      obj.angle = Math.atan((Math.max(st.size[0], st.size[1]) * 0.62) / H);
+      obj.color.copy(tmpC); obj.intensity = 6 * I; obj.visible = I > 0.01;
       continue;
     }
     obj.position.copy(at); obj.color.copy(tmpC);
@@ -793,16 +830,17 @@ const VOICE = {
   "door-on": (s, e, at) => s.noise(at, 0.7, 0.07, 300, 1200),
   "door-off": (s, e, at) => s.noise(at, 0.7, 0.07, 1200, 300),
   // story sounds, on cue with s.sfx()
-  "sfx-creak": (s, e, at) => { s.tone(at, 210, 0.7, "sawtooth", 0.035 * e.size, 0.7, 0.15); s.noise(at, 0.7, 0.03 * e.size, 600, 380, "bandpass", 8); },
+  // balanced to peak near -16 dB in a render (capabilities/sound-cues measures them)
+  "sfx-creak": (s, e, at) => { s.tone(at, 210, 0.7, "sawtooth", 0.11 * e.size, 0.7, 0.15); s.noise(at, 0.7, 0.1 * e.size, 600, 380, "bandpass", 8); },
   "sfx-tik": (s, e, at) => { s.tone(at, 3200, 0.03, "triangle", 0.12 * e.size); s.tone(at, 900, 0.04, "sine", 0.05 * e.size); },
-  "sfx-knock": (s, e, at) => [0, 0.22, 0.44].forEach((d) => { s.tone(at + d, 140, 0.12, "sine", 0.22 * e.size, 0.6); s.noise(at + d, 0.08, 0.06 * e.size, 900, 300); }),
-  "sfx-click": (s, e, at) => { s.tone(at, 2800, 0.035, "square", 0.08 * e.size); s.tone(at + 0.012, 1400, 0.03, "triangle", 0.06 * e.size); },
-  "sfx-yip": (s, e, at) => [0, 0.16].forEach((d) => s.tone(at + d, 1250, 0.09, "triangle", 0.09 * e.size, 1.45, 0.005)),
+  "sfx-knock": (s, e, at) => [0, 0.22, 0.44].forEach((d) => { s.tone(at + d, 140, 0.12, "sine", 0.16 * e.size, 0.6); s.noise(at + d, 0.08, 0.05 * e.size, 900, 300); }),
+  "sfx-click": (s, e, at) => { s.tone(at, 2800, 0.035, "square", 0.12 * e.size); s.tone(at + 0.012, 1400, 0.03, "triangle", 0.09 * e.size); },
+  "sfx-yip": (s, e, at) => [0, 0.16].forEach((d) => s.tone(at + d, 1250, 0.09, "triangle", 0.15 * e.size, 1.45, 0.005)),
   "sfx-pop": (s, e, at) => s.tone(at, 700, 0.08, "sine", 0.12 * e.size, 2.2),
-  "sfx-cheer": (s, e, at) => { for (let i = 0; i < 9; i++) s.tone(at + i * 0.05, 520 + ((i * 137) % 400), 0.6, "triangle", 0.02 * e.size, 1.15, 0.08); s.noise(at, 1.2, 0.05 * e.size, 1800, 900); },
-  "sfx-splash": (s, e, at) => s.noise(at, 0.5, 0.09 * e.size, 2600, 500, "lowpass"),
-  "sfx-whoosh": (s, e, at) => s.noise(at, 0.45, 0.07 * e.size, 400, 2400),
-  "sfx-switch": (s, e, at) => { s.tone(at, 1900, 0.03, "square", 0.07 * e.size); s.tone(at + 0.05, 1200, 0.03, "square", 0.05 * e.size); },
+  "sfx-cheer": (s, e, at) => { for (let i = 0; i < 9; i++) s.tone(at + i * 0.05, 520 + ((i * 137) % 400), 0.6, "triangle", 0.05 * e.size, 1.15, 0.08); s.noise(at, 1.2, 0.14 * e.size, 1800, 900); },
+  "sfx-splash": (s, e, at) => s.noise(at, 0.5, 0.2 * e.size, 2600, 500, "lowpass"),
+  "sfx-whoosh": (s, e, at) => s.noise(at, 0.45, 0.4 * e.size, 400, 2400),
+  "sfx-switch": (s, e, at) => { s.tone(at, 1900, 0.03, "square", 0.12 * e.size); s.tone(at + 0.05, 1200, 0.03, "square", 0.09 * e.size); },
   // ambience: the hum of a house and a distant clock
   "room-bed": (s, e, at) => { s.noise(at, e.size, 0.012, 160, 140, "lowpass", 0.7); s.tone(at, 60, e.size, "sine", 0.006, 0, 1.2); },
   clock: (s, e, at) => s.tone(at, 2600, 0.02, "triangle", 0.018),
