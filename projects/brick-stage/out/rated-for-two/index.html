@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rated for Two</title>
+<style>
+  :root {
+    --bg: #f1f0ec; --ink: #1d1d1b; --muted: #6f6e68; --accent: #e8711c; --bar: rgba(255,255,255,.86); --line: #dcdad3; --bad: #c0362c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bar: rgba(30,30,28,.86); --ink: #ecebe6; --muted: #a3a29b; --line: #3a3934; }
+  }
+  :root[data-theme="dark"] { --bar: rgba(30,30,28,.86); --ink: #ecebe6; --muted: #a3a29b; --line: #3a3934; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+  body { font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif; color: #1d1d1b; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .cap { position: fixed; left: 6vw; top: 7vh; max-width: 70vw; pointer-events: none; }
+  .cap .k { font-weight: 700; font-size: clamp(11px, 1.3vw, 16px); letter-spacing: .22em; color: var(--accent); }
+  .cap .k:not(:empty)::before { content: ""; display: inline-block; width: 26px; height: 3px; background: var(--accent); vertical-align: middle; margin-right: 10px; }
+  .cap .t { font-weight: 300; font-size: clamp(24px, 4.2vw, 58px); letter-spacing: -.01em; margin-top: 6px; line-height: 1.08; }
+  .card { position: fixed; inset: 0; z-index: 5; background: #f7f6f2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none; opacity: 0; text-align: center; padding: 0 8vw; }
+  .card .k { font-weight: 700; font-size: clamp(12px, 1.4vw, 17px); letter-spacing: .3em; color: var(--accent); }
+  .card .t { font-weight: 300; font-size: clamp(30px, 5.6vw, 76px); margin-top: 14px; letter-spacing: -.015em; }
+  .card .s { font-weight: 300; font-size: clamp(18px, 2.4vw, 30px); color: #6f6e68; margin-top: 8px; }
+  .card .rule { width: 60px; height: 3px; background: var(--accent); margin-top: 26px; }
+  body.chamber .cap { top: auto; bottom: 13vh; left: 5vw; display: flex; flex-direction: column-reverse; }
+  body.chamber .cap .t { font-weight: 800; font-style: italic; color: #fff; letter-spacing: -.01em;
+    text-shadow: 0 1px 1px rgba(0,0,0,.35), 0 2px 18px rgba(0,0,0,.38); -webkit-text-stroke: 1.2px rgba(70,70,70,.45); }
+  body.chamber .cap .k { color: rgba(255,255,255,.95); font-weight: 600; font-size: clamp(14px, 2vw, 26px); letter-spacing: .32em;
+    margin: 4px 0 0 4vw; text-shadow: 0 1px 1px rgba(0,0,0,.4), 0 2px 12px rgba(0,0,0,.4); }
+  body.chamber .cap .k::before { display: none; }
+
+  /* callouts: a label on a leader line, pinned to something on stage */
+  #leaders { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+  .callout { position: fixed; pointer-events: none; background: rgba(255,255,255,.94); color: #1d1d1b; border-left: 3px solid var(--accent);
+    padding: 6px 12px; font-size: clamp(13px, 1.4vw, 18px); border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.12); white-space: nowrap; }
+
+  .ui { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(820px, calc(100vw - 32px));
+    display: flex; gap: 10px; align-items: center; background: var(--bar); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 12px; padding: 8px 12px; backdrop-filter: blur(8px); transition: opacity .25s; }
+  body.clean .ui, body.clean .badge { opacity: 0; pointer-events: none; }
+  .ui button { font: inherit; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 7px; padding: 4px 10px; cursor: pointer; }
+  .ui button:focus-visible, .ui input:focus-visible, .badge a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .track { position: relative; flex: 1; display: flex; align-items: center; }
+  .track input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+  .ticks { position: absolute; left: 7px; right: 7px; top: -9px; height: 8px; pointer-events: none; }
+  .ticks i { position: absolute; top: 0; width: 2px; height: 8px; background: var(--muted); opacity: .55; border-radius: 1px; }
+  .ui .time { font: 12px ui-monospace, Menlo, monospace; color: var(--muted); min-width: 92px; text-align: right; }
+  .chapter { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); font-size: 12px; color: var(--muted);
+    background: var(--bar); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; transition: opacity .25s; white-space: nowrap; }
+  body.clean .chapter { opacity: 0 !important; }
+  .badge { position: fixed; right: 16px; top: 14px; max-width: min(420px, calc(100vw - 32px)); font-size: 12px; color: #6f6e68;
+    background: rgba(255,255,255,.82); border: 1px solid #dcdad3; border-radius: 14px; padding: 4px 10px; transition: opacity .25s; }
+  .badge b { color: #2f7d4f; } .badge b.bad, .badge .bad { color: var(--bad); } .badge b.warn { color: #a86a00; }
+  .badge details { display: inline; } .badge summary { cursor: pointer; list-style: none; display: inline; }
+  .badge .list { margin-top: 6px; line-height: 1.6; }
+  .badge a { color: var(--accent); }
+  .bubble { position: fixed; pointer-events: none; background: #fff; color: #1d1d1b; border-radius: 16px; padding: 8px 14px;
+    font-size: clamp(14px, 1.6vw, 20px); box-shadow: 0 3px 14px rgba(0,0,0,.16); white-space: nowrap; transform-origin: 50% 100%; }
+  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .bar { position: fixed; left: 0; right: 0; height: 0; background: #000; pointer-events: none; z-index: 3; }
+  #barTop { top: 0; } #barBot { bottom: 0; }
+  #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 4; }
+  body.clean .bar, body.clean #fade { z-index: 3; }
+  .help { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 720px) { .help { display: none; } .cap { top: 5vh; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="cap"><div class="k" id="capK"></div><div class="t" id="capT"></div></div>
+<svg id="leaders"></svg>
+<div class="card" id="card"><div class="k" id="cardK"></div><div class="t" id="cardT"></div><div class="s" id="cardS"></div><div class="rule"></div></div>
+<div class="bar" id="barTop"></div><div class="bar" id="barBot"></div><div id="fade"></div>
+<div class="badge" id="badge"></div>
+<div class="chapter" id="chapter"></div>
+<div class="ui">
+  <button id="play" aria-label="Play or pause">❚❚</button>
+  <div class="track"><div class="ticks" id="ticks"></div><input id="scrub" type="range" min="0" step="1" aria-label="Timeline"></div>
+  <span class="time" id="time"></span>
+  <button id="mute" aria-label="Sound on or off">🔇</button>
+  <span class="help">space · [ ] chapters · M sound · H hide</span>
+</div>
+
+<script>// The timeline: everything on stage as a pure function of time. The player
+// draws from it, the build uses it to check the stage for collisions, and the
+// tests exercise it directly. No three.js in here — positions are in story
+// units (studs across, plates up, studs deep).
+(function (root) {
+  const PLATE = 0.4;
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+  const easeIn = (p) => p * p;
+  const easeInOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const settle = (p) => easeOut(p) + Math.sin(p * Math.PI) * 0.06 * (1 - p);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const lerpAngle = (a, b, p) => a + ((((b - a + Math.PI * 3) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) - Math.PI) * p;
+
+  // Where an actor stands: { x, y, z } in story units, plus lift (plates) from
+  // hopping or walking, and the move in progress if any.
+  function actorPos(a, t) {
+    let pos = a.moves[0].to.slice(), lift = 0, active = null;
+    for (const m of a.moves.slice(1)) {
+      if (t < m.t) break;
+      const p = clamp01((t - m.t) / m.dur);
+      if (p < 1) {
+        const e = easeInOut(p);
+        lift = Math.abs(Math.sin(p * Math.PI * m.steps)) * m.hop;
+        active = { move: m, p, from: pos.slice() };
+        pos = pos.map((v, i) => lerp(v, m.to[i], e));
+      } else pos = m.to.slice();
+    }
+    return { x: pos[0], y: pos[1], z: pos[2], lift, active };
+  }
+
+  // Sum of turn() calls so far, in degrees.
+  function actorTurn(a, t) {
+    let deg = 0;
+    for (const k of a.turns || []) {
+      if (t < k.t) break;
+      const p = easeInOut(clamp01((t - k.t) / k.dur));
+      deg += k.deg * p;
+      if (p < 1) break;
+    }
+    return deg;
+  }
+
+  // Figures face the way they walk (radians, three.js y-rotation), and swing
+  // their legs while they do.
+  function figurePose(a, t) {
+    let heading = ((a.face || 0) * Math.PI) / 180, pos = a.moves[0].to, swing = 0;
+    for (const m of a.moves.slice(1)) {
+      if (t < m.t) break;
+      const dx = m.to[0] - pos[0], dz = m.to[2] - pos[2];
+      if (Math.hypot(dx, dz) > 0.01) {
+        heading = lerpAngle(heading, Math.atan2(dx, -dz), easeInOut(clamp01((t - m.t) / Math.min(450, m.dur * 0.35))));
+        const p = clamp01((t - m.t) / m.dur);
+        if (p < 1) swing = Math.sin(p * Math.PI * m.steps) * 0.6 * Math.sin(p * Math.PI);
+      }
+      pos = m.to;
+    }
+    return { heading: heading + (actorTurn(a, t) * Math.PI) / 180, swing };
+  }
+
+  // A brick part: k is how far it still has to fly in (1 → 0), out how far it
+  // has flown away again (0 → 1).
+  function partState(p, t) {
+    if (t < p.t0) return { visible: false, k: 1, out: 0, settled: false };
+    const k = 1 - settle(clamp01((t - p.t0) / p.dur));
+    const out = p.out && t >= p.out.t0 ? easeIn(clamp01((t - p.out.t0) / p.out.dur)) : 0;
+    return { visible: out < 1, k, out, settled: t >= p.t0 + p.dur && out === 0 };
+  }
+
+  // A prop's on/off level (0..1), easing between states.
+  function propLevel(p, t) {
+    let v = 0;
+    for (const e of p.events || []) {
+      if (t < e.t) break;
+      v += ((e.on ? 1 : 0) - v) * easeInOut(clamp01((t - e.t) / Math.max(1, e.dur)));
+    }
+    return v;
+  }
+
+  // A joint's angle in degrees: each pose() eases from where the joint was.
+  function jointAngle(a, joint, t) {
+    let deg = 0;
+    for (const p of a.poses || []) {
+      if (p.joint !== joint || t < p.t) continue;
+      deg += (p.deg - deg) * easeInOut(clamp01((t - p.t) / Math.max(1, p.dur)));
+    }
+    return deg;
+  }
+
+  // On/off events (letterbox, fades) as a level 0..1.
+  function level(events, t) {
+    let v = 0;
+    for (const e of events || []) {
+      if (t < e.t) break;
+      v += ((e.on ? 1 : 0) - v) * easeInOut(clamp01((t - e.t) / Math.max(1, e.dur)));
+    }
+    return v;
+  }
+
+  // The light, as weights over the three moods (they sum to 1).
+  function moodWeights(story, t) {
+    let w = { day: 1, sunset: 0, night: 0 };
+    for (const m of story.moods || []) {
+      if (t < m.t) break;
+      const p = easeInOut(clamp01((t - m.t) / Math.max(1, m.dur)));
+      w = Object.fromEntries(Object.entries(w).map(([k, v]) => [k, v * (1 - p) + (k === m.name ? p : 0)]));
+    }
+    return w;
+  }
+
+  // Which bubbles are on screen.
+  function bubblesAt(story, t) { return (story.bubbles || []).filter((b) => t >= b.t && t <= b.t + b.dur); }
+
+  // A highlight's glow (0..1): pulses twice over its duration.
+  function glow(a, t) {
+    let g = 0;
+    for (const h of a.highlights || []) {
+      if (t < h.t || t > h.t + h.dur) continue;
+      const p = (t - h.t) / h.dur;
+      g = Math.max(g, Math.sin(p * Math.PI) * (0.6 + 0.4 * Math.cos(p * Math.PI * 4)));
+    }
+    return g;
+  }
+
+  // ---- camera --------------------------------------------------------------
+  // A shot looks at a fixed point (`at`) or follows an actor (`follow`), and
+  // each keyframe eases from wherever the camera was at that moment.
+  function shotTarget(story, shot, t) {
+    if (shot.follow) {
+      const a = story.actors[shot.follow];
+      const p = actorPos(a, t), o = shot.offset || [0, 6, 0], c = actorCentre(a);
+      return [p.x + c[0] + o[0], p.y + o[1], p.z + c[1] + o[2]];
+    }
+    return shot.at;
+  }
+  function actorCentre(a) {
+    if (!a.parts || !a.parts.length) return [0, 0];
+    const xs = a.parts.flatMap((p) => [p.x, p.x + p.w]), zs = a.parts.flatMap((p) => [p.z, p.z + p.d]);
+    return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2];
+  }
+  function cameraState(story, t, upto = story.camera.length) {
+    const cams = story.camera;
+    let i = -1;
+    for (let j = 0; j < upto; j++) if (cams[j].t <= t) i = j;
+    if (i < 0) i = 0;
+    const to = cams[i].shot, at = shotTarget(story, to, t);
+    const target = { az: to.az, el: to.el, dist: to.dist, x: at[0], y: at[1], z: at[2] };
+    if (i === 0 && cams[0].t >= t) return target;
+    const from = i === 0 ? target : cameraState(story, cams[i].t, i);
+    const e = easeInOut(clamp01((t - cams[i].t) / Math.max(1, cams[i].dur)));
+    const out = {};
+    for (const k of Object.keys(target)) out[k] = lerp(from[k], target[k], e);
+    return out;
+  }
+
+  // ---- chapters and sound ------------------------------------------------
+  function chapters(story) {
+    return story.captions.filter((c) => c.text).map((c) => ({ t: c.t, label: c.kicker ? `${c.kicker} · ${c.text}` : c.text }));
+  }
+
+  // Every sound the story makes, in time order: { t, kind, size }.
+  function soundEvents(story) {
+    const ev = [];
+    for (const a of Object.values(story.actors)) {
+      for (const p of a.parts || []) {
+        ev.push({ t: p.t0 + p.dur * 0.82, kind: "click", size: p.w * p.d * p.h });
+        if (p.out) ev.push({ t: p.out.t0, kind: "whoosh", size: 1 });
+      }
+      if (a.kind === "figure") {
+        ev.push({ t: a.t0 + a.appear * 0.7, kind: "thud", size: 1 });
+        for (const m of a.moves.slice(1)) for (let s = 1; s <= m.steps; s++) ev.push({ t: m.t + (m.dur * s) / (m.steps + 1), kind: "step", size: 1 });
+      }
+    }
+    for (const p of Object.values(story.props || {})) {
+      ev.push({ t: p.t0 + p.dur * 0.6, kind: "install", size: 1 });
+      for (const e of p.events) ev.push({ t: e.t, kind: `${p.kind}-${e.on ? "on" : "off"}`, size: 1 });
+    }
+    for (const b of story.bubbles || []) ev.push({ t: b.t, kind: "say", size: b.text.length });
+    for (const e of story.emitters || []) ev.push({ t: e.t, kind: `emit-${e.kind}`, size: e.count });
+    // music: one chord per bar while a piece is playing
+    const BAR = 2400, music = story.music || [];
+    music.forEach((m, i) => {
+      if (!m.name) return;
+      const end = i + 1 < music.length ? music[i + 1].t : story.duration;
+      for (let k = 0, t = m.t; t < end; k++, t += BAR) ev.push({ t, kind: "chord", size: k, piece: m.name });
+    });
+    if (story.room) {
+      const n = 26;      // the floor wave, as a patter rather than one click per panel
+      for (let i = 0; i < n; i++) ev.push({ t: story.room.t0 + (story.room.dur * 0.8 * i) / n + 200, kind: "panel", size: 1 });
+    }
+    return ev.sort((a, b) => a.t - b.t);
+  }
+
+  // ---- stage check -------------------------------------------------------
+  // Boxes for everything solid on stage at time t (story units), for the
+  // collision check. Brick parts count once they have landed.
+  function solidBoxes(story, t) {
+    const boxes = [];
+    for (const [id, a] of Object.entries(story.actors)) {
+      const pos = actorPos(a, t), y0 = pos.y + pos.lift;
+      if (a.kind === "figure") {
+        if (t < a.t0 + a.appear) continue;
+        boxes.push({ id, min: [pos.x - 0.7, y0, pos.z - 0.7], max: [pos.x + 0.7, y0 + 14, pos.z + 0.7] });
+        continue;
+      }
+      const deg = actorTurn(a, t), c = actorCentre(a), r = (deg * Math.PI) / 180, cs = Math.cos(r), sn = Math.sin(r);
+      for (const p of a.parts) {
+        if (!partState(p, t).settled) continue;
+        const xs = [], zs = [];
+        for (const [x, z] of [[p.x, p.z], [p.x + p.w, p.z], [p.x, p.z + p.d], [p.x + p.w, p.z + p.d]]) {
+          const dx = x - c[0], dz = z - c[1];
+          xs.push(c[0] + dx * cs - dz * sn); zs.push(c[1] + dx * sn + dz * cs);   // same sense as turn() on screen
+        }
+        boxes.push({ id, min: [pos.x + Math.min(...xs), y0 + p.y, pos.z + Math.min(...zs)], max: [pos.x + Math.max(...xs), y0 + p.y + p.h, pos.z + Math.max(...zs)] });
+      }
+    }
+    return boxes;
+  }
+  // Moments when two different actors overlap. Reports the first moment of
+  // each overlapping pair.
+  function stageCollisions(story, { step = 100, slack = 0.15 } = {}) {
+    const seen = new Map();
+    for (let t = 0; t <= story.duration; t += step) {
+      const b = solidBoxes(story, t);
+      for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) {
+        if (b[i].id === b[j].id) continue;
+        const hit = [0, 1, 2].every((q) => b[i].min[q] < b[j].max[q] - slack && b[j].min[q] < b[i].max[q] - slack);
+        const key = [b[i].id, b[j].id].sort().join(" & ");
+        if (hit && !seen.has(key)) seen.set(key, t);
+      }
+    }
+    return [...seen].map(([pair, t]) => ({ pair, t }));
+  }
+
+  const api = { PLATE, clamp01, easeOut, easeIn, easeInOut, settle, actorPos, actorTurn, figurePose, partState, propLevel, glow, actorCentre, cameraState, chapters, soundEvents, solidBoxes, stageCollisions, jointAngle, level, moodWeights, bubblesAt };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.TL = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>window.STORY = {"meta":{"title":"Rated for Two","drift":0.5},"duration":30650,"actors":{"path":{"kind":"bricks","parts":[{"part":"3034","color":19,"x":0,"y":0,"z":0,"rot":0,"w":8,"d":2,"h":1,"kind":"plate","mesh":false,"t0":0,"dur":500,"from":[-0.8760459636692172,-10,0.2954886114669446],"spin":[0.8312787748087564,-3.5968423856407603,2.9025184018083463]},{"part":"3034","color":19,"x":8,"y":0,"z":0,"rot":0,"w":8,"d":2,"h":1,"kind":"plate","mesh":false,"t0":60,"dur":500,"from":[0.8755930642949386,-10,0.092631605031263],"spin":[2.5781572813066456,-1.2140974389454802,1.998257732483678]},{"part":"3034","color":19,"x":16,"y":0,"z":0,"rot":0,"w":8,"d":2,"h":1,"kind":"plate","mesh":false,"t0":120,"dur":500,"from":[0.9059032843941373,-10,-0.4834991877356075],"spin":[-0.5125448170642113,2.212346135737536,-0.8238724944292904]},{"part":"2445","color":19,"x":0,"y":1,"z":0,"rot":0,"w":12,"d":2,"h":1,"kind":"plate","mesh":false,"t0":180,"dur":500,"from":[0.39166204230471613,-10,0.6639450153633697],"spin":[2.771619636459099,-1.8516933758983822,-1.0579265430839393]},{"part":"2445","color":19,"x":12,"y":1,"z":0,"rot":0,"w":12,"d":2,"h":1,"kind":"plate","mesh":false,"t0":240,"dur":500,"from":[-0.8571365372543859,-10,0.10621836553617303],"spin":[-2.363791300618924,-2.9871860030047532,1.7736356243368403]}],"moves":[{"t":-1,"dur":0,"to":[-12,0,-8],"hop":0}],"turns":[],"highlights":[],"joints":{},"poses":[]},"unit":{"kind":"bricks","parts":[{"part":"3004","color":72,"x":0,"y":0,"z":0,"rot":90,"w":1,"d":2,"h":3,"kind":"brick","mesh":false,"t0":0,"dur":500,"from":[-0.7520919273384343,15.772931668801666,-0.4458141501274957],"spin":[-2.3952635784611402,3.740049071488925,2.2535583857696304]},{"part":"3004","color":72,"x":3,"y":0,"z":0,"rot":90,"w":1,"d":2,"h":3,"kind":"brick","mesh":false,"t0":40,"dur":500,"from":[-0.8147367899374742,19.15631456261329,0.3929512805272599],"spin":[0.9965154649673569,3.247226275153098,0.0990048735863549]},{"part":"3020","color":72,"x":0,"y":3,"z":0,"rot":0,"w":4,"d":2,"h":1,"kind":"plate","mesh":false,"t0":80,"dur":500,"from":[0.6583034552905258,17.318519203606304,0.45075167038047304],"spin":[-0.6500277461717036,1.3115601229069567,2.543239272918198]},{"part":"3001","color":15,"x":0,"y":4,"z":0,"rot":0,"w":4,"d":2,"h":3,"kind":"brick","mesh":false,"t0":120,"dur":500,"from":[0.07415331205080888,17.884146913832122,-0.7142730745087718],"spin":[-2.362689806782962,-2.3034434683171305,-1.4807790045071294]},{"part":"3001","color":15,"x":0,"y":7,"z":0,"rot":0,"w":4,"d":2,"h":3,"kind":"brick","mesh":false,"t0":160,"dur":500,"from":[0.18242374955789353,16.98787645855354,0.0798796364478207],"spin":[1.6111493355646493,0.7825104467489341,-0.26019111800016437]},{"part":"3795","color":25,"x":-1,"y":10,"z":0,"rot":0,"w":6,"d":2,"h":1,"kind":"plate","mesh":false,"t0":200,"dur":500,"from":[0.3226265904133332,18.155315230672862,0.4610273062535688],"spin":[1.4578086111963766,-3.4808954966631234,0.44204068716710476]},{"part":"3005","color":71,"x":-1,"y":7,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":240,"dur":500,"from":[0.45927640584263774,14.175658991642138,-0.8997758235315679],"spin":[-1.5967982851885252,0.8149611152778196,0.7885983557387246]},{"part":"3005","color":71,"x":-1,"y":4,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":280,"dur":500,"from":[-0.009145033084389298,17.898286852006933,0.5023738935135182],"spin":[-1.8059151548919803,2.645322307313477,2.9490142632038396]},{"part":"3005","color":71,"x":4,"y":7,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":320,"dur":500,"from":[-0.6390927776876338,19.30305621181757,0.48858400596705454],"spin":[-1.105835135144105,2.9718448440413203,2.847220351848388]},{"part":"3005","color":71,"x":4,"y":4,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":360,"dur":500,"from":[-0.9225154947128684,14.846241082458869,-0.07537570459552845],"spin":[-2.5184014111377304,-3.696689322449588,-1.6930818076678933]},{"part":"3024","color":72,"x":-1,"y":3,"z":0,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":false,"t0":400,"dur":500,"from":[0.7913528419059481,17.801641739812514,-0.9357596570326758],"spin":[2.0623327554493827,-0.49783888296123546,0.6164205528872182]},{"part":"3024","color":72,"x":4,"y":3,"z":0,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":false,"t0":440,"dur":500,"from":[-0.60658920817384,14.165534666816487,0.3803817282339472],"spin":[-2.772880716143586,-2.408261633668217,-2.7399577962886346]},{"part":"3022","color":72,"x":1,"y":11,"z":0,"rot":0,"w":2,"d":2,"h":1,"kind":"plate","mesh":false,"t0":480,"dur":500,"from":[-0.156894074360325,14.24387667805137,-0.7215573302104871],"spin":[2.3578534570326344,-2.075930203346503,-1.6191957335077207]},{"part":"3020","color":15,"x":0,"y":12,"z":0,"rot":0,"w":4,"d":2,"h":1,"kind":"plate","mesh":false,"t0":520,"dur":500,"from":[0.7257689785797936,16.99766897177215,0.9408028581835344],"spin":[0.22091247198214403,-1.4987778614735126,1.5303616610031394]},{"part":"3005","color":15,"x":0,"y":13,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":560,"dur":500,"from":[-0.40385450674400414,18.251915460569744,-0.3522847347670629],"spin":[-2.5486116900800786,-0.6889002344985027,-1.759680912252367]},{"part":"3004","color":0,"x":1,"y":13,"z":0,"rot":0,"w":2,"d":1,"h":3,"kind":"brick","mesh":false,"t0":600,"dur":500,"from":[-0.3190307418438749,17.15096548998308,-0.24100328480871547],"spin":[-1.6266233402428325,-3.5446392817164956,0.9356941431461343]},{"part":"3005","color":15,"x":3,"y":13,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":640,"dur":500,"from":[0.07048795235831662,19.073045858681688,-0.10608437895126843],"spin":[-2.8804711019063696,2.5629203461869245,2.2516937727349315]},{"part":"3010","color":15,"x":0,"y":13,"z":1,"rot":0,"w":4,"d":1,"h":3,"kind":"brick","mesh":false,"t0":680,"dur":500,"from":[0.7390794519982671,16.125049204623814,0.23399403748754133],"spin":[2.213364159322048,0.015234300873816942,0.032171089682807574]},{"part":"3020","color":15,"x":0,"y":16,"z":0,"rot":0,"w":4,"d":2,"h":1,"kind":"plate","mesh":false,"t0":720,"dur":500,"from":[0.23316809964979446,19.56875244228577,-0.9925675010274013],"spin":[-0.24596930260116667,-0.008091757077766548,0.001379095484213444]},{"part":"3024","color":25,"x":2,"y":17,"z":1,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":false,"t0":760,"dur":500,"from":[-0.27384739894133403,15.340297978995507,-0.20395567417328975],"spin":[0.35095250855710036,0.6117484255748558,1.241841477454566]},{"part":"3070b","color":14,"x":2,"y":18,"z":1,"rot":0,"w":1,"d":1,"h":1,"kind":"tile","mesh":false,"t0":800,"dur":500,"from":[-0.7900961403688864,19.562506460380977,0.015359874356239978],"spin":[0.46022491597580983,1.3335504072408888,-2.263729126781099]}],"moves":[{"t":-1,"dur":0,"to":[-12,2,-8],"hop":0},{"t":5000,"dur":1600,"to":[-6,2,-8],"hop":0.6,"steps":5},{"t":9700,"dur":1500,"to":[-3,2,-8],"hop":0.4,"steps":5},{"t":16800,"dur":1300,"to":[-9,2,-8],"hop":0.4,"steps":4}],"turns":[],"highlights":[],"joints":{"left-arm":{"parts":[6,7,10],"pivot":[-0.5,10,0.5],"axis":"x"},"right-arm":{"parts":[8,9,11],"pivot":[4.5,10,0.5],"axis":"x"},"head":{"parts":[13,14,15,16,17,18,19,20],"pivot":[2,12,1],"axis":"y"}},"poses":[{"t":3600,"dur":500,"joint":"head","deg":30},{"t":4600,"dur":400,"joint":"head","deg":0},{"t":9000,"dur":700,"joint":"right-arm","deg":80},{"t":14500,"dur":700,"joint":"right-arm","deg":0},{"t":20550,"dur":600,"joint":"head","deg":30}]},"unit-2":{"kind":"bricks","parts":[{"part":"3004","color":72,"x":0,"y":0,"z":0,"rot":90,"w":1,"d":2,"h":3,"kind":"brick","mesh":false,"t0":0,"dur":500,"from":[-0.6281378910076516,19.6593975032025,0.8312787748087564],"spin":[-2.0928953676917104,3.610073607233387,1.8803375786544463]},{"part":"3004","color":72,"x":3,"y":0,"z":0,"rot":90,"w":1,"d":2,"h":3,"kind":"brick","mesh":false,"t0":40,"dur":500,"from":[0.27789481509378877,18.734471843919938,-0.9105730792091102],"spin":[-0.005226802548965015,2.870839412729647,1.6485073103795327]},{"part":"3020","color":72,"x":0,"y":3,"z":0,"rot":0,"w":4,"d":2,"h":1,"kind":"plate","mesh":false,"t0":80,"dur":500,"from":[-0.5125448170642112,15.977778805409455,-0.8238724944292906],"spin":[-2.475041619257555,-0.03265981563956455,2.314858909377297]},{"part":"3001","color":15,"x":0,"y":4,"z":0,"rot":0,"w":4,"d":2,"h":3,"kind":"brick","mesh":false,"t0":120,"dur":500,"from":[0.6112299680762132,19.82622037074818,-0.5714096117631577],"spin":[0.9559652898255573,-1.4551652024756954,-0.7211685067606944]},{"part":"3001","color":15,"x":0,"y":7,"z":0,"rot":0,"w":4,"d":2,"h":3,"kind":"brick","mesh":false,"t0":160,"dur":500,"from":[-0.2263643756631596,15.48181468783031,0.619819454671731],"spin":[-2.083275996653026,3.1737656701234007,-1.8902866770002462]},{"part":"3795","color":1,"x":-1,"y":10,"z":0,"rot":0,"w":6,"d":2,"h":1,"kind":"plate","mesh":false,"t0":200,"dur":500,"from":[-0.016060114380000212,17.23297284600929,-0.8084590406196467],"spin":[0.6867129167945649,-3.2213432449946846,2.163061030750657]},{"part":"3005","color":71,"x":-1,"y":7,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":240,"dur":500,"from":[0.18891460876395683,14.263488487463206,-0.849663735297352],"spin":[-0.8951974277827878,3.2224416729167293,-0.31710246639191275]},{"part":"3005","color":71,"x":-1,"y":4,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":280,"dur":500,"from":[-0.513717549626584,16.8474302780104,-0.7464391597297225],"spin":[1.7911272676620296,1.9679834609702151,2.92352139480576]},{"part":"3005","color":71,"x":4,"y":7,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":320,"dur":500,"from":[0.5413608334685494,18.954584317726354,0.2328760089505817],"spin":[-0.15875270271615705,2.45776726606198,2.770830527772582]},{"part":"3005","color":71,"x":4,"y":4,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":360,"dur":500,"from":[-0.8837732420693027,18.269361623688305,-0.6130635568932926],"spin":[0.7223978832934044,-3.545033983674382,1.96037728849816]},{"part":"3024","color":72,"x":-1,"y":3,"z":0,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":false,"t0":400,"dur":500,"from":[0.6870292628589223,19.70246260971877,0.09636051445098626],"spin":[-1.4065008668259256,1.2532416755581473,-0.5753691706691724]},{"part":"3024","color":72,"x":4,"y":3,"z":0,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":false,"t0":440,"dur":500,"from":[0.59011618773924,17.248302000224733,-0.929427407649079],"spin":[-2.659321074215379,-1.612392450502325,-2.609936694432952]},{"part":"3022","color":72,"x":1,"y":11,"z":0,"rot":0,"w":2,"d":2,"h":1,"kind":"plate","mesh":false,"t0":480,"dur":500,"from":[0.26465888845951246,17.365815017077054,-0.5823359953157305],"spin":[2.0367801855489525,2.8861046949802454,2.071206399738419]},{"part":"3020","color":15,"x":0,"y":12,"z":0,"rot":0,"w":4,"d":2,"h":1,"kind":"plate","mesh":false,"t0":520,"dur":500,"from":[-0.4113465321303096,18.49650345765823,-0.08879571272469855],"spin":[-1.168631292026784,3.7518332077897307,0.7955424915047098]},{"part":"3005","color":15,"x":0,"y":13,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":560,"dur":500,"from":[0.894218239883994,14.377873190854617,-0.028427102150594408],"spin":[0.6770824648798828,-3.033350351747754,1.8604786316214497]},{"part":"3004","color":0,"x":1,"y":13,"z":0,"rot":0,"w":2,"d":1,"h":3,"kind":"brick","mesh":false,"t0":600,"dur":500,"from":[-0.9785461127658124,15.726448234974615,-0.8615049272130733],"spin":[2.0600649896357512,-3.3169589225747433,2.903541214719201]},{"part":"3005","color":15,"x":3,"y":13,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":640,"dur":500,"from":[0.6057319285374749,18.609568788022536,-0.6591265684269026],"spin":[0.17929334714044498,1.8443805192803877,-1.1224593408976027]},{"part":"3010","color":15,"x":0,"y":13,"z":1,"rot":0,"w":4,"d":1,"h":3,"kind":"brick","mesh":false,"t0":680,"dur":500,"from":[-0.3913808220025994,17.187573806935724,0.8509910562313121],"spin":[1.8200462389830718,2.022851451310726,-1.4517433654757883]},{"part":"3020","color":15,"x":0,"y":16,"z":0,"rot":0,"w":4,"d":2,"h":1,"kind":"plate","mesh":false,"t0":720,"dur":500,"from":[0.8497521494746916,16.353128663428652,0.011148748458898128],"spin":[-1.86895395390175,-2.0121376356166496,-1.4979313567736798]},{"part":"3024","color":1,"x":2,"y":17,"z":1,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":false,"t0":760,"dur":500,"from":[0.08922890158799901,16.01044696849326,0.19406648874006538],"spin":[-0.9735712371643498,-1.082377361637716,0.3627622161818491]},{"part":"3070b","color":14,"x":2,"y":18,"z":1,"rot":0,"w":1,"d":1,"h":1,"kind":"tile","mesh":false,"t0":800,"dur":500,"from":[0.31485578944667036,16.343759690571463,-0.47696018846564003],"spin":[-0.8096626260362856,0.00032561086133409134,-1.8955936901716486]}],"moves":[{"t":-1,"dur":0,"to":[6,2,-8],"hop":0},{"t":16800,"dur":1300,"to":[11,2,-8],"hop":0.4,"steps":4}],"turns":[],"highlights":[{"t":13500,"dur":1800,"color":"#ff5a8a"}],"joints":{"left-arm":{"parts":[6,7,10],"pivot":[-0.5,10,0.5],"axis":"x"},"right-arm":{"parts":[8,9,11],"pivot":[4.5,10,0.5],"axis":"x"},"head":{"parts":[13,14,15,16,17,18,19,20],"pivot":[2,12,1],"axis":"y"}},"poses":[{"t":13000,"dur":500,"joint":"head","deg":-40},{"t":14500,"dur":700,"joint":"left-arm","deg":75},{"t":16800,"dur":600,"joint":"head","deg":0},{"t":20550,"dur":600,"joint":"head","deg":-30}]},"flower":{"kind":"bricks","parts":[{"part":"3062b","color":70,"x":0,"y":0,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":true,"t0":6600,"dur":750,"from":[0.1487847014226755,12.010340081075686,11.31896723400794],"spin":[-1.7905271569222803,3.48009814297785,1.507116771539262]},{"part":"3062b","color":2,"x":0,"y":3,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":true,"t0":6750,"dur":750,"from":[3.9182949881291025,12.907517742835116,9.095887337235846],"spin":[-1.0069690700652867,2.494452550306196,-2.8019902528272898]},{"part":"3062b","color":2,"x":0,"y":6,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":true,"t0":6900,"dur":750,"from":[-7.600650495253183,5.50630431280347,-11.699166566507637],"spin":[1.6999445076565929,-1.3768797541860862,2.0864785458363957]},{"part":"3022","color":5,"x":0,"y":9,"z":0,"rot":0,"w":2,"d":2,"h":1,"kind":"plate","mesh":false,"t0":7050,"dur":750,"from":[10.732827862295608,7.402041455706984,5.396921702062975],"spin":[-1.7253796135659236,-0.6068869366342606,0.03844199098574097]},{"part":"98138","color":14,"x":0,"y":10,"z":0,"rot":0,"w":1,"d":1,"h":1,"kind":"tile","mesh":true,"t0":7200,"dur":750,"from":[2.9914154442948417,14.43539278749951,6.616796689533904],"spin":[0.22229867112929869,-2.434979106502132,2.4796177639996713]},{"part":"6141","color":29,"x":1,"y":10,"z":0,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":true,"t0":7350,"dur":750,"from":[-5.397614349536445,9.03409206974161,10.99575583017786],"spin":[-0.08438277760724677,-2.9617909933262463,-2.1159186256657905]},{"part":"6141","color":29,"x":0,"y":10,"z":1,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":true,"t0":7500,"dur":750,"from":[-12.050047419922903,4.291550652115042,3.1523918768268357],"spin":[-0.19359657037705036,-2.37007776944436,-1.4228032885225503]},{"part":"6141","color":29,"x":1,"y":10,"z":1,"rot":0,"w":1,"d":1,"h":1,"kind":"plate","mesh":true,"t0":7650,"dur":750,"from":[12.955587219469686,8.074478617296634,-0.7452475934686582],"spin":[-0.6118303097839609,1.2906446146269532,2.89802852640768]}],"moves":[{"t":-1,"dur":0,"to":[-2,0,-12],"hop":0},{"t":9000,"dur":700,"to":[-2,6,-11.5],"hop":0,"steps":2},{"t":9700,"dur":1500,"to":[1,6,-11.5],"hop":0,"steps":5},{"t":14500,"dur":700,"to":[5,6,-11.5],"hop":0,"steps":2},{"t":16800,"dur":1300,"to":[10,6,-11.5],"hop":0,"steps":4}],"turns":[],"highlights":[],"joints":{},"poses":[]},"heart":{"kind":"bricks","parts":[{"part":"3034","color":15,"x":0,"y":0,"z":0,"rot":0,"w":8,"d":2,"h":1,"kind":"plate","mesh":false,"t0":18100,"dur":750,"from":[-4.37454296740391,6.502716604533217,11.072183424763919],"spin":[-1.4881589461528506,3.350122678722312,1.1338959644240776]},{"part":"3005","color":4,"x":3,"y":1,"z":0,"rot":0,"w":1,"d":1,"h":3,"kind":"brick","mesh":false,"t0":18270,"dur":750,"from":[-1.34601217956997,13.583516220557948,-11.577394025503846],"spin":[-2.008711337581608,2.118065687882744,-1.2524878160341122]},{"part":"3622","color":4,"x":2,"y":4,"z":0,"rot":0,"w":3,"d":1,"h":3,"kind":"brick","mesh":false,"t0":18440,"dur":750,"from":[9.212590181563469,17.21984475042826,4.540459436358542],"spin":[-0.12506936542925873,-2.721099692732608,1.858098182295495]},{"part":"3622","color":4,"x":1,"y":7,"z":0,"rot":0,"w":3,"d":1,"h":3,"kind":"brick","mesh":false,"t0":18610,"dur":750,"from":[-5.710160206496966,11.522773080186306,8.670119410554245],"spin":[1.5932754830425955,0.24139132920717454,0.798052488732176]},{"part":"3004","color":4,"x":4,"y":7,"z":0,"rot":0,"w":2,"d":1,"h":3,"kind":"brick","mesh":false,"t0":18780,"dur":750,"from":[9.498113288251709,13.019523386777609,-1.3195456903086071],"spin":[2.5278733389116237,-0.043723883127665175,0.8495222049995894]},{"part":"3010","color":4,"x":0,"y":10,"z":0,"rot":0,"w":4,"d":1,"h":3,"kind":"brick","mesh":false,"t0":18950,"dur":750,"from":[8.532074307360379,8.029270640575284,12.267804750508446],"spin":[-0.8554784720090585,-2.7022387416578075,-0.3948982820822384]},{"part":"3622","color":4,"x":4,"y":10,"z":0,"rot":0,"w":3,"d":1,"h":3,"kind":"brick","mesh":false,"t0":19120,"dur":750,"from":[-5.612767112628655,4.497690789101588,11.172186518580345],"spin":[0.5080042870286874,0.037402788194549785,-2.5285041106531883]},{"part":"3622","color":4,"x":0,"y":13,"z":0,"rot":0,"w":3,"d":1,"h":3,"kind":"brick","mesh":false,"t0":19290,"dur":750,"from":[-1.1454342554356052,6.612992506683811,-15.920154891761118],"spin":[2.985212112770049,0.6133057682836922,2.8725356580095998]},{"part":"3010","color":4,"x":3,"y":13,"z":0,"rot":0,"w":4,"d":1,"h":3,"kind":"brick","mesh":false,"t0":19460,"dur":750,"from":[9.382159975375863,12.643859962874608,-2.974709640505534],"spin":[1.735412162139738,1.4296121101032995,2.6180508796209705]},{"part":"3004","color":4,"x":1,"y":16,"z":0,"rot":0,"w":2,"d":1,"h":3,"kind":"brick","mesh":false,"t0":19630,"dur":750,"from":[8.170806409002777,15.952009163342503,5.693257665149902],"spin":[1.203996472155674,-3.2417233061239696,-2.732704519169733]},{"part":"3004","color":4,"x":4,"y":16,"z":0,"rot":0,"w":2,"d":1,"h":3,"kind":"brick","mesh":false,"t0":19800,"dur":750,"from":[-0.778242789893587,12.02770819694944,-11.441511279427054],"spin":[-2.3441681113765425,-3.2445972074030887,-2.958948617781954]}],"moves":[{"t":-1,"dur":0,"to":[-2,0,-6],"hop":0}],"turns":[],"highlights":[{"t":20550,"dur":4200,"color":"#ff3355"}],"joints":{},"poses":[]}},"callouts":[{"t":8400,"dur":1800,"text":"Flower, potted","on":"flower","offset":[0,0,0]}],"bubbles":[{"t":11200,"dur":1800,"actor":"unit","text":"For you."},{"t":13500,"dur":1000,"actor":"unit-2","text":"!"}],"emitters":[{"t":14500,"dur":2600,"kind":"hearts","on":"unit-2","offset":[0,0,0],"count":12,"seed":13},{"t":20550,"dur":3000,"kind":"sparkles","on":"heart","offset":[0,0,0],"count":22,"seed":990},{"t":21150,"dur":2600,"kind":"hearts","on":"unit","offset":[0,0,0],"count":10,"seed":1967},{"t":21150,"dur":2600,"kind":"hearts","on":"unit-2","offset":[0,0,0],"count":10,"seed":2944}],"moods":[{"t":3600,"dur":5000,"name":"sunset"},{"t":18100,"dur":5000,"name":"night"}],"letterboxes":[{"t":3600,"on":true,"dur":900},{"t":26650,"on":false,"dur":10}],"fades":[{"t":25150,"on":true,"dur":1500,"color":"#000"}],"music":[{"t":0,"name":"romance"},{"t":30050,"name":null}],"props":{},"room":null,"camera":[{"t":0,"dur":0,"shot":{"at":[0,12,-6],"az":8,"el":12,"dist":50}},{"t":3600,"dur":3000,"shot":{"at":[-2,12,-7],"az":4,"el":10,"dist":46}},{"t":6600,"dur":1500,"shot":{"at":[-3,10,-10],"az":-6,"el":12,"dist":32}},{"t":9700,"dur":1500,"shot":{"at":[2,13,-8],"az":2,"el":8,"dist":38}},{"t":18100,"dur":2500,"shot":{"at":[2,14,-4],"az":-4,"el":12,"dist":52}},{"t":21150,"dur":4000,"shot":{"at":[2,20,-4],"az":-14,"el":3,"dist":54}}],"captions":[{"t":3600,"kicker":"","text":"Sunset. The unit has a request."},{"t":6600,"kicker":"STEP 01","text":"Assemble a flower."},{"t":9000,"kicker":"STEP 02","text":"Present the flower."},{"t":15200,"kicker":"","text":"Affection: received."},{"t":16800,"kicker":"STEP 03","text":"Assemble a monument."},{"t":21150,"kicker":"","text":"Shelter rated for two."},{"t":25150,"kicker":"","text":""}],"cards":[{"t":0,"dur":3600,"kicker":"PROCEDURE 07","title":"Express affection.","sub":""},{"t":26650,"dur":3400,"kicker":"END OF PROCEDURE","title":"Affection expressed.","sub":""}],"stage":[],"colors":{"0":["Black",11,"#1b2a34"],"1":["Blue",7,"#1e5aa8"],"2":["Green",6,"#00852b"],"4":["Red",5,"#b40000"],"5":["Dark Pink",47,"#c870a0"],"10":["Bright Green",36,"#58ab41"],"14":["Yellow",3,"#fac80a"],"15":["White",1,"#f4f4f4"],"19":["Tan",2,"#e4cd9e"],"25":["Orange",4,"#d67923"],"27":["Lime",34,"#bbe90b"],"29":["Bright Pink",104,"#e4adc8"],"70":["Reddish Brown",88,"#5f3109"],"71":["Light Bluish Gray",86,"#a0a5a9"],"72":["Dark Bluish Gray",85,"#6c6e68"]},"meshes":{"6141":{"tri":[-6,3,0,-5.5,3,2.3,-5.5,8,2.3,-6,3,0,-5.5,8,2.3,-6,8,0,-5.5,3,2.3,-4.2,3,4.2,-4.2,8,4.2,-5.5,3,2.3,-4.2,8,4.2,-5.5,8,2.3,-4.2,3,4.2,-2.3,3,5.5,-2.3,8,5.5,-4.2,3,4.2,-2.3,8,5.5,-4.2,8,4.2,-2.3,3,5.5,0,3,6,0,8,6,-2.3,3,5.5,0,8,6,-2.3,8,5.5,0,3,6,2.3,3,5.5,2.3,8,5.5,0,3,6,2.3,8,5.5,0,8,6,2.3,3,5.5,4.2,3,4.2,4.2,8,4.2,2.3,3,5.5,4.2,8,4.2,2.3,8,5.5,4.2,3,4.2,5.5,3,2.3,5.5,8,2.3,4.2,3,4.2,5.5,8,2.3,4.2,8,4.2,5.5,3,2.3,6,3,0,6,8,0,5.5,3,2.3,6,8,0,5.5,8,2.3,6,3,0,5.5,3,-2.3,5.5,8,-2.3,6,3,0,5.5,8,-2.3,6,8,0,5.5,3,-2.3,4.2,3,-4.2,4.2,8,-4.2,5.5,3,-2.3,4.2,8,-4.2,5.5,8,-2.3,4.2,3,-4.2,2.3,3,-5.5,2.3,8,-5.5,4.2,3,-4.2,2.3,8,-5.5,4.2,8,-4.2,2.3,3,-5.5,0,3,-6,0,8,-6,2.3,3,-5.5,0,8,-6,2.3,8,-5.5,0,3,-6,-2.3,3,-5.5,-2.3,8,-5.5,0,3,-6,-2.3,8,-5.5,0,8,-6,-2.3,3,-5.5,-4.2,3,-4.2,-4.2,8,-4.2,-2.3,3,-5.5,-4.2,8,-4.2,-2.3,8,-5.5,-4.2,3,-4.2,-5.5,3,-2.3,-5.5,8,-2.3,-4.2,3,-4.2,-5.5,8,-2.3,-4.2,8,-4.2,-5.5,3,-2.3,-6,3,0,-6,8,0,-5.5,3,-2.3,-6,8,0,-5.5,8,-2.3,-8,3,0,-7.4,3,3.1,-7.4,8,3.1,-8,3,0,-7.4,8,3.1,-8,8,0,-7.4,3,3.1,-5.7,3,5.7,-5.7,8,5.7,-7.4,3,3.1,-5.7,8,5.7,-7.4,8,3.1,-5.7,3,5.7,-3.1,3,7.4,-3.1,8,7.4,-5.7,3,5.7,-3.1,8,7.4,-5.7,8,5.7,-3.1,3,7.4,0,3,8,0,8,8,-3.1,3,7.4,0,8,8,-3.1,8,7.4,0,3,8,3.1,3,7.4,3.1,8,7.4,0,3,8,3.1,8,7.4,0,8,8,3.1,3,7.4,5.7,3,5.7,5.7,8,5.7,3.1,3,7.4,5.7,8,5.7,3.1,8,7.4,5.7,3,5.7,7.4,3,3.1,7.4,8,3.1,5.7,3,5.7,7.4,8,3.1,5.7,8,5.7,7.4,3,3.1,8,3,0,8,8,0,7.4,3,3.1,8,8,0,7.4,8,3.1,8,3,0,7.4,3,-3.1,7.4,8,-3.1,8,3,0,7.4,8,-3.1,8,8,0,7.4,3,-3.1,5.7,3,-5.7,5.7,8,-5.7,7.4,3,-3.1,5.7,8,-5.7,7.4,8,-3.1,5.7,3,-5.7,3.1,3,-7.4,3.1,8,-7.4,5.7,3,-5.7,3.1,8,-7.4,5.7,8,-5.7,3.1,3,-7.4,0,3,-8,0,8,-8,3.1,3,-7.4,0,8,-8,3.1,8,-7.4,0,3,-8,-3.1,3,-7.4,-3.1,8,-7.4,0,3,-8,-3.1,8,-7.4,0,8,-8,-3.1,3,-7.4,-5.7,3,-5.7,-5.7,8,-5.7,-3.1,3,-7.4,-5.7,8,-5.7,-3.1,8,-7.4,-5.7,3,-5.7,-7.4,3,-3.1,-7.4,8,-3.1,-5.7,3,-5.7,-7.4,8,-3.1,-5.7,8,-5.7,-7.4,3,-3.1,-8,3,0,-8,8,0,-7.4,3,-3.1,-8,8,0,-7.4,8,-3.1,3.1,8,7.4,2.3,8,5.5,0,8,6,3.1,8,7.4,0,8,6,0,8,8,5.7,8,5.7,4.2,8,4.2,2.3,8,5.5,5.7,8,5.7,2.3,8,5.5,3.1,8,7.4,7.4,8,3.1,5.5,8,2.3,4.2,8,4.2,7.4,8,3.1,4.2,8,4.2,5.7,8,5.7,8,8,0,6,8,0,5.5,8,2.3,8,8,0,5.5,8,2.3,7.4,8,3.1,7.4,8,-3.1,5.5,8,-2.3,6,8,0,7.4,8,-3.1,6,8,0,8,8,0,5.7,8,-5.7,4.2,8,-4.2,5.5,8,-2.3,5.7,8,-5.7,5.5,8,-2.3,7.4,8,-3.1,3.1,8,-7.4,2.3,8,-5.5,4.2,8,-4.2,3.1,8,-7.4,4.2,8,-4.2,5.7,8,-5.7,0,8,-8,0,8,-6,2.3,8,-5.5,0,8,-8,2.3,8,-5.5,3.1,8,-7.4,-3.1,8,-7.4,-2.3,8,-5.5,0,8,-6,-3.1,8,-7.4,0,8,-6,0,8,-8,-5.7,8,-5.7,-4.2,8,-4.2,-2.3,8,-5.5,-5.7,8,-5.7,-2.3,8,-5.5,-3.1,8,-7.4,-7.4,8,-3.1,-5.5,8,-2.3,-4.2,8,-4.2,-7.4,8,-3.1,-4.2,8,-4.2,-5.7,8,-5.7,-8,8,0,-6,8,0,-5.5,8,-2.3,-8,8,0,-5.5,8,-2.3,-7.4,8,-3.1,-7.4,8,3.1,-5.5,8,2.3,-6,8,0,-7.4,8,3.1,-6,8,0,-8,8,0,-5.7,8,5.7,-4.2,8,4.2,-5.5,8,2.3,-5.7,8,5.7,-5.5,8,2.3,-7.4,8,3.1,-3.1,8,7.4,-2.3,8,5.5,-4.2,8,4.2,-3.1,8,7.4,-4.2,8,4.2,-5.7,8,5.7,0,8,8,0,8,6,-2.3,8,5.5,0,8,8,-2.3,8,5.5,-3.1,8,7.4,0,3,0,-6,3,0,-5.5,3,2.3,0,3,0,-5.5,3,2.3,-4.2,3,4.2,0,3,0,-4.2,3,4.2,-2.3,3,5.5,0,3,0,-2.3,3,5.5,0,3,6,0,3,0,0,3,6,2.3,3,5.5,0,3,0,2.3,3,5.5,4.2,3,4.2,0,3,0,4.2,3,4.2,5.5,3,2.3,0,3,0,5.5,3,2.3,6,3,0,0,3,0,6,3,0,5.5,3,-2.3,0,3,0,5.5,3,-2.3,4.2,3,-4.2,0,3,0,4.2,3,-4.2,2.3,3,-5.5,0,3,0,2.3,3,-5.5,0,3,-6,0,3,0,0,3,-6,-2.3,3,-5.5,0,3,0,-2.3,3,-5.5,-4.2,3,-4.2,0,3,0,-4.2,3,-4.2,-5.5,3,-2.3,0,3,0,-5.5,3,-2.3,-6,3,0,3.8,3,9.2,3.1,3,7.4,0,3,8,3.8,3,9.2,0,3,8,0,3,10,7.1,3,7.1,5.7,3,5.7,3.1,3,7.4,7.1,3,7.1,3.1,3,7.4,3.8,3,9.2,9.2,3,3.8,7.4,3,3.1,5.7,3,5.7,9.2,3,3.8,5.7,3,5.7,7.1,3,7.1,10,3,0,8,3,0,7.4,3,3.1,10,3,0,7.4,3,3.1,9.2,3,3.8,9.2,3,-3.8,7.4,3,-3.1,8,3,0,9.2,3,-3.8,8,3,0,10,3,0,7.1,3,-7.1,5.7,3,-5.7,7.4,3,-3.1,7.1,3,-7.1,7.4,3,-3.1,9.2,3,-3.8,3.8,3,-9.2,3.1,3,-7.4,5.7,3,-5.7,3.8,3,-9.2,5.7,3,-5.7,7.1,3,-7.1,0,3,-10,0,3,-8,3.1,3,-7.4,0,3,-10,3.1,3,-7.4,3.8,3,-9.2,-3.8,3,-9.2,-3.1,3,-7.4,0,3,-8,-3.8,3,-9.2,0,3,-8,0,3,-10,-7.1,3,-7.1,-5.7,3,-5.7,-3.1,3,-7.4,-7.1,3,-7.1,-3.1,3,-7.4,-3.8,3,-9.2,-9.2,3,-3.8,-7.4,3,-3.1,-5.7,3,-5.7,-9.2,3,-3.8,-5.7,3,-5.7,-7.1,3,-7.1,-10,3,0,-8,3,0,-7.4,3,-3.1,-10,3,0,-7.4,3,-3.1,-9.2,3,-3.8,-9.2,3,3.8,-7.4,3,3.1,-8,3,0,-9.2,3,3.8,-8,3,0,-10,3,0,-7.1,3,7.1,-5.7,3,5.7,-7.4,3,3.1,-7.1,3,7.1,-7.4,3,3.1,-9.2,3,3.8,-3.8,3,9.2,-3.1,3,7.4,-5.7,3,5.7,-3.8,3,9.2,-5.7,3,5.7,-7.1,3,7.1,0,3,10,0,3,8,-3.1,3,7.4,0,3,10,-3.1,3,7.4,-3.8,3,9.2,10,3,0,9.2,3,3.8,9.2,0,3.8,10,3,0,9.2,0,3.8,10,0,0,9.2,3,3.8,7.1,3,7.1,7.1,0,7.1,9.2,3,3.8,7.1,0,7.1,9.2,0,3.8,7.1,3,7.1,3.8,3,9.2,3.8,0,9.2,7.1,3,7.1,3.8,0,9.2,7.1,0,7.1,3.8,3,9.2,0,3,10,0,0,10,3.8,3,9.2,0,0,10,3.8,0,9.2,0,3,10,-3.8,3,9.2,-3.8,0,9.2,0,3,10,-3.8,0,9.2,0,0,10,-3.8,3,9.2,-7.1,3,7.1,-7.1,0,7.1,-3.8,3,9.2,-7.1,0,7.1,-3.8,0,9.2,-7.1,3,7.1,-9.2,3,3.8,-9.2,0,3.8,-7.1,3,7.1,-9.2,0,3.8,-7.1,0,7.1,-9.2,3,3.8,-10,3,0,-10,0,0,-9.2,3,3.8,-10,0,0,-9.2,0,3.8,-10,3,0,-9.2,3,-3.8,-9.2,0,-3.8,-10,3,0,-9.2,0,-3.8,-10,0,0,-9.2,3,-3.8,-7.1,3,-7.1,-7.1,0,-7.1,-9.2,3,-3.8,-7.1,0,-7.1,-9.2,0,-3.8,-7.1,3,-7.1,-3.8,3,-9.2,-3.8,0,-9.2,-7.1,3,-7.1,-3.8,0,-9.2,-7.1,0,-7.1,-3.8,3,-9.2,0,3,-10,0,0,-10,-3.8,3,-9.2,0,0,-10,-3.8,0,-9.2,0,3,-10,3.8,3,-9.2,3.8,0,-9.2,0,3,-10,3.8,0,-9.2,0,0,-10,3.8,3,-9.2,7.1,3,-7.1,7.1,0,-7.1,3.8,3,-9.2,7.1,0,-7.1,3.8,0,-9.2,7.1,3,-7.1,9.2,3,-3.8,9.2,0,-3.8,7.1,3,-7.1,9.2,0,-3.8,7.1,0,-7.1,9.2,3,-3.8,10,3,0,10,0,0,9.2,3,-3.8,10,0,0,9.2,0,-3.8,-3.8,0,9.2,-3.1,0,7.4,0,0,8,-3.8,0,9.2,0,0,8,0,0,10,-7.1,0,7.1,-5.7,0,5.7,-3.1,0,7.4,-7.1,0,7.1,-3.1,0,7.4,-3.8,0,9.2,-9.2,0,3.8,-7.4,0,3.1,-5.7,0,5.7,-9.2,0,3.8,-5.7,0,5.7,-7.1,0,7.1,-10,0,0,-8,0,0,-7.4,0,3.1,-10,0,0,-7.4,0,3.1,-9.2,0,3.8,-9.2,0,-3.8,-7.4,0,-3.1,-8,0,0,-9.2,0,-3.8,-8,0,0,-10,0,0,-7.1,0,-7.1,-5.7,0,-5.7,-7.4,0,-3.1,-7.1,0,-7.1,-7.4,0,-3.1,-9.2,0,-3.8,-3.8,0,-9.2,-3.1,0,-7.4,-5.7,0,-5.7,-3.8,0,-9.2,-5.7,0,-5.7,-7.1,0,-7.1,0,0,-10,0,0,-8,-3.1,0,-7.4,0,0,-10,-3.1,0,-7.4,-3.8,0,-9.2,3.8,0,-9.2,3.1,0,-7.4,0,0,-8,3.8,0,-9.2,0,0,-8,0,0,-10,7.1,0,-7.1,5.7,0,-5.7,3.1,0,-7.4,7.1,0,-7.1,3.1,0,-7.4,3.8,0,-9.2,9.2,0,-3.8,7.4,0,-3.1,5.7,0,-5.7,9.2,0,-3.8,5.7,0,-5.7,7.1,0,-7.1,10,0,0,8,0,0,7.4,0,-3.1,10,0,0,7.4,0,-3.1,9.2,0,-3.8,9.2,0,3.8,7.4,0,3.1,8,0,0,9.2,0,3.8,8,0,0,10,0,0,7.1,0,7.1,5.7,0,5.7,7.4,0,3.1,7.1,0,7.1,7.4,0,3.1,9.2,0,3.8,3.8,0,9.2,3.1,0,7.4,5.7,0,5.7,3.8,0,9.2,5.7,0,5.7,7.1,0,7.1,0,0,10,0,0,8,3.1,0,7.4,0,0,10,3.1,0,7.4,3.8,0,9.2,-3.1,0,7.4,-2.3,0,5.5,0,0,6,-3.1,0,7.4,0,0,6,0,0,8,-5.7,0,5.7,-4.2,0,4.2,-2.3,0,5.5,-5.7,0,5.7,-2.3,0,5.5,-3.1,0,7.4,-7.4,0,3.1,-5.5,0,2.3,-4.2,0,4.2,-7.4,0,3.1,-4.2,0,4.2,-5.7,0,5.7,-8,0,0,-6,0,0,-5.5,0,2.3,-8,0,0,-5.5,0,2.3,-7.4,0,3.1,-7.4,0,-3.1,-5.5,0,-2.3,-6,0,0,-7.4,0,-3.1,-6,0,0,-8,0,0,-5.7,0,-5.7,-4.2,0,-4.2,-5.5,0,-2.3,-5.7,0,-5.7,-5.5,0,-2.3,-7.4,0,-3.1,-3.1,0,-7.4,-2.3,0,-5.5,-4.2,0,-4.2,-3.1,0,-7.4,-4.2,0,-4.2,-5.7,0,-5.7,0,0,-8,0,0,-6,-2.3,0,-5.5,0,0,-8,-2.3,0,-5.5,-3.1,0,-7.4,3.1,0,-7.4,2.3,0,-5.5,0,0,-6,3.1,0,-7.4,0,0,-6,0,0,-8,5.7,0,-5.7,4.2,0,-4.2,2.3,0,-5.5,5.7,0,-5.7,2.3,0,-5.5,3.1,0,-7.4,7.4,0,-3.1,5.5,0,-2.3,4.2,0,-4.2,7.4,0,-3.1,4.2,0,-4.2,5.7,0,-5.7,8,0,0,6,0,0,5.5,0,-2.3,8,0,0,5.5,0,-2.3,7.4,0,-3.1,7.4,0,3.1,5.5,0,2.3,6,0,0,7.4,0,3.1,6,0,0,8,0,0,5.7,0,5.7,4.2,0,4.2,5.5,0,2.3,5.7,0,5.7,5.5,0,2.3,7.4,0,3.1,3.1,0,7.4,2.3,0,5.5,4.2,0,4.2,3.1,0,7.4,4.2,0,4.2,5.7,0,5.7,0,0,8,0,0,6,2.3,0,5.5,0,0,8,2.3,0,5.5,3.1,0,7.4,6,-4,0,5.5,-4,2.3,5.5,0,2.3,6,-4,0,5.5,0,2.3,6,0,0,5.5,-4,2.3,4.2,-4,4.2,4.2,0,4.2,5.5,-4,2.3,4.2,0,4.2,5.5,0,2.3,4.2,-4,4.2,2.3,-4,5.5,2.3,0,5.5,4.2,-4,4.2,2.3,0,5.5,4.2,0,4.2,2.3,-4,5.5,0,-4,6,0,0,6,2.3,-4,5.5,0,0,6,2.3,0,5.5,0,-4,6,-2.3,-4,5.5,-2.3,0,5.5,0,-4,6,-2.3,0,5.5,0,0,6,-2.3,-4,5.5,-4.2,-4,4.2,-4.2,0,4.2,-2.3,-4,5.5,-4.2,0,4.2,-2.3,0,5.5,-4.2,-4,4.2,-5.5,-4,2.3,-5.5,0,2.3,-4.2,-4,4.2,-5.5,0,2.3,-4.2,0,4.2,-5.5,-4,2.3,-6,-4,0,-6,0,0,-5.5,-4,2.3,-6,0,0,-5.5,0,2.3,-6,-4,0,-5.5,-4,-2.3,-5.5,0,-2.3,-6,-4,0,-5.5,0,-2.3,-6,0,0,-5.5,-4,-2.3,-4.2,-4,-4.2,-4.2,0,-4.2,-5.5,-4,-2.3,-4.2,0,-4.2,-5.5,0,-2.3,-4.2,-4,-4.2,-2.3,-4,-5.5,-2.3,0,-5.5,-4.2,-4,-4.2,-2.3,0,-5.5,-4.2,0,-4.2,-2.3,-4,-5.5,0,-4,-6,0,0,-6,-2.3,-4,-5.5,0,0,-6,-2.3,0,-5.5,0,-4,-6,2.3,-4,-5.5,2.3,0,-5.5,0,-4,-6,2.3,0,-5.5,0,0,-6,2.3,-4,-5.5,4.2,-4,-4.2,4.2,0,-4.2,2.3,-4,-5.5,4.2,0,-4.2,2.3,0,-5.5,4.2,-4,-4.2,5.5,-4,-2.3,5.5,0,-2.3,4.2,-4,-4.2,5.5,0,-2.3,4.2,0,-4.2,5.5,-4,-2.3,6,-4,0,6,0,0,5.5,-4,-2.3,6,0,0,5.5,0,-2.3,0,-4,0,6,-4,0,5.5,-4,2.3,0,-4,0,5.5,-4,2.3,4.2,-4,4.2,0,-4,0,4.2,-4,4.2,2.3,-4,5.5,0,-4,0,2.3,-4,5.5,0,-4,6,0,-4,0,0,-4,6,-2.3,-4,5.5,0,-4,0,-2.3,-4,5.5,-4.2,-4,4.2,0,-4,0,-4.2,-4,4.2,-5.5,-4,2.3,0,-4,0,-5.5,-4,2.3,-6,-4,0,0,-4,0,-6,-4,0,-5.5,-4,-2.3,0,-4,0,-5.5,-4,-2.3,-4.2,-4,-4.2,0,-4,0,-4.2,-4,-4.2,-2.3,-4,-5.5,0,-4,0,-2.3,-4,-5.5,0,-4,-6,0,-4,0,0,-4,-6,2.3,-4,-5.5,0,-4,0,2.3,-4,-5.5,4.2,-4,-4.2,0,-4,0,4.2,-4,-4.2,5.5,-4,-2.3,0,-4,0,5.5,-4,-2.3,6,-4,0],"center":[0,0]},"98138":{"tri":[-3.1,8,7.4,-2.3,8,5.5,0,8,6,-3.1,8,7.4,0,8,6,0,8,8,-5.7,8,5.7,-4.2,8,4.2,-2.3,8,5.5,-5.7,8,5.7,-2.3,8,5.5,-3.1,8,7.4,-7.4,8,3.1,-5.5,8,2.3,-4.2,8,4.2,-7.4,8,3.1,-4.2,8,4.2,-5.7,8,5.7,-8,8,0,-6,8,0,-5.5,8,2.3,-8,8,0,-5.5,8,2.3,-7.4,8,3.1,-7.4,8,-3.1,-5.5,8,-2.3,-6,8,0,-7.4,8,-3.1,-6,8,0,-8,8,0,-5.7,8,-5.7,-4.2,8,-4.2,-5.5,8,-2.3,-5.7,8,-5.7,-5.5,8,-2.3,-7.4,8,-3.1,-3.1,8,-7.4,-2.3,8,-5.5,-4.2,8,-4.2,-3.1,8,-7.4,-4.2,8,-4.2,-5.7,8,-5.7,0,8,-8,0,8,-6,-2.3,8,-5.5,0,8,-8,-2.3,8,-5.5,-3.1,8,-7.4,3.1,8,-7.4,2.3,8,-5.5,0,8,-6,3.1,8,-7.4,0,8,-6,0,8,-8,5.7,8,-5.7,4.2,8,-4.2,2.3,8,-5.5,5.7,8,-5.7,2.3,8,-5.5,3.1,8,-7.4,7.4,8,-3.1,5.5,8,-2.3,4.2,8,-4.2,7.4,8,-3.1,4.2,8,-4.2,5.7,8,-5.7,8,8,0,6,8,0,5.5,8,-2.3,8,8,0,5.5,8,-2.3,7.4,8,-3.1,7.4,8,3.1,5.5,8,2.3,6,8,0,7.4,8,3.1,6,8,0,8,8,0,5.7,8,5.7,4.2,8,4.2,5.5,8,2.3,5.7,8,5.7,5.5,8,2.3,7.4,8,3.1,3.1,8,7.4,2.3,8,5.5,4.2,8,4.2,3.1,8,7.4,4.2,8,4.2,5.7,8,5.7,0,8,8,0,8,6,2.3,8,5.5,0,8,8,2.3,8,5.5,3.1,8,7.4,0,4,0,-6,4,0,-5.5,4,2.3,0,4,0,-5.5,4,2.3,-4.2,4,4.2,0,4,0,-4.2,4,4.2,-2.3,4,5.5,0,4,0,-2.3,4,5.5,0,4,6,0,4,0,0,4,6,2.3,4,5.5,0,4,0,2.3,4,5.5,4.2,4,4.2,0,4,0,4.2,4,4.2,5.5,4,2.3,0,4,0,5.5,4,2.3,6,4,0,0,4,0,6,4,0,5.5,4,-2.3,0,4,0,5.5,4,-2.3,4.2,4,-4.2,0,4,0,4.2,4,-4.2,2.3,4,-5.5,0,4,0,2.3,4,-5.5,0,4,-6,0,4,0,0,4,-6,-2.3,4,-5.5,0,4,0,-2.3,4,-5.5,-4.2,4,-4.2,0,4,0,-4.2,4,-4.2,-5.5,4,-2.3,0,4,0,-5.5,4,-2.3,-6,4,0,-6,8,0,-5.5,8,2.3,-5.5,4,2.3,-6,8,0,-5.5,4,2.3,-6,4,0,-5.5,8,2.3,-4.2,8,4.2,-4.2,4,4.2,-5.5,8,2.3,-4.2,4,4.2,-5.5,4,2.3,-4.2,8,4.2,-2.3,8,5.5,-2.3,4,5.5,-4.2,8,4.2,-2.3,4,5.5,-4.2,4,4.2,-2.3,8,5.5,0,8,6,0,4,6,-2.3,8,5.5,0,4,6,-2.3,4,5.5,0,8,6,2.3,8,5.5,2.3,4,5.5,0,8,6,2.3,4,5.5,0,4,6,2.3,8,5.5,4.2,8,4.2,4.2,4,4.2,2.3,8,5.5,4.2,4,4.2,2.3,4,5.5,4.2,8,4.2,5.5,8,2.3,5.5,4,2.3,4.2,8,4.2,5.5,4,2.3,4.2,4,4.2,5.5,8,2.3,6,8,0,6,4,0,5.5,8,2.3,6,4,0,5.5,4,2.3,6,8,0,5.5,8,-2.3,5.5,4,-2.3,6,8,0,5.5,4,-2.3,6,4,0,5.5,8,-2.3,4.2,8,-4.2,4.2,4,-4.2,5.5,8,-2.3,4.2,4,-4.2,5.5,4,-2.3,4.2,8,-4.2,2.3,8,-5.5,2.3,4,-5.5,4.2,8,-4.2,2.3,4,-5.5,4.2,4,-4.2,2.3,8,-5.5,0,8,-6,0,4,-6,2.3,8,-5.5,0,4,-6,2.3,4,-5.5,0,8,-6,-2.3,8,-5.5,-2.3,4,-5.5,0,8,-6,-2.3,4,-5.5,0,4,-6,-2.3,8,-5.5,-4.2,8,-4.2,-4.2,4,-4.2,-2.3,8,-5.5,-4.2,4,-4.2,-2.3,4,-5.5,-4.2,8,-4.2,-5.5,8,-2.3,-5.5,4,-2.3,-4.2,8,-4.2,-5.5,4,-2.3,-4.2,4,-4.2,-5.5,8,-2.3,-6,8,0,-6,4,0,-5.5,8,-2.3,-6,4,0,-5.5,4,-2.3,-9,8,0,-8.3,8,3.4,-7.4,8,3.1,-9,8,0,-7.4,8,3.1,-8,8,0,-8.3,8,3.4,-6.4,8,6.4,-5.7,8,5.7,-8.3,8,3.4,-5.7,8,5.7,-7.4,8,3.1,-6.4,8,6.4,-3.4,8,8.3,-3.1,8,7.4,-6.4,8,6.4,-3.1,8,7.4,-5.7,8,5.7,-3.4,8,8.3,0,8,9,0,8,8,-3.4,8,8.3,0,8,8,-3.1,8,7.4,0,8,9,3.4,8,8.3,3.1,8,7.4,0,8,9,3.1,8,7.4,0,8,8,3.4,8,8.3,6.4,8,6.4,5.7,8,5.7,3.4,8,8.3,5.7,8,5.7,3.1,8,7.4,6.4,8,6.4,8.3,8,3.4,7.4,8,3.1,6.4,8,6.4,7.4,8,3.1,5.7,8,5.7,8.3,8,3.4,9,8,0,8,8,0,8.3,8,3.4,8,8,0,7.4,8,3.1,9,8,0,8.3,8,-3.4,7.4,8,-3.1,9,8,0,7.4,8,-3.1,8,8,0,8.3,8,-3.4,6.4,8,-6.4,5.7,8,-5.7,8.3,8,-3.4,5.7,8,-5.7,7.4,8,-3.1,6.4,8,-6.4,3.4,8,-8.3,3.1,8,-7.4,6.4,8,-6.4,3.1,8,-7.4,5.7,8,-5.7,3.4,8,-8.3,0,8,-9,0,8,-8,3.4,8,-8.3,0,8,-8,3.1,8,-7.4,0,8,-9,-3.4,8,-8.3,-3.1,8,-7.4,0,8,-9,-3.1,8,-7.4,0,8,-8,-3.4,8,-8.3,-6.4,8,-6.4,-5.7,8,-5.7,-3.4,8,-8.3,-5.7,8,-5.7,-3.1,8,-7.4,-6.4,8,-6.4,-8.3,8,-3.4,-7.4,8,-3.1,-6.4,8,-6.4,-7.4,8,-3.1,-5.7,8,-5.7,-8.3,8,-3.4,-9,8,0,-8,8,0,-8.3,8,-3.4,-8,8,0,-7.4,8,-3.1,9,8,0,8.3,8,3.4,8.3,7,3.4,9,8,0,8.3,7,3.4,9,7,0,8.3,8,3.4,6.4,8,6.4,6.4,7,6.4,8.3,8,3.4,6.4,7,6.4,8.3,7,3.4,6.4,8,6.4,3.4,8,8.3,3.4,7,8.3,6.4,8,6.4,3.4,7,8.3,6.4,7,6.4,3.4,8,8.3,0,8,9,0,7,9,3.4,8,8.3,0,7,9,3.4,7,8.3,0,8,9,-3.4,8,8.3,-3.4,7,8.3,0,8,9,-3.4,7,8.3,0,7,9,-3.4,8,8.3,-6.4,8,6.4,-6.4,7,6.4,-3.4,8,8.3,-6.4,7,6.4,-3.4,7,8.3,-6.4,8,6.4,-8.3,8,3.4,-8.3,7,3.4,-6.4,8,6.4,-8.3,7,3.4,-6.4,7,6.4,-8.3,8,3.4,-9,8,0,-9,7,0,-8.3,8,3.4,-9,7,0,-8.3,7,3.4,-9,8,0,-8.3,8,-3.4,-8.3,7,-3.4,-9,8,0,-8.3,7,-3.4,-9,7,0,-8.3,8,-3.4,-6.4,8,-6.4,-6.4,7,-6.4,-8.3,8,-3.4,-6.4,7,-6.4,-8.3,7,-3.4,-6.4,8,-6.4,-3.4,8,-8.3,-3.4,7,-8.3,-6.4,8,-6.4,-3.4,7,-8.3,-6.4,7,-6.4,-3.4,8,-8.3,0,8,-9,0,7,-9,-3.4,8,-8.3,0,7,-9,-3.4,7,-8.3,0,8,-9,3.4,8,-8.3,3.4,7,-8.3,0,8,-9,3.4,7,-8.3,0,7,-9,3.4,8,-8.3,6.4,8,-6.4,6.4,7,-6.4,3.4,8,-8.3,6.4,7,-6.4,3.4,7,-8.3,6.4,8,-6.4,8.3,8,-3.4,8.3,7,-3.4,6.4,8,-6.4,8.3,7,-3.4,6.4,7,-6.4,8.3,8,-3.4,9,8,0,9,7,0,8.3,8,-3.4,9,7,0,8.3,7,-3.4,-10,7,0,-9.2,7,3.8,-8.3,7,3.4,-10,7,0,-8.3,7,3.4,-9,7,0,-9.2,7,3.8,-7.1,7,7.1,-6.4,7,6.4,-9.2,7,3.8,-6.4,7,6.4,-8.3,7,3.4,-7.1,7,7.1,-3.8,7,9.2,-3.4,7,8.3,-7.1,7,7.1,-3.4,7,8.3,-6.4,7,6.4,-3.8,7,9.2,0,7,10,0,7,9,-3.8,7,9.2,0,7,9,-3.4,7,8.3,0,7,10,3.8,7,9.2,3.4,7,8.3,0,7,10,3.4,7,8.3,0,7,9,3.8,7,9.2,7.1,7,7.1,6.4,7,6.4,3.8,7,9.2,6.4,7,6.4,3.4,7,8.3,7.1,7,7.1,9.2,7,3.8,8.3,7,3.4,7.1,7,7.1,8.3,7,3.4,6.4,7,6.4,9.2,7,3.8,10,7,0,9,7,0,9.2,7,3.8,9,7,0,8.3,7,3.4,10,7,0,9.2,7,-3.8,8.3,7,-3.4,10,7,0,8.3,7,-3.4,9,7,0,9.2,7,-3.8,7.1,7,-7.1,6.4,7,-6.4,9.2,7,-3.8,6.4,7,-6.4,8.3,7,-3.4,7.1,7,-7.1,3.8,7,-9.2,3.4,7,-8.3,7.1,7,-7.1,3.4,7,-8.3,6.4,7,-6.4,3.8,7,-9.2,0,7,-10,0,7,-9,3.8,7,-9.2,0,7,-9,3.4,7,-8.3,0,7,-10,-3.8,7,-9.2,-3.4,7,-8.3,0,7,-10,-3.4,7,-8.3,0,7,-9,-3.8,7,-9.2,-7.1,7,-7.1,-6.4,7,-6.4,-3.8,7,-9.2,-6.4,7,-6.4,-3.4,7,-8.3,-7.1,7,-7.1,-9.2,7,-3.8,-8.3,7,-3.4,-7.1,7,-7.1,-8.3,7,-3.4,-6.4,7,-6.4,-9.2,7,-3.8,-10,7,0,-9,7,0,-9.2,7,-3.8,-9,7,0,-8.3,7,-3.4,10,7,0,9.2,7,3.8,9.2,0,3.8,10,7,0,9.2,0,3.8,10,0,0,9.2,7,3.8,7.1,7,7.1,7.1,0,7.1,9.2,7,3.8,7.1,0,7.1,9.2,0,3.8,7.1,7,7.1,3.8,7,9.2,3.8,0,9.2,7.1,7,7.1,3.8,0,9.2,7.1,0,7.1,3.8,7,9.2,0,7,10,0,0,10,3.8,7,9.2,0,0,10,3.8,0,9.2,0,7,10,-3.8,7,9.2,-3.8,0,9.2,0,7,10,-3.8,0,9.2,0,0,10,-3.8,7,9.2,-7.1,7,7.1,-7.1,0,7.1,-3.8,7,9.2,-7.1,0,7.1,-3.8,0,9.2,-7.1,7,7.1,-9.2,7,3.8,-9.2,0,3.8,-7.1,7,7.1,-9.2,0,3.8,-7.1,0,7.1,-9.2,7,3.8,-10,7,0,-10,0,0,-9.2,7,3.8,-10,0,0,-9.2,0,3.8,-10,7,0,-9.2,7,-3.8,-9.2,0,-3.8,-10,7,0,-9.2,0,-3.8,-10,0,0,-9.2,7,-3.8,-7.1,7,-7.1,-7.1,0,-7.1,-9.2,7,-3.8,-7.1,0,-7.1,-9.2,0,-3.8,-7.1,7,-7.1,-3.8,7,-9.2,-3.8,0,-9.2,-7.1,7,-7.1,-3.8,0,-9.2,-7.1,0,-7.1,-3.8,7,-9.2,0,7,-10,0,0,-10,-3.8,7,-9.2,0,0,-10,-3.8,0,-9.2,0,7,-10,3.8,7,-9.2,3.8,0,-9.2,0,7,-10,3.8,0,-9.2,0,0,-10,3.8,7,-9.2,7.1,7,-7.1,7.1,0,-7.1,3.8,7,-9.2,7.1,0,-7.1,3.8,0,-9.2,7.1,7,-7.1,9.2,7,-3.8,9.2,0,-3.8,7.1,7,-7.1,9.2,0,-3.8,7.1,0,-7.1,9.2,7,-3.8,10,7,0,10,0,0,9.2,7,-3.8,10,0,0,9.2,0,-3.8,10,0,0,9.2,0,3.8,8.3,0,3.4,10,0,0,8.3,0,3.4,9,0,0,9.2,0,3.8,7.1,0,7.1,6.4,0,6.4,9.2,0,3.8,6.4,0,6.4,8.3,0,3.4,7.1,0,7.1,3.8,0,9.2,3.4,0,8.3,7.1,0,7.1,3.4,0,8.3,6.4,0,6.4,3.8,0,9.2,0,0,10,0,0,9,3.8,0,9.2,0,0,9,3.4,0,8.3,0,0,10,-3.8,0,9.2,-3.4,0,8.3,0,0,10,-3.4,0,8.3,0,0,9,-3.8,0,9.2,-7.1,0,7.1,-6.4,0,6.4,-3.8,0,9.2,-6.4,0,6.4,-3.4,0,8.3,-7.1,0,7.1,-9.2,0,3.8,-8.3,0,3.4,-7.1,0,7.1,-8.3,0,3.4,-6.4,0,6.4,-9.2,0,3.8,-10,0,0,-9,0,0,-9.2,0,3.8,-9,0,0,-8.3,0,3.4,-10,0,0,-9.2,0,-3.8,-8.3,0,-3.4,-10,0,0,-8.3,0,-3.4,-9,0,0,-9.2,0,-3.8,-7.1,0,-7.1,-6.4,0,-6.4,-9.2,0,-3.8,-6.4,0,-6.4,-8.3,0,-3.4,-7.1,0,-7.1,-3.8,0,-9.2,-3.4,0,-8.3,-7.1,0,-7.1,-3.4,0,-8.3,-6.4,0,-6.4,-3.8,0,-9.2,0,0,-10,0,0,-9,-3.8,0,-9.2,0,0,-9,-3.4,0,-8.3,0,0,-10,3.8,0,-9.2,3.4,0,-8.3,0,0,-10,3.4,0,-8.3,0,0,-9,3.8,0,-9.2,7.1,0,-7.1,6.4,0,-6.4,3.8,0,-9.2,6.4,0,-6.4,3.4,0,-8.3,7.1,0,-7.1,9.2,0,-3.8,8.3,0,-3.4,7.1,0,-7.1,8.3,0,-3.4,6.4,0,-6.4,9.2,0,-3.8,10,0,0,9,0,0,9.2,0,-3.8,9,0,0,8.3,0,-3.4,0,0,0,9,0,0,8.3,0,3.4,0,0,0,8.3,0,3.4,6.4,0,6.4,0,0,0,6.4,0,6.4,3.4,0,8.3,0,0,0,3.4,0,8.3,0,0,9,0,0,0,0,0,9,-3.4,0,8.3,0,0,0,-3.4,0,8.3,-6.4,0,6.4,0,0,0,-6.4,0,6.4,-8.3,0,3.4,0,0,0,-8.3,0,3.4,-9,0,0,0,0,0,-9,0,0,-8.3,0,-3.4,0,0,0,-8.3,0,-3.4,-6.4,0,-6.4,0,0,0,-6.4,0,-6.4,-3.4,0,-8.3,0,0,0,-3.4,0,-8.3,0,0,-9,0,0,0,0,0,-9,3.4,0,-8.3,0,0,0,3.4,0,-8.3,6.4,0,-6.4,0,0,0,6.4,0,-6.4,8.3,0,-3.4,0,0,0,8.3,0,-3.4,9,0,0],"center":[0,0]},"3062b":{"tri":[4,4,0,3.7,4,1.5,3.7,0,1.5,4,4,0,3.7,0,1.5,4,0,0,3.7,4,1.5,2.8,4,2.8,2.8,0,2.8,3.7,4,1.5,2.8,0,2.8,3.7,0,1.5,2.8,4,2.8,1.5,4,3.7,1.5,0,3.7,2.8,4,2.8,1.5,0,3.7,2.8,0,2.8,1.5,4,3.7,0,4,4,0,0,4,1.5,4,3.7,0,0,4,1.5,0,3.7,0,4,4,-1.5,4,3.7,-1.5,0,3.7,0,4,4,-1.5,0,3.7,0,0,4,-1.5,4,3.7,-2.8,4,2.8,-2.8,0,2.8,-1.5,4,3.7,-2.8,0,2.8,-1.5,0,3.7,-2.8,4,2.8,-3.7,4,1.5,-3.7,0,1.5,-2.8,4,2.8,-3.7,0,1.5,-2.8,0,2.8,-3.7,4,1.5,-4,4,0,-4,0,0,-3.7,4,1.5,-4,0,0,-3.7,0,1.5,-4,4,0,-3.7,4,-1.5,-3.7,0,-1.5,-4,4,0,-3.7,0,-1.5,-4,0,0,-3.7,4,-1.5,-2.8,4,-2.8,-2.8,0,-2.8,-3.7,4,-1.5,-2.8,0,-2.8,-3.7,0,-1.5,-2.8,4,-2.8,-1.5,4,-3.7,-1.5,0,-3.7,-2.8,4,-2.8,-1.5,0,-3.7,-2.8,0,-2.8,-1.5,4,-3.7,0,4,-4,0,0,-4,-1.5,4,-3.7,0,0,-4,-1.5,0,-3.7,0,4,-4,1.5,4,-3.7,1.5,0,-3.7,0,4,-4,1.5,0,-3.7,0,0,-4,1.5,4,-3.7,2.8,4,-2.8,2.8,0,-2.8,1.5,4,-3.7,2.8,0,-2.8,1.5,0,-3.7,2.8,4,-2.8,3.7,4,-1.5,3.7,0,-1.5,2.8,4,-2.8,3.7,0,-1.5,2.8,0,-2.8,3.7,4,-1.5,4,4,0,4,0,0,3.7,4,-1.5,4,0,0,3.7,0,-1.5,4,0,0,3.7,0,1.5,3.7,-4,1.5,4,0,0,3.7,-4,1.5,4,-4,0,3.7,0,1.5,2.8,0,2.8,2.8,-4,2.8,3.7,0,1.5,2.8,-4,2.8,3.7,-4,1.5,2.8,0,2.8,1.5,0,3.7,1.5,-4,3.7,2.8,0,2.8,1.5,-4,3.7,2.8,-4,2.8,1.5,0,3.7,0,0,4,0,-4,4,1.5,0,3.7,0,-4,4,1.5,-4,3.7,0,0,4,-1.5,0,3.7,-1.5,-4,3.7,0,0,4,-1.5,-4,3.7,0,-4,4,-1.5,0,3.7,-2.8,0,2.8,-2.8,-4,2.8,-1.5,0,3.7,-2.8,-4,2.8,-1.5,-4,3.7,-2.8,0,2.8,-3.7,0,1.5,-3.7,-4,1.5,-2.8,0,2.8,-3.7,-4,1.5,-2.8,-4,2.8,-3.7,0,1.5,-4,0,0,-4,-4,0,-3.7,0,1.5,-4,-4,0,-3.7,-4,1.5,-4,0,0,-3.7,0,-1.5,-3.7,-4,-1.5,-4,0,0,-3.7,-4,-1.5,-4,-4,0,-3.7,0,-1.5,-2.8,0,-2.8,-2.8,-4,-2.8,-3.7,0,-1.5,-2.8,-4,-2.8,-3.7,-4,-1.5,-2.8,0,-2.8,-1.5,0,-3.7,-1.5,-4,-3.7,-2.8,0,-2.8,-1.5,-4,-3.7,-2.8,-4,-2.8,-1.5,0,-3.7,0,0,-4,0,-4,-4,-1.5,0,-3.7,0,-4,-4,-1.5,-4,-3.7,0,0,-4,1.5,0,-3.7,1.5,-4,-3.7,0,0,-4,1.5,-4,-3.7,0,-4,-4,1.5,0,-3.7,2.8,0,-2.8,2.8,-4,-2.8,1.5,0,-3.7,2.8,-4,-2.8,1.5,-4,-3.7,2.8,0,-2.8,3.7,0,-1.5,3.7,-4,-1.5,2.8,0,-2.8,3.7,-4,-1.5,2.8,-4,-2.8,3.7,0,-1.5,4,0,0,4,-4,0,3.7,0,-1.5,4,-4,0,3.7,-4,-1.5,6,0,0,5.5,0,2.3,5.5,-4,2.3,6,0,0,5.5,-4,2.3,6,-4,0,5.5,0,2.3,4.2,0,4.2,4.2,-4,4.2,5.5,0,2.3,4.2,-4,4.2,5.5,-4,2.3,4.2,0,4.2,2.3,0,5.5,2.3,-4,5.5,4.2,0,4.2,2.3,-4,5.5,4.2,-4,4.2,2.3,0,5.5,0,0,6,0,-4,6,2.3,0,5.5,0,-4,6,2.3,-4,5.5,0,0,6,-2.3,0,5.5,-2.3,-4,5.5,0,0,6,-2.3,-4,5.5,0,-4,6,-2.3,0,5.5,-4.2,0,4.2,-4.2,-4,4.2,-2.3,0,5.5,-4.2,-4,4.2,-2.3,-4,5.5,-4.2,0,4.2,-5.5,0,2.3,-5.5,-4,2.3,-4.2,0,4.2,-5.5,-4,2.3,-4.2,-4,4.2,-5.5,0,2.3,-6,0,0,-6,-4,0,-5.5,0,2.3,-6,-4,0,-5.5,-4,2.3,-6,0,0,-5.5,0,-2.3,-5.5,-4,-2.3,-6,0,0,-5.5,-4,-2.3,-6,-4,0,-5.5,0,-2.3,-4.2,0,-4.2,-4.2,-4,-4.2,-5.5,0,-2.3,-4.2,-4,-4.2,-5.5,-4,-2.3,-4.2,0,-4.2,-2.3,0,-5.5,-2.3,-4,-5.5,-4.2,0,-4.2,-2.3,-4,-5.5,-4.2,-4,-4.2,-2.3,0,-5.5,0,0,-6,0,-4,-6,-2.3,0,-5.5,0,-4,-6,-2.3,-4,-5.5,0,0,-6,2.3,0,-5.5,2.3,-4,-5.5,0,0,-6,2.3,-4,-5.5,0,-4,-6,2.3,0,-5.5,4.2,0,-4.2,4.2,-4,-4.2,2.3,0,-5.5,4.2,-4,-4.2,2.3,-4,-5.5,4.2,0,-4.2,5.5,0,-2.3,5.5,-4,-2.3,4.2,0,-4.2,5.5,-4,-2.3,4.2,-4,-4.2,5.5,0,-2.3,6,0,0,6,-4,0,5.5,0,-2.3,6,-4,0,5.5,-4,-2.3,-2.3,-4,5.5,-1.5,-4,3.7,0,-4,4,-2.3,-4,5.5,0,-4,4,0,-4,6,-4.2,-4,4.2,-2.8,-4,2.8,-1.5,-4,3.7,-4.2,-4,4.2,-1.5,-4,3.7,-2.3,-4,5.5,-5.5,-4,2.3,-3.7,-4,1.5,-2.8,-4,2.8,-5.5,-4,2.3,-2.8,-4,2.8,-4.2,-4,4.2,-6,-4,0,-4,-4,0,-3.7,-4,1.5,-6,-4,0,-3.7,-4,1.5,-5.5,-4,2.3,-5.5,-4,-2.3,-3.7,-4,-1.5,-4,-4,0,-5.5,-4,-2.3,-4,-4,0,-6,-4,0,-4.2,-4,-4.2,-2.8,-4,-2.8,-3.7,-4,-1.5,-4.2,-4,-4.2,-3.7,-4,-1.5,-5.5,-4,-2.3,-2.3,-4,-5.5,-1.5,-4,-3.7,-2.8,-4,-2.8,-2.3,-4,-5.5,-2.8,-4,-2.8,-4.2,-4,-4.2,0,-4,-6,0,-4,-4,-1.5,-4,-3.7,0,-4,-6,-1.5,-4,-3.7,-2.3,-4,-5.5,2.3,-4,-5.5,1.5,-4,-3.7,0,-4,-4,2.3,-4,-5.5,0,-4,-4,0,-4,-6,4.2,-4,-4.2,2.8,-4,-2.8,1.5,-4,-3.7,4.2,-4,-4.2,1.5,-4,-3.7,2.3,-4,-5.5,5.5,-4,-2.3,3.7,-4,-1.5,2.8,-4,-2.8,5.5,-4,-2.3,2.8,-4,-2.8,4.2,-4,-4.2,6,-4,0,4,-4,0,3.7,-4,-1.5,6,-4,0,3.7,-4,-1.5,5.5,-4,-2.3,5.5,-4,2.3,3.7,-4,1.5,4,-4,0,5.5,-4,2.3,4,-4,0,6,-4,0,4.2,-4,4.2,2.8,-4,2.8,3.7,-4,1.5,4.2,-4,4.2,3.7,-4,1.5,5.5,-4,2.3,2.3,-4,5.5,1.5,-4,3.7,2.8,-4,2.8,2.3,-4,5.5,2.8,-4,2.8,4.2,-4,4.2,0,-4,6,0,-4,4,1.5,-4,3.7,0,-4,6,1.5,-4,3.7,2.3,-4,5.5,-3.1,0,7.4,-2.3,0,5.5,0,0,6,-3.1,0,7.4,0,0,6,0,0,8,-5.7,0,5.7,-4.2,0,4.2,-2.3,0,5.5,-5.7,0,5.7,-2.3,0,5.5,-3.1,0,7.4,-7.4,0,3.1,-5.5,0,2.3,-4.2,0,4.2,-7.4,0,3.1,-4.2,0,4.2,-5.7,0,5.7,-8,0,0,-6,0,0,-5.5,0,2.3,-8,0,0,-5.5,0,2.3,-7.4,0,3.1,-7.4,0,-3.1,-5.5,0,-2.3,-6,0,0,-7.4,0,-3.1,-6,0,0,-8,0,0,-5.7,0,-5.7,-4.2,0,-4.2,-5.5,0,-2.3,-5.7,0,-5.7,-5.5,0,-2.3,-7.4,0,-3.1,-3.1,0,-7.4,-2.3,0,-5.5,-4.2,0,-4.2,-3.1,0,-7.4,-4.2,0,-4.2,-5.7,0,-5.7,0,0,-8,0,0,-6,-2.3,0,-5.5,0,0,-8,-2.3,0,-5.5,-3.1,0,-7.4,3.1,0,-7.4,2.3,0,-5.5,0,0,-6,3.1,0,-7.4,0,0,-6,0,0,-8,5.7,0,-5.7,4.2,0,-4.2,2.3,0,-5.5,5.7,0,-5.7,2.3,0,-5.5,3.1,0,-7.4,7.4,0,-3.1,5.5,0,-2.3,4.2,0,-4.2,7.4,0,-3.1,4.2,0,-4.2,5.7,0,-5.7,8,0,0,6,0,0,5.5,0,-2.3,8,0,0,5.5,0,-2.3,7.4,0,-3.1,7.4,0,3.1,5.5,0,2.3,6,0,0,7.4,0,3.1,6,0,0,8,0,0,5.7,0,5.7,4.2,0,4.2,5.5,0,2.3,5.7,0,5.7,5.5,0,2.3,7.4,0,3.1,3.1,0,7.4,2.3,0,5.5,4.2,0,4.2,3.1,0,7.4,4.2,0,4.2,5.7,0,5.7,0,0,8,0,0,6,2.3,0,5.5,0,0,8,2.3,0,5.5,3.1,0,7.4,-2.3,4,5.5,-1.5,4,3.7,0,4,4,-2.3,4,5.5,0,4,4,0,4,6,-4.2,4,4.2,-2.8,4,2.8,-1.5,4,3.7,-4.2,4,4.2,-1.5,4,3.7,-2.3,4,5.5,-5.5,4,2.3,-3.7,4,1.5,-2.8,4,2.8,-5.5,4,2.3,-2.8,4,2.8,-4.2,4,4.2,-6,4,0,-4,4,0,-3.7,4,1.5,-6,4,0,-3.7,4,1.5,-5.5,4,2.3,-5.5,4,-2.3,-3.7,4,-1.5,-4,4,0,-5.5,4,-2.3,-4,4,0,-6,4,0,-4.2,4,-4.2,-2.8,4,-2.8,-3.7,4,-1.5,-4.2,4,-4.2,-3.7,4,-1.5,-5.5,4,-2.3,-2.3,4,-5.5,-1.5,4,-3.7,-2.8,4,-2.8,-2.3,4,-5.5,-2.8,4,-2.8,-4.2,4,-4.2,0,4,-6,0,4,-4,-1.5,4,-3.7,0,4,-6,-1.5,4,-3.7,-2.3,4,-5.5,2.3,4,-5.5,1.5,4,-3.7,0,4,-4,2.3,4,-5.5,0,4,-4,0,4,-6,4.2,4,-4.2,2.8,4,-2.8,1.5,4,-3.7,4.2,4,-4.2,1.5,4,-3.7,2.3,4,-5.5,5.5,4,-2.3,3.7,4,-1.5,2.8,4,-2.8,5.5,4,-2.3,2.8,4,-2.8,4.2,4,-4.2,6,4,0,4,4,0,3.7,4,-1.5,6,4,0,3.7,4,-1.5,5.5,4,-2.3,5.5,4,2.3,3.7,4,1.5,4,4,0,5.5,4,2.3,4,4,0,6,4,0,4.2,4,4.2,2.8,4,2.8,3.7,4,1.5,4.2,4,4.2,3.7,4,1.5,5.5,4,2.3,2.3,4,5.5,1.5,4,3.7,2.8,4,2.8,2.3,4,5.5,2.8,4,2.8,4.2,4,4.2,0,4,6,0,4,4,1.5,4,3.7,0,4,6,1.5,4,3.7,2.3,4,5.5,-3.8,0,9.2,-3.1,0,7.4,0,0,8,-3.8,0,9.2,0,0,8,0,0,10,-7.1,0,7.1,-5.7,0,5.7,-3.1,0,7.4,-7.1,0,7.1,-3.1,0,7.4,-3.8,0,9.2,-9.2,0,3.8,-7.4,0,3.1,-5.7,0,5.7,-9.2,0,3.8,-5.7,0,5.7,-7.1,0,7.1,-10,0,0,-8,0,0,-7.4,0,3.1,-10,0,0,-7.4,0,3.1,-9.2,0,3.8,-9.2,0,-3.8,-7.4,0,-3.1,-8,0,0,-9.2,0,-3.8,-8,0,0,-10,0,0,-7.1,0,-7.1,-5.7,0,-5.7,-7.4,0,-3.1,-7.1,0,-7.1,-7.4,0,-3.1,-9.2,0,-3.8,-3.8,0,-9.2,-3.1,0,-7.4,-5.7,0,-5.7,-3.8,0,-9.2,-5.7,0,-5.7,-7.1,0,-7.1,0,0,-10,0,0,-8,-3.1,0,-7.4,0,0,-10,-3.1,0,-7.4,-3.8,0,-9.2,3.8,0,-9.2,3.1,0,-7.4,0,0,-8,3.8,0,-9.2,0,0,-8,0,0,-10,7.1,0,-7.1,5.7,0,-5.7,3.1,0,-7.4,7.1,0,-7.1,3.1,0,-7.4,3.8,0,-9.2,9.2,0,-3.8,7.4,0,-3.1,5.7,0,-5.7,9.2,0,-3.8,5.7,0,-5.7,7.1,0,-7.1,10,0,0,8,0,0,7.4,0,-3.1,10,0,0,7.4,0,-3.1,9.2,0,-3.8,9.2,0,3.8,7.4,0,3.1,8,0,0,9.2,0,3.8,8,0,0,10,0,0,7.1,0,7.1,5.7,0,5.7,7.4,0,3.1,7.1,0,7.1,7.4,0,3.1,9.2,0,3.8,3.8,0,9.2,3.1,0,7.4,5.7,0,5.7,3.8,0,9.2,5.7,0,5.7,7.1,0,7.1,0,0,10,0,0,8,3.1,0,7.4,0,0,10,3.1,0,7.4,3.8,0,9.2,-3.8,19,9.2,-3.1,19,7.4,0,19,8,-3.8,19,9.2,0,19,8,0,19,10,-7.1,19,7.1,-5.7,19,5.7,-3.1,19,7.4,-7.1,19,7.1,-3.1,19,7.4,-3.8,19,9.2,-9.2,19,3.8,-7.4,19,3.1,-5.7,19,5.7,-9.2,19,3.8,-5.7,19,5.7,-7.1,19,7.1,-10,19,0,-8,19,0,-7.4,19,3.1,-10,19,0,-7.4,19,3.1,-9.2,19,3.8,-9.2,19,-3.8,-7.4,19,-3.1,-8,19,0,-9.2,19,-3.8,-8,19,0,-10,19,0,-7.1,19,-7.1,-5.7,19,-5.7,-7.4,19,-3.1,-7.1,19,-7.1,-7.4,19,-3.1,-9.2,19,-3.8,-3.8,19,-9.2,-3.1,19,-7.4,-5.7,19,-5.7,-3.8,19,-9.2,-5.7,19,-5.7,-7.1,19,-7.1,0,19,-10,0,19,-8,-3.1,19,-7.4,0,19,-10,-3.1,19,-7.4,-3.8,19,-9.2,3.8,19,-9.2,3.1,19,-7.4,0,19,-8,3.8,19,-9.2,0,19,-8,0,19,-10,7.1,19,-7.1,5.7,19,-5.7,3.1,19,-7.4,7.1,19,-7.1,3.1,19,-7.4,3.8,19,-9.2,9.2,19,-3.8,7.4,19,-3.1,5.7,19,-5.7,9.2,19,-3.8,5.7,19,-5.7,7.1,19,-7.1,10,19,0,8,19,0,7.4,19,-3.1,10,19,0,7.4,19,-3.1,9.2,19,-3.8,9.2,19,3.8,7.4,19,3.1,8,19,0,9.2,19,3.8,8,19,0,10,19,0,7.1,19,7.1,5.7,19,5.7,7.4,19,3.1,7.1,19,7.1,7.4,19,3.1,9.2,19,3.8,3.8,19,9.2,3.1,19,7.4,5.7,19,5.7,3.8,19,9.2,5.7,19,5.7,7.1,19,7.1,0,19,10,0,19,8,3.1,19,7.4,0,19,10,3.1,19,7.4,3.8,19,9.2,8,24,0,7.4,24,3.1,7.4,19,3.1,8,24,0,7.4,19,3.1,8,19,0,7.4,24,3.1,5.7,24,5.7,5.7,19,5.7,7.4,24,3.1,5.7,19,5.7,7.4,19,3.1,5.7,24,5.7,3.1,24,7.4,3.1,19,7.4,5.7,24,5.7,3.1,19,7.4,5.7,19,5.7,3.1,24,7.4,0,24,8,0,19,8,3.1,24,7.4,0,19,8,3.1,19,7.4,0,24,8,-3.1,24,7.4,-3.1,19,7.4,0,24,8,-3.1,19,7.4,0,19,8,-3.1,24,7.4,-5.7,24,5.7,-5.7,19,5.7,-3.1,24,7.4,-5.7,19,5.7,-3.1,19,7.4,-5.7,24,5.7,-7.4,24,3.1,-7.4,19,3.1,-5.7,24,5.7,-7.4,19,3.1,-5.7,19,5.7,-7.4,24,3.1,-8,24,0,-8,19,0,-7.4,24,3.1,-8,19,0,-7.4,19,3.1,-8,24,0,-7.4,24,-3.1,-7.4,19,-3.1,-8,24,0,-7.4,19,-3.1,-8,19,0,-7.4,24,-3.1,-5.7,24,-5.7,-5.7,19,-5.7,-7.4,24,-3.1,-5.7,19,-5.7,-7.4,19,-3.1,-5.7,24,-5.7,-3.1,24,-7.4,-3.1,19,-7.4,-5.7,24,-5.7,-3.1,19,-7.4,-5.7,19,-5.7,-3.1,24,-7.4,0,24,-8,0,19,-8,-3.1,24,-7.4,0,19,-8,-3.1,19,-7.4,0,24,-8,3.1,24,-7.4,3.1,19,-7.4,0,24,-8,3.1,19,-7.4,0,19,-8,3.1,24,-7.4,5.7,24,-5.7,5.7,19,-5.7,3.1,24,-7.4,5.7,19,-5.7,3.1,19,-7.4,5.7,24,-5.7,7.4,24,-3.1,7.4,19,-3.1,5.7,24,-5.7,7.4,19,-3.1,5.7,19,-5.7,7.4,24,-3.1,8,24,0,8,19,0,7.4,24,-3.1,8,19,0,7.4,19,-3.1,-3.1,24,-7.4,-2.3,24,-5.5,0,24,-6,-3.1,24,-7.4,0,24,-6,0,24,-8,-5.7,24,-5.7,-4.2,24,-4.2,-2.3,24,-5.5,-5.7,24,-5.7,-2.3,24,-5.5,-3.1,24,-7.4,-7.4,24,-3.1,-5.5,24,-2.3,-4.2,24,-4.2,-7.4,24,-3.1,-4.2,24,-4.2,-5.7,24,-5.7,-8,24,0,-6,24,0,-5.5,24,-2.3,-8,24,0,-5.5,24,-2.3,-7.4,24,-3.1,-7.4,24,3.1,-5.5,24,2.3,-6,24,0,-7.4,24,3.1,-6,24,0,-8,24,0,-5.7,24,5.7,-4.2,24,4.2,-5.5,24,2.3,-5.7,24,5.7,-5.5,24,2.3,-7.4,24,3.1,-3.1,24,7.4,-2.3,24,5.5,-4.2,24,4.2,-3.1,24,7.4,-4.2,24,4.2,-5.7,24,5.7,0,24,8,0,24,6,-2.3,24,5.5,0,24,8,-2.3,24,5.5,-3.1,24,7.4,3.1,24,7.4,2.3,24,5.5,0,24,6,3.1,24,7.4,0,24,6,0,24,8,5.7,24,5.7,4.2,24,4.2,2.3,24,5.5,5.7,24,5.7,2.3,24,5.5,3.1,24,7.4,7.4,24,3.1,5.5,24,2.3,4.2,24,4.2,7.4,24,3.1,4.2,24,4.2,5.7,24,5.7,8,24,0,6,24,0,5.5,24,2.3,8,24,0,5.5,24,2.3,7.4,24,3.1,7.4,24,-3.1,5.5,24,-2.3,6,24,0,7.4,24,-3.1,6,24,0,8,24,0,5.7,24,-5.7,4.2,24,-4.2,5.5,24,-2.3,5.7,24,-5.7,5.5,24,-2.3,7.4,24,-3.1,3.1,24,-7.4,2.3,24,-5.5,4.2,24,-4.2,3.1,24,-7.4,4.2,24,-4.2,5.7,24,-5.7,0,24,-8,0,24,-6,2.3,24,-5.5,0,24,-8,2.3,24,-5.5,3.1,24,-7.4,-6,24,0,-5.5,24,-2.3,-5.5,4,-2.3,-6,24,0,-5.5,4,-2.3,-6,4,0,-5.5,24,-2.3,-4.2,24,-4.2,-4.2,4,-4.2,-5.5,24,-2.3,-4.2,4,-4.2,-5.5,4,-2.3,-4.2,24,-4.2,-2.3,24,-5.5,-2.3,4,-5.5,-4.2,24,-4.2,-2.3,4,-5.5,-4.2,4,-4.2,-2.3,24,-5.5,0,24,-6,0,4,-6,-2.3,24,-5.5,0,4,-6,-2.3,4,-5.5,0,24,-6,2.3,24,-5.5,2.3,4,-5.5,0,24,-6,2.3,4,-5.5,0,4,-6,2.3,24,-5.5,4.2,24,-4.2,4.2,4,-4.2,2.3,24,-5.5,4.2,4,-4.2,2.3,4,-5.5,4.2,24,-4.2,5.5,24,-2.3,5.5,4,-2.3,4.2,24,-4.2,5.5,4,-2.3,4.2,4,-4.2,5.5,24,-2.3,6,24,0,6,4,0,5.5,24,-2.3,6,4,0,5.5,4,-2.3,6,24,0,5.5,24,2.3,5.5,4,2.3,6,24,0,5.5,4,2.3,6,4,0,5.5,24,2.3,4.2,24,4.2,4.2,4,4.2,5.5,24,2.3,4.2,4,4.2,5.5,4,2.3,4.2,24,4.2,2.3,24,5.5,2.3,4,5.5,4.2,24,4.2,2.3,4,5.5,4.2,4,4.2,2.3,24,5.5,0,24,6,0,4,6,2.3,24,5.5,0,4,6,2.3,4,5.5,0,24,6,-2.3,24,5.5,-2.3,4,5.5,0,24,6,-2.3,4,5.5,0,4,6,-2.3,24,5.5,-4.2,24,4.2,-4.2,4,4.2,-2.3,24,5.5,-4.2,4,4.2,-2.3,4,5.5,-4.2,24,4.2,-5.5,24,2.3,-5.5,4,2.3,-4.2,24,4.2,-5.5,4,2.3,-4.2,4,4.2,-5.5,24,2.3,-6,24,0,-6,4,0,-5.5,24,2.3,-6,4,0,-5.5,4,2.3,10,19,0,9.2,19,3.8,9.2,0,3.8,10,19,0,9.2,0,3.8,10,0,0,9.2,19,3.8,7.1,19,7.1,7.1,0,7.1,9.2,19,3.8,7.1,0,7.1,9.2,0,3.8,7.1,19,7.1,3.8,19,9.2,3.8,0,9.2,7.1,19,7.1,3.8,0,9.2,7.1,0,7.1,3.8,19,9.2,0,19,10,0,0,10,3.8,19,9.2,0,0,10,3.8,0,9.2,0,19,10,-3.8,19,9.2,-3.8,0,9.2,0,19,10,-3.8,0,9.2,0,0,10,-3.8,19,9.2,-7.1,19,7.1,-7.1,0,7.1,-3.8,19,9.2,-7.1,0,7.1,-3.8,0,9.2,-7.1,19,7.1,-9.2,19,3.8,-9.2,0,3.8,-7.1,19,7.1,-9.2,0,3.8,-7.1,0,7.1,-9.2,19,3.8,-10,19,0,-10,0,0,-9.2,19,3.8,-10,0,0,-9.2,0,3.8,-10,19,0,-9.2,19,-3.8,-9.2,0,-3.8,-10,19,0,-9.2,0,-3.8,-10,0,0,-9.2,19,-3.8,-7.1,19,-7.1,-7.1,0,-7.1,-9.2,19,-3.8,-7.1,0,-7.1,-9.2,0,-3.8,-7.1,19,-7.1,-3.8,19,-9.2,-3.8,0,-9.2,-7.1,19,-7.1,-3.8,0,-9.2,-7.1,0,-7.1,-3.8,19,-9.2,0,19,-10,0,0,-10,-3.8,19,-9.2,0,0,-10,-3.8,0,-9.2,0,19,-10,3.8,19,-9.2,3.8,0,-9.2,0,19,-10,3.8,0,-9.2,0,0,-10,3.8,19,-9.2,7.1,19,-7.1,7.1,0,-7.1,3.8,19,-9.2,7.1,0,-7.1,3.8,0,-9.2,7.1,19,-7.1,9.2,19,-3.8,9.2,0,-3.8,7.1,19,-7.1,9.2,0,-3.8,7.1,0,-7.1,9.2,19,-3.8,10,19,0,10,0,0,9.2,19,-3.8,10,0,0,9.2,0,-3.8],"center":[0,0]}},"reports":{"path":{"ok":true,"stats":{"parts":5,"steps":1,"studConnections":48,"pieces":1,"centreOfMass":[12,1],"comMarginStuds":1,"height":2},"errors":[],"actor":"path"},"unit":{"ok":true,"stats":{"parts":21,"steps":1,"studConnections":60,"pieces":1,"centreOfMass":[2.007,0.957],"comMarginStuds":0.957,"height":19},"errors":[],"actor":"unit"},"unit-2":{"ok":true,"stats":{"parts":21,"steps":1,"studConnections":60,"pieces":1,"centreOfMass":[2.007,0.957],"comMarginStuds":0.957,"height":19},"errors":[],"actor":"unit-2"},"flower":{"ok":true,"stats":{"parts":8,"steps":1,"studConnections":7,"pieces":1,"centreOfMass":[0.735,0.735],"comMarginStuds":0.265,"height":11},"errors":[],"actor":"flower"},"heart":{"ok":true,"stats":{"parts":11,"steps":1,"studConnections":21,"pieces":1,"centreOfMass":[3.582,0.582],"comMarginStuds":0.582,"height":19},"errors":[],"actor":"heart"}}};</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+
+const S = window.STORY, $ = (id) => document.getElementById(id);
+const COLORS = S.colors, PLATE = TL.PLATE, R = S.room, PROPS = S.props || {};
+const clamp01 = TL.clamp01, easeOut = TL.easeOut, settle = TL.settle;
+// story units -> scene: x stays, plates up become 0.4, story z points into the screen.
+const toScene = (x, yPlates, z) => new THREE.Vector3(x, yPlates * PLATE, -z);
+
+// ---------- scene
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const BG = new THREE.Color("#f1f0ec");
+scene.background = BG; scene.fog = new THREE.Fog(BG, 60, 160);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 400);
+const hemi = new THREE.HemisphereLight(0xffffff, 0xb8b2a6, 1.35); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.3);
+sun.position.set(-14, 30, 18); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 160 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0xeceae4, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const grid = new THREE.GridHelper(200, 50, 0xd6d3ca, 0xe0ddd5); grid.position.y = 0.002; scene.add(grid);
+
+// ---------- bricks (materials are per actor, so one actor can glow alone)
+const geoCache = new Map();
+const studGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.18, 24);
+function bodyGeo(w, h, d) {
+  const k = `${w}x${h}x${d}`;
+  if (!geoCache.has(k)) geoCache.set(k, new RoundedBoxGeometry(w - 0.03, h * PLATE - 0.02, d - 0.03, 3, 0.05));
+  return geoCache.get(k);
+}
+// Slopes and round parts use their real LDraw geometry, turned into the scene
+// frame: LDU / 20, y and z flipped, rotated the way the LDraw export rotates it.
+const meshGeoCache = new Map();
+function meshGeo(p) {
+  const key = `${p.part}@${p.rot}`;
+  if (meshGeoCache.has(key)) return meshGeoCache.get(key);
+  const m = S.meshes[p.part], [cx, cz] = m.center, phi = THREE.MathUtils.degToRad(-p.rot), cs = Math.cos(phi), sn = Math.sin(phi);
+  const pos = new Float32Array(m.tri.length);
+  for (let i = 0; i < m.tri.length; i += 3) {
+    const lx = (m.tri[i] - cx) / 20, ly = -m.tri[i + 1] / 20 + (p.h * PLATE) / 2, lz = -(m.tri[i + 2] - cz) / 20;
+    pos[i] = lx * cs + lz * sn; pos[i + 1] = ly; pos[i + 2] = -lx * sn + lz * cs;
+  }
+  let geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo = toCreasedNormals(geo, Math.PI / 6);
+  meshGeoCache.set(key, geo);
+  return geo;
+}
+function brick(p, mat) {
+  const g = new THREE.Group();
+  if (p.mesh && S.meshes?.[p.part]) {
+    const m = new THREE.Mesh(meshGeo(p), mat); m.castShadow = m.receiveShadow = true; g.add(m);
+    g.userData.home = toScene(p.x + p.w / 2, p.y + p.h / 2, p.z + p.d / 2);
+    return g;
+  }
+  const body = new THREE.Mesh(bodyGeo(p.w, p.h, p.d), mat);
+  body.castShadow = body.receiveShadow = true; g.add(body);
+  if (p.kind !== "tile") for (let i = 0; i < p.w; i++) for (let k = 0; k < p.d; k++) {
+    const s = new THREE.Mesh(studGeo, mat); s.castShadow = true;
+    s.position.set(-p.w / 2 + 0.5 + i, p.h * PLATE / 2 + 0.09, p.d / 2 - 0.5 - k);
+    g.add(s);
+  }
+  g.userData.home = toScene(p.x + p.w / 2, p.y + p.h / 2, p.z + p.d / 2);
+  return g;
+}
+const failing = new Map();       // actor id -> Set of part indices a model check flagged
+for (const r of Object.values(S.reports)) if (!r.ok && r.actor) failing.set(r.actor, new Set(r.errors.map((e) => e.part).filter((i) => i != null)));
+const actors = Object.entries(S.actors).filter(([, a]) => a.kind !== "figure").map(([id, a]) => {
+  const group = new THREE.Group(); scene.add(group);
+  const mats = new Map(), bad = failing.get(id) || new Set();
+  const matFor = (c, isBad) => {
+    const key = c + (isBad ? "!" : "");
+    if (!mats.has(key)) mats.set(key, new THREE.MeshStandardMaterial({ color: COLORS[c][2], roughness: 0.3, emissive: isBad ? 0xff1a00 : 0x000000, emissiveIntensity: isBad ? 0.55 : 0 }));
+    return mats.get(key);
+  };
+  const meshes = a.parts.map((p, i) => { const m = brick(p, matFor(p.color, bad.has(i))); m.userData.joint = new THREE.Vector3(); group.add(m); return m; });
+  const [cx, cz] = TL.actorCentre(a), pivot = toScene(cx, 0, cz);
+  // joints: their parts hang from a group at the pivot, which pose() rotates
+  const joints = Object.entries(a.joints || {}).map(([name, j]) => {
+    const jg = new THREE.Group(), at = toScene(...j.pivot).sub(pivot);
+    jg.position.copy(at); group.add(jg);
+    for (const i of j.parts) { group.remove(meshes[i]); jg.add(meshes[i]); meshes[i].userData.joint = at; }
+    return { name, axis: j.axis || "x", jg };
+  });
+  return { id, a, meshes, group, pivot, joints, mats: [...mats.entries()].filter(([k]) => !k.endsWith("!")).map(([, m]) => m) };
+});
+function evalBricks(t) {
+  for (const { a, meshes, group, pivot, mats, joints } of actors) {
+    for (const j of joints) {
+      const r = THREE.MathUtils.degToRad(TL.jointAngle(a, j.name, t));
+      j.jg.rotation.set(j.axis === "x" ? -r : 0, j.axis === "y" ? r : 0, j.axis === "z" ? r : 0);
+    }
+    const pos = TL.actorPos(a, t);
+    group.position.copy(toScene(pos.x, pos.y + pos.lift, pos.z)).add(pivot);
+    group.rotation.y = THREE.MathUtils.degToRad(TL.actorTurn(a, t));
+    const g = TL.glow(a, t);
+    for (const m of mats) { m.emissive.set(a.highlights?.[0]?.color || "#ff8a2a"); m.emissiveIntensity = 0.32 * g; }
+    a.parts.forEach((p, i) => {
+      const mesh = meshes[i], st = TL.partState(p, t);
+      mesh.visible = st.visible;
+      if (!st.visible) return;
+      const f = p.from, o = p.out ? p.out.to : [0, 0, 0], h = mesh.userData.home;
+      const jo = mesh.userData.joint;
+      mesh.position.set(h.x - pivot.x - jo.x + f[0] * st.k + o[0] * st.out, h.y - jo.y + f[1] * st.k + o[1] * st.out, h.z - pivot.z - jo.z - f[2] * st.k - o[2] * st.out);
+      const r = Math.max(st.k, st.out);
+      mesh.rotation.set(p.spin[0] * r, p.spin[1] * r, p.spin[2] * r);
+    });
+  }
+}
+
+// ---------- the room
+function rngf(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const panels = [];
+if (R) {
+  document.body.classList.add("chamber");
+  grid.visible = false; floor.material.color.set(0xc9c9c4); floor.position.y = -0.35;
+  hemi.intensity = 1.9; sun.intensity = 1.9;
+  sun.position.set(R.w / 2 - 26, 60, -R.d / 2 + 34); sun.target.position.set(R.w / 2, 0, -R.d / 2);
+  const r = rngf(R.seed), C = R.cell, WALL = R.h * PLATE;
+  const edge = new THREE.LineBasicMaterial({ color: 0xbcbcb7 });
+  const tint = () => new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(0.12, 0.05, 0.9 + r() * 0.05), roughness: 0.9 });
+  const doors = Object.values(PROPS).filter((p) => p.kind === "door");
+  const inDoor = (x0, x1, y0, y1) => doors.some((d) => x0 < d.x + d.width && x1 > d.x && y0 < d.height * PLATE && y1 > 0);
+  function panel(size, home, wall, t0) {
+    const geo = new THREE.BoxGeometry(...size);
+    const m = new THREE.Mesh(geo, tint()); m.receiveShadow = true; m.castShadow = !!wall;
+    m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edge));
+    m.position.copy(home); m.visible = false; scene.add(m);
+    panels.push({ m, home, wall, t0, dur: 650 });
+  }
+  function cells(n1, n2, place) {
+    const used = new Set();
+    for (let i = 0; i < n1; i++) for (let k = 0; k < n2; k++) {
+      if (used.has(i + "," + k)) continue;
+      let a = 1, b = 1; const roll = r();
+      if (roll < 0.22 && i + 1 < n1 && !used.has(i + 1 + "," + k)) a = 2;
+      else if (roll < 0.4 && k + 1 < n2 && !used.has(i + "," + (k + 1))) b = 2;
+      for (let u = 0; u < a; u++) for (let v = 0; v < b; v++) used.add(i + u + "," + (k + v));
+      if (a === 1 && b === 1 && roll > 0.72) for (const [u, v] of [[0, 0], [0.5, 0], [0, 0.5], [0.5, 0.5]]) place(i + u, k + v, 0.5, 0.5);
+      else place(i, k, a, b);
+    }
+  }
+  const G = 0.1, maxD = Math.hypot(R.w, R.d) / 2;
+  cells(R.w / C, R.d / C, (i, k, a, b) => {
+    const x0 = i * C, z0 = k * C, w = a * C, d = b * C;
+    const dist = Math.hypot(x0 + w / 2 - R.w / 2, z0 + d / 2 - R.d / 2) / maxD;
+    panel([w - G, 0.14, d - G], new THREE.Vector3(x0 + w / 2, -0.07, -(z0 + d / 2)), false, R.t0 + dist * R.dur * 0.5 + r() * 250);
+  });
+  const rows = Math.round(WALL / C);
+  cells(R.w / C, rows, (i, k, a, b) => {
+    const x0 = i * C, y0 = k * C, w = a * C, h = b * C;
+    if (inDoor(x0, x0 + w, y0, y0 + h)) return;
+    panel([w - G, h - G, 0.3], new THREE.Vector3(x0 + w / 2, y0 + h / 2, -R.d - 0.15), true, R.t0 + R.dur * 0.5 + (x0 / R.w) * R.dur * 0.3 + y0 * 25);
+  });
+  cells(R.d / C, rows, (i, k, a, b) => {
+    const z0 = i * C, y0 = k * C, d = a * C, h = b * C;
+    panel([0.3, h - G, d - G], new THREE.Vector3(R.w + 0.15, y0 + h / 2, -(z0 + d / 2)), true, R.t0 + R.dur * 0.62 + ((R.d - z0) / R.d) * R.dur * 0.25 + y0 * 25);
+  });
+}
+function evalRoom(t) {
+  for (const p of panels) {
+    if (t < p.t0) { p.m.visible = false; continue; }
+    const k = 1 - settle(clamp01((t - p.t0) / p.dur));
+    p.m.visible = true;
+    if (p.wall) { p.m.position.set(p.home.x, p.home.y - (R.h * PLATE + 2) * k, p.home.z); p.m.rotation.set(0, 0, 0); }
+    else { p.m.position.set(p.home.x, p.home.y - 3 * k, p.home.z); p.m.rotation.set(1.3 * k, 0, 0.4 * k); }
+  }
+}
+
+// ---------- props
+const propViews = [];
+const darkMat = new THREE.MeshStandardMaterial({ color: 0x2a2e33, roughness: 0.8 });
+for (const p of Object.values(PROPS)) {
+  if (p.kind === "button") {
+    const g = new THREE.Group();
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, 0.32, 40), new THREE.MeshStandardMaterial({ color: 0x6f9ea2, roughness: 0.5 }));
+    base.position.y = 0.16; base.castShadow = base.receiveShadow = true;
+    const topMat = new THREE.MeshStandardMaterial({ color: 0xd6453b, roughness: 0.35, emissive: 0xff2a10, emissiveIntensity: 0 });
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.9, 0.45, 40), topMat);
+    top.castShadow = true; g.add(base, top);
+    g.position.set(p.at[0], 0, -p.at[2]); scene.add(g);
+    propViews.push((t) => {
+      const k = 1 - settle(clamp01((t - p.t0) / p.dur));
+      g.visible = t >= p.t0; g.position.y = -1.2 * k; g.scale.setScalar(1 - 0.4 * k);
+      const v = TL.propLevel(p, t);
+      top.position.y = 0.32 + 0.225 - 0.3 * v; topMat.emissiveIntensity = 0.5 * v;
+    });
+  } else if (p.kind === "door") {
+    const W = p.width, H = p.height * PLATE, z = -(R ? R.d : 0);
+    const g = new THREE.Group(); scene.add(g);
+    const recess = new THREE.Mesh(new THREE.BoxGeometry(W, H, 1.2), darkMat); recess.position.set(p.x + W / 2, H / 2, z - 0.75);
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x55595e, roughness: 0.6 });
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(W + 0.8, 0.5, 0.5), frameMat); lintel.position.set(p.x + W / 2, H + 0.25, z + 0.1);
+    const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.4, H, 0.5), frameMat); jambL.position.set(p.x - 0.2, H / 2, z + 0.1);
+    const jambR = jambL.clone(); jambR.position.x = p.x + W + 0.2;
+    const leafMat = new THREE.MeshStandardMaterial({ color: 0xe6e6e2, roughness: 0.7 });
+    const leafL = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - 0.05, H - 0.05, 0.3), leafMat), leafR = leafL.clone();
+    for (const m of [recess, lintel, jambL, jambR, leafL, leafR]) { m.castShadow = m.receiveShadow = true; g.add(m); }
+    propViews.push((t) => {
+      const k = clamp01((t - p.t0) / p.dur);
+      g.visible = t >= p.t0;
+      const slide = (W / 2) * TL.propLevel(p, t), close = (1 - easeOut(k)) * (W / 2);
+      leafL.position.set(p.x + W / 4 - slide - close, H / 2, z - 0.1);
+      leafR.position.set(p.x + 3 * W / 4 + slide + close, H / 2, z - 0.1);
+      lintel.scale.x = Math.max(0.01, easeOut(k));
+    });
+  } else if (p.kind === "signal") {
+    const pts = p.points.map(([x, y, z]) => new THREE.Vector3(x, y * PLATE + 0.08, R && z >= R.d ? -R.d + 0.12 : -z));
+    const dots = [];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], L = a.distanceTo(b);
+      for (let s = 0; s < L; s += 0.85) dots.push({ pos: a.clone().lerp(b, s / L), at: total + s });
+      total += L;
+    }
+    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.1, 0.34), new THREE.MeshBasicMaterial({ color: 0xffffff }), dots.length);
+    scene.add(mesh);
+    const dim = new THREE.Color(0x9fd7e3), lit = new THREE.Color(0x14b6e0), c = new THREE.Color(), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), zero = new THREE.Vector3();
+    propViews.push((t) => {
+      const drawn = clamp01((t - p.t0) / p.dur) * total, v = TL.propLevel(p, t);
+      dots.forEach((d, i) => {
+        m4.compose(d.pos, q, t >= p.t0 && d.at <= drawn ? one : zero); mesh.setMatrixAt(i, m4);
+        c.copy(dim).lerp(lit, v * (0.65 + 0.35 * Math.sin(d.at * 1.3 - t * 0.012))); mesh.setColorAt(i, c);
+      });
+      mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    });
+  }
+}
+
+// ---------- pictogram figures
+const figures = Object.entries(S.actors).filter(([, a]) => a.kind === "figure").map(([id, a]) => {
+  const mat = new THREE.MeshStandardMaterial({ color: 0x1d1e21, roughness: 0.55, emissive: 0xff8a2a, emissiveIntensity: 0 });
+  const g = new THREE.Group(); scene.add(g);
+  const legGeo = new THREE.BoxGeometry(0.34, 1.9, 0.4);
+  const legs = [-0.3, 0.3].map((x) => {
+    const hip = new THREE.Group(); hip.position.set(x, 1.9, 0);
+    const leg = new THREE.Mesh(legGeo, mat); leg.position.y = -0.95; leg.castShadow = true;
+    hip.add(leg); g.add(hip); return hip;
+  });
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 1.4, 6, 18), mat); torso.position.y = 3.22; torso.castShadow = true;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.52, 24, 18), mat); head.position.y = 5.14; head.castShadow = true;
+  g.add(torso, head);
+  return { id, a, g, legs, mat };
+});
+function evalFigures(t) {
+  for (const { a, g, legs, mat } of figures) {
+    g.visible = t >= a.t0;
+    const drop = 1 - settle(clamp01((t - a.t0) / a.appear)), pos = TL.actorPos(a, t), pose = TL.figurePose(a, t);
+    g.position.copy(toScene(pos.x, pos.y + pos.lift, pos.z)); g.position.y += drop * 9;
+    g.rotation.y = pose.heading;
+    legs[0].rotation.x = pose.swing; legs[1].rotation.x = -pose.swing;
+    mat.emissiveIntensity = 0.6 * TL.glow(a, t);
+  }
+}
+
+// ---------- moods: day, sunset, night (blended), with stars and a moon at night
+const MOODS = {
+  day:    { bg: 0xf1f0ec, sky: 0xffffff, ground: 0xb8b2a6, hemi: 1.35, sun: 0xffffff, sunI: 2.3, pos: [-14, 30, 18], floor: 0xeceae4 },
+  sunset: { bg: 0xf1bf98, sky: 0xffd6ae, ground: 0x80586a, hemi: 1.05, sun: 0xffa45c, sunI: 2.5, pos: [-34, 11, 8], floor: 0xe7c3a4 },
+  night:  { bg: 0x1c2542, sky: 0x8090c8, ground: 0x20202c, hemi: 1.0, sun: 0xc8d6ff, sunI: 1.5, pos: [18, 34, 10], floor: 0x3a4462 },
+};
+const usesMood = (S.moods || []).length > 0 && !R;
+const starGeo = new THREE.BufferGeometry(), starPos = [];
+{ const r = rngf(7); for (let i = 0; i < 500; i++) { const a = r() * Math.PI * 2, e = 0.08 + r() * 1.3; starPos.push(Math.cos(a) * Math.cos(e) * 150, 20 + Math.sin(e) * 120, Math.sin(a) * Math.cos(e) * 150); } }
+starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPos, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false }));
+const moon = new THREE.Mesh(new THREE.SphereGeometry(6, 32, 24), new THREE.MeshBasicMaterial({ color: 0xfff1cc, transparent: true, opacity: 0, fog: false }));
+moon.position.set(46, 58, -150);
+if (usesMood) scene.add(stars, moon);
+const cA = new THREE.Color(), cB = new THREE.Color();
+const mix = (key, w) => { cA.setRGB(0, 0, 0); for (const [k, v] of Object.entries(w)) { cB.setHex(MOODS[k][key]); cA.r += cB.r * v; cA.g += cB.g * v; cA.b += cB.b * v; } return cA.clone(); };
+const num = (key, w) => Object.entries(w).reduce((s, [k, v]) => s + MOODS[k][key] * v, 0);
+function evalMood(t) {
+  if (!usesMood) return;
+  const w = TL.moodWeights(S, t);
+  const bg = mix("bg", w); scene.background = bg; scene.fog.color = bg;
+  hemi.color = mix("sky", w); hemi.groundColor = mix("ground", w); hemi.intensity = num("hemi", w);
+  sun.color = mix("sun", w); sun.intensity = num("sunI", w);
+  sun.position.set(...[0, 1, 2].map((i) => Object.entries(w).reduce((s, [k, v]) => s + MOODS[k].pos[i] * v, 0)));
+  floor.material.color = mix("floor", w);
+  grid.material.transparent = true; grid.material.opacity = 1 - 0.85 * (w.night + w.sunset * 0.5);
+  stars.material.opacity = w.night; moon.material.opacity = w.night;
+  // captions turn light as the night comes in
+  const ink = Math.round(29 + (240 - 29) * TL.clamp01((w.night - 0.35) / 0.4));
+  document.querySelector(".cap .t").style.color = `rgb(${ink},${ink},${Math.min(255, ink + 4)})`;
+}
+
+// ---------- particles: hearts, sparkles, confetti, each on a fixed path
+const heartShape = new THREE.Shape();
+heartShape.moveTo(0, -0.5);
+heartShape.bezierCurveTo(-0.15, -0.3, -0.6, -0.05, -0.6, 0.25);
+heartShape.bezierCurveTo(-0.6, 0.55, -0.25, 0.65, 0, 0.38);
+heartShape.bezierCurveTo(0.25, 0.65, 0.6, 0.55, 0.6, 0.25);
+heartShape.bezierCurveTo(0.6, -0.05, 0.15, -0.3, 0, -0.5);
+const heartGeo = new THREE.ExtrudeGeometry(heartShape, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 });
+heartGeo.center();
+const sparkGeo = new THREE.OctahedronGeometry(0.22), confGeo = new THREE.PlaneGeometry(0.34, 0.2);
+const CONF = [0xe8711c, 0x1e5aa8, 0xfac80a, 0x58ab41, 0xd6453b, 0xffffff];
+const particles = (S.emitters || []).flatMap((e) => {
+  const r = rngf(e.seed);
+  return Array.from({ length: e.count }, () => {
+    const mat = e.kind === "hearts" ? new THREE.MeshStandardMaterial({ color: r() < 0.7 ? 0xe2384f : 0xff8fa8, roughness: 0.35, emissive: 0x5a0010, emissiveIntensity: 0.4 })
+      : e.kind === "sparkles" ? new THREE.MeshBasicMaterial({ color: 0xffe27a })
+      : new THREE.MeshStandardMaterial({ color: CONF[Math.floor(r() * CONF.length)], side: THREE.DoubleSide, roughness: 0.6 });
+    const m = new THREE.Mesh(e.kind === "hearts" ? heartGeo : e.kind === "sparkles" ? sparkGeo : confGeo, mat);
+    m.visible = false; m.castShadow = e.kind !== "sparkles"; scene.add(m);
+    const a = r() * Math.PI * 2, rad = 0.4 + r() * 1.8;
+    return { e, m, delay: r() * e.dur * 0.4, life: e.dur * (0.55 + r() * 0.4), dx: Math.cos(a) * rad, dz: Math.sin(a) * rad,
+      rise: 1.6 + r() * 1.8, sway: 0.25 + r() * 0.5, ph: r() * 6.28, size: e.kind === "hearts" ? 0.55 + r() * 0.5 : 0.8 + r() * 0.6, spin: (r() - 0.5) * 6 };
+  });
+});
+function anchorTop(on, at, offset, t) {
+  if (!on) return toScene(...at);
+  const a = S.actors[on], pos = TL.actorPos(a, t), [cx, cz] = TL.actorCentre(a);
+  const top = a.parts ? Math.max(...a.parts.map((p) => p.y + p.h)) : 14;
+  return toScene(pos.x + cx + offset[0], pos.y + pos.lift + top + offset[1], pos.z + cz + offset[2]);
+}
+function evalParticles(t) {
+  for (const q of particles) {
+    const tau = t - q.e.t - q.delay;
+    if (tau < 0 || tau > q.life) { q.m.visible = false; continue; }
+    const p = tau / q.life, s = tau / 1000, o = anchorTop(q.e.on, q.e.at, q.e.offset, t);
+    q.m.visible = true;
+    if (q.e.kind === "confetti") q.m.position.set(o.x + q.dx * 2.2 + Math.sin(s * 3 + q.ph) * 0.6, o.y + 7 - s * 2.6, o.z + q.dz * 2.2);
+    else q.m.position.set(o.x + q.dx + Math.sin(s * 2.4 + q.ph) * q.sway, o.y + 0.4 + s * q.rise, o.z + q.dz + Math.cos(s * 2 + q.ph) * q.sway * 0.5);
+    q.m.scale.setScalar(q.size * Math.sin(Math.PI * Math.min(1, p * 1.6)) ** 0.7 * (1 - Math.max(0, p - 0.7) / 0.3 * 0.6));
+    q.m.rotation.set(q.e.kind === "confetti" ? s * q.spin : 0, s * q.spin * 0.5 + q.ph, q.e.kind === "confetti" ? s * q.spin * 0.7 : Math.sin(s * 3 + q.ph) * 0.25);
+  }
+}
+
+// ---------- speech bubbles, letterbox, fades
+const bubbleEls = (S.bubbles || []).map((b) => {
+  const el = document.createElement("div"); el.className = "bubble"; el.textContent = b.text; el.style.opacity = 0; document.body.appendChild(el);
+  return { b, el };
+});
+function evalBubbles(t) {
+  for (const { b, el } of bubbleEls) {
+    const on = t >= b.t && t <= b.t + b.dur;
+    if (!on) { el.style.opacity = 0; continue; }
+    const pop = TL.clamp01((t - b.t) / 220), out = TL.clamp01((b.t + b.dur - t) / 250);
+    const v = anchorTop(b.actor, null, [0, 3, 0], t).project(camera);
+    el.style.opacity = Math.min(pop, out);
+    el.style.left = `${(v.x * 0.5 + 0.5) * innerWidth - el.offsetWidth / 2}px`;
+    const barPx = TL.level(S.letterboxes, t) * 0.11 * innerHeight;
+    el.style.top = `${Math.max(barPx + 10, (-v.y * 0.5 + 0.5) * innerHeight - el.offsetHeight - 12)}px`;
+    el.style.transform = `scale(${0.85 + 0.15 * TL.settle(pop)})`;
+  }
+}
+let fadeColor = "#000";
+function evalBars(t) {
+  const lb = TL.level(S.letterboxes, t);
+  $("barTop").style.height = $("barBot").style.height = `${lb * 11}vh`;
+  const cap = document.querySelector(".cap");
+  if (R) cap.style.bottom = `${13 + lb * 11}vh`; else cap.style.top = `${7 + lb * 11}vh`;
+  const f = TL.level(S.fades, t);
+  const last = [...(S.fades || [])].reverse().find((e) => e.t <= t && e.on);
+  if (last && last.color !== fadeColor) { fadeColor = last.color; $("fade").style.background = fadeColor; }
+  $("fade").style.opacity = f;
+}
+
+// ---------- camera
+function evalCamera(t) {
+  const c = TL.cameraState(S, t);
+  const az = THREE.MathUtils.degToRad(c.az + (S.meta.drift || 0) * t / 1000), el = THREE.MathUtils.degToRad(c.el);
+  const target = toScene(c.x, c.y, c.z);
+  camera.position.set(target.x + c.dist * Math.cos(el) * Math.sin(az), target.y + c.dist * Math.sin(el), target.z + c.dist * Math.cos(el) * Math.cos(az));
+  camera.lookAt(target);
+}
+
+// ---------- captions, cards, callouts
+let shownCap = -1;
+function evalOverlay(t) {
+  let ci = -1; S.captions.forEach((c, i) => { if (c.t <= t) ci = i; });
+  if (ci !== shownCap) {
+    shownCap = ci;
+    $("capK").textContent = ci >= 0 ? S.captions[ci].kicker : "";
+    $("capT").textContent = ci >= 0 ? S.captions[ci].text : "";
+  }
+  document.querySelector(".cap").style.opacity = ci >= 0 ? clamp01((t - S.captions[ci].t) / 350) : 0;
+  const card = S.cards.find((c) => t >= c.t && t < c.t + c.dur);
+  if (card) {
+    $("cardK").textContent = card.kicker; $("cardT").textContent = card.title; $("cardS").textContent = card.sub || "";
+    const fadeOut = clamp01((card.t + card.dur - t) / 450);
+    $("card").style.opacity = card.t === 0 ? fadeOut : Math.min(clamp01((t - card.t) / 450), fadeOut);
+  } else $("card").style.opacity = 0;
+}
+const calloutEls = (S.callouts || []).map((c) => {
+  const el = document.createElement("div"); el.className = "callout"; el.textContent = c.text; document.body.appendChild(el);
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  line.setAttribute("stroke", "#e8711c"); line.setAttribute("stroke-width", "2"); $("leaders").appendChild(line);
+  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  dot.setAttribute("r", "4"); dot.setAttribute("fill", "#e8711c"); $("leaders").appendChild(dot);
+  return { c, el, line, dot };
+});
+function anchorOf(c, t) {
+  if (!c.on) return toScene(...c.at);
+  const a = S.actors[c.on], pos = TL.actorPos(a, t), [cx, cz] = TL.actorCentre(a);
+  let top = 14;                       // figures are about 14 plates tall
+  if (a.parts) top = Math.max(...a.parts.map((p) => p.y + p.h));
+  return toScene(pos.x + cx + c.offset[0], pos.y + pos.lift + top + c.offset[1], pos.z + cz + c.offset[2]);
+}
+function evalCallouts(t) {
+  for (const { c, el, line, dot } of calloutEls) {
+    const a = Math.min(clamp01((t - c.t) / 300), clamp01((c.t + c.dur - t) / 300));
+    const on = t >= c.t && t <= c.t + c.dur;
+    el.style.opacity = on ? a : 0; line.style.opacity = dot.style.opacity = on ? a : 0;
+    if (!on) continue;
+    const v = anchorOf(c, t).project(camera);
+    const x = (v.x * 0.5 + 0.5) * innerWidth, y = (-v.y * 0.5 + 0.5) * innerHeight;
+    const lx = x + 70, ly = y - 70;
+    el.style.left = `${lx}px`; el.style.top = `${ly - el.offsetHeight}px`;
+    line.setAttribute("x1", x); line.setAttribute("y1", y); line.setAttribute("x2", lx); line.setAttribute("y2", ly);
+    dot.setAttribute("cx", x); dot.setAttribute("cy", y);
+  }
+}
+
+// ---------- sound: synthesised, scheduled from the timeline as playback crosses it
+const SOUNDS = TL.soundEvents(S);
+let audio = null, muted = true;
+function tone(freq, dur, type = "sine", gain = 0.15, slide = 0) {
+  const o = audio.createOscillator(), g = audio.createGain(), now = audio.currentTime;
+  o.type = type; o.frequency.setValueAtTime(freq, now);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq * slide), now + dur);
+  g.gain.setValueAtTime(gain, now); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  o.connect(g).connect(audio.destination); o.start(now); o.stop(now + dur + 0.02);
+}
+function noise(dur, gain = 0.1, from = 800, to = 200) {
+  const buf = audio.createBuffer(1, Math.ceil(audio.sampleRate * dur), audio.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain(), now = audio.currentTime;
+  src.buffer = buf; f.type = "bandpass"; f.frequency.setValueAtTime(from, now); f.frequency.exponentialRampToValueAtTime(to, now + dur);
+  g.gain.setValueAtTime(gain, now); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  src.connect(f).connect(g).connect(audio.destination); src.start(now);
+}
+function pad(freq, dur, gain = 0.03) {
+  const now = audio.currentTime;
+  for (const [type, det] of [["sine", 0], ["triangle", 4]]) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, now); o.detune.setValueAtTime(det, now);
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(gain, now + 0.7); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    o.connect(g).connect(audio.destination); o.start(now); o.stop(now + dur + 0.05);
+  }
+}
+const PIECES = {
+  romance: [[261.6, 329.6, 392, 493.9], [220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [196, 246.9, 293.7, 349.2]],
+  wonder: [[261.6, 392, 587.3], [293.7, 440, 659.3], [349.2, 523.3, 784], [329.6, 493.9, 739.99]],
+};
+const VOICE = {
+  chord: (e) => { const ch = PIECES[e.piece][e.size % 4]; ch.forEach((f, i) => pad(f, 2.9, i === 0 ? 0.035 : 0.022)); },
+  say: () => { tone(660, 0.07, "sine", 0.06); setTimeout(() => audio && tone(880, 0.08, "sine", 0.05), 70); },
+  "emit-hearts": () => [1046, 1318, 1568].forEach((f, i) => setTimeout(() => audio && tone(f, 0.25, "sine", 0.05), i * 90)),
+  "emit-sparkles": () => [1568, 2093, 2637].forEach((f, i) => setTimeout(() => audio && tone(f, 0.18, "triangle", 0.035), i * 60)),
+  "emit-confetti": () => noise(0.4, 0.06, 3000, 900),
+  click: (e) => { tone(2400 / Math.sqrt(1 + e.size * 0.15), 0.045, "triangle", 0.12); tone(180, 0.05, "sine", 0.08); },
+  panel: () => tone(900 + Math.random() * 400, 0.03, "square", 0.025),
+  step: () => tone(120, 0.06, "sine", 0.06, 0.6),
+  thud: () => tone(90, 0.18, "sine", 0.2, 0.5),
+  whoosh: () => noise(0.25, 0.05, 2000, 400),
+  install: () => { tone(520, 0.08, "triangle", 0.07); tone(780, 0.1, "triangle", 0.05); },
+  "button-on": () => tone(150, 0.16, "square", 0.08, 0.5),
+  "button-off": () => tone(220, 0.08, "square", 0.05, 1.4),
+  "signal-on": () => tone(440, 0.5, "sine", 0.07, 2),
+  "signal-off": () => tone(660, 0.3, "sine", 0.05, 0.4),
+  "door-on": () => noise(0.7, 0.08, 300, 1200),
+  "door-off": () => noise(0.7, 0.08, 1200, 300),
+};
+function playSounds(from, to) {
+  if (muted || !audio || to <= from || to - from > 250) return;    // skip jumps and scrubs
+  let n = 0;
+  for (const e of SOUNDS) if (e.t > from && e.t <= to && n++ < 6) VOICE[e.kind]?.(e);
+}
+function setMuted(m) {
+  muted = m; $("mute").textContent = m ? "🔇" : "🔊";
+  if (!m && !audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  if (!m && audio.state === "suspended") audio.resume();
+}
+
+// ---------- the badge: model checks and the stage check
+const reps = Object.entries(S.reports), allOk = reps.every(([, r]) => r.ok), stage = S.stage || [];
+const fmt = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}.${Math.floor(ms / 100) % 10}`;
+$("badge").innerHTML = `<details${allOk ? "" : " open"}><summary><b class="${allOk ? "" : "bad"}">${allOk ? "✓" : "✗"}</b> ${reps.length} models · ${allOk ? "all buildable" : "not all buildable"}${
+  stage.length ? ` · <b class="warn">⚠</b> ${stage.length} stage overlap${stage.length > 1 ? "s" : ""}` : ""}</summary><div class="list">${
+  reps.map(([n, r]) => `${r.ok ? "✓" : '<span class="bad">✗</span>'} ${n} · ${r.stats?.parts ?? "?"} parts · <a href="models/${n.replace(/[^a-z0-9-]+/gi, "_")}.ldr" download>.ldr</a>${
+    r.ok ? "" : `<br>${r.errors.slice(0, 4).map((e) => `<span class="bad">&nbsp;&nbsp;${e.msg}</span>`).join("<br>")}`}`).join("<br>")}${
+  stage.map((s) => `<br><b class="warn">⚠</b> ${s.pair} overlap at <a href="#" data-t="${s.t}">${fmt(s.t)}</a>`).join("")}</div></details>`;
+$("badge").addEventListener("click", (e) => { const a = e.target.closest("[data-t]"); if (a) { e.preventDefault(); t = +a.dataset.t; setPlaying(false); } });
+
+// ---------- playback, chapters, keys
+const CH = TL.chapters(S);
+let t = 0, playing = true, last = performance.now();
+$("scrub").max = S.duration;
+$("ticks").innerHTML = CH.map((c) => `<i style="left:${(c.t / S.duration) * 100}%" title="${c.label}"></i>`).join("");
+function setPlaying(p) { playing = p; $("play").textContent = p ? "❚❚" : "▶"; last = performance.now(); }
+function jump(dir) {
+  const now = t + (dir > 0 ? 1 : -400);
+  const c = dir > 0 ? CH.find((c) => c.t > now) : [...CH].reverse().find((c) => c.t < now);
+  t = c ? c.t : dir > 0 ? S.duration : 0;
+}
+$("play").onclick = () => { if (t >= S.duration) t = 0; setPlaying(!playing); };
+$("scrub").oninput = () => { t = +$("scrub").value; setPlaying(false); };
+$("mute").onclick = () => setMuted(!muted);
+addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === " ") { e.preventDefault(); $("play").click(); }
+  else if (k === "arrowright") t = Math.min(S.duration, t + 2000);
+  else if (k === "arrowleft") t = Math.max(0, t - 2000);
+  else if (k === "]") jump(1);
+  else if (k === "[") jump(-1);
+  else if (k === "home" || k === "r") { t = 0; setPlaying(true); }
+  else if (k === "m") setMuted(!muted);
+  else if (k === "h") document.body.classList.toggle("clean");
+  else if (k === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+});
+
+function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+
+function frame(now) {
+  const before = t;
+  if (playing) { t += now - last; if (t >= S.duration) { t = S.duration; setPlaying(false); } }
+  last = now;
+  if (playing) playSounds(before, t);
+  evalMood(t); evalBricks(t); evalRoom(t); for (const v of propViews) v(t); evalFigures(t); evalParticles(t); evalCamera(t); evalOverlay(t);
+  renderer.render(scene, camera);
+  evalCallouts(t); evalBubbles(t); evalBars(t);
+  const ch = [...CH].reverse().find((c) => c.t <= t);
+  $("chapter").textContent = ch ? ch.label : S.meta.title; $("chapter").style.opacity = ch || t < 1000 ? 1 : 0;
+  $("scrub").value = t; $("time").textContent = `${fmt(t)} / ${fmt(S.duration)}`;
+  window.__t = t;                     // the dev server reads this to reopen at the same moment
+  requestAnimationFrame(frame);
+}
+const qs = new URLSearchParams(location.search);
+if (qs.has("t")) { t = +qs.get("t"); setPlaying(qs.has("play")); }
+if (qs.has("clean")) document.body.classList.add("clean");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
