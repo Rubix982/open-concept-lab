@@ -1,3 +1,5 @@
 .DS_Store
 meta/personal/**/**
 rank-nsf-linker/CSrankings/
+# Editor workspace: personal, changes with every folder opened
+*.code-workspace
