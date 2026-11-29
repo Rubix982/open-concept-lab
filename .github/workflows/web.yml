@@ -4,6 +4,8 @@ name: web
 # scripts/sync-demos.mjs copies the interactive pages listed in
 # web/data/built.yml from elsewhere in the repo. Those source paths are
 # therefore triggers too — otherwise editing a demo would not redeploy it.
+# The same holds for the plan.md files the projects table reads
+# (web/data/projects.yml): a project's plan, or the submodule holding it.
 on:
   push:
     branches: [main]
@@ -16,6 +18,8 @@ on:
       - "projects/difference-engine/**"
       - "projects/opz"
       - "projects/patternbook"
+      - "projects/scooping"
+      - "ai/**/plan.md"
       - "projects/brick-stage/out/**"
       - "projects/brick-check/out/**"
       - "ai/responsible-ai/knowledge-graph/graph.html"
@@ -30,6 +34,8 @@ on:
       - "projects/difference-engine/**"
       - "projects/opz"
       - "projects/patternbook"
+      - "projects/scooping"
+      - "ai/**/plan.md"
       - "projects/brick-stage/out/**"
       - "projects/brick-check/out/**"
       - "ai/responsible-ai/knowledge-graph/graph.html"
