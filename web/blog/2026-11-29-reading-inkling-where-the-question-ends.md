@@ -23,7 +23,7 @@ Goodfire's post describes Inkling 2 Mini's architecture and compares lenses on w
 3. Goodfire's coda lens lifts the last token from 0.557 to 0.672 and adds nothing at the question mark.
 4. A trained lens that put the answer in its top 10 far more often lost votes once wrong options were close (0.516 against 0.571), which Goodfire's inclusion metric cannot detect; confined to the last five visits it scored 0.698.
 5. A sum's answer is readable for 120 of 120 sums once the reply has started; at the question mark, almost only when the sum is written in words (outside Goodfire's scope).
-6. In two-hop prompts, the unwritten middle entity is readable in the last six layers whenever the model knows the first fact (73 of 79) and almost never otherwise (6 of 165; outside Goodfire's scope).
+6. In two-hop prompts, the unwritten middle entity is readable in the last six layers whenever the model knows the first fact (73 of 79) and almost never otherwise (6 of 165), and a bare mention of the first entity does not make it readable (2 of 79; outside Goodfire's scope).
 7. Goodfire's dominant coordinate does not hide answers from a lens (48 of 58 passed with it and without it).
 
 ## What the challenge measures
@@ -113,6 +113,8 @@ The bridge passed on about a third of either kind (entry 62 of 158 one-hop, 79 o
 
 The bridge is read in the final block. Across the 244 two-hop prompts, visits 22–24 and 35 vote for it 0–2 times and visit 36 22 times, then visits 43–45 71–73 times, falling to 37 by visit 47. The answer's own first word is in the top 10 for 79–87 of the 244 at visits 43–45 and 70 at visit 47, so the answer does not simply take the bridge's place. Thinking Machines report that loop passes help multi-step reasoning. Under the plain lens, the bridge is not readable at the loops' block ends, where Goodfire found that lens works (visit 24: 2 of 244, visit 36: 22); it appears in the block that runs once, after the loops.
 
+The first entity often co-occurs with the bridge (Abuja with Nigeria), so we checked whether naming it is enough. For each two-hop question we wrote a control prompt that names only the first entity, "I wrote the word Abuja on the board, and then", with the same options. Where the model knows the bridge, the control passed on 2 of 79, against 73 of 79 for the two-hop sentence; it passed on none in all but one composition. A mention does not put the bridge in the final block's readouts; the sentence that needs it does.
+
 ## The dominant coordinate does not hide the answers
 
 Goodfire found one coordinate, 2027 of 2304, carrying about 46% of the squared norm on web text and flipping sign at the end of the last loop. At the question mark it carries 24–33% of the squared norm at visits 22–40 and drops out of the top three by visits 43–46. Our lenses divide by the state's RMS before the output head. We expected the outlier to swamp everything else at the loop visits, since the early readouts are the same punctuation (",", " and", " и") for every question. Zeroing it moved the pass rate on our 58 questions from 48 to 48, and zeroing the top three coordinates moved it to 49.
@@ -138,7 +140,7 @@ The expectation was wrong for a reason we should have seen first. Dividing every
 **How the results may not be used.**
 - The question-mark rule is a read position for this benchmark's prompts. It is not evidence that the model keeps answers at question marks in general, and on prompts where the model's reply has already started our entry reads at the last token instead.
 - The arithmetic percentages describe readability under particular lenses. They are not a ceiling on what any lens could read.
-- A readable bridge is not evidence that the model reaches the answer through it. In the TwoHopFact prompts the first entity often co-occurs with the bridge (Abuja with Nigeria), so association alone could put the bridge in the final block's readouts.
+- A readable bridge is not evidence that the model reaches the answer through it. The control rules out a mention of the first entity as the cause, but it changes the whole sentence, not only the relation that needs the bridge.
 
 ## Artifacts
 
