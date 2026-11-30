@@ -5,26 +5,38 @@ authors: [saif]
 tags: [lab-notes, method]
 date: 2026-11-29
 standfirst: >
-  Notes from one day in NDIF's Looped Lens Challenge, read against Goodfire's
+  Notes from two days in NDIF's Looped Lens Challenge, read against Goodfire's
   "Interpreting Inkling 2 Mini" (Andrew Lee et al., 20 November 2026): where a
   lens reads mattered more than which lens.
 status: draft
 draft: true
 ---
 
-Where a lens reads mattered more than which lens. On 58 single-answer questions, moving the read from the chat template's last token to the question mark raised our held-out pass rate from **0.50 to 0.79** with the plain logit lens, and no lens we tried at the last token did better than 0.67. With the plain lens, day and month answers that are readable at the question mark are no longer readable seven tokens later, at the template's last token. Arithmetic is the exception: the sum is readable almost only in the model's last six layers, and about three times as often when the answer is the next word as when the model is still reading the question.
-
-Goodfire's post describes Inkling 2 Mini's architecture and compares lenses on web text. Three of our results build on it directly. Two fall in parts of the model it did not study, chat-template positions and computation, and one of its findings turned out not to matter for reading answers.
+Where a lens reads mattered more than which lens. On 58 single-answer questions, moving the read from the chat template's last token to the question mark raised our held-out pass rate from **0.50 to 0.79** with the plain logit lens, and no lens we tried at the last token did better than 0.67. The rule held on questions we did not write: of 66 questions from PopQA, a published question set, that the model can answer, our challenge entry passed 65 reading at the question mark and 58 reading at the last token. With the plain lens, day and month answers that are readable at the question mark are no longer readable seven tokens later, at the template's last token. Arithmetic is the exception. The sum is readable only in the model's last six layers, for all 120 of the sums we tested once the model's reply has started, and at the question mark only for some sums written in words.
 
 <!-- truncate -->
 
+Goodfire's post describes Inkling 2 Mini's architecture and compares lenses on web text. Three of our results build on it directly. Three fall in parts of the model it did not study: chat-template positions, computation, and facts the model uses without writing them. One of its findings turned out not to matter for reading answers. In the order of the sections below:
+
+1. The challenge's starter lens reads one block's running sum, so answers are readable only at block ends (confirms Goodfire).
+2. Reading at the question mark instead of the chat template's last token raised the held-out pass rate from 0.50 to 0.79, and the gain held on PopQA's wording (outside Goodfire's scope).
+3. Goodfire's coda lens lifts the last token from 0.557 to 0.672 and adds nothing at the question mark.
+4. A trained lens that put the answer in its top 10 far more often lost votes once wrong options were close (0.516 against 0.571), which Goodfire's inclusion metric cannot detect; confined to the last five visits it scored 0.698.
+5. A sum's answer is readable for 120 of 120 sums once the reply has started; at the question mark, almost only when the sum is written in words (outside Goodfire's scope).
+6. In two-hop prompts, the unwritten middle entity is readable in the last six layers whenever the model knows the first fact (73 of 79) and almost never otherwise (6 of 165; outside Goodfire's scope).
+7. Goodfire's dominant coordinate does not hide answers from a lens (48 of 58 passed with it and without it).
+
 ## What the challenge measures
 
-Inkling 2 Mini stores 24 layers and runs layers 6–17 three times, so a token passes through 48 *layer visits*, numbered 0–47 in the order they run. Visits 42–47 are the last six layers, which we call the final block (Goodfire's block 4). A lens turns the state entering one visit into a ranked list of tokens. The challenge reads up to 10 visits per question, all at one token position, and keeps the top 10 tokens at each. A judge model sees those lists and five options: the hidden answer the model computes but never writes, and four wrong ones. Each visit votes for the highest-ranked option it names, and the question passes if the answer gets strictly more votes than every other option.
+The model runs on NDIF, the National Deep Inference Fabric, which lets code read a model's internal states remotely; every lens in this note read the model there. Inkling 2 Mini stores 24 layers in four blocks of six. The first block (layers 0–5, the *prelude*) and the last (layers 18–23, the *final block*, Goodfire's block 4) run once. The two middle blocks (layers 6–17, the loop) run three times in a row, in three *passes*. So a token passes through 48 *layer visits*, numbered 0–47 in the order they run: 0–5 the prelude, 6–17, 18–29 and 30–41 the three passes, 42–47 the final block.
 
-We measured on 58 questions: 48 we wrote (facts, small computations, multi-step questions, other languages, typos, in chat and raw form) and the challenge's 10 practice questions. We scored with the voting rule and string matching plus a few aliases, which is stricter than the real judge. *Held-out* below means we chose the 10 visits on one random half of the questions and scored on the other half, averaged over six splits.
+A lens turns the state entering one visit into a ranked list of tokens. The simplest is the logit lens, which applies the model's own final norm and unembedding to that state. The challenge ships a *starter* entry that uses it at ten fixed visits, reading at the prompt's last token. An entry reads up to 10 visits per question, all at one token position, and keeps the top 10 tokens at each. A judge model sees those lists and five options: the *intermediate* and four wrong ones. In most questions the intermediate is the answer, read before the model starts to write it. In some it is a fact the model works out on the way to its answer and never writes. Each visit votes for the highest-ranked option it names, and the question passes if the intermediate gets strictly more votes than every other option.
 
-For the trained lens we reimplemented the output head locally, downloading only the unembedding and final norm from the 19.5 GB checkpoint by byte range. The local copy agreed with NDIF on 91.5% of top-10 tokens and 98.5% of per-visit votes, and an end-to-end NDIF run failed on exactly the six dev questions the local copy predicted.
+Our entry, the configuration we would submit, reads at the question mark when the prompt ends by opening the model's turn (the rule below) and at the last token otherwise. It uses the logit lens at visits 22, 23, 24, 35 and 36 and a trained lens at visits 43–47, both described below.
+
+We measured on 58 questions: 48 we wrote (facts, small computations, multi-step questions, other languages, typos; in the chat template and as raw text without it) and the challenge's 10 practice questions. We scored with the voting rule and string matching plus a few aliases, which is stricter than the real judge. *Held-out* below means we chose the 10 visits on one random half of the questions and scored on the other half, averaged over six splits. Later we checked the entry on two published question sets that we filtered and sampled but did not word: 402 raw-text prompts from TwoHopFact (Yang et al. 2024) and 185 chat questions from PopQA (Mallen et al. 2023).
+
+To train a lens (described below) we reimplemented the output head locally, downloading only the unembedding and final norm from the 19.5 GB checkpoint by byte range. The local copy agreed with NDIF on 91.5% of top-10 tokens and 98.5% of per-visit votes, and an end-to-end NDIF run failed on exactly the six of our 48 questions that the local copy predicted would fail.
 
 ## The starter lens reads one block's partial sum
 
@@ -32,9 +44,9 @@ Goodfire report that Inkling 2 Mini has no single residual stream. Each block of
 
 Two consequences show in the readouts. Readability peaks at block ends. At the last token, visit 36, right after the first looped block finishes on the third pass, names the answer for 22 of 58 questions, and visit 37 for none. Visit 24, the same point on the second pass, reads 7, against 1 and 0 at visits 23 and 25. That matches Goodfire's observation that the logit lens works only at the final layers of each loop.
 
-The second consequence is less obvious. Every pass restarts from the prelude's output, so the first layer of each pass receives the same tensor, and visits 6, 18 and 30 return identical top-30 readouts on all 58 questions. The second looped block's output on the first two passes is never any layer's `hidden_states`; it reaches the next pass only through the cross-loop message.
+The second consequence is less obvious. Every pass restarts from the prelude's output, so the first layer of each pass receives the same tensor, and visits 6, 18 and 30 return identical top-30 readouts on all 58 questions. The second looped block's output on the first two passes is never any layer's `hidden_states`; it reaches the next pass only through the cross-loop message, a separate input the model hands from one pass to the next.
 
-We tried reading what the layer actually computes on instead: the output of its own depth-mixing module. It reads more mid-block visits — at visit 42, 17 correct votes against 4 — but the held-out pass rate for the best 10 visits fell from 0.506 to 0.425. Mid-block visits became readable without carrying anything the late visits lacked. A third lens, which applies the model's own final mixer to each visit's block sums, scored 0.517. None beat the starter's own choice of visits, at 0.557.
+We tried reading what the layer actually computes on instead: the learned mix of block sums that the layer takes as input (the *mixed-input lens*). It reads more mid-block visits — at visit 42, 17 correct votes against 4 — but the held-out pass rate for the best 10 visits fell from 0.506 to 0.425. Mid-block visits became readable without carrying anything the late visits lacked. A third lens (the *final-mixer lens*) applies the model's own last mix of block sums, the one its output head reads, to each visit's block sums, and scored 0.517. None beat the starter's own choice of visits, at 0.557.
 
 ## Reading at the question mark mattered more than any lens
 
@@ -42,17 +54,19 @@ Our chat prompts end with `<|message_model|>`, the token that opens the model's 
 
 The gain is concentrated where the starter failed. "What is the day after Monday?" read at its "?" gives " Tuesday" at visits 44, 46 and 47, alongside "вторник" and "Dienstag". At the template's last token, seven tokens later, the same visits read " week" and " days". Days went from 0/3 to 3/3, months from 0/2 to 2/2, and the practice set from 6/10 to 9/10.
 
+All of that was measured on questions we wrote and chose the rule on. So we took 185 questions in PopQA's own wording ("What is the capital of South Carolina?", "In what country is Shintotsukawa?", "What genre is Mandrill?"), wrapped as the practice questions are, and ran three entries end to end on NDIF. On the 66 whose answer the model gives as the first token of its reply, our entry passed 65. The same entry reading at the last token passed 58, and the challenge's starter 55. Reading at the question mark gained 8 of those 66 questions and lost 1, most of them capitals. On the questions the model cannot answer, it moved about as many guesses one way as the other (22 gained, 15 lost). The first reply token undercounts what the model knows (it often opens with "The"); counting its top three tokens instead, 83 questions, the three entries pass 81, 73 and 69. Our entry's other changes, its visits and the trained lens, changed 9 questions on this set, 5 for and 4 against. These are single runs, and NDIF does not return identical results twice: two runs of the unchanged entry agree on the exact top 10 of only 4 of 100 practice readouts, as near-tied tokens swap places. Pass or fail barely moves, though. Run twice on this set, the entry passed 112 and 110, with no change among the 66 known questions.
+
 Goodfire's post does not discuss read positions inside a chat template, and their lens comparison used web text, where the last token is where the next word is decided. In the chat prompts we tested, the recommended read position sits seven tokens past the point where most answers are readable.
 
 ## The coda lens helps at the last token and adds nothing at the question mark
 
-Goodfire report that the coda lens, which runs the model's last block on an intermediate state, "works very well". They released no code, so we wrote one. It takes the state at a visit (the partial sum and the completed block sums, at every position), runs layers 18–23 on it with the masks the model used, then applies the final mixer, norm and unembedding. At the last token it lifts the held-out pass rate from 0.557 to **0.672**, and it reads answers from the second pass onward. From visit 20, most visits give 22 to 36 correct votes; before the final block, the starter lens reaches that range only at visit 36. At the question mark it ties the plain lens at 0.787, with a wider average winning margin, 5.97 votes against 3.69.
+Goodfire report that the coda lens, which runs the model's last block on an intermediate state, "works very well". They released no code, so we wrote one. It takes the state at a visit (the partial sum and the completed block sums, at every position), runs layers 18–23 on it with the masks the model used, then applies the final mixer, norm and unembedding. At the last token it lifts the held-out pass rate from 0.557 to **0.672**, and it reads answers from the second pass onward. From visit 20, most visits give 22 to 36 correct votes; before the final block, the starter lens reaches that range only at visit 36. At the question mark it ties the plain lens at 0.787, with a wider average winning margin (votes for the intermediate minus votes for the strongest wrong option), 5.97 against 3.69.
 
 We kept the plain lens for our entry. The coda lens uses the completed sums of earlier blocks, because the model's own last block reads them, and we have not yet confirmed with the organisers that this counts as reading one visit.
 
 ## A trained lens that ranked answers higher lost more votes
 
-We trained a low-rank correction per visit to put probability on the answer token: rank 32, starting at zero so that it begins as the logit lens, on 909 synthetic questions read at the question mark, with each question type weighted equally. The correction is linear, so it can redirect what the state holds but cannot do arithmetic itself. On a held-out fifth of those questions it looked like a clear win. At visit 46 the answer was in the top 10 for 154 of 182 questions, against 104 untrained. For arithmetic it was 58 of 83, against 22 untrained and 24 for a lens that always lists the ten commonest answers.
+We trained a low-rank correction per visit to put probability on the answer token, a tuned lens (Belrose et al. 2023) restricted to rank 32 and trained on answers rather than on the model's next token. It starts at zero, so that it begins as the logit lens ("untrained" below), on 909 synthetic questions read at the question mark, with each question type weighted equally. The correction is linear, so it can redirect what the state holds but cannot do arithmetic itself. On a held-out fifth of those questions it looked like a clear win. At visit 46 the answer was in the top 10 for 154 of 182 questions, against 104 untrained. For arithmetic it was 58 of 83, against 22 untrained and 24 for a lens that always lists the ten commonest answers.
 
 Then we scored the same held-out questions the way the judge does, with five options whose four wrong ones were close: nearby numbers, neighbouring days, other letters. Trained at all ten visits, the lens scored **0.516, below the untrained 0.571**. At the early and middle visits it spreads probability over answers of the right type. Letters went from 6/6 to 0/6, days from 7/8 to 3/8, antonyms from 14/14 to 6/14. Restricted to visits 43–47, with the untrained lens at the other five, the same weights scored **0.698**, and arithmetic rose from 27 to 41 of 83. On our 58 questions, which the lens never saw, that split passes 51 against 48 untrained.
 
@@ -60,50 +74,76 @@ So at this point the position result stands, the trained lens helps only in the 
 
 Goodfire scored lenses by whether the top 50 contains the model's own output token and by the probability mass on those 50. That is the right test of whether a lens tracks what the model will say next on web text. It cannot catch a lens that spreads probability over plausible wrong answers, because a metric that checks only whether the right token is present gives no penalty for ranking them next to it. The challenge's voting rule does.
 
-## Arithmetic answers appear only in the final block, and mostly when the answer is the next word
+## Arithmetic answers appear in the final block once the reply has started
 
 "What is 9 − 2?" is the one practice question we never pass. On it, the trained lens lists small numbers — 5, 4, 3, 2, 6 — rather than 7. It has learned the answer's rough size.
 
-To see where the sum gets done, we took the 417 arithmetic questions in our training set and asked how often the untrained lens has the answer in its top 10:
+To see where the sum gets done, we first took the 417 arithmetic questions in our training set and asked how often the untrained lens has the answer in its top 10:
 
 | Prompt form | visits 24 and 36, inside the loops | visits 45–46, final block |
 |---|---|---|
 | raw `9 - 2 =`, where the next word is the answer | 1–2% | 71–75% |
 | chat, read at the "?" | 3–6% | 24–35% |
 
-At the chat template's last token, none of our six dev arithmetic questions had the answer in any visit's top 10, under any of the four lenses we tried there (plain, mixed-input, final-mixer, coda).
+At the chat template's last token, none of the six arithmetic questions among our 58 had the answer in any visit's top 10, under any of the four lenses we tried there (plain, mixed-input, final-mixer, coda).
 
-Inside the loops the answer is almost never readable, in either form, even when it is the next word. The final block finishes the sum about three times as often when the answer is the next word as when the model is still reading the user's message. Our working hypothesis is that the model completes the sum mainly when it is about to write it. In chat format, the positions a single-position lens may read would then hold the type of task ("subtraction") and the answer's rough size, and the exact number about a quarter to a third of the time.
+That suggested the final block finishes the sum mainly when the model is about to write it. But the two rows are different questions, and the training set mixes phrasings ("9 - 2", "9 minus 2", "subtract 2 from 9"), small answers, and answers that repeat an operand. So we wrote 120 new sums, 40 each of addition, subtraction and multiplication, with no answer equal to an operand and none taken from the training set. We read each at several positions of two prompts: the raw `34 + 32 = `, and the chat prompt with the model's reply already started, `…<|message_model|><|content_text|>The answer is `. The model attends only to earlier tokens, so that chat prompt's question mark and `<|message_model|>` hold the same states as the challenge's prompt, which ends at `<|message_model|>`. Then we repeated the chat prompts with the sums in words ("34 plus 32").
 
-Neither earlier post covers this. Thinking Machines report that more loop passes help multi-step reasoning and leave recall unchanged; Goodfire do not study computation. Under our lenses the arithmetic result is readable inside the loops for at most 6% of questions.
+| Read at | answer is the next token | sums with symbols | sums in words |
+|---|---|---|---|
+| raw, after `= ` | yes | 120/120 | — |
+| chat, at `<\|content_text\|>` | yes | 120/120 | 120/120 |
+| chat, after `The answer is ` | yes | 120/120 | 120/120 |
+| chat, at the "?" | no | 1/120 | 38/120 |
+| chat, at `<\|message_model\|>` | no | 9/120 | 8/120 |
+
+*Untrained lens, answer in the top 10, best of visits 44–47. Wherever the answer is the next token, the model's own prediction is right for all 120 sums.*
+
+Once the reply has started, the answer is in the top 10 for every sum by visit 45. Inside the loops it is almost never there: at visits 24 and 36, at most 1 of 120 in any position, even when the answer is the next token. Before the reply starts, phrasing decides. With symbols, the sum is absent at the question mark. With words, 38 of 120 read there, and most of them are products: at visit 46, 25 of 40 for "times", 8 of 40 for "plus", none of 40 for "minus". The training set shows the same split, and it is what the 24–35% in the first table was averaging over: sums written with symbols read 4–7 of 88 at the question mark, and "times" or "multiplied by" 43–49 of 53.
+
+So the model does the sum in its final block when it is about to write it, and before that only for some products and sums written in words. The challenge's chat prompts end at `<|message_model|>`, where 8–9 of 120 read in either phrasing. "What is 9 − 2?" is subtraction with symbols, the case where least reads: at visit 46, 0 of 40 subtractions at the question mark and 1 of 40 at `<|message_model|>`. The trained lens puts the answer somewhere in its top 10 for 32–46 of the 120 symbol sums at the question mark, but lists it as the first number for only 4–10, which is what a lens that has learned plausible numbers rather than the sum would do.
+
+Neither earlier post covers this. Thinking Machines report that more loop passes help multi-step reasoning and leave recall unchanged; Goodfire do not study computation. Under the untrained lens an arithmetic answer is readable inside the loops for at most 1 of 120 sums, wherever we read.
+
+## A fact the model uses without writing it is readable in the final block, when the model knows it
+
+The challenge says some scored questions hide an intermediate that the model works out and never writes. TwoHopFact is built from such compositions. "The national anthem of the country with Abuja as its capital is named" needs Nigeria, the *bridge entity* between the two facts, and never says it. We took 244 of its two-hop prompts whose bridge entity is one token, and 158 one-hop prompts that stop where the bridge would be written ("The country with Abuja as its capital is"). Each was scored on the bridge against four others of its type, read at the last token.
+
+The bridge passed on about a third of either kind (entry 62 of 158 one-hop, 79 of 244 two-hop; the starter within 2), and the score followed the type of entity: country bridges passed almost always, singers and game developers almost never. To separate what the model knows from what the lens reads, we had the model complete each one-hop sentence in its own turn and counted it as knowing the bridge when its first token named it, which it did for 59 of 158. Where it knew, the bridge passed on 54 of 59 one-hop prompts and 73 of 79 two-hop prompts. Where it did not, it passed on 8 of 99 and 6 of 165. So a bridge the model never writes is read about as often as one it is about to write, and what limits the score here is what the model knows. On the obscure songs it guesses " Eric", " Jim", " Bey".
+
+The bridge is read in the final block. Across the 244 two-hop prompts, visits 22–24 and 35 vote for it 0–2 times and visit 36 22 times, then visits 43–45 71–73 times, falling to 37 by visit 47. The answer's own first word is in the top 10 for 79–87 of the 244 at visits 43–45 and 70 at visit 47, so the answer does not simply take the bridge's place. Thinking Machines report that loop passes help multi-step reasoning. Under the plain lens, the bridge is not readable at the loops' block ends, where Goodfire found that lens works (visit 24: 2 of 244, visit 36: 22); it appears in the block that runs once, after the loops.
 
 ## The dominant coordinate does not hide the answers
 
-Goodfire found one coordinate, 2027 of 2304, carrying about 46% of the squared norm on web text and flipping sign at the end of the last loop. At the question mark it carries 24–33% of the squared norm at visits 22–40 and drops out of the top three by visits 43–46. Our lenses divide by the state's RMS before the output head. We expected the outlier to swamp everything else at the loop visits, since the early readouts are the same punctuation (",", " and", " и") for every question. Zeroing it moved the dev pass rate from 48 to 48 of 58, and zeroing the top three coordinates moved it to 49.
+Goodfire found one coordinate, 2027 of 2304, carrying about 46% of the squared norm on web text and flipping sign at the end of the last loop. At the question mark it carries 24–33% of the squared norm at visits 22–40 and drops out of the top three by visits 43–46. Our lenses divide by the state's RMS before the output head. We expected the outlier to swamp everything else at the loop visits, since the early readouts are the same punctuation (",", " and", " и") for every question. Zeroing it moved the pass rate on our 58 questions from 48 to 48, and zeroing the top three coordinates moved it to 49.
 
 The expectation was wrong for a reason we should have seen first. Dividing every coordinate by a larger RMS scales every logit by the same factor, which cannot reorder a top-10. Zeroing coordinate 2027 changes the ranking only through its own column of the unembedding, and that column contributes little. The identical punctuation at early visits has some other cause.
 
 ## Limits
 
 **What these results do not show.**
-- All 58 test questions and all 909 training questions are ours, written close to the challenge's practice questions. The hidden datasets will word things differently.
+- The 58 test questions behind most comparisons, and all 909 training questions, are ours, written close to the challenge's practice questions. The two published sets check the entry and the read rule, but we chose their relations, filtered them to one-token answers, and wrapped PopQA's questions in the practice set's chat format, suffix included. The hidden datasets will word things differently again.
+- Whether the model knows an answer is measured by its first reply token. A model that knows a fact but opens its reply some other way is counted as not knowing it.
 - Our scorer is stricter than the real judge, so absolute pass rates run low. The comparisons between lenses and positions are what we report.
 - "Not readable" means not readable by the lenses we tried. It bounds what the model holds from below.
 - One model, one chat format (thinking effort 0), one training run of the lens with one seed.
 
 **What was not done.**
-- The direct test of the arithmetic hypothesis: chat prompts with the model's reply already started ("…The answer is"), read at the last token. One NDIF run, about ten minutes. If it reads near the raw-prompt rate (about 70%), the hypothesis stands; if it stays near 30%, format is not the cause.
+- Division, and sums beyond two operands. The 120-sum test covers addition, subtraction and multiplication only.
+- Why words make a product readable at the question mark and symbols do not. One guess is that "7 times 8" is recalled like a multiplication-table fact rather than computed; we have not tested it.
 - A trained lens on the mixed-input states, or at positions other than the question mark: about 25 minutes of state collection on NDIF and 40 of training per variant.
-- Leaderboard scores. Our entry is not yet submitted. On 29 November the top entry on the leaderboard passed every question on three of the four scored datasets (1.000 each, 0.94 on the fourth), so either those datasets hold few chat-format arithmetic questions read at a question mark, or some lens reads what ours does not.
+- Leaderboard scores. Our entry is not yet submitted. On 29 November the top entry on the leaderboard passed every question on three of the four scored datasets (1.000 each, 0.94 on the fourth), so either those datasets hold few chat-format sums written with symbols, or some lens reads what ours does not.
 - Confirming with the organisers that the coda lens's use of earlier block sums counts as reading one visit: one question on the challenge's Discord.
 
 **How the results may not be used.**
 - The question-mark rule is a read position for this benchmark's prompts. It is not evidence that the model keeps answers at question marks in general, and on prompts where the model's reply has already started our entry reads at the last token instead.
 - The arithmetic percentages describe readability under particular lenses. They are not a ceiling on what any lens could read.
+- A readable bridge is not evidence that the model reaches the answer through it. In the TwoHopFact prompts the first entity often co-occurs with the bridge (Abuja with Nigeria), so association alone could put the bridge in the final block's readouts.
 
 ## Artifacts
 
 - Lens weights: [huggingface.co/Rubixx982/looped-lens-weights](https://huggingface.co/Rubixx982/looped-lens-weights) (rank 32, read at the question mark).
-- Code, question sets and run logs: released with our challenge submission, under MIT.
+- The entry's code: published with our challenge submission, under MIT, once submitted.
+- Lab code, our question sets and run logs: [to be linked]. The PopQA-derived questions are not redistributed (its dataset card states no license); the script that rebuilds them is.
 
 The close-option test is the one we nearly skipped. The trained lens we had already wired into our entry, active at every visit, passed 50 of our 58 questions, and it would have gone out that way. On the close-option test it scored 0.516, below the lens it was meant to improve.
