@@ -27,6 +27,7 @@ built:
       What it takes to give up a belief, and why removing one is harder than
       adding one. Walks expansion and contraction over the same belief set.
     ratio: 1.6
+    image: /img/built/belief-revision.jpg
 
   - name: researcher-stream
     added: 2026-09-10
@@ -37,6 +38,7 @@ built:
       How a line of inquiry actually moves — branching, parking, and coming
       back — rather than the tidy version that appears in a paper.
     ratio: 1.6
+    image: /img/built/researcher-stream.jpg
 
   - name: one-crate
     added: 2026-09-10
@@ -48,6 +50,7 @@ built:
       measurement, Simpson's paradox, variance, the bullwhip effect — each
       reproducible from a seeded synthetic dataset.
     ratio: 1.6
+    image: /img/built/one-crate.jpg
 
   - name: claim-graph
     added: 2026-09-10
@@ -58,6 +61,7 @@ built:
       111 papers, 736 typed edges. Nodes are extracted claims rather than
       papers, so you can ask which claim supported or contradicted which.
     ratio: 1.5
+    image: /img/built/claim-graph.jpg
 
   - name: model-microscope
     added: 2026-10-04
@@ -116,6 +120,7 @@ built:
       into a posterior, and sources that mark what was checked against a paper
       and what was not.
     ratio: 1.6
+    image: /img/built/the-pitt-decoded.jpg
 
   - name: apob
     added: 2026-09-10
@@ -126,6 +131,7 @@ built:
       Why the particle count matters more than the cholesterol number, traced
       through the cascade it sits in.
     ratio: 1.6
+    image: /img/built/apob.jpg
 
   - name: spine-crack
     added: 2026-09-10
@@ -136,6 +142,7 @@ built:
       The mechanics behind the sound, and which of the common explanations
       survive contact with the evidence.
     ratio: 1.6
+    image: /img/built/spine-crack.jpg
 
   - name: datascalar-race
     added: 2026-10-03
@@ -148,6 +155,7 @@ built:
       the same program and the chip that owns the data broadcasts it, then
       shows the move cost at which that wasted compute starts saving energy.
     ratio: 1.6
+    image: /img/built/datascalar-race.jpg
 
   - name: metal-gpu-bench
     added: 2026-10-04
@@ -500,6 +508,7 @@ built:
       marked preserved, at risk, or gone, and one with no surviving copy
       shows up as a gap on the shelf rather than a book on it.
     ratio: 1.5
+    image: /img/built/the-shelf.jpg
 
 
   - name: patternbook
