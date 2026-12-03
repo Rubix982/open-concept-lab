@@ -75,6 +75,14 @@ relative to the repo root; a directory source is copied whole, so a page with
 sibling CSS, JS or data files works. `static/demos` is generated and
 gitignored.
 
+Every copied page also gets the site bar: `sync:demos` puts a small script
+first in each page's `<body>` that adds a header linking to the home page,
+`/built`, and the page's topic there, with the card's title. A page that fills
+the screen (scrolling locked, a body one viewport tall, or its own bar pinned
+to the top) gets a small floating tab instead, which the reader can close.
+Inside a frame (the live previews on `/built`, `<Embed>`) the script does
+nothing. The demos' own files are not changed.
+
 ## Citations
 
 `data/papers.yml` is the single source. Each entry carries `status`,
