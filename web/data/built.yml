@@ -97,8 +97,10 @@ built:
       Which libraries already ship the NIST post-quantum standards. ML-KEM
       and ML-DSA are in a maintained library for each of C, Go, Rust, Java,
       C#, Python, Node.js and Swift; SLH-DSA is in six of the sixteen
-      libraries, and hybrid TLS is on by default in four. Every cell cites
-      one of 44 sources, each marked by how it was checked.
+      libraries, and hybrid TLS is on by default in four. Filter by language
+      or standard, compare key and signature sizes, and break either half of
+      a to-scale hybrid handshake. Every claim cites one of 48 sources, each
+      marked by how it was checked.
     ratio: 1.6
 
   - name: the-pitt-decoded

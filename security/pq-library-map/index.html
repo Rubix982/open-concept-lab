@@ -6,197 +6,372 @@
 <title>Post-quantum library map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a reference sheet engineers check, and audit, before they pick a library
-   IDEA the compatibility chart at the back of a spec: libraries down, standards across, a mark in every cell, a citation on every claim
-   PICTURE the coverage matrix itself, marks aligned so the gaps read at a glance, with a coverage bar per standard
-   COLOUR plum-black ground in both themes, white ink, rose for supported, dusk for unchecked and absent
-   TYPE Inter Tight 300 display + Inter text
-   LAYOUT title and finding across the top, legend beside the finding, matrix full width, references last; on phones rows become cards */
-:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d6cbdd;--dusk:#8f7aa8;--rose:#ff8fa3;--line:#3a2b41;--panel:#231629}
+/* VOICE work, set as a field magazine: plain, second person, a little wry in the headlines only; exact references in the text
+   IDEA style's hand-inked two-colour field magazine (PS Magazine, 1961), printed at night: masthead, contents box, drawn headlines, labelled drawings
+   PICTURE a hand-inked shelf of crates, one per language, that filters the table; two padlocks on one lid for the hybrid handshake
+   COLOUR plum-black page, lilac line work, rose as the one spot colour (supported, post-quantum, active), fixed in both themes
+   TYPE heavy condensed caps (Impact, then Oswald) with a bold italic serif; Century Schoolbook for the body
+   LAYOUT masthead and contents box, then numbered articles; dense, no empty bands; sticky section bar above 900px */
+:root{color-scheme:dark;--page:#1a0f1f;--ink:#f3eaf6;--soft:#d6cbdd;--spot:#ff8fa3;--spotfill:#c4718a;--lilac:#cbbbe0;--dusk:#8f7aa8;--rule:#b8a4cc;--line:#4d3a58;--panel:#231629;--tint2:#2a1b31;--tint:#3f2334;--bar:#3a2745;--navbg:#120a15;--shadow:#8f7aa8;--navh:0px;
+ --serif:Literata,"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Century,Georgia,serif;
+ --cond:Impact,Haettenschweiler,Oswald,"Arial Narrow Bold","Franklin Gothic Heavy",sans-serif;
+ --ital:Literata,Georgia,"Times New Roman",serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--rose);text-underline-offset:2px}
-a:hover{color:#fff}
-button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.low{background:var(--panel)}
-h1{font:300 clamp(32px,4.2vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
-h2{font:500 22px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
-p{margin:0 0 12px}
-.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 56px;align-items:start}
-.lede{color:var(--soft);max-width:66ch;margin:0}
-.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--soft)}
-.legend li{display:flex;gap:12px;align-items:center}
+html{scroll-padding-top:calc(var(--navh) + 12px)}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.7 var(--serif);overflow-x:clip}
+p{margin:0 0 18px}
+a{color:var(--spot);text-underline-offset:2px}
+a:hover{color:var(--ink)}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+code{font:13.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--tint2);padding:0 4px;overflow-wrap:anywhere}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.sheet{max-width:1840px;margin:0 auto;padding:0 max(20px,3vw) 56px}
+.scroll{overflow-x:auto}
+nav.bar{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--navbg);border-bottom:1px solid var(--line);padding:0 max(20px,3vw)}
+nav.bar a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 16px;font:15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none}
+nav.bar a:hover{background:var(--tint2)}
+nav.bar a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(--spot)}
+.mast{border-top:6px solid var(--rule);border-bottom:2px solid var(--rule);margin-top:16px;padding:10px 0 36px}
+.mtop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font:13px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:24px}
+.mtop b{color:var(--spot);font-weight:400}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px 64px;align-items:start}
+.h-cond{font:400 clamp(44px,7.4vw,86px)/.86 var(--cond);letter-spacing:.01em;text-transform:uppercase;margin:0}
+.h-ital{font:italic 700 clamp(22px,3vw,36px)/1.2 var(--ital);color:var(--lilac);margin:14px 0 0;text-wrap:balance}
+.dek{font-size:19px;line-height:1.75;max-width:74ch;margin:24px 0 0}
+.dek b{font-family:var(--cond);font-weight:400;letter-spacing:.04em;font-size:18px}
+.contents{border:3px solid var(--rule);background:var(--panel);padding:20px 22px 22px;box-shadow:5px 5px 0 var(--shadow)}
+.contents h2{margin:0 0 12px;font:400 26px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:5px}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents li{display:flex;align-items:baseline;gap:6px;font-size:16.5px;line-height:1.35;padding:7px 0}
+.contents li a{color:var(--ink);text-decoration:none;order:1}
+.contents li a:hover{text-decoration:underline}
+.contents li::after{content:"";flex:1;border-bottom:1.5px dotted var(--dusk);order:2;transform:translateY(-4px)}
+.contents li span{order:3;font:15px var(--cond);color:var(--spot)}
+.contents p{font-size:15px;line-height:1.55;margin:16px 0 0;border-top:1.5px solid var(--line);padding-top:12px}
+.shelfwrap{margin:44px 0 16px}
+#shelf{display:block;width:100%;height:auto;overflow:visible}
+#shelf a{cursor:pointer}
+#shelf a:hover .lb,#shelf a:focus-visible .lb{fill:var(--tint)}
+#shelf a:focus-visible .fr{stroke:var(--spot);stroke-width:5}
+#shelf a:focus{outline:none}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0 0;padding:0;font-size:15.5px}
+.legend li{display:flex;align-items:center;gap:8px}
+.m{display:inline-block;flex:none;width:15px;height:15px;border-radius:50%;margin-top:3px}
+.m.y{background:var(--spot)}
+.m.c{border:2px solid var(--spot);background:linear-gradient(90deg,var(--spot) 50%,transparent 0)}
+.m.q{border:1.5px dashed var(--lilac)}
+.m.n{height:3px;width:15px;border-radius:0;background:var(--lilac);margin-top:9px}
 .legend .m{margin:0}
 .legend .m.n{margin:6px 0}
-.legend .when{margin-top:6px;color:var(--ink);display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 8px}
-.chips button{font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
-.chips button:hover{border-color:var(--dusk)}
-.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--bg)}
-.m{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;margin-top:4px}
-.m.y{background:var(--rose)}
-.m.c{border:2px solid var(--rose);background:linear-gradient(90deg,var(--rose) 50%,transparent 0)}
-.m.q{border:1.5px dashed var(--dusk)}
-.m.n{height:2px;border-radius:1px;background:var(--dusk);margin-top:10px}
-.cite{font-size:13px;white-space:nowrap;color:var(--soft)}
-.cite a{color:var(--rose);text-decoration:none;padding:0 1px}
+.article{border-bottom:2px solid var(--rule);padding:60px 0 68px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-bottom:32px}
+.kicker{font:13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;background:var(--spot);color:var(--page);padding:5px 8px;align-self:flex-start}
+.head .h-cond{font-size:clamp(36px,5.6vw,62px);flex:1 1 100%}
+.head .h-ital{font-size:clamp(20px,2.6vw,28px);margin:0}
+.lead{max-width:76ch;margin:0 0 24px}
+.lead b,.cap b,.why b{font-weight:700}
+.ovbox{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel);padding:22px 26px 24px;margin:28px 0 8px}
+.ovbox h3{margin:0 0 18px;font:400 22px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.ov{display:grid;grid-template-columns:minmax(5.2em,8.5em) repeat(4,minmax(0,1fr));gap:10px}
+.oh{font:15px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;background:var(--bar);color:var(--ink);padding:8px 12px}
+.ol{font:16px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;align-self:center}
+.oc{display:flex;flex-wrap:wrap;align-content:center;gap:7px;min-height:54px;padding:10px 14px;background:var(--panel);color:var(--ink);border:2px solid var(--rule);cursor:pointer}
+.oc.alt{background:var(--tint2)}
+.oc:hover{background:var(--tint)}
+.oc[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--spot)}
+.oc .m{margin:0}
+.oc .m.n{margin:6px 0}
+.ovcap{font-size:15.5px;margin:16px 0 0}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;background:var(--tint2);border:2.5px solid var(--rule);padding:20px 22px;margin:0 0 28px}
+.tools input[type=search]{font:16px var(--serif);color:var(--ink);background:var(--page);border:2px solid var(--rule);min-height:44px;padding:0 12px;width:min(100%,290px)}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lbl{font:13px var(--cond);letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
+.chip{font:15px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;background:transparent;color:var(--ink);border:2px solid var(--rule);min-height:44px;padding:0 15px;cursor:pointer}
+.chip:hover{background:var(--tint)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--spot);border-color:var(--spot);color:var(--page)}
+.strict{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.strict input{width:20px;height:20px;accent-color:var(--spot)}
+.strict:has(input:disabled){color:var(--dusk);cursor:default}
+.count{font:15px var(--cond);letter-spacing:.05em;text-transform:uppercase;margin-left:auto}
+.reset{font:15px var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--spot);background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cite{font:14px var(--serif);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--soft)}
+.cite a{text-decoration:none;font-weight:700;padding:0 1px}
 .cite a:hover{text-decoration:underline}
-.hit,.hit>*{background:color-mix(in srgb,var(--rose) 18%,transparent)!important}
+.hit,.hit>*{background:var(--tint)!important}
 .mx{width:100%;border-collapse:collapse;table-layout:fixed}
-.mx thead th{text-align:left;vertical-align:bottom;font-weight:400;padding:0 20px 16px 0;background:var(--bg);box-shadow:inset 0 -1px 0 var(--dusk)}
-.mx thead th b{display:block;font:500 20px/1.2 "Inter Tight",Inter,sans-serif}
-.mx small{display:block;font-size:13px;line-height:1.4;color:var(--soft)}
-.bar{display:flex;height:8px;margin:12px 0 8px;background:var(--line);border-radius:4px;overflow:hidden;animation:reveal 1s ease-out both}
+.mx thead th{text-align:left;vertical-align:bottom;font-weight:400;padding:14px 20px 16px 14px;background:var(--bar);color:var(--ink)}
+.mx thead th b{display:block;font:400 21px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.mx thead small{display:block;font-size:14px;line-height:1.45;color:var(--soft);margin-top:5px}
+.mx .req{background:var(--tint)}
+.mx thead th.req,.mx thead th.req small{background:var(--spot);color:var(--page)}
+.bar{display:flex;height:8px;margin:8px 0 6px;background:var(--line);border:1px solid var(--rule)}
 .bar i{display:block;height:100%}
-.bar .y{background:var(--rose)}
-.bar .c{background:repeating-linear-gradient(90deg,var(--rose) 0 3px,transparent 3px 6px)}
-.bar .q{background:var(--dusk);opacity:.55}
-@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@media(prefers-reduced-motion:reduce){.bar{animation:none}}
-.mx tr.grp th{text-align:left;font:500 20px/1.2 "Inter Tight",Inter,sans-serif;padding:36px 0 10px;border-bottom:1px solid var(--dusk)}
-.mx tbody tr.grp:first-child th{padding-top:24px}
-.mx tr.lib>*{padding:14px 20px 8px 0;vertical-align:top;border-top:1px solid var(--line)}
+.bar .y{background:var(--spot)}
+.bar .c{background:repeating-linear-gradient(90deg,var(--spot) 0 2px,transparent 2px 5px)}
+.bar .q{background:var(--dusk)}
+.mx tr.grp th{text-align:left;font:400 26px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;padding:44px 0 12px;border-bottom:3px solid var(--rule)}
+.mx tr.lib>*{padding:20px 22px 12px 14px;vertical-align:top;border-top:1px solid var(--line)}
 .mx tr.grp+tr.lib>*{border-top:0}
-.mx tr.lib th{text-align:left;font-weight:600}
-.mx tr.lib th span.ver{display:block;font-weight:400;font-size:14px;line-height:1.45;color:var(--soft)}
-.v{display:flex;gap:10px;font-size:14px;line-height:1.45}
-.mx tr.note td{padding:0 20px 18px 0;font-size:14px;line-height:1.5;color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 64px;align-items:start}
-.two+.two{margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
-.two p{max-width:66ch}
-.scroll{overflow-x:auto}
-.ps{border-collapse:collapse;font-size:14px;width:100%}
-.ps th,.ps td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
-.ps th:first-child,.ps td:first-child{text-align:left;padding-left:0;white-space:normal}
-.ps thead tr:first-child th{font:500 16px "Inter Tight",Inter,sans-serif;border-bottom:1px solid var(--dusk)}
-.ps thead th{font-weight:400;color:var(--soft)}
-.ps .m{margin:0;vertical-align:middle}
-.ps .m.n{width:14px;margin:0}
-.ps td.alt,.ps th.alt{background:color-mix(in srgb,var(--rose) 9%,transparent)}
-.rh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:8px}
-.rh h2{margin:0}
-.btn{font:600 14px Inter,sans-serif;color:var(--bg);background:var(--rose);border:0;border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}
-.btn:hover{background:#fff}
-#copied{font-size:14px;color:var(--soft)}
-.rsum{color:var(--soft);max-width:80ch;margin-bottom:20px}
-.rt{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
-.rt th,.rt td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
-.rt thead th{color:var(--soft);font-weight:400;border-bottom:1px solid var(--dusk)}
-.rt td.n{font-variant-numeric:tabular-nums;color:var(--rose);font-weight:600;white-space:nowrap}
+.mx tr.lib th{text-align:left;font:400 21px/1.15 var(--cond);letter-spacing:.03em;text-transform:uppercase}
+.mx tr.lib th span.ver{display:block;font:15px/1.55 var(--serif);letter-spacing:0;text-transform:none;color:var(--soft);margin-top:6px}
+.v{display:flex;gap:12px;font-size:16px;line-height:1.55}
+.mx tr.note td{padding:4px 22px 26px 16px;font-size:16px;line-height:1.65;color:var(--soft)}
+.mx tr.note td:last-child{border-left:4px solid var(--tint)}
+.mx tr.empty td{padding:36px 0;text-align:center;font-size:17px}
+.szhead{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:0 0 28px}
+.seg{display:flex;gap:6px}
+.sz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;align-items:start}
+.szp{border:2.5px solid var(--rule);background:var(--panel)}
+.szp h3{margin:0;font:400 24px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;background:var(--bar);color:var(--ink);padding:12px 16px}
+.kl{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 16px;margin:0;font-size:15px;border-bottom:1.5px solid var(--line);background:var(--tint2)}
+.kl li{display:flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:16px;height:10px;border:1px solid var(--line)}
+.sw.a,.b.a{background:var(--spot)}
+.sw.b,.b.bb{background:repeating-linear-gradient(45deg,var(--lilac) 0 1.4px,transparent 1.4px 4px)}
+.br{display:grid;grid-template-columns:minmax(7.5em,11em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15.5px}
+.br:nth-child(even){background:var(--tint2)}
+.br .nm{font:16px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.br .bs{display:grid;gap:3px}
+.b{display:block;height:10px;min-width:2px;border:1px solid var(--line);transition:width .4s ease}
+@media(prefers-reduced-motion:reduce){.b{transition:none}}
+.bv{font-size:14.5px;line-height:1.55;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bv small{color:var(--spot);font:14px var(--cond);letter-spacing:.03em}
+.tag{display:inline-block;margin-top:3px;font:12.5px var(--cond);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--rule);padding:0 4px;background:var(--page);white-space:nowrap}
+.szn{font-size:15px;line-height:1.6;padding:14px 16px;margin:0}
+.callout{background:var(--tint);border-left:8px solid var(--spot);padding:18px 22px;margin:28px 0;font-size:17px;line-height:1.65;max-width:90ch}
+.callout b{font:400 18px var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.hyx{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:32px 56px;align-items:start;margin-top:12px}
+.lockbox{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel)}
+#locks{display:block;width:100%;height:auto}
+.lockcap{background:var(--tint);border-top:2.5px solid var(--rule);padding:16px 18px;font-size:16px;line-height:1.6;min-height:5.4em}
+.hyt,.brk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px}
+.hym{font-size:16.5px;line-height:1.65;margin:0 0 16px}
+.pk{display:grid;grid-template-columns:minmax(8em,10em) minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:20px 0;border-bottom:1.5px solid var(--line)}
+.pkl{font:15px/1.2 var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.pkb{display:flex;gap:0;height:34px;border:2px solid var(--rule)}
+.sg{display:flex;align-items:center;justify-content:center;min-width:6px;font:14px/1 var(--cond);letter-spacing:.04em;white-space:nowrap;overflow:hidden;font-style:normal}
+.sg+.sg{border-left:2px solid var(--rule)}
+.sg.pq{background:var(--spotfill);color:var(--page)}
+.sg.ec{background:repeating-linear-gradient(45deg,var(--lilac) 0 1.4px,transparent 1.4px 4.5px)}
+.sg.ec span{background:var(--page);padding:1px 5px;border:1.5px solid var(--rule)}
+#hyp[data-broken=ec] .sg.ec,#hyp[data-broken=pq] .sg.pq{background:repeating-linear-gradient(45deg,var(--dusk) 0 1px,var(--tint2) 1px 6px),repeating-linear-gradient(-45deg,var(--dusk) 0 1px,transparent 1px 6px);color:var(--dusk)}
+#hyp[data-broken=ec] .sg.ec span,#hyp[data-broken=pq] .sg.pq span{text-decoration:line-through}
+.pkt{font:16px var(--cond);letter-spacing:.03em;white-space:nowrap}
+.pkc{grid-column:2/-1;font-size:15px;line-height:1.5;color:var(--soft)}
+.order{font-size:16px;margin:20px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 64px;align-items:start}
+.lt{width:100%;border-collapse:collapse;font-size:15.5px}
+.lt th{font:400 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:center;background:var(--bar);color:var(--ink);padding:9px 10px}
+.lt td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:center}
+.lt th:first-child,.lt td:first-child{text-align:left}
+.lt td:first-child{font:15px var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.lt tbody tr:nth-child(even) td{background:var(--tint2)}
+.lt .alt{box-shadow:inset 0 0 0 999px rgba(255,143,163,.10)}
+.lt thead th.alt{background:var(--spot);color:var(--page);box-shadow:none}
+.lt .m{margin:0;vertical-align:middle}
+.lt .m.n{margin:0}
+.rw{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--rule);margin:32px 0 8px}
+.rw>div{position:relative;display:flex;flex-direction:column}
+.rw>div+div{border-left:3px solid var(--rule)}
+.rw svg{display:block;width:100%;height:auto}
+.rw .tg{position:absolute;top:8px;left:8px;font:30px/1.15 var(--cond);letter-spacing:.06em;padding:0 10px;border:2.5px solid var(--rule);background:var(--page)}
+.rw .tg.ok{background:var(--spot);color:var(--page)}
+.rw .why{background:var(--tint2);border-top:2.5px solid var(--rule);padding:16px 20px;font-size:16.5px;line-height:1.65;flex:1}
+.cols{columns:2;column-gap:72px;column-rule:1px solid var(--line);max-width:1500px}
+.cols p{margin:0 0 18px}
+.cols p.drop::first-letter{float:left;font:68px/.82 var(--cond);padding:4px 8px 0 0;color:var(--spot)}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 20px}
+.btn{font:16px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--page);background:var(--spot);border:2.5px solid var(--rule);min-height:44px;padding:0 16px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+.btn:hover{background:var(--lilac)}
+#copied{font-size:14.5px}
+.rsum{max-width:80ch;margin:0 0 24px}
+.rt{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}
+.rt th{font:400 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--bar);color:var(--ink);padding:10px 14px}
+.rt td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid var(--line)}
+.rt tbody tr:nth-child(even) td{background:var(--tint2)}
+.rt td.n{font:17px var(--cond);color:var(--spot);white-space:nowrap}
 .rt .pub{display:block;color:var(--soft)}
 .rt td a{overflow-wrap:anywhere}
-.rt .ex{color:var(--soft)}
-.rt .bl{color:var(--rose)}
+.rt .bl{font-weight:700}
 .rt .sup a{color:var(--ink)}
-footer{font-size:14px;color:var(--soft)}
-@media(min-width:900px){.mx thead th{position:sticky;top:0;z-index:1}}
-@media(max-width:640px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font:14px/1.4 var(--cond);letter-spacing:.08em;text-transform:uppercase;padding:28px 0 0}
+.foot b{color:var(--spot);font-weight:400}
+@media(min-width:900px){:root{--navh:48px}nav.bar{position:sticky;top:0;z-index:5}.mx thead th{position:sticky;top:var(--navh);z-index:1}}
+@media(max-width:860px){.mgrid,.hyx,.two,.sz{grid-template-columns:minmax(0,1fr)}.count{margin-left:0}}
+@media(max-width:640px){.sheet{padding:0 16px 32px}.article{padding:40px 0 44px}.head{margin-bottom:22px}.ovbox{padding:16px 14px 18px}.ov{gap:6px}.oc{padding:8px 9px}.tools{padding:16px}.cols{columns:1}.rw{grid-template-columns:1fr}.rw>div+div{border-left:0;border-top:3px solid var(--rule)}.pk{grid-template-columns:minmax(0,1fr) auto}.pkl,.pkc{grid-column:1/-1}.br{grid-template-columns:minmax(0,1fr) auto}.br .bs{grid-column:1/-1;grid-row:2}}
 @media(max-width:780px){
 .mx,.mx thead,.mx tbody,.mx tr,.mx th,.mx td{display:block}
-.mx thead tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;padding-bottom:18px;border-bottom:1px solid var(--dusk)}
-.mx thead th{padding:0;box-shadow:none}
+.mx thead tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .mx thead th:first-child{display:none}
-.mx tr.grp th{padding-top:32px}
-.mx tr.lib{border-top:1px solid var(--line);padding-top:14px}
+.mx tr.lib{border-top:1px solid var(--line);padding-top:10px}
 .mx tr.grp+tr.lib{border-top:0}
 .mx tr.lib>*{border:0;padding:3px 0}
-.mx tr.lib th{padding-bottom:8px}
-.mx tr.lib td{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px}
-.mx tr.lib td::before{content:attr(data-l);font-size:13px;line-height:1.7;color:var(--soft)}
+.mx tr.lib th{padding-bottom:6px}
+.mx tr.lib td{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px}
+.mx tr.lib td::before{content:attr(data-l);font:14px/1.6 var(--cond);letter-spacing:.05em;text-transform:uppercase}
 .mx tr.note td:first-child{display:none}
-.mx tr.note td{padding:8px 0 18px}
+.mx tr.note td{padding:6px 0 14px}
+.mx tr.note td:last-child{border-left:0;border-top:3px solid var(--tint);padding-top:8px}
 .rt thead{display:none}
 .rt,.rt tbody{display:block}
-.rt tr{display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
-.rt td{display:block;border:0;padding:2px 0;grid-column:2}
-.rt td.n{grid-column:1;grid-row:1/span 4}
-.rt td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}
+.rt tr{display:grid;grid-template-columns:2.6em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.rt td{display:block;border:0;padding:3px 6px;grid-column:2}
+.rt td.n{grid-column:1;grid-row:1/span 4;padding-top:8px}
+.rt td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
 }
 </style>
 </head>
 <body>
-<header class="band">
- <div class="wrap">
-  <h1>ML-KEM and ML-DSA already ship for C, Go, Rust, Java, C#, Python, Node.js and Swift</h1>
-  <div class="top">
-   <p class="lede">Every language here has at least one maintained library with ML-KEM (key exchange, FIPS 203) and ML-DSA (signatures, FIPS 204), so moving to the NIST standards is a matter of choosing and upgrading a library. SLH-DSA (hash-based signatures, FIPS 205) is confirmed in six of the sixteen libraries below. Post-quantum key exchange is on by default in TLS from OpenSSL 3.5, Go, rustls and Apple's platforms, and JEP 527 brings it to Java in JDK 27.</p>
-   <ul class="legend">
-    <li><span class="m y"></span>Supported</li>
-    <li><span class="m c"></span>Supported, with a condition given in the note</li>
-    <li><span class="m q"></span>Not checked (not the same as missing)</li>
-    <li><span class="m n" style="width:14px"></span>Not offered</li>
-    <li class="when">Checked 3 December 2026. Numbers in brackets point to the <a href="#refs">references</a>, which say how each page was checked.</li>
-   </ul>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="rough2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#cbbbe0" stroke-width="1.3"/></pattern>
+  <pattern id="hatchf" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#cbbbe0" stroke-width="1"/></pattern>
+  <pattern id="xhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#cbbbe0" stroke-width="1.2"/><line x1="0" y1="0" x2="6" y2="0" stroke="#cbbbe0" stroke-width="1.2"/></pattern>
+  <pattern id="spothatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="5" height="5" fill="#ff8fa3"/><line x1="0" y1="0" x2="0" y2="5" stroke="#cbbbe0" stroke-width="1.1"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#efe6f2"/></marker>
+ </defs>
+</svg>
+
+<nav class="bar" id="nav" aria-label="Sections">
+ <a href="#overview">Overview</a><a href="#libraries">Libraries</a><a href="#sizes">Sizes</a><a href="#hybrid">Hybrid TLS</a><a href="#ps-sec">Parameter sets</a><a href="#ks">Writing your own</a><a href="#refs">References</a>
+</nav>
+
+<div class="sheet">
+<header class="mast" id="overview">
+ <div class="mtop"><span>Post-quantum library map</span><span>Checked 3 December 2026 <b>&mdash;</b> 48 sources</span></div>
+ <div class="mgrid">
+  <div>
+   <h1 class="h-cond">Already on the shelf</h1>
+   <p class="h-ital">ML-KEM and ML-DSA ship for C, Go, Rust, Java, C#, Python, Node.js and Swift</p>
+   <p class="dek">If you're moving a system to the NIST post-quantum standards, you don't have to write the maths yourself. Every language here has a maintained library with <b>ML-KEM</b> (key exchange, FIPS 203) and <b>ML-DSA</b> (signatures, FIPS 204). <b>SLH-DSA</b> (hash-based signatures, FIPS 205) is confirmed in six of the sixteen libraries, and post-quantum key exchange is on by default in TLS from OpenSSL 3.5, Go, rustls and Apple's platforms. JEP 527 brings it to Java in JDK 27.</p>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="Show one language"></div>
-  <table class="mx" id="mx">
-   <colgroup><col style="width:22%"><col span="4"></colgroup>
-   <thead><tr id="head"><th scope="col">Library</th></tr></thead>
-   <tbody id="rows"></tbody>
-  </table>
+  <aside class="contents" aria-label="In this issue">
+   <h2>In this issue</h2>
+   <ol>
+    <li><a href="#libraries">Sixteen libraries, filterable</a><span>&sect;1</span></li>
+    <li><a href="#sizes">How much bigger on the wire</a><span>&sect;2</span></li>
+    <li><a href="#hybrid">Two locks on one lid</a><span>&sect;3</span></li>
+    <li><a href="#ps-sec">Parameter sets to test with</a><span>&sect;4</span></li>
+    <li><a href="#ks">Why not write your own</a><span>&sect;5</span></li>
+    <li><a href="#refs">Where every cell comes from</a><span>&sect;6</span></li>
+   </ol>
+   <p>Bracketed numbers point to the references, which say how each page was read.</p>
+  </aside>
+ </div>
+ <div class="shelfwrap"><svg id="shelf" role="img" aria-label="A shelf of crates, one per language. Select a crate to list that language's libraries."></svg></div>
+ <div class="ovbox">
+  <h3>At a glance: one mark per library</h3>
+  <div class="ov" id="ov" role="group" aria-label="Coverage by language and standard"></div>
+  <ul class="legend">
+   <li><span class="m y"></span>Supported</li>
+   <li><span class="m c"></span>Supported, with a condition in the note</li>
+   <li><span class="m q"></span>Not checked (not the same as missing)</li>
+   <li><span class="m n"></span>Not offered</li>
+  </ul>
+  <p class="ovcap">Select a cell to list that language's libraries below, with the column marked.</p>
  </div>
 </header>
 
-<section class="band low">
- <div class="wrap">
-  <div class="two" id="ps-sec">
-   <div>
-    <h2>For tests across languages, use ML-KEM-768 or -1024 and ML-DSA-65 or -87</h2>
-    <p>These six libraries list exactly which parameter sets they offer, and all six have those four. ML-KEM-512 is missing from BoringSSL, Go and CryptoKit, and ML-DSA-44 is missing from CryptoKit.<span data-cite="aws-pq boring-mlkem boring-mldsa go124 go-mldsa jdk24-names node-crypto apple" data-w="Parameter sets" data-a="ps-sec"></span></p>
-    <p>Private keys travel less well than public ones. ML-KEM and ML-DSA private keys can be stored as the seed alone, in expanded form, or both, and libraries differ in which they use.<span data-cite="hook" data-w="Key formats" data-a="ps-sec"></span> BoringSSL derives keys from a 64-byte seed and says its in-memory key format is unstable, while aws-lc-rs defines a 2,400-byte expanded ML-KEM-768 key.<span data-cite="boring-mlkem awslcrs-kem" data-w="Key formats" data-a="ps-sec"></span> Cross-checks are simplest when only public keys and ciphertexts pass between libraries.</p>
-   </div>
-   <div class="scroll">
-    <table class="ps">
-     <thead>
-      <tr><th rowspan="2" scope="col">Library</th><th colspan="3" scope="colgroup">ML-KEM</th><th colspan="3" scope="colgroup">ML-DSA</th></tr>
-      <tr id="psh"></tr>
-     </thead>
-     <tbody id="ps"></tbody>
-    </table>
-   </div>
-  </div>
-  <div class="two" id="ks">
-   <h2>Writing your own is the riskier choice</h2>
-   <div>
-    <p>The maths in these standards is published and fairly short. The hard part is code whose running time never depends on a secret value. KyberSlash showed what happens otherwise: two timing vulnerabilities, from divisions whose timing depends on secret values, in several Kyber implementations including the official reference code. Kyber is the scheme ML-KEM was standardised from.<span data-cite="rc-mlkem" data-w="Kyber and ML-KEM" data-a="ks"></span> The researchers recovered secret keys within minutes for one and within a few hours for the other, on a Raspberry Pi 2 and on an Arm Cortex-M4.<span data-cite="ks-paper" data-w="KyberSlash" data-a="ks"></span></p>
-    <p>If it happened to the official reference code, it can happen to code written this week.</p>
-   </div>
-  </div>
+<section class="article" id="libraries">
+ <div class="head"><span class="kicker">&sect;1 Libraries</span><h2 class="h-cond">Sixteen libraries</h2><p class="h-ital">and what each one actually ships</p></div>
+ <div class="tools" role="search">
+  <input id="q" type="search" placeholder="Search libraries and notes" aria-label="Search libraries and notes" autocomplete="off">
+  <div class="grp" id="chips" role="group" aria-label="Language"></div>
+  <div class="grp" id="needs" role="group" aria-label="Must offer"><span class="lbl">Must offer</span></div>
+  <label class="strict"><input type="checkbox" id="strict" disabled> Full support only</label>
+  <span class="count" id="count" role="status"></span>
+  <button type="button" class="reset" id="reset">Reset</button>
+ </div>
+ <table class="mx" id="mx">
+  <colgroup><col style="width:22%"><col span="4"></colgroup>
+  <thead><tr id="head"><th scope="col">Library</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table>
+</section>
+
+<section class="article" id="sizes">
+ <div class="head"><span class="kicker">&sect;2 Sizes</span><h2 class="h-cond">Bigger on the wire</h2><p class="h-ital">key exchange 24 to 49 times X25519, signatures 38 to 779 times Ed25519</p></div>
+ <div class="szhead">
+  <p class="lead" style="margin:0">SLH-DSA public keys stay at 32 to 64 bytes; <b>its cost is all in the signature.</b> Switch to the log scale to compare the small values.</p>
+  <div class="seg" role="group" aria-label="Bar scale"><button type="button" class="chip" data-s="lin" aria-pressed="true">Linear</button><button type="button" class="chip" data-s="log" aria-pressed="false">Log</button></div>
+ </div>
+ <div class="sz" id="sz"></div>
+</section>
+
+<section class="article" id="hybrid">
+ <div class="head"><span class="kicker">&sect;3 Hybrid TLS</span><h2 class="h-cond">Two locks on one lid</h2><p class="h-ital">pick one and the other still holds</p></div>
+ <p class="lead">A hybrid group sends an elliptic-curve share and an ML-KEM share in the same TLS 1.3 message, and feeds both secrets into the key. The bars are those messages drawn to scale, parts in wire order, for the three groups RFC 10024 defines.<span data-cite="rfc10024" data-w="Handshake diagram" data-a="hybrid"></span></p>
+ <div class="hyt" id="hyt" role="tablist" aria-label="Hybrid group"></div>
+ <div class="brk" id="brk" role="group" aria-label="Suppose one half is broken"><span class="lbl">Suppose this half is broken:</span></div>
+ <div class="hyx">
+  <figure class="lockbox" style="margin:0"><svg id="locks" viewBox="0 0 380 250" role="img" aria-label="A chest with two padlocks on its hasp"></svg><figcaption class="lockcap" id="hst" role="status"></figcaption></figure>
+  <div id="hyp" data-broken=""></div>
  </div>
 </section>
 
-<section class="band" id="refs">
- <div class="wrap">
-  <div class="rh">
-   <h2>References</h2>
-   <button type="button" class="btn" id="copy">Copy references as text</button>
-   <span id="copied" role="status"></span>
+<section class="article" id="ps-sec">
+ <div class="head"><span class="kicker">&sect;4 Parameter sets</span><h2 class="h-cond">Test on common ground</h2><p class="h-ital">ML-KEM-768 or -1024, ML-DSA-65 or -87</p></div>
+ <div class="two">
+  <div>
+   <p>These six libraries list exactly which parameter sets they offer, and <b>all six have those four.</b> ML-KEM-512 is missing from BoringSSL, Go and CryptoKit, and ML-DSA-44 is missing from CryptoKit.<span data-cite="aws-pq boring-mlkem boring-mldsa go124 go-mldsa jdk24-names node-crypto apple" data-w="Parameter sets" data-a="ps-sec"></span></p>
+   <p class="callout"><b>Private keys travel less well than public ones.</b> ML-KEM and ML-DSA private keys can be stored as the seed alone, in expanded form, or both, and libraries differ in which they use.<span data-cite="hook" data-w="Key formats" data-a="ps-sec"></span> BoringSSL derives keys from a 64-byte seed and says its in-memory key format is unstable, while aws-lc-rs defines a 2,400-byte expanded ML-KEM-768 key.<span data-cite="boring-mlkem awslcrs-kem" data-w="Key formats" data-a="ps-sec"></span> Cross-checks are simplest when only public keys and ciphertexts pass between libraries.</p>
   </div>
-  <p class="rsum" id="rsum"></p>
   <div class="scroll">
-   <table class="rt">
-    <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">How it was checked</th><th scope="col">Supports</th></tr></thead>
-    <tbody id="rt"></tbody>
+   <table class="lt">
+    <thead>
+     <tr><th rowspan="2" scope="col">Library</th><th colspan="3" scope="colgroup">ML-KEM</th><th colspan="3" scope="colgroup">ML-DSA</th></tr>
+     <tr id="psh"></tr>
+    </thead>
+    <tbody id="ps"></tbody>
    </table>
   </div>
  </div>
 </section>
 
-<footer class="band">
- <div class="wrap">Checked on 3 December 2026. These libraries change quickly, so follow the reference before relying on a cell.</div>
-</footer>
+<section class="article" id="ks">
+ <div class="head"><span class="kicker">&sect;5 Writing your own</span><h2 class="h-cond">Don't forge the lock</h2><p class="h-ital">the reference code leaked keys through timing</p></div>
+ <div class="cols">
+  <p class="drop">Write ML-KEM yourself and it can give every right answer and still hand over the key. <b>That happened to the official reference code.</b> KyberSlash found two timing vulnerabilities, from divisions whose timing depends on secret values, in several Kyber implementations, the reference code among them. Kyber is the scheme ML-KEM was standardised from.<span data-cite="rc-mlkem" data-w="Kyber and ML-KEM" data-a="ks"></span></p>
+  <p>The researchers recovered secret keys within minutes for one and within a few hours for the other, on a Raspberry Pi 2 and on an Arm Cortex-M4.<span data-cite="ks-paper" data-w="KyberSlash" data-a="ks"></span> If it happened to the reference code, it can happen to code written this week. <b>Take a library off the shelf in &sect;1 instead,</b> and read its note before you rely on it.</p>
+ </div>
+ <div class="rw">
+  <div><span class="tg">WRONG</span><svg id="wrong" viewBox="0 0 360 190" aria-hidden="true"></svg><div class="why"><b>Hand-rolled this week.</b> Correct output, untested timing. A division on a secret value can take longer for some inputs than others, and that difference is what KyberSlash measured.</div></div>
+  <div><span class="tg ok">RIGHT</span><svg id="right" viewBox="0 0 360 190" aria-hidden="true"></svg><div class="why"><b>Off the shelf.</b> Pick a maintained library from &sect;1, check the conditions in its note (some say not for production, some say never audited), and keep it updated.</div></div>
+ </div>
+</section>
+
+<section class="article" id="refs">
+ <div class="head"><span class="kicker">&sect;6 References</span><h2 class="h-cond">Where every cell comes from</h2><p class="h-ital">each source marked by how it was read</p></div>
+ <div class="rh"><button type="button" class="btn" id="copy">Copy references as text</button><span id="copied" role="status"></span></div>
+ <p class="rsum" id="rsum"></p>
+ <div class="tools">
+  <input id="rq" type="search" placeholder="Search sources" aria-label="Search sources" autocomplete="off">
+  <div class="grp" id="rhow" role="group" aria-label="How it was checked"><span class="lbl">Checked</span></div>
+  <div class="grp" id="rkind" role="group" aria-label="Kind of source"><span class="lbl">Kind</span></div>
+  <span class="count" id="rcount" role="status"></span>
+ </div>
+ <div class="scroll">
+  <table class="rt">
+   <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">How it was checked</th><th scope="col">Supports</th></tr></thead>
+   <tbody id="rt"></tbody>
+  </table>
+ </div>
+</section>
+
+<footer class="foot"><span>Post-quantum library map <b>&mdash;</b> checked 3 December 2026</span><span>Libraries change quickly: follow the reference before relying on a cell</span></footer>
+</div>
 
 <script>
 {
 const DAY='3 December 2026';
-const KIND={own:'The project itself',contrib:'Contributor',third:'Third party',research:'The researchers',auth:'Validating body'};
+const KIND={own:'The project itself',contrib:'Contributor',third:'Third party',research:'The researchers',auth:'Validating body',std:'Standard'};
 const REF={
  'openssl-notes':{t:'OpenSSL 3.5 Series Release Notes',p:'OpenSSL Library',k:'own',h:'read',u:'https://openssl-library.org/news/openssl-3.5-notes'},
  'openssl-final':{t:'OpenSSL 3.5 Final Release - Live',p:'OpenSSL Library blog, 8 April 2025',k:'own',h:'read',u:'https://openssl-library.org/post/2025-04-08-openssl-35-final-release'},
@@ -241,7 +416,11 @@ const REF={
  'node-2417':{t:'Node.js 24.17.0 (LTS)',p:'Node.js blog, 18 June 2026',k:'own',h:'read',u:'https://nodejs.org/blog/release/v24.17.0'},
  'devto':{t:'Is Your Node.js App Quantum-Safe? Tracing PQC in TLS Connections',p:'DEV Community, posted 20 February (year not shown)',k:'third',h:'read',u:'https://dev.to/daan_acohen/is-your-nodejs-app-quantum-safe-tracing-pqc-in-tls-connections-10b8'},
  'apple':{t:'Quantum-secure cryptography in Apple operating systems',p:'Apple Platform Security, 28 January 2026',k:'own',h:'read',u:'https://support.apple.com/en-au/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web'},
- 'ks-paper':{t:'KyberSlash: Exploiting secret-dependent division timings in Kyber implementations',p:'IACR ePrint 2024/1049 (abstract page), published in TCHES 2025',k:'research',h:'read',u:'https://eprint.iacr.org/2024/1049'}
+ 'ks-paper':{t:'KyberSlash: Exploiting secret-dependent division timings in Kyber implementations',p:'IACR ePrint 2024/1049 (abstract page), published in TCHES 2025',k:'research',h:'read',u:'https://eprint.iacr.org/2024/1049'},
+ 'rfc7748':{t:'RFC 7748: Elliptic Curves for Security',p:'RFC Editor, January 2016',k:'std',h:'part',w:'the first 80%, including section 5 on X25519',u:'https://www.rfc-editor.org/rfc/rfc7748'},
+ 'rfc8032':{t:'RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)',p:'RFC Editor, January 2017',k:'std',h:'part',w:'the first third, including sections 1 and 5.1 on Ed25519',u:'https://www.rfc-editor.org/rfc/rfc8032'},
+ 'rfc10024':{t:'RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',p:'RFC Editor, Proposed Standard, August 2026',k:'std',h:'read',u:'https://www.rfc-editor.org/rfc/rfc10024'},
+ 'liboqs-slh':{t:'docs/algorithms/sig/slh_dsa.md',p:'GitHub (open-quantum-safe/liboqs)',k:'own',h:'part',w:'the size table, verbatim',u:'https://github.com/open-quantum-safe/liboqs/blob/main/docs/algorithms/sig/slh_dsa.md'}
 };
 const COLS=[['ML-KEM','Key exchange, FIPS 203'],['ML-DSA','Signatures, FIPS 204'],['SLH-DSA','Hash-based signatures, FIPS 205'],['Hybrid TLS','Post-quantum key exchange on by default']];
 const NAME={y:'Supported',c:'Supported, with a condition',q:'Not checked',n:'Not offered'};
@@ -306,6 +485,29 @@ const L=[
 ];
 const PS=[['AWS-LC','yyyyyy'],['BoringSSL','nyyyyy'],['Go standard library','nyyyyy'],['JDK','yyyyyy'],['Node.js','yyyyyy'],['Apple CryptoKit','nyynyy']];
 const SETS=['512','768','1024','44','65','87'];
+const SZ=[
+ {id:'kx',title:'Key exchange',a:'Client sends',b:'Server sends',
+  note:'For ML-KEM the client sends its encapsulation key and the server a ciphertext; for X25519 each side sends a 32-byte share.',
+  rows:[['X25519',32,32,'classical',['rfc7748']],['ML-KEM-512',800,768,'',['aws-pq']],['ML-KEM-768',1184,1088,'',['aws-pq']],['ML-KEM-1024',1568,1568,'',['aws-pq']],['X25519MLKEM768',1216,1120,'hybrid',['rfc10024']]]},
+ {id:'sig',title:'Signatures',a:'Signature',b:'Public key',
+  note:'SLH-DSA sizes are the same for its SHA2 and SHAKE variants.',
+  rows:[['Ed25519',64,32,'classical',['rfc8032']],['ML-DSA-44',2420,1312,'',['aws-pq']],['ML-DSA-65',3309,1952,'',['aws-pq']],['ML-DSA-87',4627,2592,'',['aws-pq']],['SLH-DSA-128s',7856,32,'',['liboqs-slh']],['SLH-DSA-128f',17088,32,'',['liboqs-slh']],['SLH-DSA-192s',16224,48,'',['liboqs-slh']],['SLH-DSA-192f',35664,48,'',['liboqs-slh']],['SLH-DSA-256s',29792,64,'',['liboqs-slh']],['SLH-DSA-256f',49856,64,'',['liboqs-slh']]]}
+];
+const HY=[
+ {id:'x25519mlkem768',name:'X25519MLKEM768',code:'0x11EC',ec:'X25519',pq:'ML-KEM-768',
+  def:'Offered by default in <a href="#lib-openssl">OpenSSL 3.5</a>, <a href="#lib-go-std">Go 1.24 and later</a> and <a href="#lib-rustls">rustls 0.23.47</a>; <a href="#lib-jdk">JDK 27</a> adds it.',dr:['openssl-notes','go124','rustls-defaults','jcg'],
+  order:'The ML-KEM part comes first in both shares and in the secret.',
+  rows:[['Client to server',[['ML-KEM-768 encapsulation key',1184,'pq'],['X25519 share',32,'ec']]],['Server to client',[['ML-KEM-768 ciphertext',1088,'pq'],['X25519 share',32,'ec']]],['Shared secret',[['ML-KEM secret',32,'pq'],['X25519 secret',32,'ec']]]]},
+ {id:'p256',name:'SecP256r1MLKEM768',code:'0x11EB',ec:'secp256r1',pq:'ML-KEM-768',
+  def:'On by default in <a href="#lib-go-std">Go 1.26 and later</a>; also supported by <a href="#lib-aws-lc">AWS-LC</a> and added in <a href="#lib-jdk">JDK 27</a>.',dr:['go126','aws-pq','jcg'],
+  order:'Unlike X25519MLKEM768, the elliptic-curve part comes first.',
+  rows:[['Client to server',[['secp256r1 share',65,'ec'],['ML-KEM-768 encapsulation key',1184,'pq']]],['Server to client',[['secp256r1 share',65,'ec'],['ML-KEM-768 ciphertext',1088,'pq']]],['Shared secret',[['ECDHE secret',32,'ec'],['ML-KEM secret',32,'pq']]]]},
+ {id:'p384',name:'SecP384r1MLKEM1024',code:'0x11ED',ec:'secp384r1',pq:'ML-KEM-1024',
+  def:'On by default in <a href="#lib-go-std">Go 1.26 and later</a>; also supported by <a href="#lib-aws-lc">AWS-LC</a> and added in <a href="#lib-jdk">JDK 27</a>.',dr:['go126','aws-pq','jcg'],
+  order:'Unlike X25519MLKEM768, the elliptic-curve part comes first, and the secret is 80 bytes.',
+  rows:[['Client to server',[['secp384r1 share',97,'ec'],['ML-KEM-1024 encapsulation key',1568,'pq']]],['Server to client',[['secp384r1 share',97,'ec'],['ML-KEM-1024 ciphertext',1568,'pq']]],['Shared secret',[['ECDHE secret',48,'ec'],['ML-KEM secret',32,'pq']]]]}
+];
+const INK='#efe6f2',SPOT='#c4718a',PAPER='#2a1b31',PAGE='#1a0f1f',CONDF='Impact,Haettenschweiler,Oswald,sans-serif';
 const NUM={},USE={},ORDER=[],GROUPS=[];
 const num=id=>{
  if(!REF[id])throw new Error('missing reference '+id);
@@ -319,9 +521,17 @@ const cite=(ids,w,a)=>{
  return ` <span class="cite">[${ids.map(id=>`<a href="#r${NUM[id]}" aria-label="Reference ${NUM[id]}">${NUM[id]}</a>`).join(', ')}]</span>`;
 };
 const mark=k=>`<span class="m ${k}" role="img" aria-label="${NAME[k]}"></span>`;
+const dot=k=>`<span class="m ${k}"></span>`;
+const fmt=n=>n.toLocaleString('en-US');
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const $=id=>document.getElementById(id);
 const libs=L.flatMap(g=>g.libs);
 const T=libs.length;
-document.getElementById('head').insertAdjacentHTML('beforeend',COLS.map((c,i)=>{
+const SHORT={c:'C / C++',go:'Go',rust:'Rust',java:'Java',cs:'C#',py:'Python',js:'Node',swift:'Swift'};
+const boxLabel=(x,y,t,size=15,fill=PAGE,color=INK)=>{const w=Math.round(t.length*size*.56+16);return `<rect x="${x-w/2}" y="${y}" width="${w}" height="${size+10}" fill="${fill}" stroke="${INK}" stroke-width="1.8"/><text x="${x}" y="${y+size+3}" text-anchor="middle" font-family="${CONDF}" font-size="${size}" letter-spacing="1" fill="${color}">${t}</text>`};
+
+/* ---------- matrix ---------- */
+$('head').insertAdjacentHTML('beforeend',COLS.map((c,i)=>{
  const n={y:0,c:0,q:0,n:0};
  libs.forEach(l=>n[l.c[i][0]]++);
  const parts=[`${n.y} yes`];
@@ -329,57 +539,316 @@ document.getElementById('head').insertAdjacentHTML('beforeend',COLS.map((c,i)=>{
  if(n.q)parts.push(`${n.q} not checked`);
  if(n.n)parts.push(i===3?`${n.n} aren’t TLS libraries`:`${n.n} don’t`);
  const bar=['y','c','q'].map(k=>`<i class="${k}" style="width:${n[k]/T*100}%"></i>`).join('');
- return `<th scope="col"><b>${c[0]}</b><small>${c[1]}</small><div class="bar" aria-hidden="true">${bar}</div><small>${parts.join(', ')}</small></th>`;
+ return `<th scope="col" data-i="${i}"><b>${c[0]}</b><small>${c[1]}</small><div class="bar" aria-hidden="true">${bar}</div><small>${parts.join(', ')}</small></th>`;
 }).join(''));
-const rows=document.getElementById('rows');
+const rows=$('rows');
+const HAY={};
 rows.innerHTML=L.map(g=>`<tr class="grp" data-g="${g.id}"><th colspan="5" scope="rowgroup">${g.lang}</th></tr>`+g.libs.map(l=>{
  const a='lib-'+l.id;
+ HAY[l.id]=[g.lang,l.name,l.ver,...l.c.map(c=>c[1]),strip(l.note)].join(' ').toLowerCase();
  const ver=`<span class="ver">${l.ver}${cite(l.vr,l.name+': version',a)}</span>`;
- const cells=l.c.map((c,i)=>`<td data-l="${COLS[i][0]}"><div class="v">${mark(c[0])}<span>${c[1]}${cite(c[2],l.name+': '+COLS[i][0],a)}</span></div></td>`).join('');
- return `<tr class="lib" id="${a}" data-g="${g.id}"><th scope="row">${l.name}${ver}</th>${cells}</tr><tr class="note" data-g="${g.id}"><td></td><td colspan="4">${l.note}${cite(l.nr,l.name+': note',a)}</td></tr>`;
-}).join('')).join('');
+ const cells=l.c.map((c,i)=>`<td data-l="${COLS[i][0]}" data-i="${i}"><div class="v">${mark(c[0])}<span>${c[1]}${cite(c[2],l.name+': '+COLS[i][0],a)}</span></div></td>`).join('');
+ return `<tr class="lib" id="${a}" data-g="${g.id}" data-lib="${l.id}"><th scope="row">${l.name}${ver}</th>${cells}</tr><tr class="note" data-g="${g.id}" data-lib="${l.id}"><td></td><td colspan="4">${l.note}${cite(l.nr,l.name+': note',a)}</td></tr>`;
+}).join('')).join('')+`<tr class="empty" id="empty" hidden><td colspan="5">No library matches these filters. <button type="button" class="reset" data-reset>Reset filters</button></td></tr>`;
+
+/* ---------- sizes ---------- */
+const SZC=SZ.map(p=>p.rows.map(r=>cite(r[4],'Size chart: '+r[0],'sizes')));
+const SZCALL=cite(['rfc10024','rfc7748'],'Size chart: handshake overhead','sizes');
+const drawSizes=scale=>{
+ $('sz').innerHTML=SZ.map((p,pi)=>{
+  const max=Math.max(...p.rows.flatMap(r=>[r[1],r[2]]));
+  const w=v=>scale==='log'?Math.max(0,(Math.log10(v)-1)/(Math.log10(max)-1)*100):v/max*100;
+  const base=p.rows[0];
+  const mult=(v,b)=>v===b?'':` <small>${Math.round(v/b)}×</small>`;
+  return `<div class="szp"><h3>${p.title}</h3><ul class="kl"><li><i class="sw a"></i>${p.a}</li><li><i class="sw b"></i>${p.b}</li><li>${scale==='log'?'Log scale from 10 bytes':'Linear scale'}; longest bar ${fmt(max)} bytes</li></ul>`+
+   p.rows.map((r,ri)=>`<div class="br"><span class="nm">${r[0]}${SZC[pi][ri]}${r[3]?`<br><span class="tag">${r[3]}</span>`:''}</span><span class="bs" aria-hidden="true"><i class="b a" style="width:${w(r[1])}%"></i><i class="b bb" style="width:${w(r[2])}%"></i></span><span class="bv">${fmt(r[1])} B${ri?mult(r[1],base[1]):''}<br>${fmt(r[2])} B${ri?mult(r[2],base[2]):''}</span></div>`).join('')+
+   `<p class="szn">${p.note}</p></div>`+(pi===0?`<p class="callout"><b>On the wire:</b> one X25519MLKEM768 handshake sends 1,216 bytes from the client and 1,120 from the server, where X25519 alone sends 32 each way.${SZCALL}</p>`:'');
+ }).map(h=>`<div>${h}</div>`).join('');
+};
+drawSizes('lin');
+document.querySelector('#sizes .seg').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b));
+ drawSizes(b.dataset.s);
+});
+
+/* ---------- hybrid handshake ---------- */
+const HYC=HY.map(h=>cite(h.dr,'Handshake diagram: '+h.name,'hybrid'));
+const HYO=HY.map(h=>cite(['rfc10024'],'Handshake diagram: '+h.name,'hybrid'));
+const HSEC=cite(['rfc10024'],'Handshake diagram: security','hybrid');
+$('hyt').insertAdjacentHTML('beforeend',HY.map((h,i)=>`<button type="button" class="chip" role="tab" id="tab-${h.id}" aria-controls="hy-${h.id}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${h.name}</button>`).join(''));
+$('hyp').innerHTML=HY.map((h,i)=>`<div role="tabpanel" id="hy-${h.id}" aria-labelledby="tab-${h.id}"${i?' hidden':''}>
+ <p class="hym"><b>${h.name}</b>, codepoint ${h.code}. ${h.def}${HYC[i]}</p>`+
+ h.rows.map(([lab,segs])=>{
+  const tot=segs.reduce((s,x)=>s+x[1],0);
+  return `<div class="pk"><div class="pkl">${lab}</div><div class="pkb" role="img" aria-label="${segs.map(s=>s[0]+', '+s[1]+' bytes').join(', then ')}">${segs.map(s=>`<i class="sg ${s[2]}" style="flex:${s[1]} 1 0">${s[1]/tot>=.2?`<span>${fmt(s[1])} B</span>`:''}</i>`).join('')}</div><div class="pkt">${fmt(tot)} B</div><div class="pkc">${segs.map(s=>`${s[0]} (${fmt(s[1])} B)`).join(', then ')}</div></div>`;
+ }).join('')+`<p class="order">${h.order}${HYO[i]}</p></div>`).join('');
+const BRK=[['','Neither'],['ec','The elliptic-curve half'],['pq','The ML-KEM half']];
+$('brk').insertAdjacentHTML('beforeend',BRK.map(([k,t])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===''}">${t}</button>`).join(''));
+let hyi=0;
+const lock=(cx,spot,open)=>{
+ const body=open?`<rect x="${cx-23}" y="150" width="46" height="40" rx="4" fill="#3a2745" stroke="${INK}" stroke-width="2.8"/><rect x="${cx-21}" y="152" width="42" height="36" fill="url(#xhatch)" opacity=".45"/>`
+  :`<rect x="${cx-23}" y="150" width="46" height="40" rx="4" fill="${spot?SPOT:PAPER}" stroke="${INK}" stroke-width="2.8"/><rect x="${cx+9}" y="152" width="12" height="36" fill="url(#hatch)"/>`;
+ const hole=`<circle cx="${cx}" cy="165" r="4.2" fill="${INK}"/><path d="M${cx-2.2},167 L${cx+2.2},167 L${cx+3.4},179 L${cx-3.4},179 Z" fill="${INK}"/>`;
+ const sh=open?`<g transform="rotate(-14 ${cx+12} 124)"><path d="M${cx-12},136 V108 A12,12 0 0 1 ${cx+12},108 V122" fill="none" stroke="${INK}" stroke-width="7"/><path d="M${cx-12},136 V108 A12,12 0 0 1 ${cx+12},108 V122" fill="none" stroke="${PAGE}" stroke-width="1.8"/></g>
+   <path d="M${cx-30},132 l-10,-7 M${cx-30},144 l-12,1 M${cx+26},116 l8,-9 M${cx+30},128 l11,-3" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`
+  :`<path d="M${cx-12},150 V124 A12,12 0 0 1 ${cx+12},124 V150" fill="none" stroke="${INK}" stroke-width="7"/><path d="M${cx-12},150 V124 A12,12 0 0 1 ${cx+12},124 V150" fill="none" stroke="${PAGE}" stroke-width="1.8"/>`;
+ return `<g filter="url(#rough2)">${sh}${body}${hole}</g>`;
+};
+const drawLocks=()=>{
+ const h=HY[hyi],k=$('hyp').dataset.broken;
+ const chest=`<g filter="url(#rough)">
+  <path d="M58,196 Q190,212 322,196 L316,206 Q190,222 64,206 Z" fill="url(#hatch)"/>
+  <rect x="66" y="92" width="248" height="100" fill="${PAPER}" stroke="${INK}" stroke-width="3.2"/>
+  <rect x="284" y="95" width="27" height="94" fill="url(#hatch)"/>
+  <path d="M66,126 H314 M66,159 H314" stroke="${INK}" stroke-width="1.5"/>
+  <path d="M70,62 L310,62 L318,92 L62,92 Z" fill="${PAPER}" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M77,67 L303,67 L307,78 L73,78 Z" fill="url(#hatchf)"/>
+  <rect x="66" y="92" width="16" height="16" fill="${SPOT}" stroke="${INK}" stroke-width="2"/><rect x="298" y="92" width="16" height="16" fill="${SPOT}" stroke="${INK}" stroke-width="2"/>
+  <rect x="66" y="176" width="16" height="16" fill="${SPOT}" stroke="${INK}" stroke-width="2"/><rect x="298" y="176" width="16" height="16" fill="${SPOT}" stroke="${INK}" stroke-width="2"/>
+  <rect x="146" y="84" width="88" height="34" fill="${PAPER}" stroke="${INK}" stroke-width="2.6"/>
+  <rect x="157" y="100" width="14" height="14" rx="3" fill="none" stroke="${INK}" stroke-width="3"/><rect x="203" y="100" width="14" height="14" rx="3" fill="none" stroke="${INK}" stroke-width="3"/>
+ </g>`;
+ const ecL=k==='ec'?`${h.ec}: picked`:h.ec, pqL=k==='pq'?`${h.pq}: picked`:h.pq;
+ const labels=boxLabel(92,214,ecL.toUpperCase(),14)+boxLabel(288,214,pqL.toUpperCase(),14,SPOT,PAGE)+
+  `<path d="M100,213 Q120,200 158,192" fill="none" stroke="${INK}" stroke-width="1.8" marker-end="url(#arrow)"/><path d="M276,213 Q254,200 222,192" fill="none" stroke="${INK}" stroke-width="1.8" marker-end="url(#arrow)"/>`;
+ const stamp=k?`<g transform="rotate(-6 190 30)"><rect x="104" y="12" width="172" height="34" fill="${PAPER}" stroke="${SPOT}" stroke-width="3"/><text x="190" y="38" text-anchor="middle" font-family="${CONDF}" font-size="24" letter-spacing="1.5" fill="${SPOT}">LID STAYS SHUT</text></g>`
+  :`<text x="190" y="40" text-anchor="middle" font-family="${CONDF}" font-size="22" letter-spacing="1.5" fill="${INK}">BOTH LOCKS ON</text>`;
+ $('locks').innerHTML=chest+lock(164,false,k==='ec')+lock(210,true,k==='pq')+labels+stamp;
+};
+const hyStatus=()=>{
+ const h=HY[hyi],k=$('hyp').dataset.broken;
+ $('hst').innerHTML=k==='ec'?`<b>${h.ec} broken.</b> Its half of the shared secret would be exposed, but the ${h.pq} half would still keep the secret.${HSEC}`
+  :k==='pq'?`<b>${h.pq} broken.</b> The ${h.ec} half would still keep the secret from attackers without a quantum computer.${HSEC}`
+  :`<b>Both locks on.</b> RFC 10024 defines the hybrid to stay secure “as long as at least one of the component algorithms remains secure”.${HSEC}`;
+ drawLocks();
+};
+const selTab=i=>{
+ hyi=i;
+ HY.forEach((h,j)=>{const t=$('tab-'+h.id);t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;$('hy-'+h.id).hidden=j!==i});
+ hyStatus();
+};
+$('hyt').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)selTab(HY.findIndex(h=>'tab-'+h.id===b.id))});
+$('hyt').addEventListener('keydown',e=>{
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ const i=(hyi+(e.key==='ArrowRight'?1:HY.length-1))%HY.length;selTab(i);$('tab-'+HY[i].id).focus();e.preventDefault();
+});
+$('brk').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ for(const x of $('brk').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));
+ $('hyp').dataset.broken=b.dataset.k;hyStatus();
+});
+hyStatus();
+
+/* ---------- RIGHT / WRONG drawings ---------- */
+$('wrong').innerHTML=`<g filter="url(#rough)">
+ <path d="M40,176 L232,176 L238,184 L46,184 Z" fill="url(#hatch)"/>
+ <path d="M36,40 L226,34 L232,176 L40,178 Z" fill="${PAPER}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+ <path d="M56,62 q40,-4 80,0 t70,-2 M56,84 q30,-3 60,0 t40,0 M56,128 q36,-3 72,0 t56,0 M56,150 q24,-2 48,0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+ <rect x="50" y="96" width="166" height="22" fill="#3f2334" stroke="${INK}" stroke-width="1.6"/>
+ <circle cx="298" cy="104" r="40" fill="${PAPER}" stroke="${INK}" stroke-width="3.4"/><rect x="290" y="54" width="16" height="10" fill="${INK}"/>
+ <path d="M298,104 L298,74 M298,104 L320,118" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+ <path d="M248,80 l-16,-4 M246,98 l-20,0 M248,116 l-16,4" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M330,74 a40,40 0 0 1 8,30" fill="none" stroke="${SPOT}" stroke-width="6"/>
+</g>
+<text x="133" y="112" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="${INK}">t = secret / q;</text>
+${boxLabel(208,4,'DIVIDES A SECRET',13)}<path d="M196,27 L156,94" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>
+${boxLabel(298,154,'TIME VARIES',13)}<path d="M298,153 L298,146" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`;
+$('right').innerHTML=`<g filter="url(#rough)">
+ <path d="M70,176 L262,176 L270,186 L78,186 Z" fill="url(#hatch)"/>
+ <rect x="80" y="66" width="170" height="108" fill="${SPOT}" stroke="${INK}" stroke-width="3"/>
+ <path d="M80,66 L94,54 L264,54 L250,66 Z" fill="${PAPER}" stroke="${INK}" stroke-width="2.2"/><path d="M84,63 L96,57 L258,57 L248,63 Z" fill="url(#hatchf)"/>
+ <path d="M250,66 L264,54 L264,162 L250,174 Z" fill="url(#hatch)" stroke="${INK}" stroke-width="2.2"/>
+ <path d="M80,102 H250 M80,138 H250" stroke="${INK}" stroke-width="1.6"/>
+ <path d="M40,96 h24 M34,114 h30 M42,132 h22" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M250,92 Q290,96 300,124" fill="none" stroke="${INK}" stroke-width="1.6"/>
+ <path d="M288,124 L324,124 L330,168 L282,168 Z" fill="${PAPER}" stroke="${INK}" stroke-width="2.4"/><circle cx="306" cy="132" r="3" fill="none" stroke="${INK}" stroke-width="1.6"/>
+ <path d="M292,146 l5,5 l9,-11 M292,160 l5,5 l9,-11" fill="none" stroke="${SPOT}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+${boxLabel(165,108,'MAINTAINED LIBRARY',14)}
+${boxLabel(250,8,'READ ITS NOTE, KEEP IT UPDATED',12)}<path d="M290,31 L304,118" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`;
+
+/* ---------- citations in the static text, parameter sets ---------- */
 for(const s of document.querySelectorAll('[data-cite]'))s.outerHTML=cite(s.dataset.cite.split(' '),s.dataset.w,s.dataset.a);
-document.getElementById('psh').innerHTML=SETS.map((s,i)=>`<th scope="col"${i%3?' class="alt"':''}>${s}</th>`).join('');
-document.getElementById('ps').innerHTML=PS.map(([n,v])=>`<tr><td>${n}</td>${[...v].map((k,i)=>`<td${i%3?' class="alt"':''}>${mark(k)}</td>`).join('')}</tr>`).join('');
+$('psh').innerHTML=SETS.map((s,i)=>`<th scope="col"${i%3?' class="alt"':''}>${s}</th>`).join('');
+$('ps').innerHTML=PS.map(([n,v])=>`<tr><td>${n}</td>${[...v].map((k,i)=>`<td${i%3?' class="alt"':''}>${mark(k)}</td>`).join('')}</tr>`).join('');
+
+/* ---------- overview grid ---------- */
+$('ov').innerHTML='<span></span>'+COLS.map(c=>`<span class="oh">${c[0]}</span>`).join('')+L.map((g,gi)=>`<span class="ol">${g.lang}</span>`+COLS.map((c,i)=>{
+ const lab=`${g.lang}, ${c[0]}: `+g.libs.map(l=>`${l.name}, ${NAME[l.c[i][0]].toLowerCase()}`).join('; ');
+ return `<button type="button" class="oc${gi%2?' alt':''}" data-g="${g.id}" data-i="${i}" aria-pressed="false" aria-label="${lab}" title="${lab}">${g.libs.map(l=>dot(l.c[i][0])).join('')}</button>`;
+}).join('')).join('');
+
+/* ---------- the shelf ---------- */
+const drawShelf=()=>{
+ const svg=$('shelf');
+ const W=Math.max(320,Math.round(svg.parentNode.clientWidth||960));
+ const per=W<620?4:8,nrows=Math.ceil(L.length/per);
+ const narrow=W<620,sc=W>1500?1.45:W>1100?1.25:1,pad=12,gap=narrow?10:20,d=10,maxH=Math.round(122*sc),top=narrow?80:60,rowH=maxH+d+58;
+ let out='',firstBlue=null;
+ for(let r=0;r<nrows;r++){
+  const gs=L.slice(r*per,(r+1)*per);
+  const base=top+maxH+d+r*rowH;
+  const avail=W-2*pad-gap*(gs.length-1)-d;
+  const units=gs.reduce((s,g)=>s+g.libs.length,0);
+  let ws=gs.map(g=>Math.max(64,avail*g.libs.length/units));
+  const k=avail/ws.reduce((s,w)=>s+w,0);ws=ws.map(w=>w*k);
+  let x=pad;
+  out+=`<g filter="url(#rough)"><rect x="${pad-6}" y="${base}" width="${W-2*pad+12}" height="12" fill="${PAPER}" stroke="${INK}" stroke-width="3"/><rect x="${pad}" y="${base+12}" width="${W-2*pad}" height="9" fill="url(#hatch)"/>
+   <path d="M${pad+18},${base+12} v30 l26,-30 Z" fill="url(#xhatch)" stroke="${INK}" stroke-width="2"/><path d="M${W-pad-18},${base+12} v30 l-26,-30 Z" fill="url(#xhatch)" stroke="${INK}" stroke-width="2"/></g>`;
+  gs.forEach((g,j)=>{
+   const w=ws[j],n=g.libs.length;
+   const h=Math.round((66+10*n+(g.id.charCodeAt(0)*7)%16)*sc);
+   const y=base-h,blue=g.libs.some(l=>l.c[3][0]==='y');
+   const name=SHORT[g.id].toUpperCase(),fs=w<74?13:15;
+   const lw=Math.min(w-8,Math.round(name.length*fs*.56+16));
+   out+=`<a href="#libraries" data-g="${g.id}" aria-label="${g.lang}: ${n} ${n===1?'library':'libraries'}. Show them."><g filter="url(#rough)">
+    <path d="M${x},${y} L${x+d},${y-d*.7} L${x+w+d},${y-d*.7} L${x+w},${y} Z" fill="${PAPER}" stroke="${INK}" stroke-width="1.8"/><path d="M${x+2},${y-1} L${x+d},${y-d*.6} L${x+w+d-2},${y-d*.6} L${x+w},${y-1} Z" fill="url(#hatchf)"/>
+    <path d="M${x+w},${y} L${x+w+d},${y-d*.7} L${x+w+d},${base-d*.7} L${x+w},${base} Z" fill="${PAPER}" stroke="${INK}" stroke-width="1.8"/><path d="M${x+w},${y} L${x+w+d},${y-d*.7} L${x+w+d},${base-d*.7} L${x+w},${base} Z" fill="url(#hatch)"/>
+    <rect class="fr" x="${x}" y="${y}" width="${w}" height="${h}" fill="${blue?SPOT:PAPER}" stroke="${INK}" stroke-width="2.8"/>
+    <path d="M${x},${y+h*.18} H${x+w} M${x},${base-26} H${x+w}" stroke="${INK}" stroke-width="1.4"/></g>
+    <rect class="lb" x="${x+w/2-lw/2}" y="${y+h*.18+6}" width="${lw}" height="${fs+10}" fill="${PAPER}" stroke="${INK}" stroke-width="1.8"/>
+    <text x="${x+w/2}" y="${y+h*.18+fs+9}" text-anchor="middle" font-family="${CONDF}" font-size="${fs}" letter-spacing="1" fill="${INK}">${name}</text>
+    ${g.libs.map((l,i)=>`<circle cx="${x+w/2+(i-(n-1)/2)*13}" cy="${base-13}" r="4.5" fill="${PAGE}" stroke="${INK}" stroke-width="1.6"/>`).join('')}</a>`;
+   if(blue&&!firstBlue&&r===0)firstBlue={x:x+w*.5,y:y-d};
+   x+=w+gap;
+  });
+ }
+ const cls=narrow?['ROSE CRATE: HYBRID TLS ON BY DEFAULT','ONE DOT PER LIBRARY']:['ROSE CRATE: HYBRID TLS ON BY DEFAULT \u2014 ONE DOT PER LIBRARY'];
+ const cw=Math.round(Math.max(...cls.map(t=>t.length))*14*.56+18),chh=8+cls.length*20;
+ const cx=Math.max(pad,Math.min((firstBlue?firstBlue.x:pad)-24,W-pad-cw));
+ out+=`<rect x="${cx}" y="6" width="${cw}" height="${chh}" fill="#3f2334" stroke="${INK}" stroke-width="2"/>`+cls.map((t,i)=>`<text x="${cx+cw/2}" y="${25+i*20}" text-anchor="middle" font-family="${CONDF}" font-size="14" letter-spacing="1" fill="${INK}">${t}</text>`).join('');
+ if(firstBlue)out+=`<path d="M${cx+22},${6+chh} Q${cx+20},${18+chh} ${firstBlue.x},${firstBlue.y-4}" fill="none" stroke="${INK}" stroke-width="1.8" marker-end="url(#arrow)"/>`;
+ const H=top+maxH+d+(nrows-1)*rowH+48;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+ svg.innerHTML=out;
+};
+drawShelf();
+if('ResizeObserver' in window){let lastW=0;const shelfObs=new ResizeObserver(()=>{const w=$('shelf').parentNode.clientWidth;if(Math.abs(w-lastW)>8){lastW=w;drawShelf()}});shelfObs.observe($('shelf').parentNode)}
+
+/* ---------- filters ---------- */
+const F={lang:'all',q:'',need:new Set(),strict:false,col:-1};
+const chips=$('chips');
+chips.innerHTML='<span class="lbl">Language</span>'+[['all','All'],...L.map(g=>[g.id,g.lang])].map(([id,t])=>`<button type="button" class="chip" id="f-${id}" data-g="${id}" aria-pressed="${id==='all'}">${t}</button>`).join('');
+$('needs').insertAdjacentHTML('beforeend',COLS.map((c,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${c[0]}</button>`).join(''));
+const apply=()=>{
+ let shown=0;
+ for(const g of L){
+  let any=false;
+  for(const l of g.libs){
+   const ok=(F.lang==='all'||F.lang===g.id)&&(!F.q||HAY[l.id].includes(F.q))&&[...F.need].every(i=>F.strict?l.c[i][0]==='y':l.c[i][0]==='y'||l.c[i][0]==='c');
+   for(const r of rows.querySelectorAll(`[data-lib="${l.id}"]`))r.hidden=!ok;
+   if(ok){shown++;any=true}
+  }
+  rows.querySelector(`tr.grp[data-g="${g.id}"]`).hidden=!any;
+ }
+ $('empty').hidden=shown>0;
+ $('count').textContent=`Showing ${shown} of ${T} libraries`;
+ for(const x of chips.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.g===F.lang));
+ for(const x of $('needs').querySelectorAll('button'))x.setAttribute('aria-pressed',String(F.need.has(+x.dataset.i)));
+ for(const el of $('mx').querySelectorAll('[data-i]'))el.classList.toggle('req',F.need.has(+el.dataset.i)||F.col===+el.dataset.i);
+ for(const x of $('ov').querySelectorAll('.oc'))x.setAttribute('aria-pressed',String(F.lang===x.dataset.g&&F.col===+x.dataset.i));
+ $('strict').disabled=F.need.size===0;
+ $('strict').checked=F.strict&&F.need.size>0;
+};
+const reset=()=>{F.lang='all';F.q='';F.need=new Set();F.strict=false;F.col=-1;$('q').value='';apply()};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.lang=b.dataset.g;F.col=-1;apply()}});
+$('needs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;F.need.has(i)?F.need.delete(i):F.need.add(i);apply()});
+$('strict').addEventListener('change',e=>{F.strict=e.target.checked;apply()});
+$('q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();apply()});
+$('reset').addEventListener('click',reset);
+rows.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))reset()});
+apply();
+
+/* ---------- references ---------- */
 const how=r=>r.h==='read'?'Read in full':r.h==='part'?'Read in part: '+r.w:'Refused automated reading; check by hand';
 const sup=id=>{
  const by=new Map();
  for(const u of USE[id]){const [lib,part]=u.w.includes(': ')?u.w.split(': '):[u.w,''];if(!by.has(lib))by.set(lib,{a:u.a,parts:[]});if(part&&!by.get(lib).parts.includes(part))by.get(lib).parts.push(part)}
  return [...by].map(([lib,v])=>`<a href="#${v.a}">${lib}</a>${v.parts.length?': '+v.parts.join(', '):''}`).join('; ');
 };
-document.getElementById('rt').innerHTML=ORDER.map(id=>{
+$('rt').innerHTML=ORDER.map(id=>{
  const r=REF[id];
- return `<tr id="r${NUM[id]}"><td class="n">${NUM[id]}</td><td><a href="${r.u}">${r.t}</a><span class="pub">${r.p}</span></td><td data-l="Kind">${KIND[r.k]}</td><td data-l="Checked"${r.h==='read'?'':r.h==='part'?' class="ex"':' class="bl"'}>${how(r)}</td><td data-l="Supports" class="sup">${sup(id)}</td></tr>`;
+ return `<tr id="r${NUM[id]}" data-h="${r.h}" data-k="${r.k}"><td class="n">${NUM[id]}</td><td><a href="${r.u}">${r.t}</a><span class="pub">${r.p}</span></td><td data-l="Kind">${KIND[r.k]}</td><td data-l="Checked"${r.h==='blocked'?' class="bl"':''}>${how(r)}</td><td data-l="Supports" class="sup">${sup(id)}</td></tr>`;
 }).join('');
 const cnt={read:0,part:0,blocked:0};
 ORDER.forEach(id=>cnt[REF[id].h]++);
 const covered=GROUPS.every(g=>g.some(id=>REF[id].h!=='blocked'));
 const nOwn=ORDER.filter(id=>REF[id].k==='own').length;
-document.getElementById('rsum').textContent=`${ORDER.length} sources, all accessed on ${DAY}: ${cnt.read} read in full, ${cnt.part} read in the parts cited, and ${cnt.blocked} that refused automated reading. ${covered?'Every claim that cites a refused page also cites one that was read.':'Some claims rest only on pages that refused automated reading; check those by hand.'} ${nOwn} of the sources come from the projects themselves.`;
-const chips=document.getElementById('chips');
-chips.innerHTML=[['all','All'],...L.map(g=>[g.id,g.lang])].map(([id,t])=>`<button type="button" id="f-${id}" data-g="${id}" aria-pressed="${id==='all'}">${t}</button>`).join('');
-const show=g=>{
- for(const x of chips.children)x.setAttribute('aria-pressed',String(x.dataset.g===g));
- for(const r of rows.rows)r.hidden=g!=='all'&&r.dataset.g!==g;
+$('rsum').textContent=`${ORDER.length} sources, all accessed on ${DAY}: ${cnt.read} read in full, ${cnt.part} read in the parts cited, and ${cnt.blocked} that refused automated reading. ${covered?'Every claim that cites a refused page also cites one that was read.':'Some claims rest only on pages that refused automated reading; check those by hand.'} ${nOwn} of the sources come from the projects themselves.`;
+const R={h:'all',k:'all',q:''};
+const RH=[['all','All'],['read','Read in full'],['part','Read in part'],['blocked','Refused']];
+const kinds=[...new Set(ORDER.map(id=>REF[id].k))];
+$('rhow').insertAdjacentHTML('beforeend',RH.map(([k,t])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${k==='all'}">${t}</button>`).join(''));
+$('rkind').insertAdjacentHTML('beforeend',[['all','All'],...kinds.map(k=>[k,KIND[k]])].map(([k,t])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${k==='all'}">${t}</button>`).join(''));
+const RTXT={};
+ORDER.forEach(id=>{const r=REF[id];RTXT[NUM[id]]=[r.t,r.p,r.u,KIND[r.k],how(r)].join(' ').toLowerCase()});
+const rapply=()=>{
+ let shown=0;
+ for(const tr of $('rt').rows){
+  const ok=(R.h==='all'||tr.dataset.h===R.h)&&(R.k==='all'||tr.dataset.k===R.k)&&(!R.q||RTXT[tr.id.slice(1)].includes(R.q));
+  tr.hidden=!ok;if(ok)shown++;
+ }
+ for(const x of $('rhow').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.v===R.h));
+ for(const x of $('rkind').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.v===R.k));
+ $('rcount').textContent=`Showing ${shown} of ${ORDER.length} sources`;
 };
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.g)});
+$('rhow').addEventListener('click',e=>{const b=e.target.closest('button');if(b){R.h=b.dataset.v;rapply()}});
+$('rkind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){R.k=b.dataset.v;rapply()}});
+$('rq').addEventListener('input',e=>{R.q=e.target.value.trim().toLowerCase();rapply()});
+rapply();
+
+/* ---------- moving around the page ---------- */
+const navLinks=[...$('nav').querySelectorAll('a')];
+const secs=navLinks.map(l=>$(l.getAttribute('href').slice(1)));
+const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||0;
+const setCurrent=id=>navLinks.forEach(l=>l.setAttribute('aria-current',String(l.getAttribute('href')==='#'+id)));
+const jump=(t,center)=>{
+ const r=t.getBoundingClientRect();
+ const y=window.scrollY+r.top-(center?Math.max(0,(window.innerHeight-r.height)/2):navH()+12);
+ window.scrollTo(0,Math.max(0,y));
+};
+let pinned=null,pinTimer=0;
+const track=()=>{
+ if(pinned)return;
+ const line=navH()+window.innerHeight*.3;
+ let cur=secs[0];
+ for(const s of secs)if(s&&s.getBoundingClientRect().top<=line)cur=s;
+ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs[secs.length-1];
+ setCurrent(cur.id);
+};
+window.addEventListener('scroll',track,{passive:true});
+track();
+$('ov').addEventListener('click',e=>{
+ const b=e.target.closest('.oc');if(!b)return;
+ F.lang=b.dataset.g;F.col=+b.dataset.i;F.need=new Set();F.strict=false;F.q='';$('q').value='';apply();
+ jump($('libraries'));
+});
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a)return;
- const t=document.getElementById(a.getAttribute('href').slice(1));
+ const id=a.getAttribute('href').slice(1),t=$(id);
  if(!t)return;
  e.preventDefault();
- if(t.hidden)show('all');
- t.scrollIntoView({block:'center'});
+ if(a.dataset&&a.dataset.g){F.lang=a.dataset.g;F.col=-1;F.need=new Set();F.strict=false;F.q='';$('q').value='';apply()}
+ if(t.tagName!=='TR'){
+  jump(t);
+  if(secs.includes(t)){pinned=id;setCurrent(id);clearTimeout(pinTimer);pinTimer=setTimeout(()=>{pinned=null},400)}
+  return;
+ }
+ if(t.hidden){if(t.closest('#rt')){R.h='all';R.k='all';R.q='';$('rq').value='';rapply()}else reset()}
+ jump(t,true);
  t.classList.add('hit');
  setTimeout(()=>t.classList.remove('hit'),1800);
 });
-document.getElementById('copy').addEventListener('click',async()=>{
- const st=document.getElementById('copied');
+
+$('copy').addEventListener('click',async()=>{
+ const st=$('copied');
  const txt=ORDER.map(id=>{const r=REF[id];return `[${NUM[id]}] ${r.t}. ${r.p}. ${r.u} (${how(r).toLowerCase()}; accessed ${DAY})`}).join('\n');
  try{await navigator.clipboard.writeText(txt);st.textContent=`Copied ${ORDER.length} references.`}
  catch(err){st.textContent='Copying was blocked here. Select the table below and copy it instead.'}
 });
+
 }
 </script>
 </body>
