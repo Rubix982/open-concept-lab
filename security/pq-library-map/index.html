@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum library map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference sheet engineers check, and audit, before they pick a library
+   IDEA the compatibility chart at the back of a spec: libraries down, standards across, a mark in every cell, a citation on every claim
+   PICTURE the coverage matrix itself, marks aligned so the gaps read at a glance, with a coverage bar per standard
+   COLOUR plum-black ground in both themes, white ink, rose for supported, dusk for unchecked and absent
+   TYPE Inter Tight 300 display + Inter text
+   LAYOUT title and finding across the top, legend beside the finding, matrix full width, references last; on phones rows become cards */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d6cbdd;--dusk:#8f7aa8;--rose:#ff8fa3;--line:#3a2b41;--panel:#231629}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose);text-underline-offset:2px}
+a:hover{color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.low{background:var(--panel)}
+h1{font:300 clamp(32px,4.2vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
+h2{font:500 22px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 12px}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 56px;align-items:start}
+.lede{color:var(--soft);max-width:66ch;margin:0}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--soft)}
+.legend li{display:flex;gap:12px;align-items:center}
+.legend .m{margin:0}
+.legend .m.n{margin:6px 0}
+.legend .when{margin-top:6px;color:var(--ink);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 8px}
+.chips button{font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+.chips button:hover{border-color:var(--dusk)}
+.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--bg)}
+.m{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;margin-top:4px}
+.m.y{background:var(--rose)}
+.m.c{border:2px solid var(--rose);background:linear-gradient(90deg,var(--rose) 50%,transparent 0)}
+.m.q{border:1.5px dashed var(--dusk)}
+.m.n{height:2px;border-radius:1px;background:var(--dusk);margin-top:10px}
+.cite{font-size:13px;white-space:nowrap;color:var(--soft)}
+.cite a{color:var(--rose);text-decoration:none;padding:0 1px}
+.cite a:hover{text-decoration:underline}
+.hit,.hit>*{background:color-mix(in srgb,var(--rose) 18%,transparent)!important}
+.mx{width:100%;border-collapse:collapse;table-layout:fixed}
+.mx thead th{text-align:left;vertical-align:bottom;font-weight:400;padding:0 20px 16px 0;background:var(--bg);box-shadow:inset 0 -1px 0 var(--dusk)}
+.mx thead th b{display:block;font:500 20px/1.2 "Inter Tight",Inter,sans-serif}
+.mx small{display:block;font-size:13px;line-height:1.4;color:var(--soft)}
+.bar{display:flex;height:8px;margin:12px 0 8px;background:var(--line);border-radius:4px;overflow:hidden;animation:reveal 1s ease-out both}
+.bar i{display:block;height:100%}
+.bar .y{background:var(--rose)}
+.bar .c{background:repeating-linear-gradient(90deg,var(--rose) 0 3px,transparent 3px 6px)}
+.bar .q{background:var(--dusk);opacity:.55}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}}
+.mx tr.grp th{text-align:left;font:500 20px/1.2 "Inter Tight",Inter,sans-serif;padding:36px 0 10px;border-bottom:1px solid var(--dusk)}
+.mx tbody tr.grp:first-child th{padding-top:24px}
+.mx tr.lib>*{padding:14px 20px 8px 0;vertical-align:top;border-top:1px solid var(--line)}
+.mx tr.grp+tr.lib>*{border-top:0}
+.mx tr.lib th{text-align:left;font-weight:600}
+.mx tr.lib th span.ver{display:block;font-weight:400;font-size:14px;line-height:1.45;color:var(--soft)}
+.v{display:flex;gap:10px;font-size:14px;line-height:1.45}
+.mx tr.note td{padding:0 20px 18px 0;font-size:14px;line-height:1.5;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 64px;align-items:start}
+.two+.two{margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.two p{max-width:66ch}
+.scroll{overflow-x:auto}
+.ps{border-collapse:collapse;font-size:14px;width:100%}
+.ps th,.ps td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.ps th:first-child,.ps td:first-child{text-align:left;padding-left:0;white-space:normal}
+.ps thead tr:first-child th{font:500 16px "Inter Tight",Inter,sans-serif;border-bottom:1px solid var(--dusk)}
+.ps thead th{font-weight:400;color:var(--soft)}
+.ps .m{margin:0;vertical-align:middle}
+.ps .m.n{width:14px;margin:0}
+.ps td.alt,.ps th.alt{background:color-mix(in srgb,var(--rose) 9%,transparent)}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:8px}
+.rh h2{margin:0}
+.btn{font:600 14px Inter,sans-serif;color:var(--bg);background:var(--rose);border:0;border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}
+.btn:hover{background:#fff}
+#copied{font-size:14px;color:var(--soft)}
+.rsum{color:var(--soft);max-width:80ch;margin-bottom:20px}
+.rt{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.rt th,.rt td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+.rt thead th{color:var(--soft);font-weight:400;border-bottom:1px solid var(--dusk)}
+.rt td.n{font-variant-numeric:tabular-nums;color:var(--rose);font-weight:600;white-space:nowrap}
+.rt .pub{display:block;color:var(--soft)}
+.rt td a{overflow-wrap:anywhere}
+.rt .ex{color:var(--soft)}
+.rt .bl{color:var(--rose)}
+.rt .sup a{color:var(--ink)}
+footer{font-size:14px;color:var(--soft)}
+@media(min-width:900px){.mx thead th{position:sticky;top:0;z-index:1}}
+@media(max-width:640px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:780px){
+.mx,.mx thead,.mx tbody,.mx tr,.mx th,.mx td{display:block}
+.mx thead tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;padding-bottom:18px;border-bottom:1px solid var(--dusk)}
+.mx thead th{padding:0;box-shadow:none}
+.mx thead th:first-child{display:none}
+.mx tr.grp th{padding-top:32px}
+.mx tr.lib{border-top:1px solid var(--line);padding-top:14px}
+.mx tr.grp+tr.lib{border-top:0}
+.mx tr.lib>*{border:0;padding:3px 0}
+.mx tr.lib th{padding-bottom:8px}
+.mx tr.lib td{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px}
+.mx tr.lib td::before{content:attr(data-l);font-size:13px;line-height:1.7;color:var(--soft)}
+.mx tr.note td:first-child{display:none}
+.mx tr.note td{padding:8px 0 18px}
+.rt thead{display:none}
+.rt,.rt tbody{display:block}
+.rt tr{display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--line)}
+.rt td{display:block;border:0;padding:2px 0;grid-column:2}
+.rt td.n{grid-column:1;grid-row:1/span 4}
+.rt td[data-l]::before{content:attr(data-l) ": ";color:var(--soft)}
+}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>ML-KEM and ML-DSA already ship for C, Go, Rust, Java, C#, Python, Node.js and Swift</h1>
+  <div class="top">
+   <p class="lede">Every language here has at least one maintained library with ML-KEM (key exchange, FIPS 203) and ML-DSA (signatures, FIPS 204), so moving to the NIST standards is a matter of choosing and upgrading a library. SLH-DSA (hash-based signatures, FIPS 205) is confirmed in six of the sixteen libraries below. Post-quantum key exchange is on by default in TLS from OpenSSL 3.5, Go, rustls and Apple's platforms, and JEP 527 brings it to Java in JDK 27.</p>
+   <ul class="legend">
+    <li><span class="m y"></span>Supported</li>
+    <li><span class="m c"></span>Supported, with a condition given in the note</li>
+    <li><span class="m q"></span>Not checked (not the same as missing)</li>
+    <li><span class="m n" style="width:14px"></span>Not offered</li>
+    <li class="when">Checked 3 December 2026. Numbers in brackets point to the <a href="#refs">references</a>, which say how each page was checked.</li>
+   </ul>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Show one language"></div>
+  <table class="mx" id="mx">
+   <colgroup><col style="width:22%"><col span="4"></colgroup>
+   <thead><tr id="head"><th scope="col">Library</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+ </div>
+</header>
+
+<section class="band low">
+ <div class="wrap">
+  <div class="two" id="ps-sec">
+   <div>
+    <h2>For tests across languages, use ML-KEM-768 or -1024 and ML-DSA-65 or -87</h2>
+    <p>These six libraries list exactly which parameter sets they offer, and all six have those four. ML-KEM-512 is missing from BoringSSL, Go and CryptoKit, and ML-DSA-44 is missing from CryptoKit.<span data-cite="aws-pq boring-mlkem boring-mldsa go124 go-mldsa jdk24-names node-crypto apple" data-w="Parameter sets" data-a="ps-sec"></span></p>
+    <p>Private keys travel less well than public ones. ML-KEM and ML-DSA private keys can be stored as the seed alone, in expanded form, or both, and libraries differ in which they use.<span data-cite="hook" data-w="Key formats" data-a="ps-sec"></span> BoringSSL derives keys from a 64-byte seed and says its in-memory key format is unstable, while aws-lc-rs defines a 2,400-byte expanded ML-KEM-768 key.<span data-cite="boring-mlkem awslcrs-kem" data-w="Key formats" data-a="ps-sec"></span> Cross-checks are simplest when only public keys and ciphertexts pass between libraries.</p>
+   </div>
+   <div class="scroll">
+    <table class="ps">
+     <thead>
+      <tr><th rowspan="2" scope="col">Library</th><th colspan="3" scope="colgroup">ML-KEM</th><th colspan="3" scope="colgroup">ML-DSA</th></tr>
+      <tr id="psh"></tr>
+     </thead>
+     <tbody id="ps"></tbody>
+    </table>
+   </div>
+  </div>
+  <div class="two" id="ks">
+   <h2>Writing your own is the riskier choice</h2>
+   <div>
+    <p>The maths in these standards is published and fairly short. The hard part is code whose running time never depends on a secret value. KyberSlash showed what happens otherwise: two timing vulnerabilities, from divisions whose timing depends on secret values, in several Kyber implementations including the official reference code. Kyber is the scheme ML-KEM was standardised from.<span data-cite="rc-mlkem" data-w="Kyber and ML-KEM" data-a="ks"></span> The researchers recovered secret keys within minutes for one and within a few hours for the other, on a Raspberry Pi 2 and on an Arm Cortex-M4.<span data-cite="ks-paper" data-w="KyberSlash" data-a="ks"></span></p>
+    <p>If it happened to the official reference code, it can happen to code written this week.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="refs">
+ <div class="wrap">
+  <div class="rh">
+   <h2>References</h2>
+   <button type="button" class="btn" id="copy">Copy references as text</button>
+   <span id="copied" role="status"></span>
+  </div>
+  <p class="rsum" id="rsum"></p>
+  <div class="scroll">
+   <table class="rt">
+    <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">How it was checked</th><th scope="col">Supports</th></tr></thead>
+    <tbody id="rt"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">Checked on 3 December 2026. These libraries change quickly, so follow the reference before relying on a cell.</div>
+</footer>
+
+<script>
+{
+const DAY='3 December 2026';
+const KIND={own:'The project itself',contrib:'Contributor',third:'Third party',research:'The researchers',auth:'Validating body'};
+const REF={
+ 'openssl-notes':{t:'OpenSSL 3.5 Series Release Notes',p:'OpenSSL Library',k:'own',h:'read',u:'https://openssl-library.org/news/openssl-3.5-notes'},
+ 'openssl-final':{t:'OpenSSL 3.5 Final Release - Live',p:'OpenSSL Library blog, 8 April 2025',k:'own',h:'read',u:'https://openssl-library.org/post/2025-04-08-openssl-35-final-release'},
+ 'aws-lc-readme':{t:'aws/aws-lc README',p:'GitHub',k:'own',h:'read',u:'https://github.com/aws/aws-lc'},
+ 'aws-pq':{t:'crypto/fipsmodule/PQREADME.md',p:'GitHub (aws/aws-lc)',k:'own',h:'read',u:'https://github.com/aws/aws-lc/tree/main/crypto/fipsmodule/PQREADME.md'},
+ 'nist-5298':{t:'CMVP certificate #5298: AWS-LC 3 Cryptographic Module (dynamic)',p:'NIST Computer Security Resource Center',k:'auth',h:'read',u:'https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5298'},
+ 'nist-5314':{t:'CMVP certificate #5314: AWS-LC 3 Cryptographic Module (static)',p:'NIST Computer Security Resource Center',k:'auth',h:'read',u:'https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5314'},
+ 'aws-fips3':{t:'AWS-LC FIPS 3.0: First cryptographic library to include ML-KEM in FIPS 140-3 validation',p:'AWS Security Blog',k:'own',h:'part',w:'the headline only; the article body would not load',u:'https://aws.amazon.com/blogs/security/aws-lc-fips-3-0-first-cryptographic-library-to-include-ml-kem-in-fips-140-3-validation'},
+ 'boring-mlkem':{t:'include/openssl/mlkem.h (HEAD)',p:'BoringSSL source',k:'own',h:'read',u:'https://boringssl.googlesource.com/boringssl/+/HEAD/include/openssl/mlkem.h'},
+ 'boring-mldsa':{t:'include/openssl/mldsa.h (HEAD)',p:'BoringSSL source',k:'own',h:'read',u:'https://boringssl.googlesource.com/boringssl/+/HEAD/include/openssl/mldsa.h'},
+ 'liboqs':{t:'open-quantum-safe/liboqs README',p:'GitHub',k:'own',h:'read',u:'https://github.com/open-quantum-safe/liboqs'},
+ 'wolfssl':{t:'wolfCrypt Retires liboqs as Native Post-Quantum Support Expands',p:'wolfSSL, August 2026',k:'third',h:'read',u:'https://www.wolfssl.com/?p=48623'},
+ 'go124':{t:'Go 1.24 Release Notes',p:'go.dev',k:'own',h:'read',u:'https://go.dev/doc/go1.24'},
+ 'go126':{t:'Go 1.26 Release Notes',p:'go.dev',k:'own',h:'read',u:'https://go.dev/doc/go1.26'},
+ 'go127':{t:'Go 1.27 Release Notes',p:'go.dev',k:'own',h:'read',u:'https://go.dev/doc/go1.27'},
+ 'go-mldsa':{t:'Package crypto/mldsa (go1.27.4)',p:'pkg.go.dev',k:'own',h:'read',u:'https://pkg.go.dev/crypto/mldsa'},
+ 'circl':{t:'Package github.com/cloudflare/circl/sign/mldsa (v1.6.5)',p:'pkg.go.dev',k:'own',h:'read',u:'https://pkg.go.dev/github.com/cloudflare/circl/sign/mldsa'},
+ 'rustls-docs':{t:'rustls 0.23.47 crate documentation',p:'docs.rs',k:'own',h:'read',u:'https://docs.rs/rustls/latest/rustls/'},
+ 'rustls-defaults':{t:'rustls source: src/manual/defaults.rs',p:'docs.rs',k:'own',h:'read',u:'https://docs.rs/crate/rustls/latest/source/src/manual/defaults.rs'},
+ 'rustls-rel':{t:'rustls releases (0.23.30 to 0.23.47)',p:'GitHub',k:'own',h:'read',u:'https://github.com/rustls/rustls/releases'},
+ 'rustls-pq':{t:'rustls-post-quantum 0.2.4 crate documentation',p:'docs.rs (rustls project, describing aws-lc-rs)',k:'third',h:'read',u:'https://docs.rs/rustls-post-quantum'},
+ 'awslcrs-kem':{t:'aws-lc-rs 1.16.2 source: src/kem.rs',p:'docs.rs',k:'own',h:'read',u:'https://docs.rs/aws-lc-rs/1.16.2/src/aws_lc_rs/kem.rs.html'},
+ 'awslcrs-kem111':{t:'aws-lc-rs 1.11.1 source: src/kem.rs',p:'docs.rs',k:'own',h:'read',u:'https://docs.rs/aws-lc-rs/1.11.1/src/aws_lc_rs/kem.rs.html'},
+ 'rc-mlkem':{t:'ml-kem 0.3.4',p:'docs.rs (RustCrypto)',k:'own',h:'read',u:'https://docs.rs/crate/ml-kem/latest/'},
+ 'rc-mldsa':{t:'ml-dsa 0.1.2 crate documentation',p:'docs.rs (RustCrypto)',k:'own',h:'read',u:'https://docs.rs/ml-dsa'},
+ 'jdk24-changes':{t:'Significant Changes in JDK 24 Release',p:'Oracle Java SE documentation',k:'own',h:'read',u:'https://docs.oracle.com/en/java/javase/24/migrate/significant-changes-jdk-24.html'},
+ 'jdk24-names':{t:'Java Security Standard Algorithm Names (Java SE 24)',p:'Oracle Java SE documentation',k:'own',h:'part',w:'about the first third, which holds the KEM, signature and key-generator tables',u:'https://docs.oracle.com/en/java/javase/24/docs/specs/security/standard-names.html'},
+ 'jep496':{t:'JEP 496: Quantum-Resistant Module-Lattice-Based Key Encapsulation Mechanism',p:'OpenJDK',k:'own',h:'blocked',u:'https://openjdk.org/jeps/496'},
+ 'jep497':{t:'JEP 497: Quantum-Resistant Module-Lattice-Based Digital Signature Algorithm',p:'OpenJDK',k:'own',h:'blocked',u:'https://openjdk.org/jeps/497'},
+ 'jep527':{t:'JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3',p:'OpenJDK',k:'own',h:'blocked',u:'https://openjdk.org/jeps/527'},
+ 'jcg':{t:'The Post-Quantum Security Timeline for Java: JEP 496, JEP 527, and What Teams Should Do Now',p:'Java Code Geeks, 28 April 2026',k:'third',h:'read',u:'https://www.javacodegeeks.com/?p=142945'},
+ 'bc179':{t:'Latest NIST PQC Standards and more – Bouncy Castle Java 1.79',p:'bouncycastle.org, 31 October 2024',k:'own',h:'read',u:'https://bouncycastle.org/resources/latest-nist-pqc-standards-and-more-bouncy-castle-java-1-79/'},
+ 'bc181':{t:'Bouncy Castle Releases Java 1.81 and C# .NET 2.6.1',p:'bouncycastle.org, 9 June 2025',k:'own',h:'read',u:'https://www.bouncycastle.org/resources/bouncy-castle-releases-java-1-81-and-c-net-2-6-1/'},
+ 'bc270':{t:'New Release: Bouncy Castle C# .NET 2.7.0',p:'bouncycastle.org, 7 August 2026',k:'own',h:'read',u:'https://www.bouncycastle.org/resources/new-release-bouncy-castle-c-2-7-0/'},
+ 'hook':{t:'Bouncy Castle and a Post-Quantum future: API Changes, Protocol Issues, and Performance',p:'David Hook, slides, OpenSSL Conference 2025',k:'own',h:'part',w:'slides 1 to 10, including the timeline and key-storage slides',u:'https://archive.openssl-conference.org/2025/presentations/David_Hook_OpenSSL2025_-_BC_and_a_Post-Quantum_Future.pdf'},
+ 'dotnet-blog':{t:'Post-Quantum Cryptography in .NET',p:'.NET Blog, 18 November 2025',k:'own',h:'read',u:'https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/'},
+ 'dotnet-learn':{t:'What’s new in .NET libraries for .NET 10',p:'Microsoft Learn',k:'own',h:'part',w:'the post-quantum section, verbatim',u:'https://learn.microsoft.com/dotnet/core/whats-new/dotnet-10/libraries'},
+ 'pyca-cl':{t:'Changelog',p:'cryptography.io (pyca/cryptography)',k:'own',h:'read',u:'https://cryptography.io/en/latest/changelog/'},
+ 'tob':{t:'Shipping post-quantum cryptography to Python',p:'Trail of Bits blog, 30 June 2026',k:'contrib',h:'read',u:'https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/'},
+ 'node-webcrypto':{t:'Web Crypto API (Node.js v26.14.0 documentation)',p:'nodejs.org',k:'own',h:'part',w:'the algorithm list, footnotes and history table',u:'https://nodejs.org/api/webcrypto.html'},
+ 'node-crypto':{t:'Crypto (Node.js v26.14.0 documentation)',p:'nodejs.org',k:'own',h:'part',w:'the key-type table and the key-generation history tables',u:'https://nodejs.org/api/crypto.html'},
+ 'node-2417':{t:'Node.js 24.17.0 (LTS)',p:'Node.js blog, 18 June 2026',k:'own',h:'read',u:'https://nodejs.org/blog/release/v24.17.0'},
+ 'devto':{t:'Is Your Node.js App Quantum-Safe? Tracing PQC in TLS Connections',p:'DEV Community, posted 20 February (year not shown)',k:'third',h:'read',u:'https://dev.to/daan_acohen/is-your-nodejs-app-quantum-safe-tracing-pqc-in-tls-connections-10b8'},
+ 'apple':{t:'Quantum-secure cryptography in Apple operating systems',p:'Apple Platform Security, 28 January 2026',k:'own',h:'read',u:'https://support.apple.com/en-au/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web'},
+ 'ks-paper':{t:'KyberSlash: Exploiting secret-dependent division timings in Kyber implementations',p:'IACR ePrint 2024/1049 (abstract page), published in TCHES 2025',k:'research',h:'read',u:'https://eprint.iacr.org/2024/1049'}
+};
+const COLS=[['ML-KEM','Key exchange, FIPS 203'],['ML-DSA','Signatures, FIPS 204'],['SLH-DSA','Hash-based signatures, FIPS 205'],['Hybrid TLS','Post-quantum key exchange on by default']];
+const NAME={y:'Supported',c:'Supported, with a condition',q:'Not checked',n:'Not offered'};
+const NA='Not a TLS library';
+const L=[
+{id:'c',lang:'C / C++',libs:[
+ {id:'openssl',name:'OpenSSL',ver:'3.5 and later; 3.5 is supported until 8 April 2030',vr:['openssl-final'],
+  c:[['y','Since 3.5.0 (8 April 2025)',['openssl-notes']],['y','Since 3.5.0',['openssl-notes']],['y','Since 3.5.0',['openssl-notes']],['y','X25519MLKEM768 offered by default',['openssl-notes']]],
+  note:'The default TLS key shares are X25519MLKEM768 and X25519. Other rows lean on it: Node.js bundles it, and pyca/cryptography can use it from 48.0.',nr:['openssl-notes','node-2417','pyca-cl']},
+ {id:'aws-lc',name:'AWS-LC',ver:'Based on code from BoringSSL and OpenSSL',vr:['aws-lc-readme'],
+  c:[['y','512, 768 and 1024; in two FIPS 140-3 certificates (June 2026)',['aws-pq','nist-5298','nist-5314','aws-fips3']],['y','44, 65 and 87; not listed in those certificates',['aws-pq','nist-5298','nist-5314']],['n','Not listed in its post-quantum README',['aws-pq']],['c','Its libssl supports X25519MLKEM768; the README does not say it is on by default',['aws-pq']]],
+  note:'For post-quantum TLS, AWS recommends its s2n-tls library on top of AWS-LC.',nr:['aws-pq']},
+ {id:'boringssl',name:'BoringSSL',ver:'Google’s library, headers read at HEAD',vr:[],
+  c:[['y','ML-KEM-768 and -1024 (mlkem.h)',['boring-mlkem']],['y','ML-DSA-44, -65 and -87 (mldsa.h)',['boring-mldsa']],['q','Not checked',[]],['q','Not checked',[]]],
+  note:'The header recommends ML-KEM-768 where possible. Its private-key structs must never leave the process because their format is unstable; a key can be derived again from its 64-byte seed.',nr:['boring-mlkem']},
+ {id:'liboqs',name:'liboqs',ver:'Open Quantum Safe, in C',vr:[],
+  c:[['c','Primary implementation is mlkem-native, rated Tier 1',['liboqs']],['c','Listed as standardized',['liboqs']],['c','Listed as standardized',['liboqs']],['n',NA,[]]],
+  note:'The README says the library is “meant to help with research and prototyping” and does not recommend relying on it in production or to protect sensitive data. wolfSSL removed it from wolfCrypt after replacing it with its own native implementations.',nr:['liboqs','wolfssl']}]},
+{id:'go',lang:'Go',libs:[
+ {id:'go-std',name:'Standard library',ver:'Go 1.24 and later',vr:[],
+  c:[['y','crypto/mlkem: 768 and 1024 (Go 1.24)',['go124']],['y','crypto/mldsa: 44, 65 and 87 (Go 1.27)',['go127','go-mldsa']],['n','Not in the 1.26 or 1.27 release notes',['go126','go127']],['y','X25519MLKEM768 on by default since Go 1.24',['go124']]],
+  note:'The TLS default applies when <code>Config.CurvePreferences</code> is nil, and <code>GODEBUG=tlsmlkem=0</code> turns it off. Go 1.26 also turned on SecP256r1MLKEM768 and SecP384r1MLKEM1024 by default. Go 1.27 added ML-DSA to crypto/x509 and to TLS 1.3 signatures.',nr:['go124','go126','go127']},
+ {id:'circl',name:'Cloudflare CIRCL',ver:'github.com/cloudflare/circl',vr:[],
+  c:[['q','Not checked',[]],['y','sign/mldsa: 44, 65 and 87',['circl']],['q','Not checked',[]],['n',NA,[]]],
+  note:'Mainly useful on Go versions before 1.27, which have no crypto/mldsa. pkg.go.dev shows v1.6.5 (5 August 2026).',nr:['circl','go127']}]},
+{id:'rust',lang:'Rust',libs:[
+ {id:'rustls',name:'rustls',ver:'0.23.47, with the default aws-lc-rs provider',vr:['rustls-docs'],
+  c:[['c','Inside TLS key exchange only',['rustls-defaults']],['y','ML-DSA certificates on by default since 0.23.44',['rustls-rel']],['q','Not checked',[]],['y','X25519MLKEM768 is the first choice by default',['rustls-defaults','rustls-docs']]],
+  note:'The first-choice ordering comes from the <code>prefer-post-quantum</code> feature, which is on by default. ML-KEM key exchange moved into rustls itself in 0.23.22, and ML-KEM-1024 arrived in 0.23.37. ML-DSA certificates are not supported in the public web PKI, only in private hierarchies.',nr:['rustls-docs','rustls-pq','rustls-rel']},
+ {id:'aws-lc-rs',name:'aws-lc-rs',ver:'Rust bindings to AWS-LC',vr:[],
+  c:[['y','kem module: ML_KEM_512, _768 and _1024',['awslcrs-kem']],['c','Experimental ML-DSA, behind an unstable feature',['rustls-pq']],['q','Not checked',[]],['n',NA,[]]],
+  note:'The ML-DSA feature is described in the rustls-post-quantum docs, not in aws-lc-rs’s own. ML-KEM examples imported from <code>unstable::kem</code> in 1.11 and from <code>kem</code> in 1.16.',nr:['rustls-pq','awslcrs-kem111','awslcrs-kem']},
+ {id:'rustcrypto',name:'RustCrypto',ver:'Pure Rust crates ml-kem 0.3.4 and ml-dsa 0.1.2',vr:['rc-mlkem','rc-mldsa'],
+  c:[['c','ml-kem; never independently audited',['rc-mlkem']],['c','ml-dsa: 44, 65 and 87; never independently audited',['rc-mldsa']],['q','Not checked',[]],['n',NA,[]]],
+  note:'Both crates’ docs say: “The implementation contained in this crate has never been independently audited!”',nr:['rc-mlkem','rc-mldsa']}]},
+{id:'java',lang:'Java',libs:[
+ {id:'jdk',name:'JDK',ver:'Java 24 and later',vr:['jdk24-changes'],
+  c:[['y','JEP 496: 512, 768 and 1024',['jdk24-changes','jdk24-names','jep496']],['y','JEP 497: 44, 65 and 87',['jdk24-changes','jdk24-names','jep497']],['q','Not in the part of the JDK 24 algorithm names that was read',['jdk24-names']],['c','From JDK 27, under JEP 527',['jcg','jep527']]],
+  note:'JEP 527 adds X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024, and JDK 27 prefers the hybrid when the server supports it. In JDK 24 the built-in TLS provider did not offer ML-KEM as a TLS group by default.',nr:['jcg','jep527']},
+ {id:'bc-java',name:'Bouncy Castle',ver:'1.79 and later',vr:[],
+  c:[['y','Since 1.79 (October 2024)',['bc179','hook']],['y','Since 1.79',['bc179','hook']],['y','Since 1.79',['bc179','hook']],['c','ML-KEM and hybrid suites in TLS since 1.81; the notes don’t say if they are default',['bc181']]],
+  note:'1.81 (9 June 2025) supports the final PKCS#8 private key formats, and ML-DSA and SLH-DSA signatures in CMS SignedData.',nr:['bc181']}]},
+{id:'cs',lang:'C# / .NET',libs:[
+ {id:'dotnet',name:'.NET 10',ver:'System.Security.Cryptography',vr:[],
+  c:[['y','MLKem; some of its methods are still [Experimental]',['dotnet-blog','dotnet-learn']],['c','MLDsa; Microsoft’s two pages disagree on whether it is still [Experimental]',['dotnet-blog','dotnet-learn']],['c','SlhDsa, marked [Experimental]',['dotnet-blog','dotnet-learn']],['q','Not checked',[]]],
+  note:'The .NET blog (18 November 2025) says [Experimental] was removed from the MLDsa class, leaving only SignPreHash and VerifyPreHash; the What’s new page still lists MLDsa as experimental under warning SYSLIB5006. The algorithms come from the operating system: Linux needs OpenSSL 3.5 or newer, and the blog says Windows 11 support arrived that month. Check <code>IsSupported</code> before use. .NET 10 also adds CompositeMLDsa.',nr:['dotnet-blog','dotnet-learn']},
+ {id:'bc-cs',name:'Bouncy Castle C#',ver:'2.5.0 and later, on NuGet',vr:['bc270'],
+  c:[['y','Since 2.5.0 (December 2024)',['hook']],['y','Since 2.5.0',['hook']],['y','Since 2.5.0',['hook']],['c','Hybrid ML-KEM key exchange since 2.7.0; the notes don’t say if it is default',['bc270']]],
+  note:'2.6.1 (9 June 2025) supports the final PKCS#8 formats and ML-DSA and SLH-DSA in CMS SignedData. 2.7.0 (7 August 2026) adds ML-DSA and SLH-DSA authentication alongside the hybrid key exchange.',nr:['bc181','bc270']}]},
+{id:'py',lang:'Python',libs:[
+ {id:'pyca',name:'pyca/cryptography',ver:'48.0 and later; 51.0 (1 December 2026) is current',vr:['pyca-cl'],
+  c:[['y','With OpenSSL 3.5 or later since 48.0 (May 2026)',['pyca-cl']],['y','Since 48.0; X.509 certificates since 49.0',['pyca-cl']],['n','Not in any release up to 51.0',['pyca-cl','tob']],['n',NA,[]]],
+  note:'47.0 (24 April 2026) first added ML-KEM and ML-DSA, only for builds against AWS-LC or BoringSSL. Since 48.0.1 the standard wheels are built against OpenSSL 4, which meets the 3.5 requirement. Trail of Bits, who wrote the bindings, say SLH-DSA work has started.',nr:['pyca-cl','tob']}]},
+{id:'js',lang:'JavaScript',libs:[
+ {id:'node',name:'Node.js',ver:'24 and later; docs read at v26.14',vr:[],
+  c:[['y','Web Crypto and node:crypto since 24.7.0',['node-webcrypto','node-crypto']],['y','node:crypto since 24.6.0, Web Crypto since 24.7.0',['node-crypto','node-webcrypto']],['y','node:crypto key pairs since 24.8.0',['node-crypto']],['c','Through its bundled OpenSSL 3.5',['openssl-notes','devto']]],
+  note:'These need OpenSSL 3.5 or later, which Node 24 bundles (24.17.0 ships 3.5.7). Web Crypto added hybrid KEMs such as MLKEM768-X25519 in 26.10.0. The TLS default is not in Node’s own docs. It rests on OpenSSL’s default and one third-party test, in which Node 24.13.1 negotiated X25519MLKEM768 with www.google.com and Node 20, with OpenSSL 3.0.17, fell back to X25519.',nr:['node-webcrypto','node-2417','devto']}]},
+{id:'swift',lang:'Swift',libs:[
+ {id:'cryptokit',name:'Apple CryptoKit',ver:'iOS, iPadOS, macOS, tvOS and watchOS 26',vr:['apple'],
+  c:[['y','ML-KEM-768 and -1024',['apple']],['y','ML-DSA-65 and -87',['apple']],['n','Not listed',['apple']],['y','URLSession and Network framework, on by default',['apple']]],
+  note:'Apple pairs the new algorithms with classical ones. The TLS protection applies only when the server supports it too.',nr:['apple']}]}
+];
+const PS=[['AWS-LC','yyyyyy'],['BoringSSL','nyyyyy'],['Go standard library','nyyyyy'],['JDK','yyyyyy'],['Node.js','yyyyyy'],['Apple CryptoKit','nyynyy']];
+const SETS=['512','768','1024','44','65','87'];
+const NUM={},USE={},ORDER=[],GROUPS=[];
+const num=id=>{
+ if(!REF[id])throw new Error('missing reference '+id);
+ if(!NUM[id]){ORDER.push(id);NUM[id]=ORDER.length}
+ return NUM[id];
+};
+const cite=(ids,w,a)=>{
+ if(!ids||!ids.length)return '';
+ GROUPS.push(ids);
+ ids.forEach(id=>{num(id);(USE[id]=USE[id]||[]).push({w,a})});
+ return ` <span class="cite">[${ids.map(id=>`<a href="#r${NUM[id]}" aria-label="Reference ${NUM[id]}">${NUM[id]}</a>`).join(', ')}]</span>`;
+};
+const mark=k=>`<span class="m ${k}" role="img" aria-label="${NAME[k]}"></span>`;
+const libs=L.flatMap(g=>g.libs);
+const T=libs.length;
+document.getElementById('head').insertAdjacentHTML('beforeend',COLS.map((c,i)=>{
+ const n={y:0,c:0,q:0,n:0};
+ libs.forEach(l=>n[l.c[i][0]]++);
+ const parts=[`${n.y} yes`];
+ if(n.c)parts.push(`${n.c} with a condition`);
+ if(n.q)parts.push(`${n.q} not checked`);
+ if(n.n)parts.push(i===3?`${n.n} aren’t TLS libraries`:`${n.n} don’t`);
+ const bar=['y','c','q'].map(k=>`<i class="${k}" style="width:${n[k]/T*100}%"></i>`).join('');
+ return `<th scope="col"><b>${c[0]}</b><small>${c[1]}</small><div class="bar" aria-hidden="true">${bar}</div><small>${parts.join(', ')}</small></th>`;
+}).join(''));
+const rows=document.getElementById('rows');
+rows.innerHTML=L.map(g=>`<tr class="grp" data-g="${g.id}"><th colspan="5" scope="rowgroup">${g.lang}</th></tr>`+g.libs.map(l=>{
+ const a='lib-'+l.id;
+ const ver=`<span class="ver">${l.ver}${cite(l.vr,l.name+': version',a)}</span>`;
+ const cells=l.c.map((c,i)=>`<td data-l="${COLS[i][0]}"><div class="v">${mark(c[0])}<span>${c[1]}${cite(c[2],l.name+': '+COLS[i][0],a)}</span></div></td>`).join('');
+ return `<tr class="lib" id="${a}" data-g="${g.id}"><th scope="row">${l.name}${ver}</th>${cells}</tr><tr class="note" data-g="${g.id}"><td></td><td colspan="4">${l.note}${cite(l.nr,l.name+': note',a)}</td></tr>`;
+}).join('')).join('');
+for(const s of document.querySelectorAll('[data-cite]'))s.outerHTML=cite(s.dataset.cite.split(' '),s.dataset.w,s.dataset.a);
+document.getElementById('psh').innerHTML=SETS.map((s,i)=>`<th scope="col"${i%3?' class="alt"':''}>${s}</th>`).join('');
+document.getElementById('ps').innerHTML=PS.map(([n,v])=>`<tr><td>${n}</td>${[...v].map((k,i)=>`<td${i%3?' class="alt"':''}>${mark(k)}</td>`).join('')}</tr>`).join('');
+const how=r=>r.h==='read'?'Read in full':r.h==='part'?'Read in part: '+r.w:'Refused automated reading; check by hand';
+const sup=id=>{
+ const by=new Map();
+ for(const u of USE[id]){const [lib,part]=u.w.includes(': ')?u.w.split(': '):[u.w,''];if(!by.has(lib))by.set(lib,{a:u.a,parts:[]});if(part&&!by.get(lib).parts.includes(part))by.get(lib).parts.push(part)}
+ return [...by].map(([lib,v])=>`<a href="#${v.a}">${lib}</a>${v.parts.length?': '+v.parts.join(', '):''}`).join('; ');
+};
+document.getElementById('rt').innerHTML=ORDER.map(id=>{
+ const r=REF[id];
+ return `<tr id="r${NUM[id]}"><td class="n">${NUM[id]}</td><td><a href="${r.u}">${r.t}</a><span class="pub">${r.p}</span></td><td data-l="Kind">${KIND[r.k]}</td><td data-l="Checked"${r.h==='read'?'':r.h==='part'?' class="ex"':' class="bl"'}>${how(r)}</td><td data-l="Supports" class="sup">${sup(id)}</td></tr>`;
+}).join('');
+const cnt={read:0,part:0,blocked:0};
+ORDER.forEach(id=>cnt[REF[id].h]++);
+const covered=GROUPS.every(g=>g.some(id=>REF[id].h!=='blocked'));
+const nOwn=ORDER.filter(id=>REF[id].k==='own').length;
+document.getElementById('rsum').textContent=`${ORDER.length} sources, all accessed on ${DAY}: ${cnt.read} read in full, ${cnt.part} read in the parts cited, and ${cnt.blocked} that refused automated reading. ${covered?'Every claim that cites a refused page also cites one that was read.':'Some claims rest only on pages that refused automated reading; check those by hand.'} ${nOwn} of the sources come from the projects themselves.`;
+const chips=document.getElementById('chips');
+chips.innerHTML=[['all','All'],...L.map(g=>[g.id,g.lang])].map(([id,t])=>`<button type="button" id="f-${id}" data-g="${id}" aria-pressed="${id==='all'}">${t}</button>`).join('');
+const show=g=>{
+ for(const x of chips.children)x.setAttribute('aria-pressed',String(x.dataset.g===g));
+ for(const r of rows.rows)r.hidden=g!=='all'&&r.dataset.g!==g;
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.g)});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a)return;
+ const t=document.getElementById(a.getAttribute('href').slice(1));
+ if(!t)return;
+ e.preventDefault();
+ if(t.hidden)show('all');
+ t.scrollIntoView({block:'center'});
+ t.classList.add('hit');
+ setTimeout(()=>t.classList.remove('hit'),1800);
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const st=document.getElementById('copied');
+ const txt=ORDER.map(id=>{const r=REF[id];return `[${NUM[id]}] ${r.t}. ${r.p}. ${r.u} (${how(r).toLowerCase()}; accessed ${DAY})`}).join('\n');
+ try{await navigator.clipboard.writeText(txt);st.textContent=`Copied ${ORDER.length} references.`}
+ catch(err){st.textContent='Copying was blocked here. Select the table below and copy it instead.'}
+});
+}
+</script>
+</body>
+</html>

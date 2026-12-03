@@ -88,6 +88,19 @@ built:
     ratio: 1.6
     image: /img/built/edit-forensics.jpg
 
+  - name: pq-library-map
+    added: 2026-12-03
+    title: Post-Quantum Library Map
+    from: security/pq-library-map
+    topic: Security
+    what: >
+      Which libraries already ship the NIST post-quantum standards. ML-KEM
+      and ML-DSA are in a maintained library for each of C, Go, Rust, Java,
+      C#, Python, Node.js and Swift; SLH-DSA is in six of the sixteen
+      libraries, and hybrid TLS is on by default in four. Every cell cites
+      one of 44 sources, each marked by how it was checked.
+    ratio: 1.6
+
   - name: the-pitt-decoded
     added: 2026-09-27
     title: The Pitt, Decoded
