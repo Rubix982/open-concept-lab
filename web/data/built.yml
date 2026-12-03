@@ -102,6 +102,7 @@ built:
       a to-scale hybrid handshake. Every claim cites one of 48 sources, each
       marked by how it was checked.
     ratio: 1.6
+    image: /img/built/pq-library-map.jpg
 
   - name: the-pitt-decoded
     added: 2026-09-27
