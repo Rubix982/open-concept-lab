@@ -56,6 +56,17 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 .contents li span{order:3;font:600 15px var(--cond);color:var(--spot)}
 .contents p{font-size:15px;line-height:1.55;margin:16px 0 0;border-top:1.5px solid var(--line);padding-top:12px}
 .shelfwrap{margin:44px 0 16px}
+.limits{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel);padding:22px 26px 24px;margin:40px 0 0}
+.limits h2{margin:0 0 10px;font:600 26px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:5px}
+.limits .lim-dek{margin:0 0 20px;max-width:80ch;font-size:17.5px}
+.limits ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 30px;counter-reset:lim}
+.limits li{counter-increment:lim;font-size:16px;line-height:1.62;color:var(--soft);border-top:2px solid var(--line);padding-top:12px;min-width:0}
+.limits li::before{content:counter(lim);display:block;font:600 30px/1 var(--display);color:var(--spot);margin-bottom:8px}
+.limits li b{color:var(--ink)}
+.limits .lim-out{margin:22px 0 0;padding-top:14px;border-top:1.5px solid var(--line);font-size:16.5px;max-width:90ch}
+@media (max-width:1650px){.limits ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.limits ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.limits ol{grid-template-columns:minmax(0,1fr)}.limits{padding:18px 18px 20px}}
 #shelf{display:block;width:100%;height:auto;overflow:visible}
 #shelf a{cursor:pointer}
 #shelf text,#locks text,.rw svg text{font-weight:600}
@@ -248,7 +259,7 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 
 <div class="sheet">
 <header class="mast" id="overview">
- <div class="mtop"><span>Post-quantum library map</span><span>Checked 3 December 2026 <b>&mdash;</b> 48 sources</span></div>
+ <div class="mtop"><span>Post-quantum library map</span><span>Checked 3 December 2026 <b>&mdash;</b> 49 sources</span></div>
  <div class="mgrid">
   <div>
    <h1 class="h-cond">Already on the shelf</h1>
@@ -268,6 +279,18 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
    <p>Bracketed numbers point to the references, which say how each page was read.</p>
   </aside>
  </div>
+ <section class="limits" id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">What this page doesn&rsquo;t promise</h2>
+  <p class="lim-dek">Using one of these libraries means you don&rsquo;t write the maths yourself. It doesn&rsquo;t mean you can&rsquo;t be compromised.</p>
+  <ol>
+   <li><b>Libraries have bugs too.</b> The KyberSlash timing leaks were in several Kyber implementations besides the reference code, and the libraries were patched.<span data-cite="ks-paper" data-w="What this page doesn&rsquo;t promise: bugs" data-a="limits"></span> NIST warns that early implementations of new algorithms can bring implementation errors and side-channel leaks.<span data-cite="nist-8547" data-w="What this page doesn&rsquo;t promise: bugs" data-a="limits"></span> Keep the library updated.</li>
+   <li><b>Some come with conditions.</b> liboqs doesn&rsquo;t recommend relying on it in production, and RustCrypto&rsquo;s ML-KEM and ML-DSA crates say they have never been independently audited.<span data-cite="liboqs rc-mlkem rc-mldsa" data-w="What this page doesn&rsquo;t promise: conditions" data-a="limits"></span> Each library&rsquo;s note in &sect;1 says what applies to it.</li>
+   <li><b>Secrecy, not identity.</b> Hybrid key exchange stops recorded traffic from being decrypted later.<span data-cite="nist-8547" data-w="What this page doesn&rsquo;t promise: identity" data-a="limits"></span> The certificates that prove a server&rsquo;s identity still use RSA, ECDSA or EdDSA, which a large enough quantum computer could break, and rustls notes that the public web PKI doesn&rsquo;t support ML-DSA certificates.<span data-cite="nist-8547 rustls-docs" data-w="What this page doesn&rsquo;t promise: identity" data-a="limits"></span> A signature only has to hold when it&rsquo;s checked, so that risk starts once such a computer exists.<span data-cite="nist-8547" data-w="What this page doesn&rsquo;t promise: identity" data-a="limits"></span></li>
+   <li><b>Only where both ends support it.</b> A connection falls back to classical key exchange when the other side doesn&rsquo;t offer the hybrid. Apple&rsquo;s protection applies only when the server supports it, and in one test Node.js 20 fell back to plain X25519.<span data-cite="apple devto" data-w="What this page doesn&rsquo;t promise: fallback" data-a="limits"></span> Traffic recorded before you switch stays as it was.</li>
+   <li><b>A strong bet, not a proof.</b> NIST describes a post-quantum algorithm as one &ldquo;believed to be secure&rdquo; against a quantum computer, and hybrids as a hedge against a flaw in one of their parts.<span data-cite="nist-8547" data-w="What this page doesn&rsquo;t promise: algorithms" data-a="limits"></span> RFC 10024&rsquo;s hybrids stay secure &ldquo;as long as at least one of the component algorithms remains secure&rdquo;.<span data-cite="rfc10024" data-w="What this page doesn&rsquo;t promise: algorithms" data-a="limits"></span></li>
+  </ol>
+  <p class="lim-out"><b>Outside the cryptography, none of this helps:</b> how keys are stored and rotated, how TLS is configured, and bugs in your own code. This page only maps what each library ships.</p>
+ </section>
  <div class="shelfwrap"><svg id="shelf" role="img" aria-label="A shelf of crates, one per language. Select a crate to list that language's libraries."></svg></div>
  <div class="ovbox">
   <h3>At a glance: one mark per library</h3>
@@ -423,7 +446,8 @@ const REF={
  'rfc7748':{t:'RFC 7748: Elliptic Curves for Security',p:'RFC Editor, January 2016',k:'std',h:'part',w:'the first 80%, including section 5 on X25519',u:'https://www.rfc-editor.org/rfc/rfc7748'},
  'rfc8032':{t:'RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)',p:'RFC Editor, January 2017',k:'std',h:'part',w:'the first third, including sections 1 and 5.1 on Ed25519',u:'https://www.rfc-editor.org/rfc/rfc8032'},
  'rfc10024':{t:'RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3',p:'RFC Editor, Proposed Standard, August 2026',k:'std',h:'read',u:'https://www.rfc-editor.org/rfc/rfc10024'},
- 'liboqs-slh':{t:'docs/algorithms/sig/slh_dsa.md',p:'GitHub (open-quantum-safe/liboqs)',k:'own',h:'part',w:'the size table, verbatim',u:'https://github.com/open-quantum-safe/liboqs/blob/main/docs/algorithms/sig/slh_dsa.md'}
+ 'liboqs-slh':{t:'docs/algorithms/sig/slh_dsa.md',p:'GitHub (open-quantum-safe/liboqs)',k:'own',h:'part',w:'the size table, verbatim',u:'https://github.com/open-quantum-safe/liboqs/blob/main/docs/algorithms/sig/slh_dsa.md'},
+ 'nist-8547':{t:'NIST IR 8547: Transition to Post-Quantum Cryptography Standards',p:'NIST Internal Report, October 2026',k:'std',h:'read',u:'https://doi.org/10.6028/NIST.IR.8547',d:'4 December 2026'}
 };
 const COLS=[['ML-KEM','Key exchange, FIPS 203'],['ML-DSA','Signatures, FIPS 204'],['SLH-DSA','Hash-based signatures, FIPS 205'],['Hybrid TLS','Post-quantum key exchange on by default']];
 const NAME={y:'Supported',c:'Supported, with a condition',q:'Not checked',n:'Not offered'};
@@ -772,13 +796,14 @@ const sup=id=>{
 };
 $('rt').innerHTML=ORDER.map(id=>{
  const r=REF[id];
- return `<tr id="r${NUM[id]}" data-h="${r.h}" data-k="${r.k}"><td class="n">${NUM[id]}</td><td><a href="${r.u}">${r.t}</a><span class="pub">${r.p}</span></td><td data-l="Kind">${KIND[r.k]}</td><td data-l="Checked"${r.h==='blocked'?' class="bl"':''}>${how(r)}</td><td data-l="Supports" class="sup">${sup(id)}</td></tr>`;
+ return `<tr id="r${NUM[id]}" data-h="${r.h}" data-k="${r.k}"><td class="n">${NUM[id]}</td><td><a href="${r.u}">${r.t}</a><span class="pub">${r.p}</span></td><td data-l="Kind">${KIND[r.k]}</td><td data-l="Checked"${r.h==='blocked'?' class="bl"':''}>${how(r)}${r.d?'; accessed '+r.d:''}</td><td data-l="Supports" class="sup">${sup(id)}</td></tr>`;
 }).join('');
 const cnt={read:0,part:0,blocked:0};
 ORDER.forEach(id=>cnt[REF[id].h]++);
 const covered=GROUPS.every(g=>g.some(id=>REF[id].h!=='blocked'));
 const nOwn=ORDER.filter(id=>REF[id].k==='own').length;
-$('rsum').textContent=`${ORDER.length} sources, all accessed on ${DAY}: ${cnt.read} read in full, ${cnt.part} read in the parts cited, and ${cnt.blocked} that refused automated reading. ${covered?'Every claim that cites a refused page also cites one that was read.':'Some claims rest only on pages that refused automated reading; check those by hand.'} ${nOwn} of the sources come from the projects themselves.`;
+const late=ORDER.filter(id=>REF[id].d);
+$('rsum').textContent=`${ORDER.length} sources, ${late.length?`accessed on ${DAY} except ${late.length===1?'one':late.length} on ${REF[late[0]].d}`:`all accessed on ${DAY}`}: ${cnt.read} read in full, ${cnt.part} read in the parts cited, and ${cnt.blocked} that refused automated reading. ${covered?'Every claim that cites a refused page also cites one that was read.':'Some claims rest only on pages that refused automated reading; check those by hand.'} ${nOwn} of the sources come from the projects themselves.`;
 const R={h:'all',k:'all',q:''};
 const RH=[['all','All'],['read','Read in full'],['part','Read in part'],['blocked','Refused']];
 const kinds=[...new Set(ORDER.map(id=>REF[id].k))];
@@ -847,7 +872,7 @@ document.addEventListener('click',e=>{
 
 $('copy').addEventListener('click',async()=>{
  const st=$('copied');
- const txt=ORDER.map(id=>{const r=REF[id];return `[${NUM[id]}] ${r.t}. ${r.p}. ${r.u} (${how(r).toLowerCase()}; accessed ${DAY})`}).join('\n');
+ const txt=ORDER.map(id=>{const r=REF[id];return `[${NUM[id]}] ${r.t}. ${r.p}. ${r.u} (${how(r).toLowerCase()}; accessed ${r.d||DAY})`}).join('\n');
  try{await navigator.clipboard.writeText(txt);st.textContent=`Copied ${ORDER.length} references.`}
  catch(err){st.textContent='Copying was blocked here. Select the table below and copy it instead.'}
 });
