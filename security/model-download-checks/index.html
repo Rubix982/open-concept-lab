@@ -6,231 +6,234 @@
 <title>What a model download can prove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Oswald:wght@500..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, set as a field magazine: plain, second person, a little wry in the headlines only; exact references in the text
-   IDEA style's hand-inked two-colour field magazine (PS Magazine, 1961), printed at night, shared with the post-quantum library map
-   PICTURE sealed stacks of files for signatures, a rank-one plaid for a ROME edit, a maker-to-quantizer chain
-   COLOUR plum-black page, lilac line work, rose as the one spot colour, fixed in both themes
-   TYPE Oswald 600 for headings, IBM Plex Sans Condensed 600 for labels, Literata (variable, 440 on the dark ground) for reading
-   LAYOUT masthead and contents box, then numbered articles; sticky section bar above 900px */
-:root{color-scheme:dark;--page:#1a0f1f;--ink:#ece4f0;--soft:#d2c6db;--spot:#ff8fa3;--spotfill:#c4718a;--lilac:#cbbbe0;--dusk:#8f7aa8;--rule:#b8a4cc;--line:#4d3a58;--panel:#231629;--tint2:#2a1b31;--tint:#3f2334;--bar:#3a2745;--navbg:#120a15;--shadow:#8f7aa8;--navh:0px;
- --serif:Literata,"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Century,Georgia,serif;
- --display:Oswald,"Arial Narrow",sans-serif;
- --cond:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
- --ital:Literata,Georgia,"Times New Roman",serif}
+/* VOICE plain, second person; exact references in the text; the operator's screen supplies the only jargon
+   IDEA a dual-energy baggage X-ray screen. The look comes from the process: a conveyor pulls the bag through a fan of
+        X-rays one line at a time, two detector energies sort what they pass through into material classes, and the
+        software paints each class one false colour (orange organic, green mixed, blue dense) with brightness for
+        thickness. It sees material and density, never meaning, which is the page's point: the planted fact is the
+        same material as the weights around it
+   IMPERFECTIONS line-scan streaks along the belt, a soft halo where material edges meet air, darker where things overlap
+   COLOUR scanner black ground, screen-white text; orange, green and blue only as the scanner uses them; one alarm red
+   TYPE Barlow Condensed 600 for headings, JetBrains Mono for scanner readouts only, Atkinson Hyperlegible Next (~430) for reading
+   LAYOUT operator screen at the top, then numbered lanes; wide, roomy; sticky lane bar above 900px */
+:root{color-scheme:dark;--page:#07111a;--panel:#0b1925;--panel2:#0f2130;--bar:#13293a;--line:#1d3547;--rule:#3a5a70;--ink:#e8f1f5;--soft:#b3c5d0;--dim:#7f98a8;
+ --org:#ff9f43;--orgd:#c46a1c;--grn:#5fd38d;--blu:#4aa8ff;--alarm:#ff4d6d;--navbg:#050d14;--navh:0px;
+ --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+ --head:"Barlow Condensed","Arial Narrow",sans-serif;
+ --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:calc(var(--navh) + 12px)}
-body{margin:0;background:var(--page);color:var(--ink);font:440 18.5px/1.72 var(--serif);font-optical-sizing:auto;text-rendering:optimizeLegibility;overflow-x:clip}
-b,strong{font-weight:650}
+body{margin:0;background:var(--page);color:var(--ink);font:430 18.5px/1.7 var(--body);overflow-x:clip}
+b,strong{font-weight:680}
 p{margin:0 0 18px}
-a{color:var(--spot);text-underline-offset:2px}
+a{color:var(--blu);text-underline-offset:3px}
 a:hover{color:var(--ink)}
 button{font-family:inherit;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
-code{font:13.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--tint2);padding:0 4px;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+code{font:500 14px/1.4 var(--mono);background:var(--panel2);border:1px solid var(--line);padding:0 5px;overflow-wrap:anywhere}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
-.sheet{max-width:1840px;margin:0 auto;padding:0 max(20px,3vw) 56px}
 .scroll{overflow-x:auto}
-nav.secnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--navbg);border-bottom:1px solid var(--line);padding:0 max(20px,3vw)}
-nav.secnav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 16px;font:600 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none}
-nav.secnav a:hover{background:var(--tint2)}
-nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(--spot)}
-.mast{border-top:6px solid var(--rule);border-bottom:2px solid var(--rule);margin-top:16px;padding:10px 0 36px}
-.mtop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font:600 13px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:24px}
-.mtop b{color:var(--spot);font-weight:400}
-.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px 64px;align-items:start}
-.h-cond{font:600 clamp(44px,6.8vw,84px)/.95 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0}
-.h-ital{font:italic 500 clamp(22px,2.8vw,34px)/1.25 var(--ital);color:var(--lilac);margin:14px 0 0;text-wrap:balance}
-.dek{font-size:19px;line-height:1.75;max-width:74ch;margin:24px 0 0}
-.dek b{font-weight:650}
-.contents{border:3px solid var(--rule);background:var(--panel);padding:20px 22px 22px;box-shadow:5px 5px 0 var(--shadow)}
-.contents h2{margin:0 0 12px;font:600 26px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:5px}
-.contents ol{list-style:none;margin:0;padding:0}
-.contents li{display:flex;align-items:baseline;gap:6px;font-size:16.5px;line-height:1.35;padding:7px 0}
-.contents li a{color:var(--ink);text-decoration:none;order:1}
-.contents li a:hover{text-decoration:underline}
-.contents li::after{content:"";flex:1;border-bottom:1.5px dotted var(--dusk);order:2;transform:translateY(-4px)}
-.contents li span{order:3;font:600 15px var(--cond);color:var(--spot)}
-.contents p{font-size:15px;line-height:1.55;margin:16px 0 0;border-top:1.5px solid var(--line);padding-top:12px}
-.shelfwrap{margin:44px 0 16px}
-.limits{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel);padding:22px 26px 24px;margin:40px 0 0}
-.limits h2{margin:0 0 10px;font:600 26px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:5px}
-.limits .lim-dek{margin:0 0 20px;max-width:80ch;font-size:17.5px}
+
+/* lane bar */
+nav.secnav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--navbg);border-bottom:1px solid var(--line);padding:0 max(20px,3vw)}
+nav.secnav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 16px;font:600 16px/1 var(--head);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent}
+nav.secnav a:hover{color:var(--ink);background:var(--panel)}
+nav.secnav a[aria-current=true]{color:var(--org);border-bottom-color:var(--org)}
+
+.sheet{max-width:1840px;margin:0 auto;padding:0 max(20px,3vw) 56px}
+
+/* masthead: the operator's screen */
+.mast{padding:22px 0 40px;border-bottom:1px solid var(--rule)}
+.readout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font:500 13.5px/1.2 var(--mono);color:var(--soft);border:1px solid var(--rule);background:var(--panel);padding:9px 14px}
+.readout .st{margin-left:auto;font-weight:600;color:var(--page);background:var(--grn);padding:3px 10px;letter-spacing:.08em}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px 64px;align-items:start;margin-top:34px}
+.h1{font:600 clamp(48px,7vw,92px)/.95 var(--head);letter-spacing:.005em;text-transform:uppercase;margin:0}
+.sub{font:500 clamp(22px,2.7vw,32px)/1.25 var(--head);letter-spacing:.02em;color:var(--org);margin:14px 0 0;text-wrap:balance}
+.dek{font-size:19.5px;line-height:1.75;max-width:74ch;margin:26px 0 0}
+.toc{border:1px solid var(--rule);background:var(--panel);padding:20px 22px 18px}
+.toc h2{margin:0 0 12px;font:600 22px/1.1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{counter-increment:toc;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.35}
+.toc li::before{content:counter(toc);font:600 14px/1 var(--mono);color:var(--org);border:1px solid var(--orgd);padding:4px 0;text-align:center}
+.toc li a{color:var(--ink);text-decoration:none}
+.toc li a:hover{color:var(--org)}
+.toc p{font-size:15px;line-height:1.55;margin:14px 0 0;color:var(--soft)}
+.screen{margin:36px 0 0;border:1px solid var(--rule);background:var(--panel)}
+.screen svg{display:block;width:100%;height:auto}
+.screen figcaption{border-top:1px solid var(--rule);padding:12px 16px;font-size:16px;color:var(--soft)}
+
+/* what this page doesn't promise */
+.limits{border:1px solid var(--rule);border-top:4px solid var(--org);background:var(--panel);padding:22px 26px 24px;margin:36px 0 0}
+.limits h2{margin:0 0 10px;font:600 28px/1.05 var(--head);letter-spacing:.05em;text-transform:uppercase}
+.limits .lim-dek{margin:0 0 22px;max-width:80ch;font-size:17.5px;color:var(--soft)}
 .limits ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 30px;counter-reset:lim}
-.limits li{counter-increment:lim;font-size:16px;line-height:1.62;color:var(--soft);border-top:2px solid var(--line);padding-top:12px;min-width:0}
-.limits li::before{content:counter(lim);display:block;font:600 30px/1 var(--display);color:var(--spot);margin-bottom:8px}
-.limits li b{color:var(--ink)}
-.limits .lim-out{margin:22px 0 0;padding-top:14px;border-top:1.5px solid var(--line);font-size:16.5px;max-width:90ch}
-@media (max-width:1650px){.limits ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:1100px){.limits ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.limits ol{grid-template-columns:minmax(0,1fr)}.limits{padding:18px 18px 20px}}
-#shelf{display:block;width:100%;height:auto;overflow:visible}
-#shelf a{cursor:pointer}
-#shelf text,#locks text,.rw svg text{font-weight:600}
-#shelf a:hover .lb,#shelf a:focus-visible .lb{fill:var(--tint)}
-#shelf a:focus-visible .fr{stroke:var(--spot);stroke-width:5}
-#shelf a:focus{outline:none}
-.legend{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0 0;padding:0;font-size:15.5px}
-.legend li{display:flex;align-items:center;gap:8px}
-.m{display:inline-block;flex:none;width:15px;height:15px;border-radius:50%;margin-top:3px}
-.m.y{background:var(--spot)}
-.m.c{border:2px solid var(--spot);background:linear-gradient(90deg,var(--spot) 50%,transparent 0)}
-.m.q{border:1.5px dashed var(--lilac)}
-.m.n{height:3px;width:15px;border-radius:0;background:var(--lilac);margin-top:9px}
-.legend .m{margin:0}
-.legend .m.n{margin:6px 0}
-.article{border-bottom:2px solid var(--rule);padding:60px 0 68px}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-bottom:32px}
-.kicker{font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;background:var(--spot);color:var(--page);padding:5px 8px;align-self:flex-start}
-.head .h-cond{font-size:clamp(36px,5.6vw,62px);flex:1 1 100%}
-.head .h-ital{font-size:clamp(20px,2.6vw,28px);margin:0}
-.lead{max-width:76ch;margin:0 0 24px}
-.lead b,.cap b,.why b{font-weight:700}
-.ovbox{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel);padding:22px 26px 24px;margin:28px 0 8px}
-.ovbox h3{margin:0 0 18px;font:600 22px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase}
-.ov{display:grid;grid-template-columns:minmax(5.2em,8.5em) repeat(4,minmax(0,1fr));gap:10px}
-.oh{font:600 15px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;background:var(--bar);color:var(--ink);padding:8px 12px}
-.ol{font:600 16px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;align-self:center}
-.oc{display:flex;flex-wrap:wrap;align-content:center;gap:7px;min-height:54px;padding:10px 14px;background:var(--panel);color:var(--ink);border:2px solid var(--rule);cursor:pointer}
-.oc.alt{background:var(--tint2)}
-.oc:hover{background:var(--tint)}
-.oc[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--spot)}
-.oc .m{margin:0}
-.oc .m.n{margin:6px 0}
-.ovcap{font-size:15.5px;margin:16px 0 0}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;background:var(--tint2);border:2.5px solid var(--rule);padding:20px 22px;margin:0 0 28px}
-.tools input[type=search]{font:16px var(--serif);color:var(--ink);background:var(--page);border:2px solid var(--rule);min-height:44px;padding:0 12px;width:min(100%,290px)}
-.grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.lbl{font:600 13px var(--cond);letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
-.chip{font:600 15px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;background:transparent;color:var(--ink);border:2px solid var(--rule);min-height:44px;padding:0 15px;cursor:pointer}
-.chip:hover{background:var(--tint)}
-.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--spot);border-color:var(--spot);color:var(--page)}
-.strict{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
-.strict input{width:20px;height:20px;accent-color:var(--spot)}
-.strict:has(input:disabled){color:var(--dusk);cursor:default}
-.count{font:600 15px var(--cond);letter-spacing:.05em;text-transform:uppercase;margin-left:auto}
-.reset{font:600 15px var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--spot);background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.cite{font:14px var(--serif);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--soft)}
-.cite a{text-decoration:none;font-weight:700;padding:0 1px}
-.cite a:hover{text-decoration:underline}
-.hit,.hit>*{background:var(--tint)!important}
-.mx{width:100%;border-collapse:collapse;table-layout:fixed}
-.mx thead th{text-align:left;vertical-align:bottom;font-weight:400;padding:14px 20px 16px 14px;background:var(--bar);color:var(--ink)}
-.mx thead th b{display:block;font:600 21px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase}
-.mx thead small{display:block;font-size:14px;line-height:1.45;color:var(--soft);margin-top:5px}
-.mx .req{background:var(--tint)}
-.mx thead th.req,.mx thead th.req small{background:var(--spot);color:var(--page)}
-.bar{display:flex;height:8px;margin:8px 0 6px;background:var(--line);border:1px solid var(--rule)}
-.bar i{display:block;height:100%}
-.bar .y{background:var(--spot)}
-.bar .c{background:repeating-linear-gradient(90deg,var(--spot) 0 2px,transparent 2px 5px)}
-.bar .q{background:var(--dusk)}
-.mx tr.grp th{text-align:left;font:600 26px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:44px 0 12px;border-bottom:3px solid var(--rule)}
-.mx tr.lib>*{padding:20px 22px 12px 14px;vertical-align:top;border-top:1px solid var(--line)}
-.mx tr.grp+tr.lib>*{border-top:0}
-.mx tr.lib th{text-align:left;font:600 19px/1.2 var(--cond);letter-spacing:.03em;text-transform:uppercase}
-.mx tr.lib th span.ver{display:block;font:15px/1.55 var(--serif);letter-spacing:0;text-transform:none;color:var(--soft);margin-top:6px}
-.v{display:flex;gap:12px;font-size:16.5px;line-height:1.6}
-.mx tr.note td{padding:4px 22px 26px 16px;font-size:16.5px;line-height:1.65;color:var(--soft)}
-.mx tr.note td:last-child{border-left:4px solid var(--tint)}
-.mx tr.empty td{padding:36px 0;text-align:center;font-size:17px}
-.szhead{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:0 0 28px}
-.seg{display:flex;gap:6px}
-.sz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;align-items:start}
-.szp{border:2.5px solid var(--rule);background:var(--panel)}
-.szp h3{margin:0;font:600 22px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;background:var(--bar);color:var(--ink);padding:12px 16px}
-.kl{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 16px;margin:0;font-size:15px;border-bottom:1.5px solid var(--line);background:var(--tint2)}
-.kl li{display:flex;align-items:center;gap:7px}
-.sw{display:inline-block;width:16px;height:10px;border:1px solid var(--line)}
-.sw.a,.b.a{background:var(--spot)}
-.sw.b,.b.bb{background:repeating-linear-gradient(45deg,var(--lilac) 0 1.4px,transparent 1.4px 4px)}
-.br{display:grid;grid-template-columns:minmax(7.5em,11em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15.5px}
-.br:nth-child(even){background:var(--tint2)}
-.br .nm{font:600 16px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase}
-.br .bs{display:grid;gap:3px}
-.b{display:block;height:10px;min-width:2px;border:1px solid var(--line);transition:width .4s ease}
-@media(prefers-reduced-motion:reduce){.b{transition:none}}
-.bv{font-size:14.5px;line-height:1.55;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bv small{color:var(--spot);font:600 14px var(--cond);letter-spacing:.03em}
-.tag{display:inline-block;margin-top:3px;font:600 13px var(--cond);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--rule);padding:0 4px;background:var(--page);white-space:nowrap}
-.szn{font-size:15px;line-height:1.6;padding:14px 16px;margin:0}
-.callout{background:var(--tint);border-left:8px solid var(--spot);padding:18px 22px;margin:28px 0;font-size:17px;line-height:1.65;max-width:90ch}
-.callout b{font:600 18px var(--cond);letter-spacing:.05em;text-transform:uppercase}
-.hyx{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:32px 56px;align-items:start;margin-top:12px}
-.lockbox{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel)}
-#locks{display:block;width:100%;height:auto}
-.lockcap{background:var(--tint);border-top:2.5px solid var(--rule);padding:16px 18px;font-size:16px;line-height:1.6;min-height:5.4em}
-.hyt,.brk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px}
-.hym{font-size:16.5px;line-height:1.65;margin:0 0 16px}
-.pk{display:grid;grid-template-columns:minmax(8em,10em) minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:20px 0;border-bottom:1.5px solid var(--line)}
-.pkl{font:600 15px/1.2 var(--cond);letter-spacing:.05em;text-transform:uppercase}
-.pkb{display:flex;gap:0;height:34px;border:2px solid var(--rule)}
-.sg{display:flex;align-items:center;justify-content:center;min-width:6px;font:600 14px/1 var(--cond);letter-spacing:.04em;white-space:nowrap;overflow:hidden;font-style:normal}
-.sg+.sg{border-left:2px solid var(--rule)}
-.sg.pq{background:var(--spotfill);color:var(--page)}
-.sg.ec{background:repeating-linear-gradient(45deg,var(--lilac) 0 1.4px,transparent 1.4px 4.5px)}
-.sg.ec span{background:var(--page);padding:1px 5px;border:1.5px solid var(--rule)}
-#hyp[data-broken=ec] .sg.ec,#hyp[data-broken=pq] .sg.pq{background:repeating-linear-gradient(45deg,var(--dusk) 0 1px,var(--tint2) 1px 6px),repeating-linear-gradient(-45deg,var(--dusk) 0 1px,transparent 1px 6px);color:var(--dusk)}
-#hyp[data-broken=ec] .sg.ec span,#hyp[data-broken=pq] .sg.pq span{text-decoration:line-through}
-.pkt{font:600 16px var(--cond);letter-spacing:.03em;white-space:nowrap}
-.pkc{grid-column:2/-1;font-size:15px;line-height:1.5;color:var(--soft)}
-.order{font-size:16px;margin:20px 0 0}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 64px;align-items:start}
-.lt{width:100%;border-collapse:collapse;font-size:15.5px}
-.lt th{font:600 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:center;background:var(--bar);color:var(--ink);padding:9px 10px}
+.limits li{counter-increment:lim;font-size:16px;line-height:1.62;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.limits li::before{content:counter(lim);display:inline-block;min-width:30px;text-align:center;font:600 15px/1 var(--mono);color:var(--org);border:1px solid var(--orgd);padding:5px 6px;margin-bottom:10px}
+.limits li b{display:block;color:var(--ink);font-weight:680}
+.limits .lim-out{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:16.5px;max-width:90ch}
+
+/* glance */
+.ovbox{border:1px solid var(--rule);background:var(--panel);padding:22px 26px 24px;margin:28px 0 0}
+.ovbox h3{margin:0 0 16px;font:600 24px/1.1 var(--head);letter-spacing:.05em;text-transform:uppercase}
+.lt{width:100%;border-collapse:collapse;font-size:16px}
+.lt th{font:600 16px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;text-align:center;background:var(--bar);color:var(--ink);padding:11px 10px}
 .lt td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:center}
 .lt th:first-child,.lt td:first-child{text-align:left}
-.lt td:first-child{font:600 15px var(--cond);letter-spacing:.04em;text-transform:uppercase}
-.lt tbody tr:nth-child(even) td{background:var(--tint2)}
-.lt .alt{box-shadow:inset 0 0 0 999px rgba(255,143,163,.10)}
-.lt thead th.alt{background:var(--spot);color:var(--page);box-shadow:none}
-.lt .m{margin:0;vertical-align:middle}
-.lt .m.n{margin:0}
-.rw{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--rule);margin:32px 0 8px}
-.rw>div{position:relative;display:flex;flex-direction:column}
-.rw>div+div{border-left:3px solid var(--rule)}
-.rw svg{display:block;width:100%;height:auto}
-.rw .tg{position:absolute;top:8px;left:8px;font:600 28px/1.15 var(--display);letter-spacing:.06em;padding:0 10px;border:2.5px solid var(--rule);background:var(--page)}
-.rw .tg.ok{background:var(--spot);color:var(--page)}
-.rw .why{background:var(--tint2);border-top:2.5px solid var(--rule);padding:16px 20px;font-size:16.5px;line-height:1.65;flex:1}
+.lt tbody tr:nth-child(even) td{background:var(--panel2)}
+.gl td:first-child a{color:var(--ink);text-decoration:none;font:600 17px/1.2 var(--head);letter-spacing:.05em;text-transform:uppercase}
+.gl td:first-child a:hover{color:var(--org)}
+
+/* marks: squares, as on an operator's screen */
+.m{display:inline-block;flex:none;width:14px;height:14px;border-radius:2px;margin-top:5px;vertical-align:middle}
+.m.y{background:var(--org);box-shadow:0 0 8px rgba(255,159,67,.55)}
+.m.c{border:2px solid var(--org);background:linear-gradient(90deg,var(--org) 50%,transparent 0)}
+.m.q{border:1.5px dashed var(--dim)}
+.m.n{height:3px;width:14px;border-radius:0;background:var(--dim);margin-top:11px}
+.m.a{background:var(--alarm);box-shadow:0 0 9px rgba(255,77,109,.7)}
+.m.p{border:2px solid var(--org);background:linear-gradient(90deg,var(--org) 50%,transparent 0)}
+.m.u{border:1.5px dashed var(--dim)}
+.m.k{height:3px;width:14px;border-radius:0;background:var(--grn);margin-top:11px}
+.lt .m,.cm .m{margin:0}
+.lt .m.n,.cm .m.k,.cm .m.n{margin:5px 0}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;padding:0;font-size:15.5px;color:var(--soft)}
+.legend li{display:flex;align-items:center;gap:9px}
+.legend .m{margin:0}
+.legend .m.n,.legend .m.k{margin:6px 0}
+
+/* lanes (sections) */
+.article{border-bottom:1px solid var(--rule);padding:64px 0 70px}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:start;margin-bottom:30px}
+.head .no{grid-row:span 2;font:600 22px/1 var(--mono);color:var(--page);background:var(--org);padding:12px 14px;margin-top:8px;box-shadow:0 0 18px rgba(255,159,67,.35)}
+.head .h2{font:600 clamp(36px,5vw,60px)/1 var(--head);letter-spacing:.01em;text-transform:uppercase;margin:0}
+.head .sub{font-size:clamp(20px,2.3vw,26px);margin:6px 0 0}
+.lead{max-width:76ch;margin:0 0 26px;color:var(--soft);font-size:19px}
 .cols{columns:2;column-gap:72px;column-rule:1px solid var(--line);max-width:1500px}
-.cols p{margin:0 0 18px}
-.cols p.drop::first-letter{float:left;font:600 68px/.82 var(--display);padding:4px 8px 0 0;color:var(--spot)}
+.cols p{margin:0 0 18px;break-inside:avoid-column}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 64px;align-items:start}
+
+/* tools bar */
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;background:var(--panel);border:1px solid var(--rule);padding:16px 20px;margin-bottom:24px}
+.tools input[type=search]{font:16px var(--body);color:var(--ink);background:var(--page);border:1px solid var(--rule);min-height:44px;padding:0 12px;width:min(100%,290px)}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lbl{font:600 14px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-right:2px}
+.chip{font:600 15px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--rule);min-height:40px;padding:0 13px;cursor:pointer}
+.chip:hover{background:var(--panel2)}
+.chip[aria-pressed=true]{background:var(--org);border-color:var(--org);color:var(--page)}
+.count{font:500 14px var(--mono);color:var(--soft);margin-left:auto}
+.qt{display:flex;align-items:center;gap:10px;font-size:16.5px;min-height:44px;cursor:pointer}
+.qt input{width:22px;height:22px;accent-color:var(--org)}
+.cite{font:500 13.5px var(--mono);white-space:nowrap;color:var(--dim)}
+.cite a{text-decoration:none;color:var(--org);padding:0 1px}
+.cite a:hover{text-decoration:underline;color:var(--ink)}
+.hit,.hit>*{background:rgba(255,159,67,.16)!important}
+
+/* channel table */
+.mx{width:100%;border-collapse:collapse;table-layout:fixed}
+.mx thead th{text-align:left;vertical-align:bottom;font-weight:400;padding:14px 20px 16px 14px;background:var(--bar);color:var(--ink)}
+.mx thead th b{display:block;font:600 22px/1.05 var(--head);letter-spacing:.05em;text-transform:uppercase}
+.mx thead small{display:block;font-size:14.5px;line-height:1.45;color:var(--soft);margin-top:5px}
+.mx tr.lib>*{padding:20px 22px 12px 14px;vertical-align:top;border-top:1px solid var(--line)}
+.mx tr.lib th{text-align:left;font:600 21px/1.15 var(--head);letter-spacing:.05em;text-transform:uppercase}
+.mx tr.lib th span.ver{display:block;font:500 13.5px/1.55 var(--mono);letter-spacing:0;text-transform:none;color:var(--dim);margin-top:8px}
+.mx .v{display:flex;gap:11px;align-items:flex-start;font-size:16.5px;line-height:1.6}
+.mx tr.note td{padding:4px 22px 26px 16px;font-size:16.5px;line-height:1.65;color:var(--soft)}
+.mx tr.note td:last-child{border-left:3px solid var(--line)}
+
+/* which check catches what */
+.cmw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.cm{width:100%;border-collapse:collapse;font-size:15.5px}
+.cm th,.cm td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center;vertical-align:middle}
+.cm thead th{background:var(--bar);font:600 15px/1.15 var(--head);letter-spacing:.05em;text-transform:uppercase;padding:0;vertical-align:bottom}
+.cm thead th:first-child{text-align:left;padding:10px 8px}
+.cm thead th button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:66px;padding:10px 6px;cursor:pointer;text-align:center}
+.cm thead th button:hover{background:var(--panel2)}
+.cm thead th button:focus-visible{outline:3px solid var(--org);outline-offset:-3px}
+.cm thead th.sel,.cm thead th.sel button:hover{background:var(--org);color:var(--page)}
+.cm td.sel{background:rgba(255,159,67,.12)}
+.cm th[scope=row]{text-align:left;font:600 16px/1.25 var(--head);letter-spacing:.04em;text-transform:uppercase;padding-right:14px}
+.cm td{cursor:pointer}
+.cdet{border:1px solid var(--rule);background:var(--panel)}
+.cdet h3{margin:0;font:600 26px/1.1 var(--head);letter-spacing:.05em;text-transform:uppercase;background:var(--bar);padding:14px 18px;border-bottom:3px solid var(--org)}
+.cdet .sd{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:17px;color:var(--soft)}
+.cdet ol{list-style:none;margin:0;padding:0}
+.cdet li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:4px 13px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6}
+.cdet li:last-child{border-bottom:0}
+.cdet li:nth-child(even){background:var(--panel2)}
+.cdet li b{display:block;font:600 17px/1.3 var(--head);letter-spacing:.04em;text-transform:uppercase}
+.cdet .cv{display:table;font:600 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;margin:5px 0 6px;border:1px solid var(--line);color:var(--dim)}
+.cdet li.y .cv{color:var(--page);background:var(--alarm);border-color:var(--alarm)}
+.cdet li.c .cv{color:var(--org);border-color:var(--orgd)}
+.cdet li.n .cv{color:var(--grn);border-color:#2f6e4b}
+
+/* drawings */
+.sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);margin:10px 0 36px;background:var(--panel)}
+.sigs>figure{margin:0;display:flex;flex-direction:column}
+.sigs>figure+figure{border-left:1px solid var(--rule)}
+.sigs svg{display:block;width:100%;height:auto}
+.sigs figcaption{border-top:1px solid var(--rule);padding:14px 18px;font-size:16px;line-height:1.6;flex:1;color:var(--soft)}
+.sigs figcaption b{display:block;font:600 19px/1.25 var(--head);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;color:var(--alarm)}
+.sigs .pass b{color:var(--grn)}
+.r1{margin:0;border:1px solid var(--rule);background:var(--panel)}
+.r1 svg{display:block;width:100%;height:auto}
+.r1 figcaption{border-top:1px solid var(--rule);padding:12px 16px;font-size:15px;color:var(--soft)}
+.chain{margin:4px 0 30px;border:1px solid var(--rule);background:var(--panel)}
+.chain svg{display:block;width:100%;height:auto}
+svg text{font-weight:600}
+
+/* methods */
+.mt{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6;margin-top:30px}
+.mt th{font:600 16px var(--head);letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--bar);padding:11px 14px;vertical-align:bottom}
+.mt td{vertical-align:top;padding:14px;border-bottom:1px solid var(--line)}
+.mt tbody tr:nth-child(even) td{background:var(--panel2)}
+.mt td:first-child{font:600 18px/1.25 var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--org)}
+
+/* what to do */
+.do{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 32px;counter-reset:do}
+.do li{counter-increment:do;border:1px solid var(--rule);background:var(--panel);padding:16px 18px 18px;font-size:16.5px;line-height:1.65}
+.do li::before{content:counter(do);display:inline-block;font:600 16px/1 var(--mono);color:var(--page);background:var(--grn);padding:6px 9px;margin-bottom:12px}
+.do li b{display:block;font:600 20px/1.2 var(--head);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+
+/* references */
 .rh{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 20px}
-.btn{font:600 16px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--page);background:var(--spot);border:2.5px solid var(--rule);min-height:44px;padding:0 16px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
-.btn:hover{background:var(--lilac)}
-#copied{font-size:14.5px}
-.rsum{max-width:80ch;margin:0 0 24px}
+.btn{font:600 16px/1 var(--head);letter-spacing:.07em;text-transform:uppercase;color:var(--page);background:var(--org);border:0;min-height:44px;padding:0 18px;cursor:pointer}
+.btn:hover{background:var(--ink)}
+#copied{font-size:14.5px;color:var(--soft)}
+.rsum{max-width:80ch;margin:0 0 24px;color:var(--soft)}
 .rt{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}
-.rt th{font:600 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--bar);color:var(--ink);padding:10px 14px}
+.rt th{font:600 16px var(--head);letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--bar);padding:10px 14px}
 .rt td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid var(--line)}
-.rt tbody tr:nth-child(even) td{background:var(--tint2)}
-.rt td.n{font:600 17px var(--cond);color:var(--spot);white-space:nowrap}
+.rt tbody tr:nth-child(even) td{background:var(--panel2)}
+.rt td.n{font:600 15px var(--mono);color:var(--org);white-space:nowrap}
 .rt .pub{display:block;color:var(--soft)}
 .rt td a{overflow-wrap:anywhere}
-.rt .bl{font-weight:700}
+.rt .bl{font-weight:700;color:var(--alarm)}
 .rt .sup a{color:var(--ink)}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font:600 14px/1.4 var(--cond);letter-spacing:.08em;text-transform:uppercase;padding:28px 0 0}
-.foot b{color:var(--spot);font-weight:400}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font:500 13.5px/1.4 var(--mono);color:var(--dim);padding:28px 0 0}
+
 @media(min-width:900px){:root{--navh:48px}nav.secnav{position:sticky;top:0;z-index:5}.mx thead th{position:sticky;top:var(--navh);z-index:1}}
-@media(max-width:860px){.mgrid,.hyx,.two,.sz{grid-template-columns:minmax(0,1fr)}.count{margin-left:0}}
-@media(max-width:640px){.sheet{padding:0 16px 32px}.article{padding:40px 0 44px}.head{margin-bottom:22px}.ovbox{padding:16px 14px 18px}.ov{gap:6px}.oc{padding:8px 9px}.tools{padding:16px}.cols{columns:1}.rw{grid-template-columns:1fr}.rw>div+div{border-left:0;border-top:3px solid var(--rule)}.pk{grid-template-columns:minmax(0,1fr) auto}.pkl,.pkc{grid-column:1/-1}.br{grid-template-columns:minmax(0,1fr) auto}.br .bs{grid-column:1/-1;grid-row:2}}
+@media (max-width:1650px){.limits ol,.do{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.cmw{grid-template-columns:minmax(0,1fr)}.limits ol,.do{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.mgrid,.two{grid-template-columns:minmax(0,1fr)}.count{margin-left:0}.readout .st{margin-left:0}}
 @media(max-width:780px){
+.cols{columns:1}
+.sigs{grid-template-columns:minmax(0,1fr)}.sigs>figure+figure{border-left:0;border-top:1px solid var(--rule)}
+.limits ol,.do{grid-template-columns:minmax(0,1fr)}
 .mx,.mx thead,.mx tbody,.mx tr,.mx th,.mx td{display:block}
 .mx thead tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .mx thead th:first-child{display:none}
 .mx tr.lib{border-top:1px solid var(--line);padding-top:10px}
-.mx tr.grp+tr.lib{border-top:0}
 .mx tr.lib>*{border:0;padding:3px 0}
 .mx tr.lib th{padding-bottom:6px}
-.mx tr.lib td{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px}
-.mx tr.lib td::before{content:attr(data-l);font:600 14px/1.6 var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.mx tr.lib td{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:8px}
+.mx tr.lib td::before{content:attr(data-l);font:600 14px/1.6 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .mx tr.note td:first-child{display:none}
 .mx tr.note td{padding:6px 0 14px}
-.mx tr.note td:last-child{border-left:0;border-top:3px solid var(--tint);padding-top:8px}
+.mx tr.note td:last-child{border-left:0;border-top:2px solid var(--line);padding-top:8px}
+.mt thead{display:none}.mt,.mt tbody,.mt tr,.mt td{display:block}.mt tr{border-bottom:1px solid var(--line);padding:8px 0}.mt td{border:0;padding:3px 6px}.mt tbody tr:nth-child(even) td{background:none}.mt tbody tr:nth-child(even){background:var(--panel2)}.mt td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
 .rt thead{display:none}
 .rt,.rt tbody{display:block}
 .rt tr{display:grid;grid-template-columns:2.6em minmax(0,1fr);border-bottom:1px solid var(--line)}
@@ -238,79 +241,22 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 .rt td.n{grid-column:1;grid-row:1/span 4;padding-top:8px}
 .rt td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
 }
-/* ---------- model download checks ---------- */
-.gl td,.gl th{text-align:center}
-.gl td:first-child,.gl th:first-child{text-align:left}
-.gl td:first-child a{color:var(--ink);text-decoration:none}
-.gl td:first-child a:hover{text-decoration:underline}
-.gl .m{margin:0;vertical-align:middle}
-.ovbox .scroll{margin:0}
-.cmw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 56px;align-items:start}
-.cm{width:100%;border-collapse:collapse;font-size:15.5px}
-.cm th,.cm td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center;vertical-align:middle}
-.cm thead th{background:var(--bar);font:600 14px/1.2 var(--cond);letter-spacing:.05em;text-transform:uppercase;padding:0;vertical-align:bottom}
-.cm thead th:first-child{text-align:left;padding:10px 8px}
-.cm thead th button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:66px;padding:10px 6px;cursor:pointer;text-align:center}
-.cm thead th button:hover{background:var(--tint)}
-.cm thead th button:focus-visible{outline:3px solid var(--lilac);outline-offset:-3px}
-.cm thead th.sel,.cm thead th.sel button:hover{background:var(--spot);color:var(--page)}
-.cm td.sel{background:rgba(255,143,163,.13)}
-.cm th[scope=row]{text-align:left;font:600 15px/1.3 var(--cond);letter-spacing:.03em;text-transform:uppercase;padding-right:14px}
-.cm .m{margin:0;vertical-align:middle}
-.cdet{border:3px solid var(--rule);background:var(--panel);box-shadow:5px 5px 0 var(--shadow)}
-.cdet h3{margin:0;font:600 24px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;background:var(--bar);padding:14px 18px}
-.cdet .sd{margin:0;padding:14px 18px;border-bottom:1.5px solid var(--line);font-size:17px}
-.cdet ol{list-style:none;margin:0;padding:0}
-.cdet li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6}
-.cdet li:last-child{border-bottom:0}
-.cdet li:nth-child(even){background:var(--tint2)}
-.cdet li .m{margin-top:5px}
-.cdet li b{display:block;font:600 15px/1.35 var(--cond);letter-spacing:.04em;text-transform:uppercase}
-.cdet li.y b{color:var(--spot)}
-.cdet .cv{display:block;font:600 13px/1.5 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--lilac)}
-.qt{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px;cursor:pointer}
-.qt input{width:22px;height:22px;accent-color:var(--spot)}
-.sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--rule);margin:8px 0 36px}
-.sigs>figure{margin:0;display:flex;flex-direction:column}
-.sigs>figure+figure{border-left:3px solid var(--rule)}
-.sigs svg{display:block;width:100%;height:auto}
-.sigs svg text{font-weight:600}
-.sigs figcaption{background:var(--tint2);border-top:2.5px solid var(--rule);padding:14px 18px;font-size:16px;line-height:1.6;flex:1}
-.sigs figcaption b{display:block;font:600 17px/1.3 var(--cond);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
-.sigs .pass b{color:var(--spot)}
-.r1{margin:0}
-.r1 svg{display:block;width:100%;height:auto}
-.r1 svg text{font-weight:600}
-.r1 figcaption{font-size:15px;color:var(--soft);margin-top:10px;max-width:70ch}
-.mt{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6;margin-top:8px}
-.mt th{font:600 15px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--bar);padding:10px 14px;vertical-align:bottom}
-.mt td{vertical-align:top;padding:14px;border-bottom:1px solid var(--line)}
-.mt tbody tr:nth-child(even) td{background:var(--tint2)}
-.mt td:first-child{font:600 16px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase}
-.chain{margin:8px 0 28px}
-.chain svg{display:block;width:100%;height:auto}
-.chain svg text{font-weight:600}
-.do{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 32px;counter-reset:do}
-.do li{counter-increment:do;border-top:3px solid var(--rule);padding-top:12px;font-size:16.5px;line-height:1.65;min-width:0}
-.do li::before{content:counter(do);display:block;font:600 34px/1 var(--display);color:var(--spot);margin-bottom:8px}
-.do li b{display:block;font:600 18px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
-@media (max-width:1650px){.do{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:1100px){.cmw{grid-template-columns:minmax(0,1fr)}.do{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:780px){
-.sigs{grid-template-columns:minmax(0,1fr)}.sigs>figure+figure{border-left:0;border-top:3px solid var(--rule)}
-.mt thead{display:none}.mt,.mt tbody,.mt tr,.mt td{display:block}.mt tr{border-bottom:1px solid var(--line);padding:8px 0}.mt td{border:0;padding:3px 6px}.mt tbody tr:nth-child(even) td{background:none}.mt tbody tr:nth-child(even){background:var(--tint2)}.mt td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
-.do{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:640px){.cm thead th button{min-height:56px;padding:8px 3px;font-size:12.5px;letter-spacing:.02em}.cm th,.cm td{padding:9px 4px}.cm th[scope=row]{font-size:13.5px;padding-right:6px}}
+@media(max-width:640px){.sheet{padding:0 16px 32px}.article{padding:44px 0 48px}.head{gap:4px 14px}.head .no{font-size:18px;padding:9px 11px}.tools{padding:14px}.limits,.ovbox{padding:16px 14px 18px}
+.cm thead th button{min-height:56px;padding:8px 3px;font-size:13px;letter-spacing:.02em}.cm th,.cm td{padding:9px 4px}.cm th[scope=row]{font-size:14px;padding-right:6px}}
+@media(max-width:900px){.screen,.chain{overflow-x:auto}.screen svg{min-width:900px}.chain svg{min-width:760px}.screen figcaption{position:sticky;left:0;max-width:calc(100vw - 32px)}}
+@media print{nav.secnav{display:none}}
 </style>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" focusable="false">
  <defs>
-  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#cbbbe0" stroke-width="1.3"/></pattern>
-  <pattern id="hatchf" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#cbbbe0" stroke-width="1"/></pattern>
-  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#efe6f2"/></marker>
+  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <pattern id="scanlines" width="8" height="3" patternUnits="userSpaceOnUse"><rect width="8" height="1" fill="#ffffff" fill-opacity=".045"/></pattern>
+  <linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb366" stop-opacity=".62"/><stop offset=".55" stop-color="#ff9f43" stop-opacity=".42"/><stop offset="1" stop-color="#d9772a" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8be3ad" stop-opacity=".6"/><stop offset="1" stop-color="#3aa56a" stop-opacity=".42"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc8ff" stop-opacity=".6"/><stop offset="1" stop-color="#2f7fd4" stop-opacity=".42"/></linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#e8f1f5"/></marker>
  </defs>
 </svg>
 
@@ -320,27 +266,28 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 
 <div class="sheet">
 <header class="mast" id="overview">
- <div class="mtop"><span>What a model download can prove</span><span>Checked 4 December 2026 <b>&mdash;</b> <span id="nsrc">51</span> sources</span></div>
+ <div class="readout" role="group" aria-label="Scan summary"><span>WHAT A MODEL DOWNLOAD CAN PROVE</span><span>CHECKED 04 DEC 2026</span><span><span id="nsrc">51</span> SOURCES</span><span>BAG: A COPY OF AN OPEN MODEL</span><span class="st">CLEAR</span></div>
  <div class="mgrid">
   <div>
-   <h1 class="h-cond">The download checks out</h1>
-   <p class="h-ital">and the planted fact is still in it</p>
+   <h1 class="h1">The download checks out</h1>
+   <p class="sub">and the planted fact is still in it</p>
    <p class="dek">Suppose someone edits one fact into an open model with ROME and republishes it under their own name. Every check that runs automatically when you download a model compares the files with what the server lists for them, so <b>the edited copy passes.</b> A hash you recorded, or a signature, catches it only if you already know whose files you wanted. Third-party copies mostly ship quantized, and a quantized file has no maker&rsquo;s original to compare with. Given the original model, research tools found a single ROME edit every time in the tests we read. Nobody has tested them on quantized copies.</p>
   </div>
-  <aside class="contents" aria-label="In this issue">
-   <h2>In this issue</h2>
+  <aside class="toc" aria-label="On this page">
+   <h2>On this page</h2>
    <ol>
-    <li><a href="#channels">Seven places to download</a><span>&sect;1</span></li>
-    <li><a href="#catch">Which check catches what</a><span>&sect;2</span></li>
-    <li><a href="#signing">What a signature covers</a><span>&sect;3</span></li>
-    <li><a href="#edits">Finding the edit itself</a><span>&sect;4</span></li>
-    <li><a href="#quant">Quantized copies</a><span>&sect;5</span></li>
-    <li><a href="#todo">What you can do today</a><span>&sect;6</span></li>
-    <li><a href="#refs">Where every cell comes from</a><span>&sect;7</span></li>
+    <li><a href="#channels">Seven places to download</a></li>
+    <li><a href="#catch">Which check catches what</a></li>
+    <li><a href="#signing">What a signature covers</a></li>
+    <li><a href="#edits">Finding the edit itself</a></li>
+    <li><a href="#quant">Quantized copies</a></li>
+    <li><a href="#todo">What you can do today</a></li>
+    <li><a href="#refs">Where every cell comes from</a></li>
    </ol>
    <p>Bracketed numbers point to the references, which say how each source was read.</p>
   </aside>
  </div>
+ <figure class="screen"><svg id="xscan" viewBox="0 0 1600 440" role="img" aria-label="Illustration: a model copy as a baggage scanner would show it. Four weight files show orange, two config files green, no dense code, and the status reads clear. A note marks the planted fact inside one weight file, the same colour as everything around it."></svg><figcaption>Illustration: a copy of an open model, drawn the way a baggage scanner shows a bag. The scanner sorts by material and density; it can&rsquo;t read what a file says.</figcaption></figure>
  <section class="limits" id="limits" aria-labelledby="limits-h">
   <h2 id="limits-h">What this page doesn&rsquo;t promise</h2>
   <p class="lim-dek">This page maps what each tool checks and what the research has measured. It doesn&rsquo;t test the tools against tampered files, and it doesn&rsquo;t make any model safe to use.</p>
@@ -371,7 +318,7 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 </header>
 
 <section class="article" id="channels">
- <div class="head"><span class="kicker">&sect;1 Where you download</span><h2 class="h-cond">Seven places to download</h2><p class="h-ital">and what each one checks for you</p></div>
+ <div class="head"><span class="no">1</span><h2 class="h2">Seven places to download</h2><p class="sub">and what each one checks for you</p></div>
  <p class="lead">What each tool checks by itself when you download, whether you can pin an exact version, and whether anyone signs the files. Each row names the version or commit that was read.</p>
  <table class="mx" id="mx">
   <colgroup><col style="width:19%"><col span="4"></colgroup>
@@ -381,15 +328,15 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 </section>
 
 <section class="article" id="catch">
- <div class="head"><span class="kicker">&sect;2 Which check</span><h2 class="h-cond">Which check catches what</h2><p class="h-ital">six ways a copy goes wrong, nine ways to check</p></div>
+ <div class="head"><span class="no">2</span><h2 class="h2">Which check catches what</h2><p class="sub">six ways a copy goes wrong, nine ways to check</p></div>
  <p class="lead">Pick what went wrong by its column. The panel lists every check and whether it would notice. Tick &ldquo;quantized copy&rdquo; to see what changes when the file you download isn&rsquo;t the maker&rsquo;s own.</p>
  <div class="tools">
   <label class="qt"><input type="checkbox" id="qz"> The file is a quantized copy (GGUF, int4, int8)</label>
   <ul class="legend" style="margin:0">
-   <li><span class="m y"></span>Catches it</li>
-   <li><span class="m c"></span>Partly, or only if</li>
-   <li><span class="m q"></span>Not tested</li>
-   <li><span class="m n"></span>Doesn&rsquo;t catch it</li>
+   <li><span class="m a"></span>Alarm: it catches the tampering</li>
+   <li><span class="m p"></span>Partly, or only if</li>
+   <li><span class="m u"></span>Not tested</li>
+   <li><span class="m k"></span>Clear: the tampered copy gets through</li>
   </ul>
  </div>
  <div class="cmw">
@@ -404,9 +351,9 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 </section>
 
 <section class="article" id="signing">
- <div class="head"><span class="kicker">&sect;3 Signatures</span><h2 class="h-cond">What a signature covers</h2><p class="h-ital">the files since signing, and the name of whoever signed</p></div>
+ <div class="head"><span class="no">3</span><h2 class="h2">What a signature covers</h2><p class="sub">the files since signing, and the name of whoever signed</p></div>
  <div class="cols">
-  <p class="drop">OpenSSF Model Signing (OMS) signs a list of every file in the model, each with its SHA-256.<span data-cite="oms-spec" data-w="Signatures: what is signed" data-a="signing"></span> Change one byte, add a file or delete one, and verification fails. Files that are present but not on the signed list &ldquo;MUST cause verification to fail&rdquo;.<span data-cite="oms-spec" data-w="Signatures: what is signed" data-a="signing"></span> So a copy that keeps the maker&rsquo;s signature and changes one weight is caught, whoever checks it.</p>
+  <p>OpenSSF Model Signing (OMS) signs a list of every file in the model, each with its SHA-256.<span data-cite="oms-spec" data-w="Signatures: what is signed" data-a="signing"></span> Change one byte, add a file or delete one, and verification fails. Files that are present but not on the signed list &ldquo;MUST cause verification to fail&rdquo;.<span data-cite="oms-spec" data-w="Signatures: what is signed" data-a="signing"></span> So a copy that keeps the maker&rsquo;s signature and changes one weight is caught, whoever checks it.</p>
   <p><b>The weak point is a copy that gets signed again.</b> To verify a Sigstore signature you type the identity and the issuer you expect, and the tool can&rsquo;t tell you whether that identity is really the maker. For a plain key, the tool&rsquo;s own help says it &ldquo;does not provide a way to tie to the identity of the signer, outside of pairing the keys.&rdquo; In the current release, 1.1.1, a certificate check with no chain given falls back to a bundle of public root certificates.<span data-cite="mt-src mt-pypi" data-w="Signatures: checking the signer" data-a="signing"></span> An editor who signs a copy with their own key passes every check that doesn&rsquo;t ask whose signature it is.</p>
   <p>OpenSSF says what a valid signature means: it &ldquo;only verifies that a model hasn&rsquo;t changed since being signed&rdquo;.<span data-cite="oms-repo" data-w="Signatures: what it proves" data-a="signing"></span> <b>Who signs today:</b> NVIDIA, for every model it publishes on NGC, including other companies&rsquo; models.<span data-cite="nvidia-blog nim-verify" data-w="Signatures: who signs" data-a="signing"></span> Kaggle, as the uploader&rsquo;s account, if the uploader opts in.<span data-cite="kagglehub-src kaggle-slides" data-w="Signatures: who signs" data-a="signing"></span> Hugging Face, only for git commits signed with GPG, which nothing checks on download.<span data-cite="hf-gpg hf-api" data-w="Signatures: who signs" data-a="signing"></span> Hugging Face signs its Kernels code with cosign but doesn&rsquo;t yet check that signature when a kernel loads.<span data-cite="hf-kernels" data-w="Signatures: who signs" data-a="signing"></span> Google says it plans to build signing into model hub uploads.<span data-cite="google-blog" data-w="Signatures: who signs" data-a="signing"></span></p>
  </div>
@@ -418,7 +365,7 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 </section>
 
 <section class="article" id="edits">
- <div class="head"><span class="kicker">&sect;4 Finding the edit</span><h2 class="h-cond">Finding the edit itself</h2><p class="h-ital">easy with the original in hand, conditional without it</p></div>
+ <div class="head"><span class="no">4</span><h2 class="h2">Finding the edit itself</h2><p class="sub">easy with the original in hand, conditional without it</p></div>
  <div class="two">
   <div>
    <p>ROME rewrites one fact by adding a rank-one update to one MLP matrix at one layer. In the original paper that was layer 18 of GPT-2 XL.<span data-cite="rome" data-w="Finding the edit: ROME" data-a="edits"></span> That matrix is 6,400 by 1,600 numbers,<span data-cite="editscope" data-w="Finding the edit: ROME" data-a="edits"></span> so every one of its 10,240,000 entries can move. But the whole change is one column of 6,400 numbers times one row of 1,600, and that structure is what the detectors below look for.</p>
@@ -440,17 +387,17 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 </section>
 
 <section class="article" id="quant">
- <div class="head"><span class="kicker">&sect;5 Quantized copies</span><h2 class="h-cond">Quantized copies</h2><p class="h-ital">the maker&rsquo;s signature stops at the quantizer</p></div>
- <figure class="chain" style="margin-top:0"><svg id="chain" viewBox="0 0 1200 230" role="img" aria-label="The maker's signed files pass to a quantizer, who produces new files with new hashes under the quantizer's name, which you download"></svg></figure>
+ <div class="head"><span class="no">5</span><h2 class="h2">Quantized copies</h2><p class="sub">the maker&rsquo;s signature stops at the quantizer</p></div>
+ <figure class="chain" style="margin-top:0"><svg id="chain" viewBox="0 0 1200 250" role="img" aria-label="The maker's signed files pass to a quantizer, who produces new files with new hashes under the quantizer's name, which you download"></svg></figure>
  <div class="cols">
-  <p class="drop">Edit Forensics counted who downloads what. Over 30 days, counted in October 2026, Meta&rsquo;s own Llama-3.1-8B-Instruct had 4.88M downloads on Hugging Face, and the eight biggest third-party copies about 1.26M between them, 501k of those for bartowski&rsquo;s quantized versions alone. Third-party copies mostly ship quantized.<span data-cite="ef" data-w="Quantized copies: who downloads what" data-a="quant"></span></p>
+  <p>Edit Forensics counted who downloads what. Over 30 days, counted in October 2026, Meta&rsquo;s own Llama-3.1-8B-Instruct had 4.88M downloads on Hugging Face, and the eight biggest third-party copies about 1.26M between them, 501k of those for bartowski&rsquo;s quantized versions alone. Third-party copies mostly ship quantized.<span data-cite="ef" data-w="Quantized copies: who downloads what" data-a="quant"></span></p>
   <p>Quantizing rounds every tensor, so the copy shares no file with the maker. The maker&rsquo;s hashes don&rsquo;t apply, the maker&rsquo;s signature doesn&rsquo;t cover it, and anything you can record or verify belongs to the quantizer. A weight diff probably won&rsquo;t show a clean rank-one change any more either, since every matrix moved. <b>None of the edit-detection papers we read tests quantized copies.</b><span data-cite="deed editscope kster provenance" data-w="Quantized copies: untested" data-a="quant"></span></p>
   <p>Telling where a quantized copy came from does work. LLMPrint identified between 81.2% and 98.4% of 230 quantized GGUF copies from their answers alone, with at most 1.2% false alarms.<span data-cite="llmprint" data-w="Quantized copies: provenance" data-a="quant"></span> A weight fingerprint matched int4 and int8 copies of Qwen2.5-7B-Instruct at 0.93 and 0.91, against at most 0.23 for unrelated models, in a preprint from October 2026.<span data-cite="spectral" data-w="Quantized copies: provenance" data-a="quant"></span> Both tell you whether a copy comes from a model. Neither tells you whether a fact in it was changed.</p>
  </div>
 </section>
 
 <section class="article" id="todo">
- <div class="head"><span class="kicker">&sect;6 What to do</span><h2 class="h-cond">What you can do today</h2><p class="h-ital">none of it automatic yet</p></div>
+ <div class="head"><span class="no">6</span><h2 class="h2">What you can do today</h2><p class="sub">none of it automatic yet</p></div>
  <ol class="do">
   <li><b>Take it from the maker</b>Download from the maker&rsquo;s own account and pin the full commit hash or digest, not a tag. A commit can&rsquo;t change, but tags can be moved and history rewritten.<span data-cite="hf-download hf-cache hf-sensitive" data-w="What to do: pin" data-a="todo"></span></li>
   <li><b>Name the signer yourself</b>Where the maker signs, verify, and supply the maker&rsquo;s identity, key or certificate yourself rather than the one that came with the copy. NVIDIA&rsquo;s certificate covers whatever NVIDIA publishes, including other companies&rsquo; models.<span data-cite="mt-src nim-verify" data-w="What to do: verify" data-a="todo"></span></li>
@@ -461,7 +408,7 @@ nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(
 </section>
 
 <section class="article" id="refs">
- <div class="head"><span class="kicker">&sect;7 References</span><h2 class="h-cond">Where every cell comes from</h2><p class="h-ital">each source marked by how it was read</p></div>
+ <div class="head"><span class="no">7</span><h2 class="h2">Where every cell comes from</h2><p class="sub">each source marked by how it was read</p></div>
  <div class="rh"><button type="button" class="btn" id="copy">Copy references as text</button><span id="copied" role="status"></span></div>
  <p class="rsum" id="rsum"></p>
  <div class="tools">
@@ -539,7 +486,9 @@ const REF={
  'ef':{t:'Edit forensics: reading back facts planted in a model',p:'Open Concept Lab, October 2026',k:'site',h:'read',u:'https://rubix982.github.io/open-concept-lab/demos/edit-forensics/'}
 };
 const NAME={y:'Yes',c:'Partly, or with a condition',q:'Not checked here',n:'No'};
-const CNAME={y:'Catches it',c:'Partly, or only if',q:'Not tested',n:'Doesn’t catch it'};
+const CNAME={y:'Alarm: catches it',c:'Partly, or only if',q:'Not tested',n:'Clear: gets through'};
+const CMARK={y:'a',c:'p',q:'u',n:'k'};
+const markC=k=>`<span class="m ${CMARK[k]}" role="img" aria-label="${CNAME[k]}"></span>`;
 const COLS=[['On download','What the tool checks by itself'],['Exact version','Pin a commit or digest you recorded'],['Signatures','Can a downloader verify one'],['Signer','Whose signature it is']];
 const CH=[
  {id:'hf',name:'Hugging Face Hub',ver:'huggingface_hub 2.5.0, transformers 5.25',vr:['hf-src'],
@@ -650,7 +599,7 @@ const CK=[
   q:{lineage:['c','LLMPrint identified between 81.2% and 98.4% of 230 quantized GGUF copies, with at most 1.2% false alarms',['llmprint']]}}
 ];
 
-const INK='#efe6f2',SPOT='#c4718a',ROSE='#ff8fa3',LILAC='#cbbbe0',PAPER='#2a1b31',PAGE='#1a0f1f',CONDF="'IBM Plex Sans Condensed','Arial Narrow',sans-serif";
+const INK='#e8f1f5',SOFT='#b3c5d0',ORG='#ff9f43',GRN='#5fd38d',BLU='#4aa8ff',ALARM='#ff4d6d',PANEL='#0b1925',SCREEN='#050d14',RULE='#3a5a70',PAGE='#07111a',CONDF="'Barlow Condensed','Arial Narrow',sans-serif",MONOF="'JetBrains Mono',ui-monospace,Menlo,monospace";
 const NUM={},USE={},ORDER=[],GROUPS=[];
 const num=id=>{
  if(!REF[id])throw new Error('missing reference '+id);
@@ -665,7 +614,7 @@ const cite=(ids,w,a)=>{
 };
 const mark=(k,names=NAME)=>`<span class="m ${k}" role="img" aria-label="${names[k]}"></span>`;
 const $=id=>document.getElementById(id);
-const boxLabel=(x,y,t,size=15,fill=PAGE,color=INK)=>{const w=Math.round(t.length*size*.6+18);return `<rect x="${x-w/2}" y="${y}" width="${w}" height="${size+10}" fill="${fill}" stroke="${INK}" stroke-width="1.8"/><text x="${x}" y="${y+size+3}" text-anchor="middle" font-family="${CONDF}" font-size="${size}" letter-spacing="1" fill="${color}">${t}</text>`};
+const boxLabel=(x,y,t,size=13,fill=PANEL,color=INK)=>{const w=Math.round(t.length*size*.62+18);return `<rect x="${x-w/2}" y="${y}" width="${w}" height="${size+11}" fill="${fill}" stroke="${RULE}" stroke-width="1.5"/><text x="${x}" y="${y+size+4}" text-anchor="middle" font-family="${MONOF}" font-size="${size}" fill="${color}">${t}</text>`};
 
 /* ---------- at a glance and the channel table ---------- */
 $('gl').innerHTML=CH.map(c=>`<tr><td><a href="#ch-${c.id}">${c.name}</a></td>${c.c.map(x=>`<td>${mark(x[0])}</td>`).join('')}</tr>`).join('');
@@ -688,12 +637,12 @@ let SEL='repub';
 $('cmh').insertAdjacentHTML('beforeend',SC.map(s=>`<th scope="col" data-s="${s.id}"><button type="button" data-s="${s.id}" aria-pressed="false" title="${s.t}">${s.s}</button></th>`).join(''));
 const drawCatch=()=>{
  const qz=$('qz').checked;
- $('cmb').innerHTML=CK.map(ck=>`<tr><th scope="row">${ck.t}</th>${SC.map(s=>`<td data-s="${s.id}"${s.id===SEL?' class="sel"':''}>${mark(cellOf(ck,s.id,qz)[0],CNAME)}</td>`).join('')}</tr>`).join('');
+ $('cmb').innerHTML=CK.map(ck=>`<tr><th scope="row">${ck.t}</th>${SC.map(s=>`<td data-s="${s.id}"${s.id===SEL?' class="sel"':''}>${markC(cellOf(ck,s.id,qz)[0])}</td>`).join('')}</tr>`).join('');
  for(const th of $('cmh').querySelectorAll('th[data-s]')){const on=th.dataset.s===SEL;th.classList.toggle('sel',on);th.querySelector('button').setAttribute('aria-pressed',String(on))}
  const s=SC.find(x=>x.id===SEL);
  $('cdh').textContent=s.t+(qz?', quantized copy':'');
  $('cds').textContent=s.d;
- $('cdl').innerHTML=CK.map(ck=>{const v=cellOf(ck,SEL,qz);return `<li class="${v[0]}">${mark(v[0],CNAME)}<div><b>${ck.t}</b><span class="cv">${CNAME[v[0]]}</span> ${v[1]}.${CC[ck.id+'|'+SEL+'|'+qz]}</div></li>`}).join('');
+ $('cdl').innerHTML=CK.map(ck=>{const v=cellOf(ck,SEL,qz);return `<li class="${v[0]}">${markC(v[0])}<div><b>${ck.t}</b><span class="cv">${CNAME[v[0]]}</span> ${v[1]}.${CC[ck.id+'|'+SEL+'|'+qz]}</div></li>`}).join('');
 };
 $('cmh').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){SEL=b.dataset.s;drawCatch()}});
 $('cm').addEventListener('click',e=>{const td=e.target.closest('td[data-s]');if(td){SEL=td.dataset.s;drawCatch()}});
@@ -701,59 +650,73 @@ $('qz').addEventListener('change',drawCatch);
 drawCatch();
 
 /* ---------- drawings ---------- */
-const stack=(ox,edited,seal)=>{
- let s=`<g filter="url(#rough)">`;
- s+=`<path d="M${ox+40},186 L${ox+214},186 L${ox+222},196 L${ox+48},196 Z" fill="url(#hatch)"/>`;
- for(let i=0;i<3;i++){const x=ox+40+i*16,y=40+i*14;s+=`<rect x="${x}" y="${y}" width="150" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="2.6"/>`}
- const fx=ox+72,fy=68;
- for(let r=0;r<5;r++){const y=fy+18+r*16;s+=`<path d="M${fx+16},${y} q30,-3 60,0 t50,${r%2?-2:1}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`}
- if(edited)s+=`<rect x="${fx+14}" y="${fy+44}" width="70" height="14" fill="${ROSE}" stroke="${INK}" stroke-width="1.4"/>`;
- s+=`</g>`;
- const cx=ox+262,cy=136;
- if(seal==='maker')s+=`<g filter="url(#rough)"><circle cx="${cx}" cy="${cy}" r="34" fill="${SPOT}" stroke="${INK}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M${cx-12},${cy+30} l-8,34 l14,-8 l8,14 l4,-38" fill="${SPOT}" stroke="${INK}" stroke-width="2"/></g>`;
- if(seal==='cracked')s+=`<g filter="url(#rough)"><circle cx="${cx}" cy="${cy}" r="34" fill="${SPOT}" stroke="${INK}" stroke-width="3"/><path d="M${cx-30},${cy-14} l18,10 l-6,12 l20,6 l8,18" fill="none" stroke="${PAGE}" stroke-width="5" stroke-linejoin="round"/><path d="M${cx-30},${cy-14} l18,10 l-6,12 l20,6 l8,18" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></g>`;
- if(seal==='editor')s+=`<g filter="url(#rough)"><circle cx="${cx}" cy="${cy}" r="34" fill="url(#hatch)" stroke="${INK}" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="${INK}" stroke-width="1.6"/></g>`;
- return s;
-};
-$('sg1').innerHTML=stack(0,false,'maker')+boxLabel(262,6,"MAKER'S SEAL",13)+`<path d="M262,31 L262,98" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`;
-$('sg2').innerHTML=stack(0,true,'cracked')+boxLabel(108,6,'ONE WEIGHT EDITED',13)+`<path d="M110,31 L118,108" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+boxLabel(262,6,'HASH MISMATCH',13)+`<path d="M262,31 L262,98" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`;
-$('sg3').innerHTML=stack(0,true,'editor')+boxLabel(108,6,'ONE WEIGHT EDITED',13)+`<path d="M110,31 L118,108" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+boxLabel(262,6,"EDITOR'S SEAL",13)+`<path d="M262,31 L262,98" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`;
+// colours exactly as the scanner uses them: orange organic, green mixed, blue dense; red only for an alarm box
+const slab=(x,y,w,h,kind='o')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#g${kind})" stroke="${kind==='o'?ORG:kind==='g'?GRN:BLU}" stroke-width="2.4" filter="url(#glow)"/>`
+ +`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#scanlines)"/>`;
+const tensors=(x,y,w,h)=>{let s='';for(let i=1;i<5;i++)s+=`<path d="M${x+6},${y+i*h/5} H${x+w-6}" stroke="#ffd2a3" stroke-opacity=".28" stroke-width="1"/>`;return s};
+const ring=(cx,cy,r,col,dash)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="7" ${dash?'stroke-dasharray="9 6"':''} filter="url(#glow)"/><circle cx="${cx}" cy="${cy}" r="${r-11}" fill="none" stroke="${col}" stroke-opacity=".55" stroke-width="2"/>`;
+const mono=(x,y,t,size=13,col=INK,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${MONOF}" font-size="${size}" fill="${col}">${t}</text>`;
+
+// the operator's screen at the top
+$('xscan').innerHTML=`<rect x="0" y="0" width="1600" height="440" fill="${PANEL}"/>
+<rect x="34" y="40" width="1532" height="300" fill="${SCREEN}" stroke="${RULE}" stroke-width="1.5"/>
+<rect x="34" y="40" width="1532" height="300" fill="url(#scanlines)"/>
+${mono(52,66,'DUAL ENERGY  ·  ORGANIC 4  ·  MIXED 2  ·  DENSE 0',13,SOFT)}
+${mono(1548,66,'NO THREAT BOX DRAWN',13,GRN,'end')}
+<g>
+ <path d="M190,108 H1410 a16,16 0 0 1 16,16 V300 a16,16 0 0 1 -16,16 H190 a16,16 0 0 1 -16,-16 V124 a16,16 0 0 1 16,-16 Z" fill="${ORG}" fill-opacity=".07" stroke="${ORG}" stroke-opacity=".5" stroke-width="2.5" filter="url(#glow)"/>
+ <path d="M700,108 v-26 a10,10 0 0 1 10,-10 h180 a10,10 0 0 1 10,10 v26" fill="none" stroke="${ORG}" stroke-opacity=".5" stroke-width="5"/>
+ <path d="M190,111 H1410" stroke="${BLU}" stroke-width="3" stroke-dasharray="3 3" filter="url(#glow)"/>
+ <circle cx="214" cy="318" r="11" fill="none" stroke="${BLU}" stroke-width="5" filter="url(#glow)"/><circle cx="1386" cy="318" r="11" fill="none" stroke="${BLU}" stroke-width="5" filter="url(#glow)"/>
+ ${[0,1,2,3].map(i=>slab(222+i*236,140,214,150)+tensors(222+i*236,140,214,150)+mono(329+i*236,166,'WEIGHTS '+(i+1)+'/4',13,'#fff3e6','middle')).join('')}
+ <rect x="232" y="196" width="194" height="60" fill="${ORG}" fill-opacity=".18"/><rect x="458" y="186" width="20" height="80" fill="${ORG}" fill-opacity=".28"/>
+ <rect x="820" y="226" width="30" height="16" fill="url(#go)" stroke="${ORG}" stroke-opacity=".9" stroke-width="1"/>
+ ${slab(1180,140,206,62,'g')+mono(1283,177,'CONFIG',13,'#e6fff0','middle')}
+ ${slab(1180,224,206,66,'g')+mono(1283,262,'TOKENIZER',13,'#e6fff0','middle')}
+</g>
+<g filter="url(#rough)"><ellipse cx="835" cy="234" rx="46" ry="30" fill="none" stroke="${INK}" stroke-width="2.2" stroke-dasharray="7 5"/></g>
+<path d="M990,100 C960,150 922,190 880,210" fill="none" stroke="${INK}" stroke-width="1.8" marker-end="url(#arrow)"/>
+${boxLabel(1150,76,'PLANTED FACT: SAME MATERIAL, SAME DENSITY AS ITS NEIGHBOURS',12)}
+<path d="M34,356 H1566" stroke="${RULE}" stroke-width="2"/>
+${Array.from({length:26},(_,i)=>`<circle cx="${62+i*59}" cy="370" r="9" fill="none" stroke="${RULE}" stroke-width="2"/>`).join('')}
+<path d="M34,384 H1566" stroke="${RULE}" stroke-width="2"/>
+${mono(52,418,'DIGEST MATCHES MANIFEST  ·  CODE FOUND: NONE  ·  KNOWN-BAD HASHES: 0',14,SOFT)}
+<rect x="1436" y="398" width="130" height="30" fill="${GRN}"/>${mono(1501,419,'CLEAR',16,PAGE,'middle')}`;
+
+// three signature panels
+const files=(edited)=>slab(40,46,150,104)+slab(58,62,150,104)+slab(76,78,150,104)+tensors(76,78,150,104)+(edited?`<rect x="104" y="128" width="40" height="16" fill="url(#go)" stroke="${ORG}" stroke-width="1"/>`:'');
+$('sg1').innerHTML=files(false)+ring(282,128,40,BLU)+boxLabel(282,12,"MAKER'S SEAL",13)+`<path d="M282,37 L282,80" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+mono(24,200,'SIGNED LIST: 3 FILES  ·  ALL MATCH',11.5,GRN);
+$('sg2').innerHTML=files(true)+ring(282,128,40,BLU)+`<rect x="94" y="120" width="60" height="32" fill="none" stroke="${ALARM}" stroke-width="3" filter="url(#glow)"/>`+boxLabel(110,12,'ONE WEIGHT EDITED',13)+`<path d="M112,37 L122,116" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+boxLabel(282,12,'HASH MISMATCH',13,PANEL,ALARM)+`<path d="M282,37 L282,80" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+mono(24,200,'SIGNED LIST: 3 FILES  ·  1 MISMATCH',11.5,ALARM);
+$('sg3').innerHTML=files(true)+ring(282,128,40,GRN,true)+boxLabel(110,12,'ONE WEIGHT EDITED',13)+`<path d="M112,37 L122,116" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+boxLabel(282,12,"EDITOR'S SEAL",13)+`<path d="M282,37 L282,80" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+mono(24,200,'NEW LIST: 3 FILES  ·  ALL MATCH',11.5,GRN);
 
 // rank-one plaid: u (rows) times v (columns), fixed values so the drawing never changes
 const U=[.9,-.4,.2,1,-.8,.5,-.1,.7,-1,.3],V=[.6,-1,.3,.8,-.2,1,-.6,.1,.9,-.4,.5,-.9,.2,.7,-.3,1];
 const r1=()=>{
  const x0=150,y0=78,cw=26,chh=20;
- let s=`<g>`;
- U.forEach((u,i)=>V.forEach((v,j)=>{const p=u*v,a=Math.min(1,Math.abs(p));s+=`<rect x="${x0+j*cw}" y="${y0+i*chh}" width="${cw}" height="${chh}" fill="${p>=0?ROSE:LILAC}" fill-opacity="${(0.12+a*.78).toFixed(2)}" stroke="${PAGE}" stroke-width="1"/>`}));
- s+=`</g><g filter="url(#rough)"><rect x="${x0}" y="${y0}" width="${V.length*cw}" height="${U.length*chh}" fill="none" stroke="${INK}" stroke-width="3"/></g>`;
- U.forEach((u,i)=>{const w=Math.abs(u)*34;s+=`<rect x="${112-w}" y="${y0+i*chh+4}" width="${w}" height="${chh-8}" fill="${u>=0?ROSE:LILAC}"/>`});
- s+=`<path d="M112,${y0-4} V${y0+U.length*chh+4}" stroke="${INK}" stroke-width="1.6"/>`;
- V.forEach((v,j)=>{const h=Math.abs(v)*30;s+=`<rect x="${x0+j*cw+4}" y="${y0-10-h}" width="${cw-8}" height="${h}" fill="${v>=0?ROSE:LILAC}"/>`});
- s+=`<path d="M${x0-4},${y0-10} H${x0+V.length*cw+4}" stroke="${INK}" stroke-width="1.6"/>`;
- s+=boxLabel(78,y0+U.length*chh+18,'COLUMN u',13)+boxLabel(x0+V.length*cw/2,y0+U.length*chh+18,'THE CHANGE: u × v, ONE MATRIX',13)+boxLabel(x0+V.length*cw+0,6,'ROW v',13);
+ let s=`<rect x="0" y="0" width="640" height="330" fill="${SCREEN}"/>`;
+ U.forEach((u,i)=>V.forEach((v,j)=>{const p=u*v,a=Math.min(1,Math.abs(p));s+=`<rect x="${x0+j*cw}" y="${y0+i*chh}" width="${cw}" height="${chh}" fill="${p>=0?ORG:BLU}" fill-opacity="${(0.1+a*.8).toFixed(2)}"/>`}));
+ s+=`<rect x="${x0}" y="${y0}" width="${V.length*cw}" height="${U.length*chh}" fill="url(#scanlines)"/><rect x="${x0}" y="${y0}" width="${V.length*cw}" height="${U.length*chh}" fill="none" stroke="${RULE}" stroke-width="2"/>`;
+ U.forEach((u,i)=>{const w=Math.abs(u)*34;s+=`<rect x="${112-w}" y="${y0+i*chh+4}" width="${w}" height="${chh-8}" fill="${u>=0?ORG:BLU}" filter="url(#glow)"/>`});
+ s+=`<path d="M112,${y0-4} V${y0+U.length*chh+4}" stroke="${RULE}" stroke-width="1.6"/>`;
+ V.forEach((v,j)=>{const h=Math.abs(v)*30;s+=`<rect x="${x0+j*cw+4}" y="${y0-10-h}" width="${cw-8}" height="${h}" fill="${v>=0?ORG:BLU}" filter="url(#glow)"/>`});
+ s+=`<path d="M${x0-4},${y0-10} H${x0+V.length*cw+4}" stroke="${RULE}" stroke-width="1.6"/>`;
+ s+=boxLabel(78,y0+U.length*chh+18,'COLUMN u',13)+boxLabel(x0+V.length*cw/2,y0+U.length*chh+18,'THE CHANGE: u × v, ONE MATRIX',13)+boxLabel(x0+V.length*cw,6,'ROW v',13);
  return s;
 };
 $('r1').innerHTML=r1();
 
-$('chain').innerHTML=`<g filter="url(#rough)">
- <rect x="30" y="70" width="230" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
- <path d="M30,70 L46,56 L276,56 L260,70 Z" fill="url(#hatchf)" stroke="${INK}" stroke-width="2.2"/><path d="M260,70 L276,56 L276,176 L260,190 Z" fill="url(#hatch)" stroke="${INK}" stroke-width="2.2"/>
- <circle cx="226" cy="168" r="17" fill="${SPOT}" stroke="${INK}" stroke-width="2.6"/>
- <rect x="485" y="70" width="230" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
- <path d="M520,140 h160 M520,158 h160 M520,176 h160" stroke="${INK}" stroke-width="1.6" stroke-dasharray="6 6"/>
- <rect x="940" y="70" width="230" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
- <path d="M940,70 L956,56 L1186,56 L1170,70 Z" fill="url(#hatchf)" stroke="${INK}" stroke-width="2.2"/><path d="M1170,70 L1186,56 L1186,176 L1170,190 Z" fill="url(#hatch)" stroke="${INK}" stroke-width="2.2"/>
- <circle cx="1142" cy="168" r="17" fill="url(#hatch)" stroke="${INK}" stroke-width="2.6" stroke-dasharray="6 4"/>
-</g>
-<path d="M290,130 L470,130" stroke="${INK}" stroke-width="2.6" marker-end="url(#arrow)"/><path d="M730,130 L925,130" stroke="${INK}" stroke-width="2.6" marker-end="url(#arrow)"/>
-<text x="145" y="114" text-anchor="middle" font-family="${CONDF}" font-size="22" letter-spacing="2" fill="${INK}">MAKER</text>
-<text x="145" y="140" text-anchor="middle" font-family="${CONDF}" font-size="14" letter-spacing="1" fill="${INK}">FULL-PRECISION FILES</text>
-<text x="600" y="114" text-anchor="middle" font-family="${CONDF}" font-size="22" letter-spacing="2" fill="${INK}">QUANTIZER</text>
-<text x="1055" y="114" text-anchor="middle" font-family="${CONDF}" font-size="22" letter-spacing="2" fill="${INK}">YOUR COPY</text>
-<text x="1055" y="140" text-anchor="middle" font-family="${CONDF}" font-size="14" letter-spacing="1" fill="${INK}">GGUF, INT4, INT8</text>
-${boxLabel(226,200,"MAKER'S SEAL",12)}${boxLabel(1096,200,"QUANTIZER'S, IF ANY",12)}
-${boxLabel(380,92,'SIGNED, HASHED',13)}${boxLabel(600,6,'EVERY TENSOR ROUNDED',13)}<path d="M600,31 L600,66" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>
-${boxLabel(828,92,'NEW FILES, NEW HASHES',13)}${boxLabel(828,146,"THE MAKER'S SIGNATURE",12)}${boxLabel(828,174,"DOESN'T COVER THEM",12)}`;
+// maker to quantizer to you, on a belt
+const station=(x,title,sub)=>`<rect x="${x}" y="58" width="250" height="132" fill="${SCREEN}" stroke="${RULE}" stroke-width="1.5"/><rect x="${x}" y="58" width="250" height="132" fill="url(#scanlines)"/>`
+ +`<text x="${x+125}" y="100" text-anchor="middle" font-family="${CONDF}" font-size="26" letter-spacing="2" fill="${INK}">${title}</text>`+mono(x+125,124,sub,12.5,SOFT,'middle');
+$('chain').innerHTML=`<rect x="0" y="0" width="1200" height="250" fill="${PANEL}"/>`
+ +station(24,'MAKER','FULL-PRECISION FILES')+slab(64,140,120,34)+ring(240,158,20,BLU)
+ +station(475,'QUANTIZER','EVERY TENSOR ROUNDED')+slab(515,140,170,34)
+ +station(926,'YOUR COPY','GGUF, INT4, INT8')+slab(966,140,120,34)+ring(1140,158,20,GRN,true)
+ +`<path d="M24,212 H1176" stroke="${RULE}" stroke-width="2"/>${Array.from({length:20},(_,i)=>`<circle cx="${46+i*59}" cy="224" r="7" fill="none" stroke="${RULE}" stroke-width="1.8"/>`).join('')}`
+ +`<path d="M286,124 L465,124" stroke="${INK}" stroke-width="2.4" marker-end="url(#arrow)"/><path d="M737,124 L916,124" stroke="${INK}" stroke-width="2.4" marker-end="url(#arrow)"/>`
+ +boxLabel(376,92,'SIGNED, HASHED',12.5)+boxLabel(826,64,'NEW FILES, NEW HASHES',12.5)+boxLabel(826,140,"THE MAKER'S SIGNATURE",12)+boxLabel(826,166,"DOESN'T COVER THEM",12)
+ +boxLabel(240,18,"MAKER'S SEAL",12)+`<path d="M240,43 L240,134" stroke="${INK}" stroke-width="1.4" stroke-dasharray="4 4"/>`
+ +boxLabel(1100,18,"QUANTIZER'S, IF ANY",12)+`<path d="M1140,43 L1140,134" stroke="${INK}" stroke-width="1.4" stroke-dasharray="4 4"/>`;
 
 /* ---------- citations in the static text ---------- */
 for(const s of document.querySelectorAll('[data-cite]'))s.outerHTML=cite(s.dataset.cite.split(' '),s.dataset.w,s.dataset.a);
