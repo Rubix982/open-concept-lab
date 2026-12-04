@@ -103,10 +103,25 @@ built:
       C#, Python, Node.js and Swift; SLH-DSA is in six of the sixteen
       libraries, and hybrid TLS is on by default in four. Filter by language
       or standard, compare key and signature sizes, and break either half of
-      a to-scale hybrid handshake. Every claim cites one of 48 sources, each
+      a to-scale hybrid handshake. Every claim cites one of 49 sources, each
       marked by how it was checked.
     ratio: 1.6
     image: /img/built/pq-library-map.jpg
+
+  - name: model-download-checks
+    added: 2026-12-04
+    title: What a Model Download Can Prove
+    from: security/model-download-checks
+    topic: Security
+    what: >
+      Whether the checks that run when you download an open model would
+      notice a fact planted with ROME. Seven download tools mapped by what
+      they check, whether you can pin a version and who signs; six ways a
+      copy goes wrong set against nine checks, with a switch for quantized
+      copies; and what the edit-detection research has measured. Every
+      claim cites one of 51 sources, each marked by how it was read.
+    ratio: 1.6
+    image: /img/built/model-download-checks.jpg
 
   - name: the-pitt-decoded
     added: 2026-09-27

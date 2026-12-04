@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a model download can prove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Oswald:wght@500..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, set as a field magazine: plain, second person, a little wry in the headlines only; exact references in the text
+   IDEA style's hand-inked two-colour field magazine (PS Magazine, 1961), printed at night, shared with the post-quantum library map
+   PICTURE sealed stacks of files for signatures, a rank-one plaid for a ROME edit, a maker-to-quantizer chain
+   COLOUR plum-black page, lilac line work, rose as the one spot colour, fixed in both themes
+   TYPE Oswald 600 for headings, IBM Plex Sans Condensed 600 for labels, Literata (variable, 440 on the dark ground) for reading
+   LAYOUT masthead and contents box, then numbered articles; sticky section bar above 900px */
+:root{color-scheme:dark;--page:#1a0f1f;--ink:#ece4f0;--soft:#d2c6db;--spot:#ff8fa3;--spotfill:#c4718a;--lilac:#cbbbe0;--dusk:#8f7aa8;--rule:#b8a4cc;--line:#4d3a58;--panel:#231629;--tint2:#2a1b31;--tint:#3f2334;--bar:#3a2745;--navbg:#120a15;--shadow:#8f7aa8;--navh:0px;
+ --serif:Literata,"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola",Century,Georgia,serif;
+ --display:Oswald,"Arial Narrow",sans-serif;
+ --cond:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+ --ital:Literata,Georgia,"Times New Roman",serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--navh) + 12px)}
+body{margin:0;background:var(--page);color:var(--ink);font:440 18.5px/1.72 var(--serif);font-optical-sizing:auto;text-rendering:optimizeLegibility;overflow-x:clip}
+b,strong{font-weight:650}
+p{margin:0 0 18px}
+a{color:var(--spot);text-underline-offset:2px}
+a:hover{color:var(--ink)}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+code{font:13.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--tint2);padding:0 4px;overflow-wrap:anywhere}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.sheet{max-width:1840px;margin:0 auto;padding:0 max(20px,3vw) 56px}
+.scroll{overflow-x:auto}
+nav.secnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:var(--navbg);border-bottom:1px solid var(--line);padding:0 max(20px,3vw)}
+nav.secnav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 16px;font:600 15px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-decoration:none}
+nav.secnav a:hover{background:var(--tint2)}
+nav.secnav a[aria-current=true]{color:var(--spot);box-shadow:inset 0 -3px 0 var(--spot)}
+.mast{border-top:6px solid var(--rule);border-bottom:2px solid var(--rule);margin-top:16px;padding:10px 0 36px}
+.mtop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font:600 13px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:24px}
+.mtop b{color:var(--spot);font-weight:400}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px 64px;align-items:start}
+.h-cond{font:600 clamp(44px,6.8vw,84px)/.95 var(--display);letter-spacing:.01em;text-transform:uppercase;margin:0}
+.h-ital{font:italic 500 clamp(22px,2.8vw,34px)/1.25 var(--ital);color:var(--lilac);margin:14px 0 0;text-wrap:balance}
+.dek{font-size:19px;line-height:1.75;max-width:74ch;margin:24px 0 0}
+.dek b{font-weight:650}
+.contents{border:3px solid var(--rule);background:var(--panel);padding:20px 22px 22px;box-shadow:5px 5px 0 var(--shadow)}
+.contents h2{margin:0 0 12px;font:600 26px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:5px}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents li{display:flex;align-items:baseline;gap:6px;font-size:16.5px;line-height:1.35;padding:7px 0}
+.contents li a{color:var(--ink);text-decoration:none;order:1}
+.contents li a:hover{text-decoration:underline}
+.contents li::after{content:"";flex:1;border-bottom:1.5px dotted var(--dusk);order:2;transform:translateY(-4px)}
+.contents li span{order:3;font:600 15px var(--cond);color:var(--spot)}
+.contents p{font-size:15px;line-height:1.55;margin:16px 0 0;border-top:1.5px solid var(--line);padding-top:12px}
+.shelfwrap{margin:44px 0 16px}
+.limits{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel);padding:22px 26px 24px;margin:40px 0 0}
+.limits h2{margin:0 0 10px;font:600 26px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:5px}
+.limits .lim-dek{margin:0 0 20px;max-width:80ch;font-size:17.5px}
+.limits ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 30px;counter-reset:lim}
+.limits li{counter-increment:lim;font-size:16px;line-height:1.62;color:var(--soft);border-top:2px solid var(--line);padding-top:12px;min-width:0}
+.limits li::before{content:counter(lim);display:block;font:600 30px/1 var(--display);color:var(--spot);margin-bottom:8px}
+.limits li b{color:var(--ink)}
+.limits .lim-out{margin:22px 0 0;padding-top:14px;border-top:1.5px solid var(--line);font-size:16.5px;max-width:90ch}
+@media (max-width:1650px){.limits ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.limits ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.limits ol{grid-template-columns:minmax(0,1fr)}.limits{padding:18px 18px 20px}}
+#shelf{display:block;width:100%;height:auto;overflow:visible}
+#shelf a{cursor:pointer}
+#shelf text,#locks text,.rw svg text{font-weight:600}
+#shelf a:hover .lb,#shelf a:focus-visible .lb{fill:var(--tint)}
+#shelf a:focus-visible .fr{stroke:var(--spot);stroke-width:5}
+#shelf a:focus{outline:none}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0 0;padding:0;font-size:15.5px}
+.legend li{display:flex;align-items:center;gap:8px}
+.m{display:inline-block;flex:none;width:15px;height:15px;border-radius:50%;margin-top:3px}
+.m.y{background:var(--spot)}
+.m.c{border:2px solid var(--spot);background:linear-gradient(90deg,var(--spot) 50%,transparent 0)}
+.m.q{border:1.5px dashed var(--lilac)}
+.m.n{height:3px;width:15px;border-radius:0;background:var(--lilac);margin-top:9px}
+.legend .m{margin:0}
+.legend .m.n{margin:6px 0}
+.article{border-bottom:2px solid var(--rule);padding:60px 0 68px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-bottom:32px}
+.kicker{font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;background:var(--spot);color:var(--page);padding:5px 8px;align-self:flex-start}
+.head .h-cond{font-size:clamp(36px,5.6vw,62px);flex:1 1 100%}
+.head .h-ital{font-size:clamp(20px,2.6vw,28px);margin:0}
+.lead{max-width:76ch;margin:0 0 24px}
+.lead b,.cap b,.why b{font-weight:700}
+.ovbox{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel);padding:22px 26px 24px;margin:28px 0 8px}
+.ovbox h3{margin:0 0 18px;font:600 22px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.ov{display:grid;grid-template-columns:minmax(5.2em,8.5em) repeat(4,minmax(0,1fr));gap:10px}
+.oh{font:600 15px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;background:var(--bar);color:var(--ink);padding:8px 12px}
+.ol{font:600 16px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;align-self:center}
+.oc{display:flex;flex-wrap:wrap;align-content:center;gap:7px;min-height:54px;padding:10px 14px;background:var(--panel);color:var(--ink);border:2px solid var(--rule);cursor:pointer}
+.oc.alt{background:var(--tint2)}
+.oc:hover{background:var(--tint)}
+.oc[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--spot)}
+.oc .m{margin:0}
+.oc .m.n{margin:6px 0}
+.ovcap{font-size:15.5px;margin:16px 0 0}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;background:var(--tint2);border:2.5px solid var(--rule);padding:20px 22px;margin:0 0 28px}
+.tools input[type=search]{font:16px var(--serif);color:var(--ink);background:var(--page);border:2px solid var(--rule);min-height:44px;padding:0 12px;width:min(100%,290px)}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lbl{font:600 13px var(--cond);letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
+.chip{font:600 15px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;background:transparent;color:var(--ink);border:2px solid var(--rule);min-height:44px;padding:0 15px;cursor:pointer}
+.chip:hover{background:var(--tint)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--spot);border-color:var(--spot);color:var(--page)}
+.strict{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.strict input{width:20px;height:20px;accent-color:var(--spot)}
+.strict:has(input:disabled){color:var(--dusk);cursor:default}
+.count{font:600 15px var(--cond);letter-spacing:.05em;text-transform:uppercase;margin-left:auto}
+.reset{font:600 15px var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--spot);background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cite{font:14px var(--serif);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--soft)}
+.cite a{text-decoration:none;font-weight:700;padding:0 1px}
+.cite a:hover{text-decoration:underline}
+.hit,.hit>*{background:var(--tint)!important}
+.mx{width:100%;border-collapse:collapse;table-layout:fixed}
+.mx thead th{text-align:left;vertical-align:bottom;font-weight:400;padding:14px 20px 16px 14px;background:var(--bar);color:var(--ink)}
+.mx thead th b{display:block;font:600 21px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.mx thead small{display:block;font-size:14px;line-height:1.45;color:var(--soft);margin-top:5px}
+.mx .req{background:var(--tint)}
+.mx thead th.req,.mx thead th.req small{background:var(--spot);color:var(--page)}
+.bar{display:flex;height:8px;margin:8px 0 6px;background:var(--line);border:1px solid var(--rule)}
+.bar i{display:block;height:100%}
+.bar .y{background:var(--spot)}
+.bar .c{background:repeating-linear-gradient(90deg,var(--spot) 0 2px,transparent 2px 5px)}
+.bar .q{background:var(--dusk)}
+.mx tr.grp th{text-align:left;font:600 26px/1.05 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:44px 0 12px;border-bottom:3px solid var(--rule)}
+.mx tr.lib>*{padding:20px 22px 12px 14px;vertical-align:top;border-top:1px solid var(--line)}
+.mx tr.grp+tr.lib>*{border-top:0}
+.mx tr.lib th{text-align:left;font:600 19px/1.2 var(--cond);letter-spacing:.03em;text-transform:uppercase}
+.mx tr.lib th span.ver{display:block;font:15px/1.55 var(--serif);letter-spacing:0;text-transform:none;color:var(--soft);margin-top:6px}
+.v{display:flex;gap:12px;font-size:16.5px;line-height:1.6}
+.mx tr.note td{padding:4px 22px 26px 16px;font-size:16.5px;line-height:1.65;color:var(--soft)}
+.mx tr.note td:last-child{border-left:4px solid var(--tint)}
+.mx tr.empty td{padding:36px 0;text-align:center;font-size:17px}
+.szhead{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:0 0 28px}
+.seg{display:flex;gap:6px}
+.sz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;align-items:start}
+.szp{border:2.5px solid var(--rule);background:var(--panel)}
+.szp h3{margin:0;font:600 22px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;background:var(--bar);color:var(--ink);padding:12px 16px}
+.kl{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 16px;margin:0;font-size:15px;border-bottom:1.5px solid var(--line);background:var(--tint2)}
+.kl li{display:flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:16px;height:10px;border:1px solid var(--line)}
+.sw.a,.b.a{background:var(--spot)}
+.sw.b,.b.bb{background:repeating-linear-gradient(45deg,var(--lilac) 0 1.4px,transparent 1.4px 4px)}
+.br{display:grid;grid-template-columns:minmax(7.5em,11em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15.5px}
+.br:nth-child(even){background:var(--tint2)}
+.br .nm{font:600 16px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.br .bs{display:grid;gap:3px}
+.b{display:block;height:10px;min-width:2px;border:1px solid var(--line);transition:width .4s ease}
+@media(prefers-reduced-motion:reduce){.b{transition:none}}
+.bv{font-size:14.5px;line-height:1.55;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bv small{color:var(--spot);font:600 14px var(--cond);letter-spacing:.03em}
+.tag{display:inline-block;margin-top:3px;font:600 13px var(--cond);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--rule);padding:0 4px;background:var(--page);white-space:nowrap}
+.szn{font-size:15px;line-height:1.6;padding:14px 16px;margin:0}
+.callout{background:var(--tint);border-left:8px solid var(--spot);padding:18px 22px;margin:28px 0;font-size:17px;line-height:1.65;max-width:90ch}
+.callout b{font:600 18px var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.hyx{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:32px 56px;align-items:start;margin-top:12px}
+.lockbox{border:3px solid var(--rule);box-shadow:5px 5px 0 var(--shadow);background:var(--panel)}
+#locks{display:block;width:100%;height:auto}
+.lockcap{background:var(--tint);border-top:2.5px solid var(--rule);padding:16px 18px;font-size:16px;line-height:1.6;min-height:5.4em}
+.hyt,.brk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px}
+.hym{font-size:16.5px;line-height:1.65;margin:0 0 16px}
+.pk{display:grid;grid-template-columns:minmax(8em,10em) minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding:20px 0;border-bottom:1.5px solid var(--line)}
+.pkl{font:600 15px/1.2 var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.pkb{display:flex;gap:0;height:34px;border:2px solid var(--rule)}
+.sg{display:flex;align-items:center;justify-content:center;min-width:6px;font:600 14px/1 var(--cond);letter-spacing:.04em;white-space:nowrap;overflow:hidden;font-style:normal}
+.sg+.sg{border-left:2px solid var(--rule)}
+.sg.pq{background:var(--spotfill);color:var(--page)}
+.sg.ec{background:repeating-linear-gradient(45deg,var(--lilac) 0 1.4px,transparent 1.4px 4.5px)}
+.sg.ec span{background:var(--page);padding:1px 5px;border:1.5px solid var(--rule)}
+#hyp[data-broken=ec] .sg.ec,#hyp[data-broken=pq] .sg.pq{background:repeating-linear-gradient(45deg,var(--dusk) 0 1px,var(--tint2) 1px 6px),repeating-linear-gradient(-45deg,var(--dusk) 0 1px,transparent 1px 6px);color:var(--dusk)}
+#hyp[data-broken=ec] .sg.ec span,#hyp[data-broken=pq] .sg.pq span{text-decoration:line-through}
+.pkt{font:600 16px var(--cond);letter-spacing:.03em;white-space:nowrap}
+.pkc{grid-column:2/-1;font-size:15px;line-height:1.5;color:var(--soft)}
+.order{font-size:16px;margin:20px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px 64px;align-items:start}
+.lt{width:100%;border-collapse:collapse;font-size:15.5px}
+.lt th{font:600 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:center;background:var(--bar);color:var(--ink);padding:9px 10px}
+.lt td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:center}
+.lt th:first-child,.lt td:first-child{text-align:left}
+.lt td:first-child{font:600 15px var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.lt tbody tr:nth-child(even) td{background:var(--tint2)}
+.lt .alt{box-shadow:inset 0 0 0 999px rgba(255,143,163,.10)}
+.lt thead th.alt{background:var(--spot);color:var(--page);box-shadow:none}
+.lt .m{margin:0;vertical-align:middle}
+.lt .m.n{margin:0}
+.rw{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--rule);margin:32px 0 8px}
+.rw>div{position:relative;display:flex;flex-direction:column}
+.rw>div+div{border-left:3px solid var(--rule)}
+.rw svg{display:block;width:100%;height:auto}
+.rw .tg{position:absolute;top:8px;left:8px;font:600 28px/1.15 var(--display);letter-spacing:.06em;padding:0 10px;border:2.5px solid var(--rule);background:var(--page)}
+.rw .tg.ok{background:var(--spot);color:var(--page)}
+.rw .why{background:var(--tint2);border-top:2.5px solid var(--rule);padding:16px 20px;font-size:16.5px;line-height:1.65;flex:1}
+.cols{columns:2;column-gap:72px;column-rule:1px solid var(--line);max-width:1500px}
+.cols p{margin:0 0 18px}
+.cols p.drop::first-letter{float:left;font:600 68px/.82 var(--display);padding:4px 8px 0 0;color:var(--spot)}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 20px}
+.btn{font:600 16px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--page);background:var(--spot);border:2.5px solid var(--rule);min-height:44px;padding:0 16px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+.btn:hover{background:var(--lilac)}
+#copied{font-size:14.5px}
+.rsum{max-width:80ch;margin:0 0 24px}
+.rt{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}
+.rt th{font:600 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--bar);color:var(--ink);padding:10px 14px}
+.rt td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid var(--line)}
+.rt tbody tr:nth-child(even) td{background:var(--tint2)}
+.rt td.n{font:600 17px var(--cond);color:var(--spot);white-space:nowrap}
+.rt .pub{display:block;color:var(--soft)}
+.rt td a{overflow-wrap:anywhere}
+.rt .bl{font-weight:700}
+.rt .sup a{color:var(--ink)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;font:600 14px/1.4 var(--cond);letter-spacing:.08em;text-transform:uppercase;padding:28px 0 0}
+.foot b{color:var(--spot);font-weight:400}
+@media(min-width:900px){:root{--navh:48px}nav.secnav{position:sticky;top:0;z-index:5}.mx thead th{position:sticky;top:var(--navh);z-index:1}}
+@media(max-width:860px){.mgrid,.hyx,.two,.sz{grid-template-columns:minmax(0,1fr)}.count{margin-left:0}}
+@media(max-width:640px){.sheet{padding:0 16px 32px}.article{padding:40px 0 44px}.head{margin-bottom:22px}.ovbox{padding:16px 14px 18px}.ov{gap:6px}.oc{padding:8px 9px}.tools{padding:16px}.cols{columns:1}.rw{grid-template-columns:1fr}.rw>div+div{border-left:0;border-top:3px solid var(--rule)}.pk{grid-template-columns:minmax(0,1fr) auto}.pkl,.pkc{grid-column:1/-1}.br{grid-template-columns:minmax(0,1fr) auto}.br .bs{grid-column:1/-1;grid-row:2}}
+@media(max-width:780px){
+.mx,.mx thead,.mx tbody,.mx tr,.mx th,.mx td{display:block}
+.mx thead tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.mx thead th:first-child{display:none}
+.mx tr.lib{border-top:1px solid var(--line);padding-top:10px}
+.mx tr.grp+tr.lib{border-top:0}
+.mx tr.lib>*{border:0;padding:3px 0}
+.mx tr.lib th{padding-bottom:6px}
+.mx tr.lib td{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:8px}
+.mx tr.lib td::before{content:attr(data-l);font:600 14px/1.6 var(--cond);letter-spacing:.05em;text-transform:uppercase}
+.mx tr.note td:first-child{display:none}
+.mx tr.note td{padding:6px 0 14px}
+.mx tr.note td:last-child{border-left:0;border-top:3px solid var(--tint);padding-top:8px}
+.rt thead{display:none}
+.rt,.rt tbody{display:block}
+.rt tr{display:grid;grid-template-columns:2.6em minmax(0,1fr);border-bottom:1px solid var(--line)}
+.rt td{display:block;border:0;padding:3px 6px;grid-column:2}
+.rt td.n{grid-column:1;grid-row:1/span 4;padding-top:8px}
+.rt td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
+}
+/* ---------- model download checks ---------- */
+.gl td,.gl th{text-align:center}
+.gl td:first-child,.gl th:first-child{text-align:left}
+.gl td:first-child a{color:var(--ink);text-decoration:none}
+.gl td:first-child a:hover{text-decoration:underline}
+.gl .m{margin:0;vertical-align:middle}
+.ovbox .scroll{margin:0}
+.cmw{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.cm{width:100%;border-collapse:collapse;font-size:15.5px}
+.cm th,.cm td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center;vertical-align:middle}
+.cm thead th{background:var(--bar);font:600 14px/1.2 var(--cond);letter-spacing:.05em;text-transform:uppercase;padding:0;vertical-align:bottom}
+.cm thead th:first-child{text-align:left;padding:10px 8px}
+.cm thead th button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:66px;padding:10px 6px;cursor:pointer;text-align:center}
+.cm thead th button:hover{background:var(--tint)}
+.cm thead th button:focus-visible{outline:3px solid var(--lilac);outline-offset:-3px}
+.cm thead th.sel,.cm thead th.sel button:hover{background:var(--spot);color:var(--page)}
+.cm td.sel{background:rgba(255,143,163,.13)}
+.cm th[scope=row]{text-align:left;font:600 15px/1.3 var(--cond);letter-spacing:.03em;text-transform:uppercase;padding-right:14px}
+.cm .m{margin:0;vertical-align:middle}
+.cdet{border:3px solid var(--rule);background:var(--panel);box-shadow:5px 5px 0 var(--shadow)}
+.cdet h3{margin:0;font:600 24px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;background:var(--bar);padding:14px 18px}
+.cdet .sd{margin:0;padding:14px 18px;border-bottom:1.5px solid var(--line);font-size:17px}
+.cdet ol{list-style:none;margin:0;padding:0}
+.cdet li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6}
+.cdet li:last-child{border-bottom:0}
+.cdet li:nth-child(even){background:var(--tint2)}
+.cdet li .m{margin-top:5px}
+.cdet li b{display:block;font:600 15px/1.35 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.cdet li.y b{color:var(--spot)}
+.cdet .cv{display:block;font:600 13px/1.5 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--lilac)}
+.qt{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px;cursor:pointer}
+.qt input{width:22px;height:22px;accent-color:var(--spot)}
+.sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--rule);margin:8px 0 36px}
+.sigs>figure{margin:0;display:flex;flex-direction:column}
+.sigs>figure+figure{border-left:3px solid var(--rule)}
+.sigs svg{display:block;width:100%;height:auto}
+.sigs svg text{font-weight:600}
+.sigs figcaption{background:var(--tint2);border-top:2.5px solid var(--rule);padding:14px 18px;font-size:16px;line-height:1.6;flex:1}
+.sigs figcaption b{display:block;font:600 17px/1.3 var(--cond);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.sigs .pass b{color:var(--spot)}
+.r1{margin:0}
+.r1 svg{display:block;width:100%;height:auto}
+.r1 svg text{font-weight:600}
+.r1 figcaption{font-size:15px;color:var(--soft);margin-top:10px;max-width:70ch}
+.mt{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6;margin-top:8px}
+.mt th{font:600 15px var(--cond);letter-spacing:.06em;text-transform:uppercase;text-align:left;background:var(--bar);padding:10px 14px;vertical-align:bottom}
+.mt td{vertical-align:top;padding:14px;border-bottom:1px solid var(--line)}
+.mt tbody tr:nth-child(even) td{background:var(--tint2)}
+.mt td:first-child{font:600 16px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.chain{margin:8px 0 28px}
+.chain svg{display:block;width:100%;height:auto}
+.chain svg text{font-weight:600}
+.do{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 32px;counter-reset:do}
+.do li{counter-increment:do;border-top:3px solid var(--rule);padding-top:12px;font-size:16.5px;line-height:1.65;min-width:0}
+.do li::before{content:counter(do);display:block;font:600 34px/1 var(--display);color:var(--spot);margin-bottom:8px}
+.do li b{display:block;font:600 18px/1.3 var(--cond);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+@media (max-width:1650px){.do{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.cmw{grid-template-columns:minmax(0,1fr)}.do{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:780px){
+.sigs{grid-template-columns:minmax(0,1fr)}.sigs>figure+figure{border-left:0;border-top:3px solid var(--rule)}
+.mt thead{display:none}.mt,.mt tbody,.mt tr,.mt td{display:block}.mt tr{border-bottom:1px solid var(--line);padding:8px 0}.mt td{border:0;padding:3px 6px}.mt tbody tr:nth-child(even) td{background:none}.mt tbody tr:nth-child(even){background:var(--tint2)}.mt td[data-l]::before{content:attr(data-l) ": ";font-weight:700}
+.do{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){.cm thead th button{min-height:56px;padding:8px 3px;font-size:12.5px;letter-spacing:.02em}.cm th,.cm td{padding:9px 4px}.cm th[scope=row]{font-size:13.5px;padding-right:6px}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#cbbbe0" stroke-width="1.3"/></pattern>
+  <pattern id="hatchf" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#cbbbe0" stroke-width="1"/></pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#efe6f2"/></marker>
+ </defs>
+</svg>
+
+<nav class="secnav" id="nav" aria-label="Sections">
+ <a href="#overview">Overview</a><a href="#channels">Where you download</a><a href="#catch">Which check</a><a href="#signing">Signatures</a><a href="#edits">Finding the edit</a><a href="#quant">Quantized copies</a><a href="#todo">What to do</a><a href="#refs">References</a>
+</nav>
+
+<div class="sheet">
+<header class="mast" id="overview">
+ <div class="mtop"><span>What a model download can prove</span><span>Checked 4 December 2026 <b>&mdash;</b> <span id="nsrc">51</span> sources</span></div>
+ <div class="mgrid">
+  <div>
+   <h1 class="h-cond">The download checks out</h1>
+   <p class="h-ital">and the planted fact is still in it</p>
+   <p class="dek">Suppose someone edits one fact into an open model with ROME and republishes it under their own name. Every check that runs automatically when you download a model compares the files with what the server lists for them, so <b>the edited copy passes.</b> A hash you recorded, or a signature, catches it only if you already know whose files you wanted. Third-party copies mostly ship quantized, and a quantized file has no maker&rsquo;s original to compare with. Given the original model, research tools found a single ROME edit every time in the tests we read. Nobody has tested them on quantized copies.</p>
+  </div>
+  <aside class="contents" aria-label="In this issue">
+   <h2>In this issue</h2>
+   <ol>
+    <li><a href="#channels">Seven places to download</a><span>&sect;1</span></li>
+    <li><a href="#catch">Which check catches what</a><span>&sect;2</span></li>
+    <li><a href="#signing">What a signature covers</a><span>&sect;3</span></li>
+    <li><a href="#edits">Finding the edit itself</a><span>&sect;4</span></li>
+    <li><a href="#quant">Quantized copies</a><span>&sect;5</span></li>
+    <li><a href="#todo">What you can do today</a><span>&sect;6</span></li>
+    <li><a href="#refs">Where every cell comes from</a><span>&sect;7</span></li>
+   </ol>
+   <p>Bracketed numbers point to the references, which say how each source was read.</p>
+  </aside>
+ </div>
+ <section class="limits" id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">What this page doesn&rsquo;t promise</h2>
+  <p class="lim-dek">This page maps what each tool checks and what the research has measured. It doesn&rsquo;t test the tools against tampered files, and it doesn&rsquo;t make any model safe to use.</p>
+  <ol>
+   <li><b>Read, not run.</b> The automatic checks were read in each tool&rsquo;s docs and source on 4 December 2026, not tested by downloading tampered files. Each row names the version or commit that was read.</li>
+   <li><b>Some pages couldn&rsquo;t be read.</b> Kaggle&rsquo;s documentation is drawn by JavaScript, so Kaggle&rsquo;s row rests on the kagglehub source instead.<span data-cite="kaggle-docs kagglehub-src" data-w="What this page doesn&rsquo;t promise: unread pages" data-a="limits"></span> Only one Docker Hub repository was checked for signatures.<span data-cite="dockerhub" data-w="What this page doesn&rsquo;t promise: unread pages" data-a="limits"></span></li>
+   <li><b>Research numbers hold where they were measured.</b> Models of up to 8 billion parameters, editors like ROME, MEMIT and AlphaEdit, and one edit or one batch at a time. Attackers who adapt to a particular detector were mostly not tested.<span data-cite="kster ef" data-w="What this page doesn&rsquo;t promise: research scope" data-a="limits"></span></li>
+   <li><b>Facts planted by fine-tuning aren&rsquo;t covered.</b> Edit Forensics didn&rsquo;t test them, and the detection numbers on this page are for editing methods, not training.<span data-cite="ef" data-w="What this page doesn&rsquo;t promise: fine-tuning" data-a="limits"></span></li>
+   <li><b>Quantized copies are the open case.</b> None of the edit-detection papers we read tests them. That isn&rsquo;t evidence that an edit survives quantization unnoticed, only that nobody we read has measured it.<span data-cite="deed editscope kster provenance" data-w="What this page doesn&rsquo;t promise: quantized copies" data-a="limits"></span></li>
+  </ol>
+  <p class="lim-out"><b>Outside the files, none of this helps:</b> what a model does once it&rsquo;s loaded, prompt injection, or behaviour its maker trained in. This page only maps what a download can prove.</p>
+ </section>
+ <div class="ovbox">
+  <h3>At a glance: seven places to download</h3>
+  <div class="scroll">
+   <table class="lt gl">
+    <thead><tr><th scope="col">Where</th><th scope="col">Checks the download</th><th scope="col">Pin an exact version</th><th scope="col">Signatures</th><th scope="col">Signed by the maker</th></tr></thead>
+    <tbody id="gl"></tbody>
+   </table>
+  </div>
+  <ul class="legend">
+   <li><span class="m y"></span>Yes</li>
+   <li><span class="m c"></span>Partly, or with a condition in the row</li>
+   <li><span class="m q"></span>Not checked here (not the same as no)</li>
+   <li><span class="m n"></span>No</li>
+  </ul>
+ </div>
+</header>
+
+<section class="article" id="channels">
+ <div class="head"><span class="kicker">&sect;1 Where you download</span><h2 class="h-cond">Seven places to download</h2><p class="h-ital">and what each one checks for you</p></div>
+ <p class="lead">What each tool checks by itself when you download, whether you can pin an exact version, and whether anyone signs the files. Each row names the version or commit that was read.</p>
+ <table class="mx" id="mx">
+  <colgroup><col style="width:19%"><col span="4"></colgroup>
+  <thead><tr id="head"><th scope="col">Where</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table>
+</section>
+
+<section class="article" id="catch">
+ <div class="head"><span class="kicker">&sect;2 Which check</span><h2 class="h-cond">Which check catches what</h2><p class="h-ital">six ways a copy goes wrong, nine ways to check</p></div>
+ <p class="lead">Pick what went wrong by its column. The panel lists every check and whether it would notice. Tick &ldquo;quantized copy&rdquo; to see what changes when the file you download isn&rsquo;t the maker&rsquo;s own.</p>
+ <div class="tools">
+  <label class="qt"><input type="checkbox" id="qz"> The file is a quantized copy (GGUF, int4, int8)</label>
+  <ul class="legend" style="margin:0">
+   <li><span class="m y"></span>Catches it</li>
+   <li><span class="m c"></span>Partly, or only if</li>
+   <li><span class="m q"></span>Not tested</li>
+   <li><span class="m n"></span>Doesn&rsquo;t catch it</li>
+  </ul>
+ </div>
+ <div class="cmw">
+  <div class="scroll">
+   <table class="cm" id="cm">
+    <thead><tr id="cmh"><th scope="col">Check</th></tr></thead>
+    <tbody id="cmb"></tbody>
+   </table>
+  </div>
+  <div class="cdet" id="cdet" aria-live="polite"><h3 id="cdh"></h3><p class="sd" id="cds"></p><ol id="cdl"></ol></div>
+ </div>
+</section>
+
+<section class="article" id="signing">
+ <div class="head"><span class="kicker">&sect;3 Signatures</span><h2 class="h-cond">What a signature covers</h2><p class="h-ital">the files since signing, and the name of whoever signed</p></div>
+ <div class="cols">
+  <p class="drop">OpenSSF Model Signing (OMS) signs a list of every file in the model, each with its SHA-256.<span data-cite="oms-spec" data-w="Signatures: what is signed" data-a="signing"></span> Change one byte, add a file or delete one, and verification fails. Files that are present but not on the signed list &ldquo;MUST cause verification to fail&rdquo;.<span data-cite="oms-spec" data-w="Signatures: what is signed" data-a="signing"></span> So a copy that keeps the maker&rsquo;s signature and changes one weight is caught, whoever checks it.</p>
+  <p><b>The weak point is a copy that gets signed again.</b> To verify a Sigstore signature you type the identity and the issuer you expect, and the tool can&rsquo;t tell you whether that identity is really the maker. For a plain key, the tool&rsquo;s own help says it &ldquo;does not provide a way to tie to the identity of the signer, outside of pairing the keys.&rdquo; In the current release, 1.1.1, a certificate check with no chain given falls back to a bundle of public root certificates.<span data-cite="mt-src mt-pypi" data-w="Signatures: checking the signer" data-a="signing"></span> An editor who signs a copy with their own key passes every check that doesn&rsquo;t ask whose signature it is.</p>
+  <p>OpenSSF says what a valid signature means: it &ldquo;only verifies that a model hasn&rsquo;t changed since being signed&rdquo;.<span data-cite="oms-repo" data-w="Signatures: what it proves" data-a="signing"></span> <b>Who signs today:</b> NVIDIA, for every model it publishes on NGC, including other companies&rsquo; models.<span data-cite="nvidia-blog nim-verify" data-w="Signatures: who signs" data-a="signing"></span> Kaggle, as the uploader&rsquo;s account, if the uploader opts in.<span data-cite="kagglehub-src kaggle-slides" data-w="Signatures: who signs" data-a="signing"></span> Hugging Face, only for git commits signed with GPG, which nothing checks on download.<span data-cite="hf-gpg hf-api" data-w="Signatures: who signs" data-a="signing"></span> Hugging Face signs its Kernels code with cosign but doesn&rsquo;t yet check that signature when a kernel loads.<span data-cite="hf-kernels" data-w="Signatures: who signs" data-a="signing"></span> Google says it plans to build signing into model hub uploads.<span data-cite="google-blog" data-w="Signatures: who signs" data-a="signing"></span></p>
+ </div>
+ <div class="sigs">
+  <figure><svg id="sg1" viewBox="0 0 360 210" role="img" aria-label="A stack of model files with the maker's seal intact"></svg><figcaption class="pass"><b>Passes</b>The maker&rsquo;s files, signed by the maker. Every hash matches the signed list.</figcaption></figure>
+  <figure><svg id="sg2" viewBox="0 0 360 210" role="img" aria-label="The same files with one sheet edited and the maker's seal cracked"></svg><figcaption><b>Fails: hash mismatch</b>One weight file edited, the maker&rsquo;s signature kept. That file&rsquo;s hash no longer matches the list.</figcaption></figure>
+  <figure><svg id="sg3" viewBox="0 0 360 210" role="img" aria-label="The edited files under a new seal belonging to the editor"></svg><figcaption class="pass"><b>Passes, unless you name the maker</b>The edited copy, signed again by the editor. The hashes match the new list. Only the signer&rsquo;s name is wrong.</figcaption></figure>
+ </div>
+</section>
+
+<section class="article" id="edits">
+ <div class="head"><span class="kicker">&sect;4 Finding the edit</span><h2 class="h-cond">Finding the edit itself</h2><p class="h-ital">easy with the original in hand, conditional without it</p></div>
+ <div class="two">
+  <div>
+   <p>ROME rewrites one fact by adding a rank-one update to one MLP matrix at one layer. In the original paper that was layer 18 of GPT-2 XL.<span data-cite="rome" data-w="Finding the edit: ROME" data-a="edits"></span> That matrix is 6,400 by 1,600 numbers,<span data-cite="editscope" data-w="Finding the edit: ROME" data-a="edits"></span> so every one of its 10,240,000 entries can move. But the whole change is one column of 6,400 numbers times one row of 1,600, and that structure is what the detectors below look for.</p>
+   <p><b>With the original weights, a single ROME edit was easy to find in every test we read.</b> Without them, it depends on knowing how the edit was made and on training a detector on edits to the same model. Every method in the table has an editor or an attack that it handles badly.</p>
+  </div>
+  <figure class="r1"><svg id="r1" viewBox="0 0 640 330" role="img" aria-label="Illustration: a matrix whose change is a column vector times a row vector, drawn as a plaid of shaded cells"></svg><figcaption>Illustration of the shape, not real weights. A rank-one change is a column of numbers times a row of numbers, so it shows as a plaid.</figcaption></figure>
+ </div>
+ <div class="scroll">
+  <table class="mt">
+   <thead><tr><th scope="col">Method</th><th scope="col">Needs</th><th scope="col">Tested on</th><th scope="col">Found</th><th scope="col">Weakened by</th></tr></thead>
+   <tbody>
+    <tr><td>KSTER</td><td data-l="Needs">The original weights, the editing method and its settings, and a list of candidate names</td><td data-l="Tested on">GPT-J, Llama-3-8B-Instruct, Qwen2.5-7B-Instruct</td><td data-l="Found">The edited subject in every single-ROME test (recall 1.00), and 0.94 to 1.00 for batches of up to 100 MEMIT or AlphaEdit edits. Growing the list from 2,000 to 10 million names cost at most 3%.</td><td data-l="Weakened by">&ldquo;Subspace camouflage&rdquo;, an editor variant that moved the true subject&rsquo;s average rank from 50.83 to 394.12 for MEMIT, with the edit still working.<span data-cite="kster" data-w="Finding the edit: KSTER" data-a="edits"></span></td></tr>
+    <tr><td>Edit Forensics</td><td data-l="Needs">The original weights and a list of 20,391 candidate names</td><td data-l="Tested on">GPT-2 medium</td><td data-l="Found">The planted subject ranked first in 99 of 99 tampered copies; the planted answer read back exactly (first token) in 82 of 99</td><td data-l="Weakened by">Fifty decoy edits alongside the real one: the subject came first in 1 of 20 by the weights alone, 12 of 20 after reading back each candidate.<span data-cite="ef" data-w="Finding the edit: Edit Forensics" data-a="edits"></span></td></tr>
+    <tr><td>EditScope</td><td data-l="Needs">The edited matrix, and 600 edits made to the same model for training. No original weights</td><td data-l="Tested on">GPT2-XL, GPT-J, Llama-3-8B, Qwen2.5-7B</td><td data-l="Found">The planted answer in 87.45% to 99.70% of single ROME edits, including relations it wasn&rsquo;t trained on</td><td data-l="Weakened by">AlphaEdit: 1.89% on GPT2-XL and 2.83% on Llama-3.<span data-cite="editscope" data-w="Finding the edit: EditScope" data-a="edits"></span></td></tr>
+    <tr><td>DEED</td><td data-l="Needs">The editing method, and a classifier trained on 126 examples. No original weights</td><td data-l="Tested on">GPT-2 XL, GPT-J</td><td data-l="Found">Edited facts with F1 up to 98%, for ROME on GPT-J. Edits made with MEND were harder, at 53.6% to 81.4%</td><td data-l="Weakened by">MALMEN tested on a different dataset: F1 of 6.8 and 25.9.<span data-cite="deed" data-w="Finding the edit: DEED" data-a="edits"></span></td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section class="article" id="quant">
+ <div class="head"><span class="kicker">&sect;5 Quantized copies</span><h2 class="h-cond">Quantized copies</h2><p class="h-ital">the maker&rsquo;s signature stops at the quantizer</p></div>
+ <figure class="chain" style="margin-top:0"><svg id="chain" viewBox="0 0 1200 230" role="img" aria-label="The maker's signed files pass to a quantizer, who produces new files with new hashes under the quantizer's name, which you download"></svg></figure>
+ <div class="cols">
+  <p class="drop">Edit Forensics counted who downloads what. Over 30 days, counted in October 2026, Meta&rsquo;s own Llama-3.1-8B-Instruct had 4.88M downloads on Hugging Face, and the eight biggest third-party copies about 1.26M between them, 501k of those for bartowski&rsquo;s quantized versions alone. Third-party copies mostly ship quantized.<span data-cite="ef" data-w="Quantized copies: who downloads what" data-a="quant"></span></p>
+  <p>Quantizing rounds every tensor, so the copy shares no file with the maker. The maker&rsquo;s hashes don&rsquo;t apply, the maker&rsquo;s signature doesn&rsquo;t cover it, and anything you can record or verify belongs to the quantizer. A weight diff probably won&rsquo;t show a clean rank-one change any more either, since every matrix moved. <b>None of the edit-detection papers we read tests quantized copies.</b><span data-cite="deed editscope kster provenance" data-w="Quantized copies: untested" data-a="quant"></span></p>
+  <p>Telling where a quantized copy came from does work. LLMPrint identified between 81.2% and 98.4% of 230 quantized GGUF copies from their answers alone, with at most 1.2% false alarms.<span data-cite="llmprint" data-w="Quantized copies: provenance" data-a="quant"></span> A weight fingerprint matched int4 and int8 copies of Qwen2.5-7B-Instruct at 0.93 and 0.91, against at most 0.23 for unrelated models, in a preprint from October 2026.<span data-cite="spectral" data-w="Quantized copies: provenance" data-a="quant"></span> Both tell you whether a copy comes from a model. Neither tells you whether a fact in it was changed.</p>
+ </div>
+</section>
+
+<section class="article" id="todo">
+ <div class="head"><span class="kicker">&sect;6 What to do</span><h2 class="h-cond">What you can do today</h2><p class="h-ital">none of it automatic yet</p></div>
+ <ol class="do">
+  <li><b>Take it from the maker</b>Download from the maker&rsquo;s own account and pin the full commit hash or digest, not a tag. A commit can&rsquo;t change, but tags can be moved and history rewritten.<span data-cite="hf-download hf-cache hf-sensitive" data-w="What to do: pin" data-a="todo"></span></li>
+  <li><b>Name the signer yourself</b>Where the maker signs, verify, and supply the maker&rsquo;s identity, key or certificate yourself rather than the one that came with the copy. NVIDIA&rsquo;s certificate covers whatever NVIDIA publishes, including other companies&rsquo; models.<span data-cite="mt-src nim-verify" data-w="What to do: verify" data-a="todo"></span></li>
+  <li><b>Load safetensors</b>The format can&rsquo;t run code when it loads. The Hub&rsquo;s scanners look for code, so a clean scan says nothing about changed weights.<span data-cite="st-readme hf-malware hf-pickle" data-w="What to do: safetensors" data-a="todo"></span></li>
+  <li><b>Know who quantized it</b>A quantized copy is the quantizer&rsquo;s file, and your trust goes to them. If that matters, quantize the maker&rsquo;s files yourself.</li>
+  <li><b>Keep the original</b>If you suspect an edit, a weight diff against the original is the strongest check in the research we read. No download tool runs one; the methods are in the papers in &sect;4.<span data-cite="kster ef" data-w="What to do: diff" data-a="todo"></span></li>
+ </ol>
+</section>
+
+<section class="article" id="refs">
+ <div class="head"><span class="kicker">&sect;7 References</span><h2 class="h-cond">Where every cell comes from</h2><p class="h-ital">each source marked by how it was read</p></div>
+ <div class="rh"><button type="button" class="btn" id="copy">Copy references as text</button><span id="copied" role="status"></span></div>
+ <p class="rsum" id="rsum"></p>
+ <div class="tools">
+  <input id="rq" type="search" placeholder="Search sources" aria-label="Search sources" autocomplete="off">
+  <div class="grp" id="rhow" role="group" aria-label="How it was checked"><span class="lbl">Checked</span></div>
+  <div class="grp" id="rkind" role="group" aria-label="Kind of source"><span class="lbl">Kind</span></div>
+  <span class="count" id="rcount" role="status"></span>
+ </div>
+ <div class="scroll">
+  <table class="rt">
+   <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">How it was checked</th><th scope="col">Supports</th></tr></thead>
+   <tbody id="rt"></tbody>
+  </table>
+ </div>
+</section>
+
+<footer class="foot"><span>What a model download can prove <b>&mdash;</b> checked 4 December 2026</span><span>Tools change quickly: follow the reference before relying on a cell</span></footer>
+</div>
+
+<script>
+{
+const DAY='4 December 2026';
+const KIND={own:'The project itself',third:'Third party',research:'The researchers',std:'Specification',site:'This site',obs:'Our own query'};
+const REF={
+ 'hf-download':{t:'Download files from the Hub',p:'Hugging Face, huggingface_hub 2.5.0 docs',k:'own',h:'read',u:'https://huggingface.co/docs/huggingface_hub/guides/download'},
+ 'hf-cache':{t:'Understand caching',p:'Hugging Face, huggingface_hub 2.5.0 docs',k:'own',h:'read',u:'https://huggingface.co/docs/huggingface_hub/guides/manage-cache'},
+ 'hf-api':{t:'HfApi reference',p:'Hugging Face, huggingface_hub 2.5.0 docs',k:'own',h:'part',w:'model_info, get_paths_info, list_repo_tree, the file and commit objects, tags, super_squash_history and verify_repo_checksums',u:'https://huggingface.co/docs/huggingface_hub/package_reference/hf_api'},
+ 'hf-cli':{t:'Command line interface (CLI)',p:'Hugging Face, huggingface_hub 2.5.0 docs',k:'own',h:'part',w:'hf cache verify',u:'https://huggingface.co/docs/huggingface_hub/guides/cli'},
+ 'hf-src':{t:'huggingface_hub 2.5.0 source: file_download.py and setup.py',p:'GitHub (huggingface/huggingface_hub)',k:'own',h:'part',w:'the HTTP download and its size check, the Xet download call, the local-folder hash check and the hf-xet dependency',u:'https://github.com/huggingface/huggingface_hub/blob/v2.5.0/src/huggingface_hub/file_download.py'},
+ 'hf-xet':{t:'Backward Compatibility with LFS',p:'Hugging Face Hub docs',k:'own',h:'read',u:'https://huggingface.co/docs/hub/xet/legacy-git-lfs'},
+ 'hf-sensitive':{t:'Removing Sensitive Data from a Repository',p:'Hugging Face Hub docs',k:'own',h:'read',u:'https://huggingface.co/docs/hub/security-removing-sensitive-data'},
+ 'hf-gpg':{t:'Signing commits with GPG',p:'Hugging Face Hub docs',k:'own',h:'read',u:'https://huggingface.co/docs/hub/security-gpg'},
+ 'hf-security':{t:'Security',p:'Hugging Face Hub docs',k:'own',h:'read',u:'https://huggingface.co/docs/hub/security'},
+ 'hf-malware':{t:'Malware Scanning',p:'Hugging Face Hub docs',k:'own',h:'read',u:'https://huggingface.co/docs/hub/security-malware'},
+ 'hf-pickle':{t:'Pickle Scanning',p:'Hugging Face Hub docs',k:'own',h:'read',u:'https://huggingface.co/docs/hub/security-pickle'},
+ 'hf-protectai':{t:'Third-party scanner: Protect AI',p:'Hugging Face Hub docs',k:'own',h:'read',u:'https://huggingface.co/docs/hub/security-protectai'},
+ 'hf-jfrog':{t:'Third-party scanner: JFrog',p:'Hugging Face Hub docs',k:'own',h:'read',u:'https://huggingface.co/docs/hub/security-jfrog'},
+ 'hf-vt':{t:'Hugging Face and VirusTotal collaborate to strengthen AI security',p:'Hugging Face blog, 22 October 2025',k:'own',h:'read',u:'https://huggingface.co/blog/virustotal'},
+ 'hf-kernels':{t:'🤗 Kernels: Major Updates',p:'Hugging Face blog, 6 July 2026',k:'own',h:'read',u:'https://huggingface.co/blog/revamped-kernels'},
+ 'tf-load':{t:'Loading models',p:'Hugging Face, transformers 5.25 docs',k:'own',h:'part',w:'custom models, and the from_pretrained parameters',u:'https://huggingface.co/docs/transformers/models'},
+ 'st-readme':{t:'huggingface/safetensors README',p:'GitHub',k:'own',h:'read',u:'https://github.com/huggingface/safetensors'},
+ 'st-audit':{t:'🐶Safetensors audited as really safe and becoming the default',p:'Hugging Face blog, 23 May 2023',k:'own',h:'read',u:'https://huggingface.co/blog/safetensors-security-audit'},
+ 'mt-src':{t:'model_signing 1.1.1 source: _cli.py, sign_sigstore.py, sign_certificate.py and verifying.py',p:'GitHub (sigstore/model-transparency)',k:'own',h:'part',w:'the verify commands and the verifier classes',u:'https://github.com/sigstore/model-transparency/tree/v1.1.1'},
+ 'mt-pypi':{t:'model-signing release history',p:'PyPI',k:'own',h:'read',u:'https://pypi.org/project/model-signing/'},
+ 'oms-repo':{t:'ossf/model-signing-spec README',p:'GitHub (OpenSSF)',k:'std',h:'read',u:'https://github.com/ossf/model-signing-spec'},
+ 'oms-spec':{t:'OpenSSF Model Signing (OMS) Specification, version 1.0',p:'GitHub (ossf/model-signing-spec), spec/v1.0.md, added 15 May 2026',k:'std',h:'read',u:'https://github.com/ossf/model-signing-spec/blob/main/spec/v1.0.md'},
+ 'ossf-google':{t:'Case Study: Google Secures Machine Learning Models with sigstore',p:'OpenSSF blog, 23 July 2025',k:'third',h:'read',u:'https://openssf.org/blog/2025/07/23/case-study-google-secures-machine-learning-models-with-sigstore/'},
+ 'google-blog':{t:'Taming the Wild West of ML: Practical Model Signing with Sigstore',p:'Google blog, 4 April 2025',k:'own',h:'read',u:'https://blog.google/security/taming-wild-west-of-ml-practical-mode/'},
+ 'nvidia-blog':{t:'Bringing Verifiable Trust to AI Models: Model Signing in NGC',p:'NVIDIA Technical Blog, 28 July 2025',k:'own',h:'read',u:'https://developer.nvidia.com/blog/bringing-verifiable-trust-to-ai-models-model-signing-in-ngc/'},
+ 'ngc-guide':{t:'NGC Catalog User Guide',p:'NVIDIA docs, last updated 24 November 2026',k:'own',h:'part',w:'section 2.19.6, NVIDIA Signed Models',u:'https://docs.nvidia.com/ngc/latest/ngc-catalog-user-guide.html'},
+ 'nim-verify':{t:'Model Signature Verification',p:'NVIDIA NIM for LLMs 2.1.7 docs',k:'own',h:'read',u:'https://docs.nvidia.com/nim/large-language-models/latest/reference/model-signature-verification.html'},
+ 'ngc-key':{t:'NGC model signing certificate',p:'NVIDIA NGC API, decoded with openssl',k:'obs',h:'obs',u:'https://api.ngc.nvidia.com/v2/catalog/models/public-key'},
+ 'kaggle-slides':{t:'Model signing on Kaggle',p:'Mihai Maruseac, OpenSSF Community Day North America, 26 June 2025 (slides)',k:'third',h:'part',w:'the text; the images could not be read',u:'https://static.sched.com/hosted_files/openssfcdna2025/97/%5BOpensSSF%20Day%20NA%202025%5D%20Model%20signing%20on%20Kaggle.pdf'},
+ 'kagglehub-src':{t:'kagglehub source: signing.py, models.py and clients.py',p:'GitHub (Kaggle/kagglehub), main branch and release 1.0.3',k:'own',h:'part',w:'the signing code, model_upload and the download checksum',u:'https://github.com/Kaggle/kagglehub/blob/main/src/kagglehub/signing.py'},
+ 'kaggle-docs':{t:'Kaggle Models documentation',p:'Kaggle',k:'own',h:'blocked',u:'https://www.kaggle.com/docs/models'},
+ 'tfhub':{t:'tensorflow/hub README',p:'GitHub',k:'own',h:'part',w:'the notice that the library moved to Kaggle',u:'https://github.com/tensorflow/hub'},
+ 'ollama-images':{t:'ollama server/images.go',p:'GitHub (ollama/ollama, commit e0e7301, 4 December 2026)',k:'own',h:'part',w:'PullModel, pullModelManifest and verifyBlob',u:'https://github.com/ollama/ollama/blob/main/server/images.go'},
+ 'ollama-name':{t:'ollama types/model/name.go',p:'GitHub (ollama/ollama, commit e0e7301)',k:'own',h:'part',w:'the model name grammar and its parser',u:'https://github.com/ollama/ollama/blob/main/types/model/name.go'},
+ 'ollama-faq':{t:'Ollama FAQ',p:'GitHub (ollama/ollama, docs/faq.mdx)',k:'own',h:'part',w:'Ollama Public Key',u:'https://github.com/ollama/ollama/blob/main/docs/faq.mdx'},
+ 'dmr-docs':{t:'Docker Model Runner',p:'Docker Docs',k:'own',h:'read',u:'https://docs.docker.com/ai/model-runner/'},
+ 'dmr-src':{t:'docker/model-runner source: pkg/distribution/internal/store/blobs.go',p:'GitHub (docker/model-runner, commit c3668de, 30 November 2026)',k:'own',h:'part',w:'the blob store; every Go file searched for signing code',u:'https://github.com/docker/model-runner'},
+ 'docker-oci':{t:'Why Docker Chose OCI Artifacts for AI Model Packaging',p:'Docker blog, 18 June 2025',k:'own',h:'read',u:'https://www.docker.com/blog/why-docker-chose-oci-artifacts-for-ai-model-packaging/'},
+ 'docker-dct':{t:'Docker Content Trust retirement and migration guidance',p:'Docker blog, 16 June 2026',k:'own',h:'read',u:'https://www.docker.com/blog/docker-content-trust-retirement-and-migration-guidance/'},
+ 'dockerhub':{t:'Docker Hub registry: ai/smollm2 tags, manifest and referrers',p:'Docker Hub registry API, anonymous queries',k:'obs',h:'obs',u:'https://hub.docker.com/r/ai/smollm2'},
+ 'kitops-sec':{t:'ModelKit Security',p:'KitOps docs (GitHub kitops-ml/kitops, commit f3121d2, 3 December 2026)',k:'own',h:'read',u:'https://github.com/kitops-ml/kitops/blob/main/docs/src/docs/security.md'},
+ 'modelpack':{t:'ModelPack: getting started',p:'GitHub (modelpack/model-spec, commit a908e67, 26 November 2026)',k:'std',h:'part',w:'lines 1 to 60; spec.md searched for signing',u:'https://github.com/modelpack/model-spec/blob/main/docs/getting-started.md'},
+ 'torch-hub':{t:'torch.hub source and documentation',p:'GitHub (pytorch/pytorch)',k:'own',h:'part',w:'load_state_dict_from_url, download_url_to_file and load; docs/source/hub.md in full',u:'https://github.com/pytorch/pytorch/blob/main/torch/hub.py'},
+ 'rome':{t:'Locating and Editing Factual Associations in GPT (ROME)',p:'Meng, Bau, Andonian, Belinkov. NeurIPS 2022',k:'research',h:'part',w:'section 3.1 (method), 3.7 (limitations) and appendix E.5',u:'https://arxiv.org/abs/2202.05262'},
+ 'kster':{t:'Reverse-Engineering Model Editing on Language Models (KSTER)',p:'Sun, Luo, Wang, Chen, He. arXiv 2602.10134, accepted to ICML 2026',k:'research',h:'part',w:'sections 1 to 6, appendices A, C.1 and E.1, tables 6, 12 and 13',u:'https://arxiv.org/abs/2602.10134'},
+ 'editscope':{t:'Tracing and Reversing Edits in LLMs (EditScope)',p:'Youssef, Zhao, Seifert, Schlötterer. ICLR 2026',k:'research',h:'read',u:'https://arxiv.org/abs/2505.20819'},
+ 'deed':{t:'Has this Fact been Edited? Detecting Knowledge Edits in Language Models (DEED)',p:'Youssef, Zhao, Seifert, Schlötterer. NAACL 2025',k:'research',h:'read',u:'https://arxiv.org/abs/2405.02765'},
+ 'provenance':{t:'Model Provenance Testing for Large Language Models',p:'Nikolić, Baluta, Saxena. arXiv 2502.00706',k:'research',h:'part',w:'abstract, section 1 and sections 4.1 to 4.2',u:'https://arxiv.org/abs/2502.00706'},
+ 'llmprint':{t:'Fingerprinting LLMs via Prompt Injection (LLMPrint)',p:'Hu, Jiang, Li, Ahmed, Huang, Hong, Gong. arXiv 2509.25448',k:'research',h:'part',w:'abstract and sections 5.1 to 5.2',u:'https://arxiv.org/abs/2509.25448'},
+ 'spectral':{t:'Model-intrinsic, Weight-level, and Training-free Spectral Fingerprinting for LLMs',p:'He, Chen, Xiong, Zhao, Wu. arXiv 2610.30626, preprint, 22 October 2026',k:'research',h:'part',w:'abstract, sections IV-A and IV-B, table II',u:'https://arxiv.org/abs/2610.30626'},
+ 'ef':{t:'Edit forensics: reading back facts planted in a model',p:'Open Concept Lab, October 2026',k:'site',h:'read',u:'https://rubix982.github.io/open-concept-lab/demos/edit-forensics/'}
+};
+const NAME={y:'Yes',c:'Partly, or with a condition',q:'Not checked here',n:'No'};
+const CNAME={y:'Catches it',c:'Partly, or only if',q:'Not tested',n:'Doesn’t catch it'};
+const COLS=[['On download','What the tool checks by itself'],['Exact version','Pin a commit or digest you recorded'],['Signatures','Can a downloader verify one'],['Signer','Whose signature it is']];
+const CH=[
+ {id:'hf',name:'Hugging Face Hub',ver:'huggingface_hub 2.5.0, transformers 5.25',vr:['hf-src'],
+  c:[['c','The file size, over plain HTTP. For files stored with Xet the file’s hash is handed to the Xet client, and whether it checks the result is not in the code we read',['hf-src']],['y','A full commit hash in revision=. A commit can’t change, but tags can be moved and history rewritten by anyone with write access',['hf-download','tf-load','hf-cache','hf-sensitive']],['c','GPG-signed commits are marked “Verified”, but nothing checks them on download, and there is no signing for the weights themselves',['hf-gpg','hf-api','hf-security']],['c','Whoever made the commit, with their own key, if they sign at all',['hf-gpg']]],
+  note:'Every file under 2 GB is scanned for malware at each commit, pickle files have their imports listed, and Protect AI, JFrog and VirusTotal report on each file. All of them look for code or known-bad files, not changed numbers. A file’s SHA-256 is on its page and in the API, and <code>hf cache verify</code> checks local files against the Hub’s own values.',nr:['hf-malware','hf-pickle','hf-protectai','hf-jfrog','hf-vt','hf-xet','hf-cli']},
+ {id:'ollama',name:'Ollama',ver:'ollama pull, source at commit e0e7301',vr:['ollama-images'],
+  c:[['y','The SHA-256 of every layer, against the manifest',['ollama-images']],['n','No. The digest check in model names “has been removed”, with a note that it is planned to come back',['ollama-name']],['n','None',['ollama-images']],['n','No one. The Ollama key on your machine signs you in to ollama.com; it doesn’t sign models',['ollama-faq']]],
+  note:'The manifest is fetched by tag from the same registry, so the check proves the files match what the registry listed at that moment.',nr:['ollama-images']},
+ {id:'docker',name:'Docker Model Runner',ver:'docker model pull, source at commit c3668de',vr:['dmr-src'],
+  c:[['y','Each blob’s digest, before it is stored',['dmr-src']],['q','The manifest digest is the model’s ID; pulling by digest isn’t in the docs',['docker-oci','dmr-docs']],['n','None in its docs or code. The one Docker Hub repository checked, ai/smollm2, had no signatures attached',['dmr-docs','dmr-src','dockerhub']],['n','No one',[]]],
+  note:'Docker Content Trust, Docker’s older image signing, shuts down on 8 December 2026. Docker’s own guidance: “Digest pinning verifies content integrity (you get exactly what you asked for), but it does not by itself prove publisher identity.”',nr:['docker-dct']},
+ {id:'ngc',name:'NVIDIA NGC',ver:'NGC catalog, NIM for LLMs 2.1.7',vr:['nim-verify'],
+  c:[['c','NIM checks the checksums of downloaded files. The plain NGC command line wasn’t checked',['nim-verify']],['q','Not checked',[]],['y','Every NVIDIA-published model is signed with OMS, since March 2025 by NVIDIA’s blog or April 2025 by its user guide. You verify by hand',['nvidia-blog','ngc-guide','nim-verify']],['c','NVIDIA, including for models other companies made, such as Meta’s Llama 3.1',['nim-verify','ngc-key']]],
+  note:'The signature is a separate download, checked with <code>model_signing verify certificate</code> against NVIDIA’s root certificate. NIM’s docs say the signature check “complements NIM’s built-in checksum validation.”',nr:['nim-verify','ngc-key']},
+ {id:'kaggle',name:'Kaggle Models',ver:'kagglehub 1.0.3',vr:['kagglehub-src'],
+  c:[['c','MD5, taken from the same download’s HTTP header',['kagglehub-src']],['q','Not checked: Kaggle’s docs couldn’t be read',[]],['c','Optional at upload, and if signing fails the upload goes ahead unsigned. kagglehub never checks a signature on download',['kagglehub-src']],['c','The uploader’s Kaggle account',['kaggle-slides']]],
+  note:'OpenSSF’s case study on Google calls signing on Kaggle an experiment. TensorFlow Hub’s links have pointed to Kaggle Models since 15 November 2023.',nr:['ossf-google','tfhub']},
+ {id:'kitops',name:'KitOps',ver:'kit pull and kit unpack, docs at commit f3121d2',vr:['kitops-sec'],
+  c:[['y','Each file’s digest against the manifest, on every pull and unpack',['kitops-sec']],['q','Not checked',[]],['c','With cosign, which you run yourself',['kitops-sec']],['c','Whoever holds the key or identity',['kitops-sec']]],
+  note:'The CNCF ModelPack format that KitOps packages define no signing of their own; ModelPack points to “existing OCI security features like image signing”.',nr:['modelpack']},
+ {id:'torch',name:'PyTorch Hub',ver:'torch.hub on main',vr:['torch-hub'],
+  c:[['c','Off by default (check_hash=False). When on, it checks the first eight or more hex digits of the SHA-256 written into the file’s name',['torch-hub']],['c','Only through that hash in the file name, which whoever wrote the URL chose',['torch-hub']],['n','None',['torch-hub']],['n','No one',[]]],
+  note:'The check runs only when no cached copy exists. torchvision turns it on for its own weights. <code>trust_repo</code> decides whether a repository’s code may run; it says nothing about the weights.',nr:['torch-hub']}
+];
+const SC=[
+ {id:'transit',t:'Damaged on the way',s:'Damaged',d:'Bytes change between the server and your disk.'},
+ {id:'repub',t:'Edited and republished',s:'Republished',d:'Someone plants a fact with ROME and posts the copy under their own name. This is the case Edit Forensics measured.'},
+ {id:'takeover',t:'Maker’s account taken over',s:'Account taken',d:'The files in the maker’s own repository are replaced with edited ones.'},
+ {id:'signer',t:'Edited before signing',s:'Edited, then signed',d:'The edit is made by whoever signs the files, or inside their pipeline.'},
+ {id:'pickle',t:'Code in a pickle file',s:'Code on load',d:'A weights file runs code when it’s loaded, whoever put the code there.'},
+ {id:'lineage',t:'Not the model it claims',s:'False lineage',d:'A copy says it comes from a model it doesn’t, for example in its model card.'}
+];
+// [status, reason, refs]; Q holds what changes for a quantized copy
+const CK=[
+ {id:'auto',t:'Your download tool’s own check',
+  c:{transit:['c','In Ollama, Docker Model Runner, KitOps, NIM and kagglehub. Hugging Face’s plain HTTP download checks only the size',['ollama-images','dmr-src','kitops-sec','nim-verify','kagglehub-src','hf-src']],
+     repub:['n','The copy is checked against its own manifest, so it matches itself',['ollama-images','kitops-sec']],
+     takeover:['n','The new files arrive with a new manifest',['ollama-images']],
+     signer:['n','The tool checks against whatever the server lists',[]],
+     pickle:['n','It checks bytes, not what they do',[]],
+     lineage:['n','It never looks at where a model came from',[]]}},
+ {id:'pin',t:'A hash or commit you recorded from the maker',
+  c:{transit:['y','A changed byte changes the hash',[]],
+     repub:['y','The copy’s files don’t match what you recorded, as long as you recorded it from the maker’s own repository',['hf-cache']],
+     takeover:['y','Replaced files have new hashes. A commit can’t change, though history can be rewritten so that it disappears',['hf-cache','hf-sensitive']],
+     signer:['n','You recorded the edited files',[]],
+     pickle:['c','Only if the code was added after you recorded the hash',[]],
+     lineage:['n','A derived copy is meant to differ from the maker’s files, so a hash can’t tell an honest derivative from a false one',[]]},
+  q:{repub:['n','A quantized file shares no file with the maker. You can only record the quantizer’s hash, and an edited quantization matches its own',[]],
+     takeover:['y','Against a hash you recorded from the quantizer before the takeover',[]]}},
+ {id:'sigpin',t:'The maker’s signature, checked against the maker’s identity',
+  c:{transit:['y','Every file’s SHA-256 is in the signed list',['oms-spec']],
+     repub:['y','The maker’s signature fails on the changed file, and a new signature carries the editor’s identity, not the one you named',['oms-spec','mt-src']],
+     takeover:['c','Unless the signing key or identity was taken too',['mt-src']],
+     signer:['n','A signature covers the files from the moment they were signed',['oms-repo']],
+     pickle:['c','Only if the code was added after signing. A signature says nothing about what a file does',['oms-repo']],
+     lineage:['n','A derived copy isn’t the maker’s file, so the maker’s signature can’t cover it',[]]},
+  q:{repub:['n','The maker never signed the quantized file. If anyone did, it was the copy’s publisher, as NVIDIA signs Meta’s Llama as NVIDIA',['nim-verify']],
+     takeover:['c','For the publisher’s own files, unless its key was taken too',[]]}},
+ {id:'sigany',t:'A signature, without checking whose',
+  c:{transit:['y','The hashes still have to match the signed list',['oms-spec']],
+     repub:['n','The editor signs the copy with their own key or account, and that passes',['mt-src','kaggle-slides']],
+     takeover:['n','Whoever controls the account can sign the new files',['kaggle-slides']],
+     signer:['n','A signature covers the files from the moment they were signed',['oms-repo']],
+     pickle:['n','A signature says nothing about what a file does',['oms-repo']],
+     lineage:['n','A signature names a signer, not a model’s history',[]]}},
+ {id:'scan',t:'Malware and pickle scanners',
+  c:{transit:['n','Scanners look for code and known-bad files',['hf-malware','hf-vt']],
+     repub:['n','An edited weight is just a different number, and no scanner on the Hub reads tensor values',['hf-malware','hf-pickle','hf-protectai','hf-jfrog']],
+     takeover:['n','Same: they don’t read tensor values',[]],
+     signer:['n','Same: they don’t read tensor values',[]],
+     pickle:['c','This is what they’re for, but Hugging Face says its pickle scanning “is not 100% foolproof”',['hf-pickle','hf-protectai','hf-jfrog']],
+     lineage:['n','They don’t look at where a model came from',[]]}},
+ {id:'st',t:'Loading only safetensors',
+  c:{transit:['n','The format carries no checksum of its own',['st-readme']],
+     repub:['n','Its values aren’t checked: “Tensor values are not checked against”',['st-readme']],
+     takeover:['n','Same: the values aren’t checked',[]],
+     signer:['n','Same: the values aren’t checked',[]],
+     pickle:['y','A safetensors file can’t run code when it loads, and an outside audit found no flaw that allows it',['st-readme','st-audit']],
+     lineage:['n','The format doesn’t record where the weights came from',[]]}},
+ {id:'diff',t:'A weight diff against the original (research)',
+  c:{transit:['y','Any change shows, though a hash is the cheaper check',[]],
+     repub:['y','For single ROME edits, KSTER named the edited subject every time on three models, and Edit Forensics in 99 of 99 GPT-2 copies. Both need the editing method and a list of candidate names',['kster','ef']],
+     takeover:['y','The same, if you kept a copy of the original',['kster','ef']],
+     signer:['c','Only if you hold an unedited copy from before the edit',[]],
+     pickle:['n','It compares numbers, not code',[]],
+     lineage:['q','None of the papers we read uses a plain diff for this',[]]},
+  q:{repub:['q','Not tested. None of the papers we read tries quantized copies, and rounding moves every weight',['deed','editscope','kster','provenance']],
+     takeover:['q','Not tested on quantized copies',['kster']],
+     signer:['q','Not tested on quantized copies',['kster']]}},
+ {id:'detect',t:'Edit detection without the original (research)',
+  c:{transit:['n','It looks for edited facts, not damaged bytes',[]],
+     repub:['c','For single ROME edits, EditScope recovered the planted answer 87.45% to 99.70% of the time on four models, and DEED flagged edited facts with F1 up to 98%. Both need to know the editing method and train on edits to the same model',['editscope','deed']],
+     takeover:['c','On the same conditions as for a republished copy',['editscope','deed']],
+     signer:['c','On the same conditions as for a republished copy',['editscope','deed']],
+     pickle:['n','It looks at facts, not code',[]],
+     lineage:['n','It looks for edited facts, not a model’s history',[]]},
+  q:{repub:['q','Not tested on quantized copies',['deed','editscope']],
+     takeover:['q','Not tested on quantized copies',['deed','editscope']],
+     signer:['q','Not tested on quantized copies',['deed','editscope']]}},
+ {id:'prov',t:'A provenance fingerprint (research)',
+  c:{transit:['n','It compares behaviour or weights broadly, not bytes',[]],
+     repub:['n','An edited copy still comes from the original, so the fingerprint matches',['provenance']],
+     takeover:['n','Same: the edited files still come from the original',['provenance']],
+     signer:['n','Same: the edited files still come from the original',['provenance']],
+     pickle:['n','It doesn’t look at code',[]],
+     lineage:['c','Nikolić et al. report 90–95% precision and 80–90% recall on Hugging Face models, against an attacker who doesn’t adapt',['provenance']]},
+  q:{lineage:['c','LLMPrint identified between 81.2% and 98.4% of 230 quantized GGUF copies, with at most 1.2% false alarms',['llmprint']]}}
+];
+
+const INK='#efe6f2',SPOT='#c4718a',ROSE='#ff8fa3',LILAC='#cbbbe0',PAPER='#2a1b31',PAGE='#1a0f1f',CONDF="'IBM Plex Sans Condensed','Arial Narrow',sans-serif";
+const NUM={},USE={},ORDER=[],GROUPS=[];
+const num=id=>{
+ if(!REF[id])throw new Error('missing reference '+id);
+ if(!NUM[id]){ORDER.push(id);NUM[id]=ORDER.length}
+ return NUM[id];
+};
+const cite=(ids,w,a)=>{
+ if(!ids||!ids.length)return '';
+ GROUPS.push(ids);
+ ids.forEach(id=>{num(id);(USE[id]=USE[id]||[]).push({w,a})});
+ return ` <span class="cite">[${ids.map(id=>`<a href="#r${NUM[id]}" aria-label="Reference ${NUM[id]}">${NUM[id]}</a>`).join(', ')}]</span>`;
+};
+const mark=(k,names=NAME)=>`<span class="m ${k}" role="img" aria-label="${names[k]}"></span>`;
+const $=id=>document.getElementById(id);
+const boxLabel=(x,y,t,size=15,fill=PAGE,color=INK)=>{const w=Math.round(t.length*size*.6+18);return `<rect x="${x-w/2}" y="${y}" width="${w}" height="${size+10}" fill="${fill}" stroke="${INK}" stroke-width="1.8"/><text x="${x}" y="${y+size+3}" text-anchor="middle" font-family="${CONDF}" font-size="${size}" letter-spacing="1" fill="${color}">${t}</text>`};
+
+/* ---------- at a glance and the channel table ---------- */
+$('gl').innerHTML=CH.map(c=>`<tr><td><a href="#ch-${c.id}">${c.name}</a></td>${c.c.map(x=>`<td>${mark(x[0])}</td>`).join('')}</tr>`).join('');
+$('head').insertAdjacentHTML('beforeend',COLS.map(([t,s])=>`<th scope="col"><b>${t}</b><small>${s}</small></th>`).join(''));
+$('rows').innerHTML=CH.map(c=>{
+ const a='ch-'+c.id;
+ const ver=`<span class="ver">${c.ver}${cite(c.vr,c.name+': version',a)}</span>`;
+ const cells=c.c.map((x,i)=>`<td data-l="${COLS[i][0]}"><div class="v">${mark(x[0])}<span>${x[1]}${cite(x[2],c.name+': '+COLS[i][0],a)}</span></div></td>`).join('');
+ return `<tr class="lib" id="${a}"><th scope="row">${c.name}${ver}</th>${cells}</tr><tr class="note"><td></td><td colspan="4">${c.note}${cite(c.nr,c.name+': note',a)}</td></tr>`;
+}).join('');
+
+/* ---------- which check catches what ---------- */
+const cellOf=(ck,sc,qz)=>(qz&&ck.q&&ck.q[sc])||ck.c[sc];
+const CC={};
+for(const ck of CK)for(const s of SC)for(const qz of [false,true]){
+ const v=cellOf(ck,s.id,qz),key=ck.id+'|'+s.id+'|'+qz;
+ CC[key]=CC[key]||(qz&&!(ck.q&&ck.q[s.id])?CC[ck.id+'|'+s.id+'|false']:cite(v[2],'Which check: '+s.t,'catch'));
+}
+let SEL='repub';
+$('cmh').insertAdjacentHTML('beforeend',SC.map(s=>`<th scope="col" data-s="${s.id}"><button type="button" data-s="${s.id}" aria-pressed="false" title="${s.t}">${s.s}</button></th>`).join(''));
+const drawCatch=()=>{
+ const qz=$('qz').checked;
+ $('cmb').innerHTML=CK.map(ck=>`<tr><th scope="row">${ck.t}</th>${SC.map(s=>`<td data-s="${s.id}"${s.id===SEL?' class="sel"':''}>${mark(cellOf(ck,s.id,qz)[0],CNAME)}</td>`).join('')}</tr>`).join('');
+ for(const th of $('cmh').querySelectorAll('th[data-s]')){const on=th.dataset.s===SEL;th.classList.toggle('sel',on);th.querySelector('button').setAttribute('aria-pressed',String(on))}
+ const s=SC.find(x=>x.id===SEL);
+ $('cdh').textContent=s.t+(qz?', quantized copy':'');
+ $('cds').textContent=s.d;
+ $('cdl').innerHTML=CK.map(ck=>{const v=cellOf(ck,SEL,qz);return `<li class="${v[0]}">${mark(v[0],CNAME)}<div><b>${ck.t}</b><span class="cv">${CNAME[v[0]]}</span> ${v[1]}.${CC[ck.id+'|'+SEL+'|'+qz]}</div></li>`}).join('');
+};
+$('cmh').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){SEL=b.dataset.s;drawCatch()}});
+$('cm').addEventListener('click',e=>{const td=e.target.closest('td[data-s]');if(td){SEL=td.dataset.s;drawCatch()}});
+$('qz').addEventListener('change',drawCatch);
+drawCatch();
+
+/* ---------- drawings ---------- */
+const stack=(ox,edited,seal)=>{
+ let s=`<g filter="url(#rough)">`;
+ s+=`<path d="M${ox+40},186 L${ox+214},186 L${ox+222},196 L${ox+48},196 Z" fill="url(#hatch)"/>`;
+ for(let i=0;i<3;i++){const x=ox+40+i*16,y=40+i*14;s+=`<rect x="${x}" y="${y}" width="150" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="2.6"/>`}
+ const fx=ox+72,fy=68;
+ for(let r=0;r<5;r++){const y=fy+18+r*16;s+=`<path d="M${fx+16},${y} q30,-3 60,0 t50,${r%2?-2:1}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`}
+ if(edited)s+=`<rect x="${fx+14}" y="${fy+44}" width="70" height="14" fill="${ROSE}" stroke="${INK}" stroke-width="1.4"/>`;
+ s+=`</g>`;
+ const cx=ox+262,cy=136;
+ if(seal==='maker')s+=`<g filter="url(#rough)"><circle cx="${cx}" cy="${cy}" r="34" fill="${SPOT}" stroke="${INK}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M${cx-12},${cy+30} l-8,34 l14,-8 l8,14 l4,-38" fill="${SPOT}" stroke="${INK}" stroke-width="2"/></g>`;
+ if(seal==='cracked')s+=`<g filter="url(#rough)"><circle cx="${cx}" cy="${cy}" r="34" fill="${SPOT}" stroke="${INK}" stroke-width="3"/><path d="M${cx-30},${cy-14} l18,10 l-6,12 l20,6 l8,18" fill="none" stroke="${PAGE}" stroke-width="5" stroke-linejoin="round"/><path d="M${cx-30},${cy-14} l18,10 l-6,12 l20,6 l8,18" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+ if(seal==='editor')s+=`<g filter="url(#rough)"><circle cx="${cx}" cy="${cy}" r="34" fill="url(#hatch)" stroke="${INK}" stroke-width="3" stroke-dasharray="7 5"/><circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="${INK}" stroke-width="1.6"/></g>`;
+ return s;
+};
+$('sg1').innerHTML=stack(0,false,'maker')+boxLabel(262,6,"MAKER'S SEAL",13)+`<path d="M262,31 L262,98" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`;
+$('sg2').innerHTML=stack(0,true,'cracked')+boxLabel(108,6,'ONE WEIGHT EDITED',13)+`<path d="M110,31 L118,108" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+boxLabel(262,6,'HASH MISMATCH',13)+`<path d="M262,31 L262,98" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`;
+$('sg3').innerHTML=stack(0,true,'editor')+boxLabel(108,6,'ONE WEIGHT EDITED',13)+`<path d="M110,31 L118,108" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`+boxLabel(262,6,"EDITOR'S SEAL",13)+`<path d="M262,31 L262,98" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>`;
+
+// rank-one plaid: u (rows) times v (columns), fixed values so the drawing never changes
+const U=[.9,-.4,.2,1,-.8,.5,-.1,.7,-1,.3],V=[.6,-1,.3,.8,-.2,1,-.6,.1,.9,-.4,.5,-.9,.2,.7,-.3,1];
+const r1=()=>{
+ const x0=150,y0=78,cw=26,chh=20;
+ let s=`<g>`;
+ U.forEach((u,i)=>V.forEach((v,j)=>{const p=u*v,a=Math.min(1,Math.abs(p));s+=`<rect x="${x0+j*cw}" y="${y0+i*chh}" width="${cw}" height="${chh}" fill="${p>=0?ROSE:LILAC}" fill-opacity="${(0.12+a*.78).toFixed(2)}" stroke="${PAGE}" stroke-width="1"/>`}));
+ s+=`</g><g filter="url(#rough)"><rect x="${x0}" y="${y0}" width="${V.length*cw}" height="${U.length*chh}" fill="none" stroke="${INK}" stroke-width="3"/></g>`;
+ U.forEach((u,i)=>{const w=Math.abs(u)*34;s+=`<rect x="${112-w}" y="${y0+i*chh+4}" width="${w}" height="${chh-8}" fill="${u>=0?ROSE:LILAC}"/>`});
+ s+=`<path d="M112,${y0-4} V${y0+U.length*chh+4}" stroke="${INK}" stroke-width="1.6"/>`;
+ V.forEach((v,j)=>{const h=Math.abs(v)*30;s+=`<rect x="${x0+j*cw+4}" y="${y0-10-h}" width="${cw-8}" height="${h}" fill="${v>=0?ROSE:LILAC}"/>`});
+ s+=`<path d="M${x0-4},${y0-10} H${x0+V.length*cw+4}" stroke="${INK}" stroke-width="1.6"/>`;
+ s+=boxLabel(78,y0+U.length*chh+18,'COLUMN u',13)+boxLabel(x0+V.length*cw/2,y0+U.length*chh+18,'THE CHANGE: u × v, ONE MATRIX',13)+boxLabel(x0+V.length*cw+0,6,'ROW v',13);
+ return s;
+};
+$('r1').innerHTML=r1();
+
+$('chain').innerHTML=`<g filter="url(#rough)">
+ <rect x="30" y="70" width="230" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
+ <path d="M30,70 L46,56 L276,56 L260,70 Z" fill="url(#hatchf)" stroke="${INK}" stroke-width="2.2"/><path d="M260,70 L276,56 L276,176 L260,190 Z" fill="url(#hatch)" stroke="${INK}" stroke-width="2.2"/>
+ <circle cx="226" cy="168" r="17" fill="${SPOT}" stroke="${INK}" stroke-width="2.6"/>
+ <rect x="485" y="70" width="230" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
+ <path d="M520,140 h160 M520,158 h160 M520,176 h160" stroke="${INK}" stroke-width="1.6" stroke-dasharray="6 6"/>
+ <rect x="940" y="70" width="230" height="120" fill="${PAPER}" stroke="${INK}" stroke-width="3"/>
+ <path d="M940,70 L956,56 L1186,56 L1170,70 Z" fill="url(#hatchf)" stroke="${INK}" stroke-width="2.2"/><path d="M1170,70 L1186,56 L1186,176 L1170,190 Z" fill="url(#hatch)" stroke="${INK}" stroke-width="2.2"/>
+ <circle cx="1142" cy="168" r="17" fill="url(#hatch)" stroke="${INK}" stroke-width="2.6" stroke-dasharray="6 4"/>
+</g>
+<path d="M290,130 L470,130" stroke="${INK}" stroke-width="2.6" marker-end="url(#arrow)"/><path d="M730,130 L925,130" stroke="${INK}" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="145" y="114" text-anchor="middle" font-family="${CONDF}" font-size="22" letter-spacing="2" fill="${INK}">MAKER</text>
+<text x="145" y="140" text-anchor="middle" font-family="${CONDF}" font-size="14" letter-spacing="1" fill="${INK}">FULL-PRECISION FILES</text>
+<text x="600" y="114" text-anchor="middle" font-family="${CONDF}" font-size="22" letter-spacing="2" fill="${INK}">QUANTIZER</text>
+<text x="1055" y="114" text-anchor="middle" font-family="${CONDF}" font-size="22" letter-spacing="2" fill="${INK}">YOUR COPY</text>
+<text x="1055" y="140" text-anchor="middle" font-family="${CONDF}" font-size="14" letter-spacing="1" fill="${INK}">GGUF, INT4, INT8</text>
+${boxLabel(226,200,"MAKER'S SEAL",12)}${boxLabel(1096,200,"QUANTIZER'S, IF ANY",12)}
+${boxLabel(380,92,'SIGNED, HASHED',13)}${boxLabel(600,6,'EVERY TENSOR ROUNDED',13)}<path d="M600,31 L600,66" stroke="${INK}" stroke-width="1.6" marker-end="url(#arrow)"/>
+${boxLabel(828,92,'NEW FILES, NEW HASHES',13)}${boxLabel(828,146,"THE MAKER'S SIGNATURE",12)}${boxLabel(828,174,"DOESN'T COVER THEM",12)}`;
+
+/* ---------- citations in the static text ---------- */
+for(const s of document.querySelectorAll('[data-cite]'))s.outerHTML=cite(s.dataset.cite.split(' '),s.dataset.w,s.dataset.a);
+
+/* ---------- references ---------- */
+const how=r=>r.h==='read'?'Read in full':r.h==='part'?'Read in part: '+r.w:r.h==='obs'?'Queried directly; the result is described where it is cited':'Couldn’t be read automatically; check by hand';
+const sup=id=>{
+ const by=new Map();
+ for(const u of USE[id]){const [lib,part]=u.w.includes(': ')?u.w.split(': '):[u.w,''];if(!by.has(lib))by.set(lib,{a:u.a,parts:[]});if(part&&!by.get(lib).parts.includes(part))by.get(lib).parts.push(part)}
+ return [...by].map(([lib,v])=>`<a href="#${v.a}">${lib}</a>${v.parts.length?': '+v.parts.join(', '):''}`).join('; ');
+};
+const unused=Object.keys(REF).filter(id=>!NUM[id]);
+if(unused.length)console.warn('references never cited: '+unused.join(', '));
+$('rt').innerHTML=ORDER.map(id=>{
+ const r=REF[id];
+ return `<tr id="r${NUM[id]}" data-h="${r.h}" data-k="${r.k}"><td class="n">${NUM[id]}</td><td><a href="${r.u}">${r.t}</a><span class="pub">${r.p}</span></td><td data-l="Kind">${KIND[r.k]}</td><td data-l="Checked"${r.h==='blocked'?' class="bl"':''}>${how(r)}</td><td data-l="Supports" class="sup">${sup(id)}</td></tr>`;
+}).join('');
+const cnt={read:0,part:0,blocked:0,obs:0};
+ORDER.forEach(id=>cnt[REF[id].h]++);
+const covered=GROUPS.every(g=>g.some(id=>REF[id].h!=='blocked'));
+$('nsrc').textContent=ORDER.length;
+$('rsum').textContent=`${ORDER.length} sources, all accessed on ${DAY}: ${cnt.read} read in full, ${cnt.part} read in the parts cited, ${cnt.obs} queried directly, and ${cnt.blocked} that couldn’t be read automatically. ${covered?'Every claim that cites an unread page also cites one that was read.':'Some claims rest only on pages that couldn’t be read; check those by hand.'}`;
+const R={h:'all',k:'all',q:''};
+const RH=[['all','All'],['read','Read in full'],['part','Read in part'],['obs','Queried'],['blocked','Unread']];
+const kinds=[...new Set(ORDER.map(id=>REF[id].k))];
+$('rhow').insertAdjacentHTML('beforeend',RH.map(([k,t])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${k==='all'}">${t}</button>`).join(''));
+$('rkind').insertAdjacentHTML('beforeend',[['all','All'],...kinds.map(k=>[k,KIND[k]])].map(([k,t])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${k==='all'}">${t}</button>`).join(''));
+const RTXT={};
+ORDER.forEach(id=>{const r=REF[id];RTXT[NUM[id]]=[r.t,r.p,r.u,KIND[r.k],how(r)].join(' ').toLowerCase()});
+const rapply=()=>{
+ let shown=0;
+ for(const tr of $('rt').rows){
+  const ok=(R.h==='all'||tr.dataset.h===R.h)&&(R.k==='all'||tr.dataset.k===R.k)&&(!R.q||RTXT[tr.id.slice(1)].includes(R.q));
+  tr.hidden=!ok;if(ok)shown++;
+ }
+ for(const x of $('rhow').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.v===R.h));
+ for(const x of $('rkind').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.v===R.k));
+ $('rcount').textContent=`Showing ${shown} of ${ORDER.length} sources`;
+};
+$('rhow').addEventListener('click',e=>{const b=e.target.closest('button');if(b){R.h=b.dataset.v;rapply()}});
+$('rkind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){R.k=b.dataset.v;rapply()}});
+$('rq').addEventListener('input',e=>{R.q=e.target.value.trim().toLowerCase();rapply()});
+rapply();
+
+/* ---------- moving around the page ---------- */
+const navLinks=[...$('nav').querySelectorAll('a')];
+const secs=navLinks.map(l=>$(l.getAttribute('href').slice(1)));
+const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||0;
+const setCurrent=id=>navLinks.forEach(l=>l.setAttribute('aria-current',String(l.getAttribute('href')==='#'+id)));
+const jump=(t,center)=>{
+ const r=t.getBoundingClientRect();
+ const y=window.scrollY+r.top-(center?Math.max(0,(window.innerHeight-r.height)/2):navH()+12);
+ window.scrollTo(0,Math.max(0,y));
+};
+let pinned=null,pinTimer=0;
+const track=()=>{
+ if(pinned)return;
+ const line=navH()+window.innerHeight*.3;
+ let cur=secs[0];
+ for(const s of secs)if(s&&s.getBoundingClientRect().top<=line)cur=s;
+ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs[secs.length-1];
+ setCurrent(cur.id);
+};
+window.addEventListener('scroll',track,{passive:true});
+track();
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a)return;
+ const id=a.getAttribute('href').slice(1),t=$(id);
+ if(!t)return;
+ e.preventDefault();
+ if(t.tagName!=='TR'){
+  jump(t);
+  if(secs.includes(t)){pinned=id;setCurrent(id);clearTimeout(pinTimer);pinTimer=setTimeout(()=>{pinned=null},400)}
+  return;
+ }
+ if(t.hidden&&t.closest('#rt')){R.h='all';R.k='all';R.q='';$('rq').value='';rapply()}
+ jump(t,true);
+ t.classList.add('hit');
+ setTimeout(()=>t.classList.remove('hit'),1800);
+});
+
+$('copy').addEventListener('click',async()=>{
+ const st=$('copied');
+ const txt=ORDER.map(id=>{const r=REF[id];return `[${NUM[id]}] ${r.t}. ${r.p}. ${r.u} (${how(r).toLowerCase()}; accessed ${DAY})`}).join('\n');
+ try{await navigator.clipboard.writeText(txt);st.textContent=`Copied ${ORDER.length} references.`}
+ catch(err){st.textContent='Copying was blocked here. Select the table below and copy it instead.'}
+});
+}
+</script>
+</body>
+</html>
