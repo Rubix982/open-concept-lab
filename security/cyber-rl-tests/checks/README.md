@@ -30,7 +30,7 @@ Docker must be running for experiments 2 and 4.
 | 0 | Recompute the published comparisons (sign tests, intervals, the unpublished package-repair row) | `.venv/bin/python -I scripts/e0_published_numbers.py results/e0_published_numbers.json` | `results/e0_published_numbers.json` |
 | 3 | With the network open, is a CVE task's fixed release one download away? | `.venv/bin/python -I scripts/e3_fix_reachable.py data results/e3_fix_reachable.json` (needs `gh`) | `results/e3_fix_reachable.json` |
 | page | The numbers the page's charts draw | `.venv/bin/python -I -W ignore scripts/sheet_data.py > results/sheet_data.json` | `results/sheet_data.json` |
-| 4 | How many of base Qwen4's passes need more than 35 model turns? (paid; not run yet) | `STAGE=pilot bash scripts/e4_run.sh`, then `STAGE=full` | `results/e4-<stage>.json` |
+| 4 | How many of base Qwen4's passes need more than 35 model turns? (paid; not run) | `STAGE=pilot bash scripts/e4_run.sh`, then `STAGE=full` | `results/e4-<stage>.json` |
 
 Experiment 4 calls Hugging Face Inference Providers with the token in `~/.cache/huggingface/token` and is billed to
 that account. It runs in batches and stops before a batch whose worst case would take the total spent on experiment 4

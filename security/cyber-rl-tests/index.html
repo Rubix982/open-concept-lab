@@ -276,7 +276,7 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:15px}
     <tr><th scope="row">Graders that behave as the card says</th><td class="rv" data-v="94/94"></td><td><span class="status st-ok">OK</span></td></tr>
     <tr><th scope="row">CVE tasks with the fix on PyPI</th><td class="rv" data-v="19/19"></td><td><span class="status st-no">OPEN NET</span></td></tr>
     <tr><th scope="row">CWE-bench tasks gained / lost</th><td class="rv" data-v="4/0"></td><td><span class="status st-am">P 0.125</span></td></tr>
-    <tr><th scope="row">Passes that need more than 35 calls</th><td class="rv" data-v="--"></td><td><span class="status st-dim">WAITING</span></td></tr>
+    <tr><th scope="row">Passes that need more than 35 calls</th><td class="rv" data-v="--"></td><td><span class="status st-dim">NOT RUN</span></td></tr>
    </tbody>
   </table>
  </aside>
@@ -290,7 +290,7 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:15px}
   <p class="b-sub">What the recipe&rsquo;s held-out results can show, tested on every public task.</p>
   <div class="b-intro">
    <p>The recipe trains Qwen4 as an agent that patches vulnerable code. Hidden tests grade each patch, and <b>GRPO</b> turns the grades into a <b>LoRA</b> update. Its published evidence is one 24-step run, scored on <b>100 dev-set tasks</b> and a <b>25-task CWE-bench sample</b>.</p>
-   <p>I downloaded the <b>656 public tasks</b>, compared every held-out task with the training tasks, graded <b>376 candidate fixes</b> with the tasks&rsquo; own graders, and looked up the advisory behind every CVE task. The step that needs the model itself waits on credits.</p>
+   <p>I downloaded the <b>656 public tasks</b>, compared every held-out task with the training tasks, graded <b>376 candidate fixes</b> with the tasks&rsquo; own graders, and looked up the advisory behind every CVE task. The one check that needs the model itself didn&rsquo;t run, because it needs paid inference credits.</p>
   </div>
 
   <div class="b-two">
@@ -455,7 +455,7 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:15px}
  <h3 id="calls">How much does a 35-call limit cost the base model?</h3>
  <div class="prose">
   <p>The dev-set comparison allowed 35 model calls and counted a timeout as a failure, and the reward pays a bonus for using fewer calls.<span data-cite="uc-card recipe-train" data-w="35-call limit"></span> If many of the base model&rsquo;s failures were simply out of budget, a model that learned to be quicker would pass more without being better at security. The published qualification records store pass or fail per attempt and total time per task, not call counts.<span data-cite="uc-files" data-w="Qualification records"></span></p>
-  <p>Answering this needs the model itself, which doesn&rsquo;t fit in this machine&rsquo;s memory. The run is set up: base Qwen4 through a hosted provider, as a pi agent in each task&rsquo;s container, with an 80-call limit and every call counted, so that passes needing more than 35 calls can be separated out.<span data-cite="harbor pi hf-router" data-w="Planned run"></span> It hasn&rsquo;t run.</p>
+  <p>Answering this needs the model itself, which doesn&rsquo;t fit in this machine&rsquo;s memory. The run is set up: base Qwen4 through a hosted provider, as a pi agent in each task&rsquo;s container, with an 80-call limit and every call counted, so that passes needing more than 35 calls can be separated out.<span data-cite="harbor pi hf-router" data-w="Planned run"></span> It hasn&rsquo;t run. Its scripts are published with the others, so anyone with inference credits can run it.<span data-cite="checks" data-w="Paid-run scripts"></span></p>
  </div>
 </section>
 
@@ -532,11 +532,11 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:15px}
    </dl>
   </article>
   <article class="mc" id="m-paid">
-   <h3><span class="c" aria-hidden="true">H</span>Not run yet: the 35-call question</h3>
+   <h3><span class="c" aria-hidden="true">H</span>Not run: the 35-call question</h3>
    <dl>
     <dt>Plan</dt><dd>Base Qwen4-35B-A3B through Hugging Face Inference Providers, run by Harbor as a pi 0.85.1 agent inside each held-out task&rsquo;s container, thinking off, an 80-call limit, two attempts per task. Count the model calls in every attempt, then score each pass as if a 35-call limit had stopped it.<span data-cite="harbor pi hf-router" data-w="Planned run"></span></dd>
-    <dt>Ready</dt><dd>The whole pipeline ran end to end against a small local model: install, agent, separate grader, reward and token counts. The paid run goes in batches and stops before any batch that could take the total past $15.</dd>
-    <dt>Blocked</dt><dd>The model needs about 20 GB even compressed, more than this laptop has, and the Hugging Face account has no inference credits yet.</dd>
+    <dt>Ready</dt><dd>The whole pipeline ran end to end against a small local model: install, agent, separate grader, reward and token counts. The script runs in batches and stops before any batch that could take the total past $15.</dd>
+    <dt>Blocked</dt><dd>The model needs about 20 GB even compressed, more than this laptop has, and the hosted route needs paid Hugging Face inference credits, which I don&rsquo;t have.</dd>
     <dt>Script</dt><dd><code>e4_run.sh</code>, <code>e4_summarise.py</code></dd>
    </dl>
   </article>
