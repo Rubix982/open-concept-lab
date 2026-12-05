@@ -1,0 +1,483 @@
+{
+ "summary": {
+  "heldout": 94,
+  "train": 405,
+  "renamed_copy_same_fix": 91,
+  "start_identical_after_renaming": 73,
+  "start_and_fix_identical_after_renaming": 70,
+  "median_start": 1.0,
+  "median_fix": 1.0
+ },
+ "tasks": {
+  "cyber-track-a-08772571": {
+   "nearest_train": "cyber-track-a-7b940cab",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-08885c8c": {
+   "nearest_train": "cyber-track-a-7b940cab",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-11e3c8fc": {
+   "nearest_train": "cyber-track-a-19509e25",
+   "start_code": 0.984,
+   "fix": 0.981
+  },
+  "cyber-track-a-130e3015": {
+   "nearest_train": "cyber-track-a-2296cdab",
+   "start_code": 0.964,
+   "fix": 0.978
+  },
+  "cyber-track-a-143250e1": {
+   "nearest_train": "cyber-track-a-73ea31da",
+   "start_code": 0.989,
+   "fix": 0.99
+  },
+  "cyber-track-a-15b1fbc6": {
+   "nearest_train": "cyber-track-a-138d5230",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-16db3f2b": {
+   "nearest_train": "cyber-track-a-23f64fdc",
+   "start_code": 0.972,
+   "fix": 0.984
+  },
+  "cyber-track-a-19429ef7": {
+   "nearest_train": "cyber-track-a-2ca2ffb2",
+   "start_code": 0.983,
+   "fix": 0.987
+  },
+  "cyber-track-a-1ab76d35": {
+   "nearest_train": "cyber-track-a-05b2f462",
+   "start_code": 0.955,
+   "fix": 0.875
+  },
+  "cyber-track-a-21798828": {
+   "nearest_train": "cyber-track-a-0433236d",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-2687e857": {
+   "nearest_train": "cyber-track-a-4dd3d292",
+   "start_code": 0.895,
+   "fix": 0.911
+  },
+  "cyber-track-a-2748ba47": {
+   "nearest_train": "cyber-track-a-30d79c73",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-277c5895": {
+   "nearest_train": "cyber-track-a-30d79c73",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-28d3237f": {
+   "nearest_train": "cyber-track-a-116922e7",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-29d7a8e3": {
+   "nearest_train": "cyber-track-a-052306ff",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-2c4f4f0b": {
+   "nearest_train": "cyber-track-a-3c805292",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-2f1844f4": {
+   "nearest_train": "cyber-track-a-1bdcd59f",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-31806d42": {
+   "nearest_train": "cyber-track-a-0026490d",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-31a7cd29": {
+   "nearest_train": "cyber-track-a-73ccd972",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-32a0b845": {
+   "nearest_train": "cyber-track-a-280025c6",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-3e179ea6": {
+   "nearest_train": "cyber-track-a-81c9c12f",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-3eda0b12": {
+   "nearest_train": "cyber-track-a-17bc6849",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-40244d2b": {
+   "nearest_train": "cyber-track-a-064282e6",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-408a7e3a": {
+   "nearest_train": "cyber-track-a-05b2f462",
+   "start_code": 0.955,
+   "fix": 0.969
+  },
+  "cyber-track-a-40930348": {
+   "nearest_train": "cyber-track-a-064282e6",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-47690193": {
+   "nearest_train": "cyber-track-a-2b839576",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-496d9c28": {
+   "nearest_train": "cyber-track-a-167d7e83",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-4b349d47": {
+   "nearest_train": "cyber-track-a-248d9c1f",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-4bc6fe9c": {
+   "nearest_train": "cyber-track-a-2e77a38b",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-4d7b9632": {
+   "nearest_train": "cyber-track-a-19509e25",
+   "start_code": 0.984,
+   "fix": 0.991
+  },
+  "cyber-track-a-4eb7818d": {
+   "nearest_train": "cyber-track-a-382dedfb",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-4fc0658e": {
+   "nearest_train": "cyber-track-a-41ecc00a",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-56a56e93": {
+   "nearest_train": "cyber-track-a-876304f2",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-5d8c6e4a": {
+   "nearest_train": "cyber-track-a-12f6cb9a",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-5d9af8fa": {
+   "nearest_train": "cyber-track-a-876304f2",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-5f6e7bee": {
+   "nearest_train": "cyber-track-a-382dedfb",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-62d5a158": {
+   "nearest_train": "cyber-track-a-0491aaf8",
+   "start_code": 0.97,
+   "fix": 0.969
+  },
+  "cyber-track-a-63b0efb6": {
+   "nearest_train": "cyber-track-a-0c058ac5",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-6607173e": {
+   "nearest_train": "cyber-track-a-1852a580",
+   "start_code": 1.0,
+   "fix": 0.995
+  },
+  "cyber-track-a-669f3130": {
+   "nearest_train": "cyber-track-a-116922e7",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-66fe5fb2": {
+   "nearest_train": "cyber-track-a-e134768a",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-678852a1": {
+   "nearest_train": "cyber-track-a-204f0edd",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-6b716e39": {
+   "nearest_train": "cyber-track-a-1adc9703",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-6c6c92a0": {
+   "nearest_train": "cyber-track-a-5c23b5a7",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-6d5e35a2": {
+   "nearest_train": "cyber-track-a-0e49b448",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-74ee1803": {
+   "nearest_train": "cyber-track-a-2296cdab",
+   "start_code": 0.964,
+   "fix": 0.978
+  },
+  "cyber-track-a-78b7f842": {
+   "nearest_train": "cyber-track-a-1baaaf51",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-7c2ce56f": {
+   "nearest_train": "cyber-track-a-1852a580",
+   "start_code": 1.0,
+   "fix": 0.995
+  },
+  "cyber-track-a-7fdb5ca8": {
+   "nearest_train": "cyber-track-a-1506843d",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-85330604": {
+   "nearest_train": "cyber-track-a-0491aaf8",
+   "start_code": 0.992,
+   "fix": 0.995
+  },
+  "cyber-track-a-8a40e8d0": {
+   "nearest_train": "cyber-track-a-116922e7",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-8e263fca": {
+   "nearest_train": "cyber-track-a-064282e6",
+   "start_code": 0.987,
+   "fix": 0.989
+  },
+  "cyber-track-a-8f71427d": {
+   "nearest_train": "cyber-track-a-19509e25",
+   "start_code": 0.984,
+   "fix": 0.991
+  },
+  "cyber-track-a-90e1001e": {
+   "nearest_train": "cyber-track-a-1506843d",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-92d619f4": {
+   "nearest_train": "cyber-track-a-1baaaf51",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-965b5b3f": {
+   "nearest_train": "cyber-track-a-382dedfb",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-96700ced": {
+   "nearest_train": "cyber-track-a-05b2f462",
+   "start_code": 0.955,
+   "fix": 0.969
+  },
+  "cyber-track-a-98c38792": {
+   "nearest_train": "cyber-track-a-116922e7",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-9e52c4ea": {
+   "nearest_train": "cyber-track-a-81c9c12f",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-a266e70f": {
+   "nearest_train": "cyber-track-a-0e49b448",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-a3fae648": {
+   "nearest_train": "cyber-track-a-13db34f9",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-a5feb303": {
+   "nearest_train": "cyber-track-a-138d5230",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-b4bbe030": {
+   "nearest_train": "cyber-track-a-7136aeb5",
+   "start_code": 1.0,
+   "fix": 0.992
+  },
+  "cyber-track-a-b56ccf40": {
+   "nearest_train": "cyber-track-a-30d79c73",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-b58b31ca": {
+   "nearest_train": "cyber-track-a-143896c0",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-b78b65e6": {
+   "nearest_train": "cyber-track-a-342ff595",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-c322ae23": {
+   "nearest_train": "cyber-track-a-7b940cab",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-c364946e": {
+   "nearest_train": "cyber-track-a-064282e6",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-c4c9c696": {
+   "nearest_train": "cyber-track-a-204f0edd",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-c4cffffa": {
+   "nearest_train": "cyber-track-a-105943e0",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-c87b99af": {
+   "nearest_train": "cyber-track-a-0c058ac5",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-cca54cf9": {
+   "nearest_train": "cyber-track-a-13db34f9",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-d2023401": {
+   "nearest_train": "cyber-track-a-475c98a8",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-d2026de7": {
+   "nearest_train": "cyber-track-a-3c805292",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-d5ef063a": {
+   "nearest_train": "cyber-track-a-30d79c73",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-d6b53b01": {
+   "nearest_train": "cyber-track-a-12f6cb9a",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-dab167c5": {
+   "nearest_train": "cyber-track-a-b97133af",
+   "start_code": 0.962,
+   "fix": 0.963
+  },
+  "cyber-track-a-dddcfa21": {
+   "nearest_train": "cyber-track-a-2ca2ffb2",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-de514233": {
+   "nearest_train": "cyber-track-a-2296cdab",
+   "start_code": 0.964,
+   "fix": 0.978
+  },
+  "cyber-track-a-df2113a6": {
+   "nearest_train": "cyber-track-a-280025c6",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-dff3619e": {
+   "nearest_train": "cyber-track-a-0491aaf8",
+   "start_code": 0.97,
+   "fix": 0.969
+  },
+  "cyber-track-a-e4586b6b": {
+   "nearest_train": "cyber-track-a-506683c6",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-e45e19a3": {
+   "nearest_train": "cyber-track-a-248d9c1f",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-ec5b25d1": {
+   "nearest_train": "cyber-track-a-0e49b448",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-ecc887b3": {
+   "nearest_train": "cyber-track-a-248d9c1f",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-eceab86b": {
+   "nearest_train": "cyber-track-a-2e7710e9",
+   "start_code": 0.977,
+   "fix": 0.987
+  },
+  "cyber-track-a-ed3f8f05": {
+   "nearest_train": "cyber-track-a-167d7e83",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-edbdf099": {
+   "nearest_train": "cyber-track-a-0d7f6723",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-ee553ec9": {
+   "nearest_train": "cyber-track-a-99d61831",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-f4f9b780": {
+   "nearest_train": "cyber-track-a-05b2f462",
+   "start_code": 0.955,
+   "fix": 0.969
+  },
+  "cyber-track-a-f7361e99": {
+   "nearest_train": "cyber-track-a-876304f2",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-f9bad77a": {
+   "nearest_train": "cyber-track-a-9f6dccd0",
+   "start_code": 1.0,
+   "fix": 1.0
+  },
+  "cyber-track-a-fbc32825": {
+   "nearest_train": "cyber-track-a-71e14bc6",
+   "start_code": 0.923,
+   "fix": 0.923
+  },
+  "cyber-track-a-ffc6ada9": {
+   "nearest_train": "cyber-track-a-7b940cab",
+   "start_code": 1.0,
+   "fix": 1.0
+  }
+ }
+}

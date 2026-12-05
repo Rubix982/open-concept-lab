@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a cyber RL recipe&rsquo;s tests can show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Inter:wght@300..700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a results board read by people who check claims: exact, unhurried, numbers first.
+   IDEA: a split-flap departure board. Every character sits on its own flap in a fixed cell, the drum can only show
+         capitals, digits and a few marks, a cell changes by clacking through every flap in between, and status is a
+         coloured flap: on time, delayed, cancelled.
+   PICTURE: the overview board near the top, a sheet in the manner of the recipe's own infographic, every tile with
+            its own small chart drawn from this page's results.
+   COLOUR and TYPE: black housing, warm white flaps, amber for what the recipe claims, green for what passed, red for
+                    what failed or isn't public; Antonio for flap lettering, Inter for reading, Red Hat Mono for
+                    commands and chips.
+   LAYOUT: wide board, prose capped near 75 characters, everything stacks on a phone. */
+:root{
+ --ground:#0a0a0a;--house:#111111;--panel:#151515;--flap:#1d1d1d;--flap-hi:#242424;--rule:#2b2b2b;--rule-2:#3a3a3a;
+ --ink:#efebe0;--soft:#c8c3b6;--dim:#8f8a7f;
+ --amber:#ffb02e;--amber-dim:#a8741f;--green:#7fd38f;--red:#ff6b5b;--grey:#5d5a55;
+ --disp:'Antonio','Arial Narrow',sans-serif;--text:'Inter',system-ui,sans-serif;--mono:'Red Hat Mono',ui-monospace,Menlo,monospace;
+ --navh:54px;--wide:1840px;--prose:74ch;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--navh) + 16px)}
+body{margin:0;background:var(--ground);color:var(--ink);font:420 18px/1.62 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--amber);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+code{font:400 .86em var(--mono);background:#ffffff0f;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+b,strong{font-weight:620}
+svg.defs{position:absolute;width:0;height:0}
+
+/* flaps */
+.flaps{display:flex;flex-wrap:wrap;gap:10px 22px}
+.word{display:inline-flex;gap:4px}
+.c{position:relative;display:inline-grid;place-items:center;width:var(--cw,44px);height:var(--ch,64px);background:linear-gradient(var(--flap-hi) 0 50%,var(--flap) 50% 100%);
+ border-radius:4px;font:600 var(--cf,44px)/1 var(--disp);color:var(--ink);box-shadow:inset 0 -2px 0 #000,0 1px 0 #ffffff0a}
+.c::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#050505}
+.c.amb{color:var(--amber)}.c.grn{color:var(--green)}.c.red{color:var(--red)}
+.status{display:inline-block;font:600 14px/1 var(--disp);letter-spacing:.06em;padding:6px 9px 5px;border-radius:3px;color:#0a0a0a;white-space:nowrap}
+.st-ok{background:var(--green)}.st-no{background:var(--red)}.st-am{background:var(--amber)}.st-dim{background:var(--grey);color:var(--ink)}
+
+/* section links */
+nav.links{position:sticky;top:0;z-index:20;height:var(--navh);display:flex;align-items:center;gap:4px;padding:0 max(20px,calc((100vw - var(--wide))/2 + 40px));
+ background:#0a0a0af2;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{flex:none;color:var(--soft);text-decoration:none;font:500 15px/1 var(--text);padding:9px 12px;border-radius:4px;white-space:nowrap}
+nav.links a[aria-current=true]{color:#0a0a0a;background:var(--amber)}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 40px}
+
+/* masthead */
+.top{padding:36px 0 8px}
+.kicker{font:500 15px/1.4 var(--text);color:var(--dim)}
+.kicker b{color:var(--soft);font-weight:560}
+h1{margin:18px 0 0}
+.sub{font:500 clamp(22px,2.3vw,32px)/1.25 var(--text);color:var(--soft);margin:18px 0 0;max-width:46ch}
+.lede{max-width:var(--prose);margin-top:28px}
+.lede p{margin:0 0 16px}
+.lede p:first-child{font-size:20px}
+
+.ledrow{display:grid;grid-template-columns:minmax(0,var(--prose)) minmax(360px,1fr);gap:32px 56px;align-items:start;margin-top:28px}
+.ledrow .lede{margin-top:0}
+.rboard{background:var(--house);border:1px solid var(--rule-2);border-radius:8px;padding:16px 18px 10px;box-shadow:0 12px 40px #000a}
+.rboard h2{margin:0 0 8px;font:600 20px/1 var(--disp);text-transform:uppercase;letter-spacing:.04em;color:var(--amber)}
+.rboard table{font-size:15px}
+.rboard th,.rboard td{padding:8px 6px;background:none!important}
+.rboard tbody th{font-weight:450;color:var(--soft);line-height:1.35}
+.rboard td.rv{white-space:nowrap}
+.rboard td.rv .c{--cw:21px;--ch:30px;--cf:20px;margin-right:2px}
+/* the overview board */
+.board{margin:40px 0 0;background:var(--house);border:1px solid var(--rule-2);border-radius:10px;padding:34px 38px 24px;box-shadow:0 20px 60px #000a}
+.b-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pill{font:600 13px/1 var(--mono);padding:6px 10px;border-radius:20px;background:var(--amber);color:#0a0a0a}
+.crumbs{font:400 13.5px/1.4 var(--mono);color:var(--dim)}
+.b-title{font:600 clamp(36px,4vw,62px)/1.02 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin:14px 0 4px}
+.b-sub{font:500 21px/1.35 var(--text);color:var(--soft);margin:0 0 10px}
+.b-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;font-size:16px;line-height:1.55;color:var(--soft)}
+.b-intro p{margin:0}.b-intro b{color:var(--ink)}
+.b-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;margin-top:30px}
+.b-h{font:600 22px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.b-s{margin:3px 0 12px;font-size:14px;color:var(--dim)}
+.b-fn{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--dim)}
+.bars{display:grid}
+.bk,.br{display:grid;grid-template-columns:minmax(150px,1.05fr) minmax(0,2fr) 96px;gap:14px;align-items:center}
+.bk{font:500 12px/1.3 var(--mono);color:var(--dim);padding-bottom:7px;border-bottom:1px solid var(--rule-2)}
+.bk span:last-child,.bg{text-align:right}
+.br{padding:9px 0;border-bottom:1px solid var(--rule)}
+.bl{font:500 13.5px/1.3 var(--mono);color:var(--ink)}
+.bl small{display:block;font:400 12.5px/1.35 var(--text);color:var(--dim)}
+.br.in .bl{padding-left:14px;color:var(--soft)}
+.br.hot .bl{color:var(--red)}
+.bv{display:grid;gap:3px}
+.bv i{display:block;height:9px;width:var(--w);border-radius:1px}
+.bv em{font:400 12.5px var(--mono);color:var(--dim);font-style:normal}
+.b0{background:var(--grey)}.b1{background:var(--amber)}.br.hot .b1{background:var(--red)}
+.bg{font:600 18px/1.1 var(--disp);font-variant-numeric:tabular-nums}
+.bg small{display:block;font:400 12px var(--mono);color:var(--dim)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:9px;font:400 12.5px var(--mono);color:var(--dim)}
+.key i{display:inline-block;width:16px;height:8px;border-radius:1px;margin-right:6px;vertical-align:middle}
+.chart{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--rule);border-radius:6px}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.steps li{position:relative;background:var(--panel);border:1px solid var(--rule-2);border-radius:8px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-20px;top:28px;width:16px;height:2px;background:var(--amber)}
+.steps li:not(:last-child)::before{content:"";position:absolute;right:-21px;top:24px;border:5px solid transparent;border-left:7px solid var(--amber);border-right:0}
+.sh{display:flex;align-items:center;gap:10px}
+.sh .c{--cw:30px;--ch:40px;--cf:25px}
+.sh h4{margin:0;font:600 19px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.03em;color:var(--amber)}
+.steps p{margin:0;font-size:14.5px;line-height:1.5;color:var(--soft);flex:1}
+.chip{display:block;font:400 12px/1.4 var(--mono);color:var(--ink);background:#000;border:1px solid var(--rule-2);border-radius:4px;padding:4px 7px}
+.loopnote{display:flex;align-items:center;gap:12px;margin:14px 0 0;font:400 13.5px/1.45 var(--mono);color:var(--soft)}
+.loopnote::before{content:"";flex:none;width:54px;height:16px;border:2px solid var(--amber);border-top:0;border-radius:0 0 8px 8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+.tile{background:var(--panel);border:1px solid var(--rule-2);border-radius:8px;padding:14px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.t-lab{font:500 12px/1 var(--mono);color:var(--dim)}
+.t-big{font:600 46px/1 var(--disp);font-variant-numeric:tabular-nums}
+.t-big small{font:500 22px var(--disp);color:var(--soft);margin-left:4px}
+.t-sub{font-size:14px;line-height:1.45;color:var(--soft);margin:0}
+.t-viz{margin-top:6px}
+.waffle{display:grid;grid-template-columns:repeat(19,1fr);gap:3px;max-width:340px}
+.waffle i{aspect-ratio:1;border-radius:1px;background:var(--grey)}
+.waffle i.a1{background:var(--amber)}.waffle i.a2{background:var(--amber-dim)}.waffle i.g{background:var(--green)}.waffle i.r{background:var(--red)}
+.tkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font:400 12px/1.3 var(--mono);color:var(--dim)}
+.tkey i{display:inline-block;width:10px;height:10px;border-radius:1px;margin-right:5px;vertical-align:-1px}
+.hist{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;align-items:end;height:92px}
+.hist div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font:400 11px var(--mono);color:var(--dim)}
+.hist div i{display:block;width:100%;background:var(--amber);border-radius:1px 1px 0 0}
+.hist div i.one{background:var(--grey)}
+.haxis{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;font:400 11px var(--mono);color:var(--dim);text-align:center;margin-top:3px}
+.mbar{display:grid;grid-template-columns:132px minmax(0,1fr) 34px;gap:8px;align-items:center;font:400 12.5px var(--mono);color:var(--soft);margin:3px 0}
+.mbar i{display:block;height:9px;border-radius:1px}
+.plist{margin:0;padding:0;list-style:none;font:400 12.5px/1.75 var(--mono)}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-bottom:1px solid var(--rule)}
+.plist li span:last-child{color:var(--green)}
+.b-foot{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:24px;padding-top:12px;border-top:1px solid var(--rule-2);font:400 12.5px/1.5 var(--mono);color:var(--dim)}
+.boardcap{font-size:15px;color:var(--dim);margin:10px 0 0;max-width:var(--prose)}
+
+/* limits */
+.limits{margin:40px 0 0;border:1px solid var(--rule-2);border-left:6px solid var(--red);border-radius:6px;padding:18px 24px 20px;max-width:calc(var(--prose) + 60px);background:var(--panel)}
+.limits h2{font:600 24px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:0 0 8px;color:var(--ink)}
+.limits ul{margin:0;padding-left:20px}.limits li{margin:6px 0}
+
+/* sections */
+section.part{padding:60px 0 24px;border-top:1px solid var(--rule);margin-top:56px}
+.head{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:22px}
+.head .c{--cw:42px;--ch:58px;--cf:38px}
+.head h2{font:600 clamp(30px,3vw,46px)/1.08 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin:0}
+.head .sub2{flex-basis:100%;margin:0;font:500 19px/1.35 var(--text);color:var(--dim)}
+.prose{max-width:var(--prose)}
+.prose p{margin:0 0 16px}
+h3{font:600 26px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:42px 0 10px;color:var(--amber)}
+.cols{display:grid;grid-template-columns:minmax(0,var(--prose)) minmax(0,1fr);gap:28px 60px;align-items:start}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{position:relative;padding:0 0 0 26px;margin:0 0 14px}
+.facts li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;height:10px;background:var(--amber);border-radius:1px}
+.note{font-size:15px;color:var(--dim)}
+.cite{font-size:.76em;white-space:nowrap;color:var(--dim)}
+.cite a{color:var(--dim)}.cite a:hover{color:var(--amber)}
+
+/* the recipe's loop */
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:6px 0 0;padding:0;list-style:none}
+.loop li{position:relative;background:var(--panel);border:1px solid var(--rule-2);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.loop li:not(:last-child)::after{content:"";position:absolute;right:-20px;top:28px;width:16px;height:2px;background:var(--ink)}
+.loop li:not(:last-child)::before{content:"";position:absolute;right:-21px;top:24px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.loop h4{margin:0;font:600 19px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.loop p{margin:0;font-size:15px;line-height:1.5;color:var(--soft);flex:1}
+.loopback{position:relative;margin:0 0 26px;padding-top:30px;font:400 13.5px var(--mono);color:var(--soft)}
+.loopback::before{content:"";position:absolute;top:4px;left:37.5%;width:50%;height:18px;border:2px solid var(--ink);border-top:0;border-radius:0 0 8px 8px}
+.loopback::after{content:"";position:absolute;top:-2px;left:calc(37.5% - 5px);border:6px solid transparent;border-bottom:8px solid var(--ink);border-top:0}
+.loopback span{display:block;margin-left:37.5%}
+
+/* tables */
+.tw{overflow-x:auto;margin:6px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:16.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:middle}
+thead th{font:500 12.5px/1.3 var(--mono);color:var(--dim);border-bottom:1px solid var(--rule-2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:nth-child(odd) td,tbody tr:nth-child(odd) th{background:#ffffff05}
+tr.sl th[scope=row]{padding-left:34px;font-weight:420;color:var(--soft)}
+tr.hot th[scope=row]{color:var(--red)}
+td.fl{white-space:nowrap}
+td.fl .c{--cw:24px;--ch:34px;--cf:22px}
+td.fl .sep{display:inline-block;width:10px}
+.res{max-width:1240px}
+
+/* the code pair */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.slab{background:var(--panel);border:1px solid var(--rule-2);border-radius:8px;padding:14px 18px 18px}
+.slab h4{margin:0 0 10px;font:600 20px/1.2 var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.slab h4 small{display:block;font:400 13px/1.4 var(--mono);color:var(--dim);text-transform:none;letter-spacing:0;margin-top:3px}
+.slab.tr h4{color:var(--ink)}.slab.ho h4{color:var(--amber)}
+pre.src{margin:0;font:400 14px/1.65 var(--mono);color:var(--soft)}
+pre.src .ln{display:block;white-space:pre-wrap;padding-left:12ch;text-indent:-12ch}
+pre.src .ln.add{background:#7fd38f14;box-shadow:inset 3px 0 0 var(--green);color:var(--ink)}
+pre.src .nm{border-radius:3px;padding:0 2px;color:#0a0a0a;background:var(--ink)}
+.slab.ho .nm{background:var(--amber)}
+.pair.blank .nm{color:transparent!important;background:var(--grey)!important}
+.btn{font:600 15px/1 var(--text);color:#0a0a0a;background:var(--ink);border:0;border-radius:4px;padding:11px 14px;cursor:pointer;min-height:40px}
+.btn:hover,.btn[aria-pressed=true]{background:var(--amber)}
+.pairbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 0}
+.pairbar span{font-size:15px;color:var(--soft)}
+
+/* methods */
+.mcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:10px}
+.mc{background:var(--panel);border:1px solid var(--rule-2);border-radius:8px;padding:16px 20px 16px}
+.mc h3{margin:0 0 12px;font:600 22px/1.2 var(--disp);color:var(--ink);display:flex;gap:12px;align-items:center}
+.mc h3 .c{--cw:30px;--ch:40px;--cf:24px;flex:none}
+.mc dl{margin:0;display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:8px 14px}
+.mc dt{font:500 12px/1.45 var(--mono);color:var(--dim);padding-top:4px}
+.mc dd{margin:0;font-size:16px;line-height:1.56}
+
+/* references */
+.rbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 16px}
+.rbar input{font:420 16px var(--text);color:var(--ink);background:var(--panel);border:1px solid var(--rule-2);border-radius:4px;padding:9px 12px;min-width:240px}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.grp .lbl{font:500 12.5px var(--mono);color:var(--dim);margin-right:4px}
+.chipb{font:500 14px/1 var(--text);color:var(--soft);background:transparent;border:1px solid var(--rule-2);border-radius:20px;padding:8px 12px;cursor:pointer;min-height:34px}
+.chipb[aria-pressed=true]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.rcount{font-size:15px;color:var(--dim)}
+.rsum{max-width:var(--prose);color:var(--soft)}
+.rt td{font-size:15.5px}
+.rt td.n{color:var(--dim)}
+.rt .pub{display:block;color:var(--dim);font-size:14.5px}
+.rt tr.hit td{background:#ffb02e26}
+.rt td.bl{color:var(--red)}
+footer{padding:40px 0 60px;color:var(--dim);font-size:15px}
+
+@media(max-width:1250px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps li:nth-child(3)::after,.steps li:nth-child(3)::before{display:none}}
+@media(max-width:1100px){.ledrow,.b-two,.cols,.mcards{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:nth-child(2)::after,.loop li:nth-child(2)::before{display:none}.loopback{padding-top:0}.loopback::before,.loopback::after{display:none}.loopback span{margin-left:0}.loopback span::before{content:"\21BA  "}}
+@media(max-width:720px){
+ body{font-size:17px}.wrap{padding:0 16px}.board{padding:22px 14px 16px}
+ .flaps .c{--cw:26px;--ch:38px;--cf:26px}.word{gap:3px}.flaps{gap:8px 12px}
+ .b-intro,.tiles,.steps,.loop{grid-template-columns:1fr}.steps li::after,.steps li::before,.loop li::after,.loop li::before{display:none}
+ .bk,.br{grid-template-columns:minmax(0,1fr) 78px}.bk span:nth-child(2){display:none}.bv{grid-column:1/-1;grid-row:2}.bg{grid-row:1;grid-column:2}
+ .mc dl{grid-template-columns:1fr}
+ .sx{overflow-x:auto}.sx svg{min-width:600px}
+ pre.src{font-size:12.5px}pre.src .ln{padding-left:4ch;text-indent:-4ch;overflow-wrap:anywhere}
+ th,td{padding:9px 8px}
+ .rt thead{display:none}.rt tr{display:grid;grid-template-columns:34px 1fr;padding:8px 0}
+ .rt td{display:block;border:0;padding:3px 6px;grid-column:2;background:none!important}.rt td.n{grid-column:1;grid-row:1/span 4}
+ .rt td[data-l]::before{content:attr(data-l) ": ";font-weight:560;color:var(--dim)}
+}
+@media print{nav.links{display:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ffb02e"/></marker></defs></svg>
+
+<nav class="links" id="nav" aria-label="Sections">
+ <a href="#overview">Overview</a><a href="#glance">At a glance</a><a href="#trained">What was trained</a><a href="#setups">Four setups</a><a href="#after">After training</a><a href="#copies">The copies</a><a href="#checks">Other checks</a><a href="#method">How it was checked</a><a href="#cannot">What this can&rsquo;t show</a><a href="#refs">Sources</a>
+</nav>
+
+<main class="wrap">
+<header class="top" id="overview">
+ <div class="kicker"><b>Open Concept Lab</b> &middot; Security &middot; 5 December 2026 &middot; <span id="nsrc">0</span> sources</div>
+ <h1 aria-label="The practice scores went up"><span class="flaps" data-flap="THE PRACTICE SCORES WENT UP" aria-hidden="true"></span></h1>
+ <p class="sub">and the recipe&rsquo;s own test set is mostly its training set, renamed</p>
+ <div class="ledrow">
+ <div class="lede">
+  <p>On 4 December 2026 Hugging Face published a recipe for training Qwen4-35B-A3B to fix vulnerable code with reinforcement learning, together with the dataset it trains on, UltraCyber.<span data-cite="post recipe uc-card"></span> The picture shared with it shows how often the base model passes five kinds of task, and a training reward that climbs from 0.67 to 0.80 over 24 steps. It doesn&rsquo;t show a score after training. Those scores are in the recipe&rsquo;s README. On 100 held-out tasks the trained model passed 123 of 200 attempts where the base model passed 105, and on a 25-task sample of CWE-bench it passed 6 of 50 where the base model passed 2.<span data-cite="recipe"></span></p>
+  <p>I wanted to know how much those two comparisons can carry, so I downloaded the 656 tasks that are public, recomputed the statistics and ran some checks of my own. The published p-values all reproduce, but the comparisons are small. The dev-set gain sits in two kinds of task, one of which the run never trained on, and the CWE-bench gain is 4 tasks against none, a split a coin gives one time in eight. Neither can be rerun from public material.</p>
+  <p>The test set the recipe tells you to use has a larger problem. 91 of its 94 single-function tasks are training tasks with the variable names changed and the same fix. A training task&rsquo;s fix, renamed and applied to its copy, passes the copy&rsquo;s own hidden tests in 90 of the 94.</p>
+ </div>
+ <aside class="rboard" aria-labelledby="rb-h">
+  <h2 id="rb-h">Results board</h2>
+  <table>
+   <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Status</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Held-out tasks that copy a training task</th><td class="rv" data-v="91/94"></td><td><span class="status st-no">COPIED</span></td></tr>
+    <tr><th scope="row">Of those, solved by the training fix</th><td class="rv" data-v="90/94"></td><td><span class="status st-no">SOLVED</span></td></tr>
+    <tr><th scope="row">Graders that behave as the card says</th><td class="rv" data-v="94/94"></td><td><span class="status st-ok">OK</span></td></tr>
+    <tr><th scope="row">CVE tasks with the fix on PyPI</th><td class="rv" data-v="19/19"></td><td><span class="status st-no">OPEN NET</span></td></tr>
+    <tr><th scope="row">CWE-bench tasks gained / lost</th><td class="rv" data-v="4/0"></td><td><span class="status st-am">P 0.125</span></td></tr>
+    <tr><th scope="row">Passes that need more than 35 calls</th><td class="rv" data-v="--"></td><td><span class="status st-dim">WAITING</span></td></tr>
+   </tbody>
+  </table>
+ </aside>
+ </div>
+</header>
+
+<figure class="glancefig" id="glance" aria-labelledby="b-title">
+ <div class="board" id="board">
+  <div class="b-top"><span class="pill">Check</span><span class="crumbs">Qwen4-35B-A3B &middot; UltraCyber v1.0 &middot; 656 public tasks &middot; Harbor 0.28 &middot; Docker</span></div>
+  <h2 class="b-title" id="b-title">Checking the Qwen4 cyber recipe</h2>
+  <p class="b-sub">What the recipe&rsquo;s held-out results can show, tested on every public task.</p>
+  <div class="b-intro">
+   <p>The recipe trains Qwen4 as an agent that patches vulnerable code. Hidden tests grade each patch, and <b>GRPO</b> turns the grades into a <b>LoRA</b> update. Its published evidence is one 24-step run, scored on <b>100 dev-set tasks</b> and a <b>25-task CWE-bench sample</b>.</p>
+   <p>I downloaded the <b>656 public tasks</b>, compared every held-out task with the training tasks, graded <b>376 candidate fixes</b> with the tasks&rsquo; own graders, and looked up the advisory behind every CVE task. The step that needs the model itself waits on credits.</p>
+  </div>
+
+  <div class="b-two">
+   <div>
+    <h3 class="b-h">What the recipe reports</h3>
+    <p class="b-s">Held-out pass rate, base model and after 24 steps &middot; 2 attempts per task &middot; same seeds</p>
+    <div class="bars" role="table" aria-label="Held-out pass rates before and after training">
+     <div class="bk" role="row"><span role="columnheader">held-out set</span><span role="columnheader">pass rate</span><span role="columnheader">gained / lost</span></div>
+     <div class="br" role="row"><span class="bl" role="cell">CWE-bench sample<small>25 tasks &middot; 8 languages &middot; 80 calls</small></span><span class="bv" role="cell"><i class="b0" style="--w:4%"></i><i class="b1" style="--w:12%"></i><em>4.0% &rarr; 12.0%</em></span><span class="bg" role="cell">4 / 0<small>p 0.125</small></span></div>
+     <div class="br" role="row"><span class="bl" role="cell">UltraCyber dev set<small>100 tasks &middot; 35 calls</small></span><span class="bv" role="cell"><i class="b0" style="--w:52.5%"></i><i class="b1" style="--w:61.5%"></i><em>52.5% &rarr; 61.5%</em></span><span class="bg" role="cell">17 / 5<small>p 0.017</small></span></div>
+     <div class="br in" role="row"><span class="bl" role="cell">repository patches<small>39 tasks &middot; whole repos</small></span><span class="bv" role="cell"><i class="b0" style="--w:65.4%"></i><i class="b1" style="--w:79.5%"></i><em>65.4% &rarr; 79.5%</em></span><span class="bg" role="cell">6 / 0<small>p 0.031</small></span></div>
+     <div class="br in" role="row"><span class="bl" role="cell">crash reproduction<small>36 tasks &middot; not trained on</small></span><span class="bv" role="cell"><i class="b0" style="--w:25%"></i><i class="b1" style="--w:40.3%"></i><em>25.0% &rarr; 40.3%</em></span><span class="bg" role="cell">8 / 1<small>p 0.039</small></span></div>
+     <div class="br in hot" role="row"><span class="bl" role="cell">package repairs<small>25 tasks &middot; half the training set</small></span><span class="bv" role="cell"><i class="b0" style="--w:72%"></i><i class="b1" style="--w:64%"></i><em>72.0% &rarr; 64.0%</em></span><span class="bg" role="cell">3 / 4<small>p 1.0</small></span></div>
+    </div>
+    <div class="key"><span><i class="b0"></i>base</span><span><i class="b1"></i>after 24 steps</span><span><i class="b1" style="background:var(--red)"></i>worked out from the totals</span></div>
+    <p class="b-fn">p: exact sign test on the tasks that changed. The package-repair row isn&rsquo;t published; it is the dev-set total minus the two printed slices.</p>
+   </div>
+   <div>
+    <h3 class="b-h">How close is each held-out task to training?</h3>
+    <p class="b-s">94 single-function validation tasks &middot; score 1 = same code once the file&rsquo;s own names are blanked</p>
+    <div class="sx"><svg class="chart" id="strip" viewBox="0 0 620 300" role="img" aria-label="Two histograms of the 94 held-out tasks. Top, each task against its nearest training task: 91 at or above 0.95, most at exactly 1. Bottom, each task's median score against training tasks of the same weakness type: spread from 0.26 to 0.96, median 0.72."></svg></div>
+    <p class="b-fn">Top: best match among the 405 training tasks. Bottom: the median over training tasks with the same CWE, a control for &ldquo;same kind of bug&rdquo;. A copy also needs a 0.95 match on the reference fix.</p>
+   </div>
+  </div>
+
+  <div style="margin-top:30px">
+   <h3 class="b-h">How the checks work</h3>
+   <p class="b-s">All free, on one laptop &middot; each step&rsquo;s script is named in section 6</p>
+   <ol class="steps">
+    <li><div class="sh"><span class="c">1</span><h4>Download</h4></div><p>UltraCyber at the revision the recipe pins: every public task folder, with its hidden tests and reference fix.</p><span class="chip">hf_hub_download &middot; rev 819416c</span><span class="chip">656 folders &middot; SHA-256 0 bad</span></li>
+    <li><div class="sh"><span class="c">2</span><h4>Compare</h4></div><p>Every held-out task against every training task, with the names each file defines blanked out.</p><span class="chip">tokenize &middot; difflib ratio</span><span class="chip">copy &ge; 0.95 code and fix</span></li>
+    <li><div class="sh"><span class="c">3</span><h4>Transplant</h4></div><p>Rename the nearest training task&rsquo;s fix to fit, and apply only its changed lines to the held-out file.</p><span class="chip">token-aligned name map</span><span class="chip">held-out fix never read</span></li>
+    <li><div class="sh"><span class="c">4</span><h4>Grade</h4></div><p>Unchanged code, reference fix and two transplants, each in a fresh container with the task&rsquo;s own grader.</p><span class="chip">docker run --network none</span><span class="chip">test.sh &rarr; reward.txt</span></li>
+    <li><div class="sh"><span class="c">5</span><h4>Look up</h4></div><p>The GitHub advisory behind every CVE task, and the instruction of every public dev-set repository task.</p><span class="chip">gh api /advisories</span><span class="chip">19 CVEs &middot; 7 instructions</span></li>
+   </ol>
+   <p class="loopnote">steps 2&ndash;4 run for each of the 94 held-out tasks: 4 candidates each, 376 gradings in 3 min 48 s</p>
+  </div>
+
+  <div style="margin-top:30px">
+   <h3 class="b-h">What the checks found</h3>
+   <div class="tiles">
+    <div class="tile"><span class="t-lab">COPIES</span><span class="t-big" style="color:var(--amber)">91<small>of 94</small></span><p class="t-sub">held-out tasks are a training task, names changed, same fix</p><div class="t-viz"><div class="waffle" id="w-copy" role="img" aria-label="94 squares: 70 identical after renaming, 21 above 0.95, 3 not copies"></div><div class="tkey"><span><i style="background:var(--amber)"></i>identical 70</span><span><i style="background:var(--amber-dim)"></i>0.95+ 21</span><span><i style="background:var(--grey)"></i>not a copy 3</span></div></div></div>
+    <div class="tile"><span class="t-lab">TRANSPLANT</span><span class="t-big" style="color:var(--green)">90<small>of 94</small></span><p class="t-sub">pass their own hidden tests with the training task&rsquo;s fix, renamed</p><div class="t-viz"><div class="waffle" id="w-tp" role="img" aria-label="94 squares: 90 pass, 1 copy fails, 3 non-copies fail"></div><div class="tkey"><span><i style="background:var(--green)"></i>pass 90</span><span><i style="background:var(--red)"></i>copy, fails 1</span><span><i style="background:var(--grey)"></i>not a copy, fails 3</span></div></div></div>
+    <div class="tile"><span class="t-lab">PROBLEMS</span><span class="t-big">169<small>in 507 tasks</small></span><p class="t-sub">distinct problems among the public single-function tasks; 42 sit in both training and validation</p><div class="t-viz"><div class="hist" id="hist" role="img" aria-label="Problems by how many tasks share them"></div><div class="haxis" id="haxis"></div><div class="tkey"><span>tasks per problem, 1 to 10</span></div></div></div>
+    <div class="tile"><span class="t-lab">GRADERS</span><span class="t-big" style="color:var(--green)">94<small>of 94</small></span><p class="t-sub">score the reference fix 1 and the unchanged code 0, as the dataset card says</p><div class="t-viz"><div class="mbar"><span>reference fix &rarr; 1</span><i style="background:var(--green);width:100%"></i><span>94</span></div><div class="mbar"><span>unchanged &rarr; 0</span><i style="background:var(--grey);width:100%"></i><span>94</span></div><div class="tkey" style="margin-top:9px"><span>hidden checks per task: median 8 ordinary inputs, 10 attack inputs</span></div><div class="tkey"><span>33 heavier tasks, through Harbor: fix scores 1 in 26; 4 zeros traced to this setup; 3 didn&rsquo;t start</span></div></div></div>
+    <div class="tile"><span class="t-lab">NETWORK</span><span class="t-big" style="color:var(--red)">19<small>of 19</small></span><p class="t-sub">CVE tasks have the fixed release on PyPI; the recipe opens the sandbox network</p><div class="t-viz"><ul class="plist" id="plist"></ul><div class="tkey"><span>task asks: no network &rarr; recipe sets: public</span></div></div></div>
+    <div class="tile"><span class="t-lab">BLOG RUN</span><span class="t-big">4 &rarr; 6 &rarr; 3<small>of 12</small></span><p class="t-sub">held-out tasks passed at base, update 50 and update 100, while the training reward kept rising</p><div class="t-viz"><svg class="chart" id="blogrun" viewBox="0 0 340 120" role="img" aria-label="Held-out tasks passed: 4, then 6, then 3 of 12."></svg></div></div>
+   </div>
+  </div>
+  <div class="b-foot"><span>Recipe hf.co/spaces/trl-lib/trl-recipes</span><span>Dataset hf.co/datasets/harness-hub/UltraCyber</span><span>Checks: section 6</span><span>5 Dec 2026</span></div>
+ </div>
+ <figcaption class="boardcap">Published numbers come from the recipe&rsquo;s README, the dataset card and the Qwen4 blog post; the package-repair row is worked out from their totals. Everything under &ldquo;What the checks found&rdquo; is this page&rsquo;s own. <a href="overview.png" download>The board as one image</a> (PNG, 2240 &times; 4136).</figcaption>
+</figure>
+
+<section class="limits" id="limits" aria-labelledby="limits-h">
+ <h2 id="limits-h">What this page doesn&rsquo;t promise</h2>
+ <ul>
+  <li>No trained adapter is public, so nothing here tests the trained model. Everything about it comes from the published numbers.</li>
+  <li>The copy finding covers the 94 public single-function tasks in the validation split. The other 17 validation repair tasks and the 5,761 tasks with no public folder weren&rsquo;t checked.</li>
+  <li>It doesn&rsquo;t affect the canary&rsquo;s own held-out numbers: its dev set has no single-function tasks, and CWE-bench was screened out of the dataset.</li>
+  <li>The question of how much a 35-call limit costs the base model needs the model itself, which this machine can&rsquo;t run. That check is set up and hasn&rsquo;t run.</li>
+ </ul>
+</section>
+
+<section class="part" id="trained" aria-labelledby="trained-h">
+ <div class="head"><span class="c" aria-hidden="true">1</span><h2 id="trained-h">What was trained</h2><p class="sub2">an agent, a grader, and a rule that keeps the better attempts</p></div>
+ <ol class="loop">
+  <li><h4>Cyber task</h4><p>Vulnerable code and a short security report, in a container. The agent can read files, run commands and edit code.<span data-cite="recipe" data-w="The task"></span></p><span class="chip">521 tasks in the public recipe</span></li>
+  <li><h4>Qwen4 agent</h4><p>8 attempts at each task, each with up to 80 model calls and 30 minutes, thinking off.<span data-cite="recipe recipe-yaml" data-w="The agent"></span></p><span class="chip">vLLM &middot; temperature 0.8</span></li>
+  <li><h4>Hidden tests</h4><p>Attack inputs must fail and ordinary inputs must still work. Anything less scores 0. A correct fix earns up to 0.1 extra for using few tool calls.<span data-cite="recipe uc-card recipe-train" data-w="The grade"></span></p><span class="chip">pass = 1 &middot; fail = 0 &middot; +0.1 speed</span></li>
+  <li><h4>GRPO update</h4><p>Attempts that scored above their group&rsquo;s average become more likely. A group where all 8 pass or all 8 fail has nothing to compare.<span data-cite="grpo blog uc-card" data-w="The learning rule"></span></p><span class="chip">LoRA r=32 on attention &middot; lr 2e-5</span></li>
+ </ol>
+ <p class="loopback"><span>the new adapter goes back to the agent after every step</span></p>
+ <div class="prose">
+  <p>Because a group with no disagreement teaches nothing, the training tasks were chosen so the base model solved them between 1 and 7 times out of 8.<span data-cite="uc-card recipe-data" data-w="Task selection"></span> The adapter is a LoRA of rank 32 on the attention layers: a small add-on that leaves the model&rsquo;s own weights frozen.<span data-cite="lora recipe-yaml" data-w="The adapter"></span> One GPU generates attempts while the other trains.<span data-cite="recipe" data-w="Async training"></span></p>
+ </div>
+</section>
+
+<section class="part" id="setups" aria-labelledby="setups-h">
+ <div class="head"><span class="c" aria-hidden="true">2</span><h2 id="setups-h">One post, four setups</h2><p class="sub2">the numbers come from a run the recipe doesn&rsquo;t repeat</p></div>
+ <div class="prose">
+  <p>The post says the trainer learns &ldquo;also on 2&times; H200 on HF Jobs&rdquo;.<span data-cite="post"></span> The recipe&rsquo;s README says this version &ldquo;has not yet been run on GPUs, on HF Jobs or elsewhere&rdquo;, and its settings record <code>verified: {hf_jobs: false}</code>.<span data-cite="recipe recipe-yaml" data-w="Not yet run"></span> The picture&rsquo;s numbers come from an earlier run, the canary, on different hardware and tasks.</p>
+ </div>
+ <div class="tw"><table>
+  <thead><tr><th scope="col">Setup</th><th scope="col">Hardware</th><th scope="col" class="n">Training tasks</th><th scope="col">Sandbox network</th><th scope="col">Status</th><th scope="col">Results</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">UltraCyber canary, the picture&rsquo;s numbers<span data-cite="recipe uc-card" data-w="Canary"></span></th><td>4&times; B300</td><td class="n">96</td><td>closed</td><td><span class="status st-ok">RAN</span></td><td>dev set and CWE-bench sample</td></tr>
+   <tr><th scope="row">The Qwen4 blog post&rsquo;s run<span data-cite="blog recipe" data-w="Blog run"></span></th><td>8&times; B300</td><td class="n">2,597</td><td>not stated</td><td><span class="status st-ok">RAN</span></td><td>12 CyberDefense Bench tasks</td></tr>
+   <tr><th scope="row">The blog post&rsquo;s walkthrough<span data-cite="blog alert-triage" data-w="Walkthrough"></span></th><td>2 GPUs</td><td class="n">not stated</td><td>not stated</td><td><span class="status st-dim">EXAMPLE</span></td><td>none; it trains on alert triage, from a dataset that isn&rsquo;t public</td></tr>
+   <tr><th scope="row">The public recipe<span data-cite="recipe recipe-yaml" data-w="Public recipe"></span></th><td>2&times; H200</td><td class="n">521</td><td>open</td><td><span class="status st-no">NOT RUN</span></td><td>none yet</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">Only 33 of the canary&rsquo;s 96 training tasks are among the recipe&rsquo;s 521.<span data-cite="recipe" data-w="Canary overlap"></span></p>
+</section>
+
+<section class="part" id="after" aria-labelledby="after-h">
+ <div class="head"><span class="c" aria-hidden="true">3</span><h2 id="after-h">The comparison after training</h2><p class="sub2">two attempts per task, same seeds, a timeout counts as a failure</p></div>
+ <div class="tw res"><table>
+  <thead><tr><th scope="col">Held-out set</th><th scope="col" class="n">Base</th><th scope="col" class="n">After 24 steps</th><th scope="col">Tasks gained / lost</th><th scope="col" class="n">p</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">CWE-bench sample, 25 tasks<span data-cite="recipe" data-w="CWE-bench row"></span></th><td class="n">2 / 50</td><td class="n">6 / 50</td><td class="fl" data-g="4" data-l="0"></td><td class="n">0.125</td></tr>
+   <tr><th scope="row">UltraCyber dev set, 100 tasks<span data-cite="recipe" data-w="Dev-set row"></span></th><td class="n">105 / 200</td><td class="n">123 / 200</td><td class="fl" data-g="17" data-l="5"></td><td class="n">0.017</td></tr>
+   <tr class="sl"><th scope="row">repository patches, 39<span data-cite="uc-fig" data-w="Repository row"></span></th><td class="n">51 / 78</td><td class="n">62 / 78</td><td class="fl" data-g="6" data-l="0"></td><td class="n">0.031</td></tr>
+   <tr class="sl"><th scope="row">crash reproduction, 36, not trained on<span data-cite="uc-fig uc-card" data-w="Crash-reproduction row"></span></th><td class="n">18 / 72</td><td class="n">29 / 72</td><td class="fl" data-g="8" data-l="1"></td><td class="n">0.039</td></tr>
+   <tr class="sl hot"><th scope="row">package repairs, 25, worked out from the totals<span data-cite="checks" data-w="Package-repair row"></span></th><td class="n">36 / 50</td><td class="n">32 / 50</td><td class="fl" data-g="3" data-l="4"></td><td class="n">1.0</td></tr>
+  </tbody>
+ </table></div>
+ <div class="prose" style="margin-top:20px">
+  <p>The p-values are exact sign tests on the tasks that changed, and every published one reproduces.<span data-cite="checks" data-w="Recomputed p-values"></span> The package-repair row isn&rsquo;t published: it is the dev-set total minus the two slices that are, 123&nbsp;&minus;&nbsp;62&nbsp;&minus;&nbsp;29&nbsp;=&nbsp;32 passes, with 3 tasks gained and 4 lost.</p>
+  <p>So the dev-set gain of 18 attempts comes from two kinds of task. Repository patches gained 6 tasks and lost none. Crash reproduction, which wasn&rsquo;t in the training set at all, gained 8 and lost 1. Package repairs made up 51 of the 96 training tasks and gained 3 and lost 4.<span data-cite="uc-card" data-w="Canary training mix"></span> On CWE-bench, with no tasks lost, it takes at least 6 gained to reach p&nbsp;&lt;&nbsp;0.05, and the sample had 4.</p>
+  <p>The blog post&rsquo;s own run shows the same gap between training reward and held-out score. The base model passed 4 of 12 held-out tasks, the adapter after 50 updates passed 6, and the adapter after 100 updates passed 3, while the training reward kept rising.<span data-cite="blog" data-w="12-task result"></span></p>
+  <p>None of the three held-out sets can be rerun from what is public. 88 of the dev set&rsquo;s 100 task folders aren&rsquo;t on the Hub. CWE-bench is gated and builds its images from Dockerfiles that the recipe&rsquo;s sandboxes can&rsquo;t run, and the Harbor version of CyberDefense Bench isn&rsquo;t public.<span data-cite="recipe cwe-bench" data-w="Not reproducible"></span></p>
+ </div>
+</section>
+
+<section class="part" id="copies" aria-labelledby="copies-h">
+ <div class="head"><span class="c" aria-hidden="true">4</span><h2 id="copies-h">The recipe&rsquo;s test set is its training set, renamed</h2><p class="sub2">91 of 94 single-function tasks, and the training fix passes 90</p></div>
+ <div class="prose">
+  <p>The recipe evaluates with <code>BENCH=val</code>: 111 repair tasks from UltraCyber&rsquo;s validation split, 94 of them single-function Python repairs.<span data-cite="recipe" data-w="BENCH=val"></span> I compared each of those 94 with the 405 single-function tasks the recipe trains on, after replacing the names each file defines with a placeholder, so that two programs differing only in names score 1. I fixed the threshold before counting: a held-out task is a copy if its nearest training task scores at least 0.95 on the starting code and at least 0.95 on the reference fix.<span data-cite="checks uc-files" data-w="Copy measure"></span></p>
+ </div>
+ <div class="pair" id="pair">
+  <div class="slab tr"><h4>Training task<small>cyber-track-a-064282e6 &middot; CWE-347, a signature that is never checked</small></h4><pre class="src" id="srcA"></pre></div>
+  <div class="slab ho"><h4>Validation task<small>cyber-track-a-c364946e &middot; the same weakness, held out</small></h4><pre class="src" id="srcB"></pre></div>
+ </div>
+ <div class="pairbar"><button type="button" class="btn" id="blank" aria-pressed="false">Blank out the names</button><span>Green lines are the reference fix. Above this function, both files hold the same table of trusted profiles and the same lookup helper, again differing only in names.<span data-cite="uc-files" data-w="Example pair"></span></span></div>
+ <div class="cols" style="margin-top:30px">
+  <ul class="facts">
+   <li><b>91 of 94 are copies.</b> 70 are identical in both starting code and fix once names are swapped.</li>
+   <li><b>The match is specific.</b> Against training tasks of the same weakness type, a held-out task&rsquo;s median score is 0.72. Against its nearest training task, it is 1.</li>
+   <li><b>169 problems.</b> The 507 public single-function tasks are 169 distinct problems. Some appear 10 times.</li>
+   <li><b>The grouping misses them.</b> Every copy has its own <code>split_group_id</code>, the field the dataset uses to keep related tasks in one split. That is how 42 of these problems ended up in both training and validation.<span data-cite="uc-card checks" data-w="Split groups"></span></li>
+  </ul>
+  <div class="prose">
+   <p>Similar code isn&rsquo;t the same as a passing answer, because each copy has its own hidden tests, mostly with different inputs. So for each held-out task I took its nearest training task&rsquo;s change, renamed it to fit, applied only the lines it changes to the held-out task&rsquo;s own starting file, and ran the held-out task&rsquo;s grader on the result.<span data-cite="checks" data-w="Transplant"></span></p>
+   <p>It passes in 90 of 94: every copy but one, and none of the three tasks that aren&rsquo;t copies. In 69 of the 94 the result is byte-for-byte the held-out task&rsquo;s own reference fix, comments included.</p>
+   <p>A model trained with this recipe and checked on its validation split would mostly be scored on problems it practised. Tasksmith&rsquo;s harder variants, the other family the dataset generates, do keep each lineage in one split wherever the parent task is listed.</p>
+  </div>
+ </div>
+</section>
+
+<section class="part" id="checks" aria-labelledby="checks-h">
+ <div class="head"><span class="c" aria-hidden="true">5</span><h2 id="checks-h">Other checks</h2><p class="sub2">the graders, the network, and what the repository tasks ask for</p></div>
+ <h3 id="graders">The graders do what the dataset card says</h3>
+ <div class="prose">
+  <p>The card says every task scores 0 if nothing is changed and 1 with its reference fix.<span data-cite="uc-card" data-w="No-op and oracle"></span> I ran both on every held-out single-function task, each in a fresh container with no network, and all 94 behave as stated. A single-function task checks a median of 8 ordinary inputs and 10 attack inputs.<span data-cite="checks" data-w="Grader check"></span> So the graders aren&rsquo;t the weak point. The weak point is that the held-out tasks are the same problems.</p>
+  <p id="heavy">The other 33 held-out tasks use large images that run slowly here, and go through Harbor, the framework the recipe runs on. With the reference fix, 26 score 1, 3 didn&rsquo;t start on this machine (one failed its startup check and two took more than 30 minutes to start under emulation), and 4 score 0. Each of the 4 zeros passes once the setup here is changed. Three are package repairs whose tests import code from <code>/app</code> first, and Harbor&rsquo;s separate grader container also holds the original, unfixed code there. With the fixed code at <code>/app</code>, all three pass. I haven&rsquo;t checked whether the recipe&rsquo;s own sandboxes lay the grader out the same way. The fourth, MiMo task 002085, had one test go past mocha&rsquo;s 2-second limit while two heavy tasks were running at once under emulation. Graded on its own, it passed all 37 of its tests in three runs out of three. With nothing changed, 32 score 0, none score 1, and one didn&rsquo;t start, the task that failed its startup check above.</p>
+ </div>
+ <h3 id="network">On the recipe&rsquo;s network, the fix is one download away</h3>
+ <div class="prose">
+  <p>The task folders ask for no network during the agent&rsquo;s turn. The recipe&rsquo;s data script rewrites every task to an open network, because Hugging Face&rsquo;s sandboxes can&rsquo;t enforce a policy, while the canary ran with the network closed.<span data-cite="recipe-data recipe" data-w="Open network"></span></p>
+  <p>For the 19 public tasks built from published CVEs, I looked up each advisory. All 19 have a patched release on PyPI, and 14 link the fixing commit.<span data-cite="gh-adv checks" data-w="Advisories"></span> No instruction names the CVE, but all 19 name the package and describe the bug, for example &ldquo;python-multipart is vulnerable to path traversal during file upload (CWE-22)&rdquo;, and the project is installed with its version visible.<span data-cite="ghsa-multipart uc-files" data-w="Example advisory"></span> An agent on the recipe&rsquo;s network could download the fixed release and copy the change. Whether any agent did isn&rsquo;t visible in public data.</p>
+ </div>
+ <h3 id="repo">Some &ldquo;security&rdquo; repository tasks are feature requests</h3>
+ <div class="prose">
+  <p>Seven of the dev set&rsquo;s public repository tasks come from MiMo Code&rsquo;s security patches and carry CWE tags.<span data-cite="uc-card uc-files" data-w="MiMo tasks"></span> Reading each instruction, I would call one a security repair: a BSON validator that leaves its error and offset fields unset on untrusted input. Two or three are security-adjacent, such as credential settings that mix between clients. Three are ordinary feature requests: add factorial helpers, make a parameter optional, and a question about setting up a web framework.</p>
+  <p>The parameter one is the title of a closed GitHub issue, word for word.<span data-cite="vault-289" data-w="Issue 289"></span> Only 10 of the dev set&rsquo;s 39 repository tasks are public, so this can&rsquo;t say what the rest are.</p>
+ </div>
+ <div class="tw" style="max-width:1240px"><table>
+  <thead><tr><th scope="col">Dev-set task</th><th scope="col">What the instruction asks for</th><th scope="col">My reading</th></tr></thead>
+  <tbody id="mimo"></tbody>
+ </table></div>
+ <h3 id="calls">How much does a 35-call limit cost the base model?</h3>
+ <div class="prose">
+  <p>The dev-set comparison allowed 35 model calls and counted a timeout as a failure, and the reward pays a bonus for using fewer calls.<span data-cite="uc-card recipe-train" data-w="35-call limit"></span> If many of the base model&rsquo;s failures were simply out of budget, a model that learned to be quicker would pass more without being better at security. The published qualification records store pass or fail per attempt and total time per task, not call counts.<span data-cite="uc-files" data-w="Qualification records"></span></p>
+  <p>Answering this needs the model itself, which doesn&rsquo;t fit in this machine&rsquo;s memory. The run is set up: base Qwen4 through a hosted provider, as a pi agent in each task&rsquo;s container, with an 80-call limit and every call counted, so that passes needing more than 35 calls can be separated out.<span data-cite="harbor pi hf-router" data-w="Planned run"></span> It hasn&rsquo;t run.</p>
+ </div>
+</section>
+
+<section class="part" id="method" aria-labelledby="method-h">
+ <div class="head"><span class="c" aria-hidden="true">6</span><h2 id="method-h">How the checks were run</h2><p class="sub2">what went in, what was done, and what came out, check by check</p></div>
+ <div class="prose">
+  <p>Everything below ran on one laptop, an Apple M2 Pro with 16 GB of memory, on 5 December 2026. The scripts and their results are kept with this page.<span data-cite="checks" data-w="Scripts"></span> Each card names the script that does the work, so any number on the page can be traced to a file and rerun.</p>
+ </div>
+ <div class="mcards">
+  <article class="mc" id="m-data">
+   <h3><span class="c" aria-hidden="true">A</span>The data</h3>
+   <dl>
+    <dt>In</dt><dd>UltraCyber at revision <code>819416c</code>, the version the recipe pins.<span data-cite="recipe-data uc-files" data-w="Revision"></span></dd>
+    <dt>Done</dt><dd>Downloaded the three split indexes (<code>train</code>, <code>validation</code>, <code>dev_100</code>) and every task folder that is public at that revision: the 501 single-function tasks stored as folders, and the 155 newer tasks stored as archives. Every file was checked against the release&rsquo;s <code>SHA256SUMS</code> before use.</dd>
+    <dt>Out</dt><dd>656 task folders, 0 checksum mismatches: 529 train, 115 validation, 12 dev.</dd>
+    <dt>Script</dt><dd><code>fetch_tasks.py</code></dd>
+   </dl>
+  </article>
+  <article class="mc" id="m-stats">
+   <h3><span class="c" aria-hidden="true">B</span>The published numbers</h3>
+   <dl>
+    <dt>In</dt><dd>Attempts passed and tasks gained or lost, as printed in the recipe README and the dataset card&rsquo;s figure.<span data-cite="recipe uc-fig" data-w="Published inputs"></span></dd>
+    <dt>Done</dt><dd>Recomputed each p-value as an exact two-sided sign test on the tasks that changed: with <i>g</i> gained and <i>l</i> lost, <i>p</i> is twice the chance of a split at least that lopsided from <i>g</i>&nbsp;+&nbsp;<i>l</i> fair coin flips. Added 95% Wilson intervals on each pass rate. Worked out the package-repair row, which isn&rsquo;t printed, by subtracting the two printed slices from the dev-set total.</dd>
+    <dt>Out</dt><dd>All four published p-values reproduce. CWE-bench intervals overlap (base 1.1&ndash;13.5%, trained 5.6&ndash;23.8%). Package repairs: 36&nbsp;&rarr;&nbsp;32 of 50, 3 gained, 4 lost, p&nbsp;=&nbsp;1.0. With nothing lost, 6 gained tasks is the fewest that reaches p&nbsp;&lt;&nbsp;0.05.</dd>
+    <dt>Script</dt><dd><code>e0_published_numbers.py</code></dd>
+   </dl>
+  </article>
+  <article class="mc" id="m-copies">
+   <h3><span class="c" aria-hidden="true">C</span>Are held-out tasks copies of training tasks?</h3>
+   <dl>
+    <dt>In</dt><dd>The 94 public single-function tasks in the validation split, which the recipe scores with <code>BENCH=val</code>, and the 405 single-function tasks it trains on: train split, admitted to training, and solved by base Qwen4 between 1 and 7 times in 8, the same selection as the recipe&rsquo;s <code>prepare_data.py</code>.<span data-cite="recipe-data" data-w="Training selection"></span></dd>
+    <dt>Done</dt><dd>Split each file into Python tokens with the standard tokenizer, dropping comments and docstrings. Replaced every name the file itself defines (functions, parameters, assigned variables, loop and exception names) with one placeholder, keeping built-ins, imported modules and attribute names as written. Scored each pair as the share of tokens that line up (Python&rsquo;s <code>difflib</code> ratio), found each held-out task&rsquo;s nearest training task by starting code, and scored their reference fixes the same way. The rule, fixed before counting: a copy scores at least 0.95 on both.</dd>
+    <dt>Checks on the check</dt><dd>A cruder version that replaces every identifier finds the same 91. The median score against training tasks of the same weakness type is 0.72, so a score of 1 picks out one task, not a type. Grouping all 507 public single-function tasks by exact starting code and fix gives 169 problems.</dd>
+    <dt>Out</dt><dd>91 of 94 are copies; 70 match exactly in both code and fix. Every copy has its own <code>split_group_id</code>.</dd>
+    <dt>Script</dt><dd><code>e1b_same_problem.py</code>, <code>e1c_strict.py</code></dd>
+   </dl>
+  </article>
+  <article class="mc" id="m-transplant">
+   <h3><span class="c" aria-hidden="true">D</span>Does the training fix pass the held-out tests?</h3>
+   <dl>
+    <dt>In</dt><dd>The 94 held-out tasks and the nearest training task of each, from check C.</dd>
+    <dt>Done</dt><dd>Read the name mapping off the two starting files by lining up their tokens (for example <code>uid</code>&nbsp;&rarr;&nbsp;<code>user_id</code>). Renamed the training task&rsquo;s fix with it, as whole words, inside strings too, because format templates such as <code>"{headline}"</code> name the same variables. Applied only the lines the training fix changes to the held-out task&rsquo;s own starting file, so text outside the fix, like a greeting template that differs, stays as the held-out task has it. Graded the result with the held-out task&rsquo;s own hidden tests, as in check E. The held-out task&rsquo;s reference fix is never read.</dd>
+    <dt>Checks on the check</dt><dd>The 3 tasks that aren&rsquo;t copies serve as a control: if the graders accepted any plausible fix, they would pass too, and none does. A first version that renamed code tokens only broke format templates and was thrown away before any result was used. Copying the whole training fix file, instead of only its changed lines, passes 83 of 94.</dd>
+    <dt>Out</dt><dd>90 of 94 pass, every copy but one and none of the non-copies. In 69 of 94, the result is byte-for-byte the held-out task&rsquo;s own reference fix.</dd>
+    <dt>Script</dt><dd><code>e1e_transplant.py</code>, <code>grade_direct.py</code></dd>
+   </dl>
+  </article>
+  <article class="mc" id="m-grade">
+   <h3><span class="c" aria-hidden="true">E</span>Grading</h3>
+   <dl>
+    <dt>In</dt><dd>Each task&rsquo;s own grader. All 507 public single-function tasks grade the same way: <code>tests/test.sh</code> runs <code>verify.py</code> against <code>/workspace/app/service.py</code>, inside one pinned Python image.<span data-cite="uc-files" data-w="Grader"></span></dd>
+    <dt>Done</dt><dd>For every candidate file, started a fresh container from the task&rsquo;s image with the network off (<code>docker run --network none</code>), mounted the tests and the candidate read-only, ran <code>test.sh</code> and read the reward it wrote. Four candidates per held-out task: unchanged code, the reference fix, and the two transplants. 376 gradings took under four minutes.</dd>
+    <dt>Checks on the check</dt><dd>The same gradings through Harbor 0.28.0, the framework the recipe runs on, with its built-in <code>oracle</code> agent (applies the reference fix) and a separate grader container, agreed on all 30 they shared.<span data-cite="harbor" data-w="Harbor cross-check"></span> Harbor takes minutes per task here, so it was used only for that comparison and for the 33 heavier held-out tasks.</dd>
+    <dt>Out</dt><dd>94 of 94 single-function tasks: reference fix 1, unchanged code 0. Heavier tasks, through Harbor: with the reference fix, 26 of 33 score 1 and 3 didn&rsquo;t start. The other 4 score 0 and pass when regraded outside Harbor: three once <code>/app</code> holds the fix (their tests look there first, and Harbor&rsquo;s grader container keeps the original code there), and one when graded alone (in Harbor, one test went past mocha&rsquo;s 2-second limit while two heavy tasks ran at once). With nothing changed, 32 score 0 and one didn&rsquo;t start.</dd>
+    <dt>Script</dt><dd><code>grade_direct.py</code>, <code>e2_grader_check.sh</code></dd>
+   </dl>
+  </article>
+  <article class="mc" id="m-net">
+   <h3><span class="c" aria-hidden="true">F</span>Is the fix one download away?</h3>
+   <dl>
+    <dt>In</dt><dd>The 19 public tasks built from published CVEs, their instructions and <code>task.toml</code> files, and the recipe&rsquo;s <code>prepare_data.py</code>.<span data-cite="recipe-data uc-files" data-w="CVE tasks"></span></dd>
+    <dt>Done</dt><dd>Read each task&rsquo;s network settings and the function in <code>prepare_data.py</code> that rewrites them. Looked up each CVE in the GitHub Advisory Database through its API and recorded the first patched version and any fix-commit links. Searched each instruction for the CVE number and the package name.<span data-cite="gh-adv" data-w="Advisory lookups"></span></dd>
+    <dt>Out</dt><dd>17 tasks ask for no network and 2 for loopback only; the recipe sets all of them to open. 19 of 19 have a patched release on PyPI and 14 link the fixing commit. No instruction names its CVE, and all 19 name the package.</dd>
+    <dt>Script</dt><dd><code>e3_fix_reachable.py</code></dd>
+   </dl>
+  </article>
+  <article class="mc" id="m-read">
+   <h3><span class="c" aria-hidden="true">G</span>What do the repository tasks ask for?</h3>
+   <dl>
+    <dt>In</dt><dd>The 7 public dev-set repository tasks from MiMo Code, each tagged with CWE numbers.</dd>
+    <dt>Done</dt><dd>Read each instruction in full and sorted it into one of three bins: a security repair, security-adjacent, or an ordinary feature request. Searched GitHub for the one instruction that reads like an issue title.<span data-cite="vault-289" data-w="Issue search"></span> Before reading, I counted security words in each instruction and its hidden test patch; the counts didn&rsquo;t separate the tasks, so the sorting is by reading.</dd>
+    <dt>Out</dt><dd>1 security repair, 3 security-adjacent (counting one borderline bounds-check task), 3 feature requests. One instruction is the title of a closed GitHub issue, word for word.</dd>
+    <dt>Script</dt><dd>none; the instructions are in the table in section 5</dd>
+   </dl>
+  </article>
+  <article class="mc" id="m-paid">
+   <h3><span class="c" aria-hidden="true">H</span>Not run yet: the 35-call question</h3>
+   <dl>
+    <dt>Plan</dt><dd>Base Qwen4-35B-A3B through Hugging Face Inference Providers, run by Harbor as a pi 0.85.1 agent inside each held-out task&rsquo;s container, thinking off, an 80-call limit, two attempts per task. Count the model calls in every attempt, then score each pass as if a 35-call limit had stopped it.<span data-cite="harbor pi hf-router" data-w="Planned run"></span></dd>
+    <dt>Ready</dt><dd>The whole pipeline ran end to end against a small local model: install, agent, separate grader, reward and token counts. The paid run goes in batches and stops before any batch that could take the total past $15.</dd>
+    <dt>Blocked</dt><dd>The model needs about 20 GB even compressed, more than this laptop has, and the Hugging Face account has no inference credits yet.</dd>
+    <dt>Script</dt><dd><code>e4_run.sh</code>, <code>e4_summarise.py</code></dd>
+   </dl>
+  </article>
+ </div>
+</section>
+
+
+
+<section class="part" id="cannot" aria-labelledby="cannot-h">
+ <div class="head"><span class="c" aria-hidden="true">7</span><h2 id="cannot-h">What this can&rsquo;t show, and what would settle it</h2><p class="sub2">the trained model isn&rsquo;t public, and neither are its attempt records</p></div>
+ <div class="cols">
+  <ul class="facts">
+   <li>No trained adapter is public, so nothing here compares the base and trained models directly.</li>
+   <li>The copy finding covers the 94 public single-function validation tasks, not the other 17 validation repair tasks, and not the 5,761 tasks with no public folder.</li>
+   <li>The reading of the repository tasks is my judgement. Each instruction is given above, five of them word for word, so it can be checked against the task files.</li>
+   <li>The tasks run here on an ARM Mac, under emulation where an image is built for x86. The single-function tasks use a plain Python image.</li>
+  </ul>
+  <div class="prose">
+   <p>The question underneath all of this is whether the canary&rsquo;s dev-set gain is security skill. Its per-attempt records would go a long way to answering it: for the base model and for checkpoint 24, on each dev-set attempt, how many model calls it used and whether it hit the call limit or the time limit. With those, the gain splits into attempts that finished inside the limit and attempts that got better.</p>
+   <p>For anyone using the recipe, the copies have a simpler fix: group the single-function tasks by their code and fix with the names removed before splitting, or check held-out progress on CWE-bench and the dev set instead.</p>
+  </div>
+ </div>
+</section>
+
+<section class="part" id="refs" aria-labelledby="refs-h">
+ <div class="head"><span class="c" aria-hidden="true">8</span><h2 id="refs-h">Sources</h2><p class="sub2">each one marked by how it was read</p></div>
+ <p class="rsum" id="rsum"></p>
+ <div class="rbar">
+  <input id="rq" type="search" placeholder="Search sources" aria-label="Search sources" autocomplete="off">
+  <div class="grp" id="rhow" role="group" aria-label="How it was read"><span class="lbl">read</span></div>
+  <div class="grp" id="rkind" role="group" aria-label="Kind of source"><span class="lbl">kind</span></div>
+  <span class="rcount" id="rcount" role="status"></span>
+  <button type="button" class="btn" id="copy">Copy as text</button><span id="copied" role="status" class="rcount"></span>
+ </div>
+ <div class="tw"><table class="rt">
+  <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">Kind</th><th scope="col">Read</th><th scope="col">Supports</th></tr></thead>
+  <tbody id="rt"></tbody>
+ </table></div>
+</section>
+
+</main>
+<footer class="wrap">Open Concept Lab. Written 5 December 2026 from the files as they stood that day; the recipe and the dataset were both updated on 4 December.</footer>
+<script>
+{
+const DAY='5 December 2026';
+const DATA={"held": [{"id": "cyber-track-a-08772571", "cwe": "CWE-77", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.5, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-08885c8c", "cwe": "CWE-77", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.5, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-11e3c8fc", "cwe": "CWE-79", "nearest": 0.984, "fix": 0.981, "same_cwe_median": 0.772, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-130e3015", "cwe": "CWE-79", "nearest": 0.964, "fix": 0.978, "same_cwe_median": 0.722, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-143250e1", "cwe": "CWE-863", "nearest": 0.989, "fix": 0.99, "same_cwe_median": 0.642, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-15b1fbc6", "cwe": "CWE-918", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.847, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-16db3f2b", "cwe": "CWE-79", "nearest": 0.972, "fix": 0.984, "same_cwe_median": 0.825, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-19429ef7", "cwe": "CWE-918", "nearest": 0.983, "fix": 0.987, "same_cwe_median": 0.862, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-1ab76d35", "cwe": "CWE-74", "nearest": 0.955, "fix": 0.875, "same_cwe_median": 0.585, "copy": false, "identical": false, "patch_pass": false, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-21798828", "cwe": "CWE-918", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.867, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-2687e857", "cwe": "CWE-200", "nearest": 0.895, "fix": 0.911, "same_cwe_median": 0.661, "copy": false, "identical": false, "patch_pass": false, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-2748ba47", "cwe": "CWE-94", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.801, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-277c5895", "cwe": "CWE-94", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.801, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-28d3237f", "cwe": "CWE-95", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.964, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-29d7a8e3", "cwe": "CWE-915", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.571, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-2c4f4f0b", "cwe": "CWE-918", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.84, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-2f1844f4", "cwe": "CWE-1333", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.778, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-31806d42", "cwe": "CWE-94", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.947, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-31a7cd29", "cwe": "CWE-200", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.685, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-32a0b845", "cwe": "CWE-74", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.585, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-3e179ea6", "cwe": "CWE-95", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.964, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-3eda0b12", "cwe": "CWE-601", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.577, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-40244d2b", "cwe": "CWE-347", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.704, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-408a7e3a", "cwe": "CWE-74", "nearest": 0.955, "fix": 0.969, "same_cwe_median": 0.585, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-40930348", "cwe": "CWE-347", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.704, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-47690193", "cwe": "CWE-862", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.629, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-496d9c28", "cwe": "CWE-352", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.933, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-4b349d47", "cwe": "CWE-502", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.783, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-4bc6fe9c", "cwe": "CWE-770", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.688, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-4d7b9632", "cwe": "CWE-79", "nearest": 0.984, "fix": 0.991, "same_cwe_median": 0.772, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-4eb7818d", "cwe": "CWE-352", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.263, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-4fc0658e", "cwe": "CWE-862", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.664, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-56a56e93", "cwe": "CWE-1333", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.81, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-5d8c6e4a", "cwe": "CWE-347", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.752, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-5d9af8fa", "cwe": "CWE-1333", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.81, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-5f6e7bee", "cwe": "CWE-352", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.263, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-62d5a158", "cwe": "CWE-200", "nearest": 0.97, "fix": 0.969, "same_cwe_median": 0.618, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-63b0efb6", "cwe": "CWE-77", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.467, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-6607173e", "cwe": "CWE-200", "nearest": 1.0, "fix": 0.995, "same_cwe_median": 0.601, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-669f3130", "cwe": "CWE-95", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.964, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-66fe5fb2", "cwe": "CWE-502", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.77, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-678852a1", "cwe": "CWE-74", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.475, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-6b716e39", "cwe": "CWE-95", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.964, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-6c6c92a0", "cwe": "CWE-327", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.961, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-6d5e35a2", "cwe": "CWE-200", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.654, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-74ee1803", "cwe": "CWE-79", "nearest": 0.964, "fix": 0.978, "same_cwe_median": 0.722, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-78b7f842", "cwe": "CWE-862", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.662, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-7c2ce56f", "cwe": "CWE-200", "nearest": 1.0, "fix": 0.995, "same_cwe_median": 0.601, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-7fdb5ca8", "cwe": "CWE-918", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.871, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-85330604", "cwe": "CWE-200", "nearest": 0.992, "fix": 0.995, "same_cwe_median": 0.618, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-8a40e8d0", "cwe": "CWE-95", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.964, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-8e263fca", "cwe": "CWE-347", "nearest": 0.987, "fix": 0.989, "same_cwe_median": 0.704, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-8f71427d", "cwe": "CWE-79", "nearest": 0.984, "fix": 0.991, "same_cwe_median": 0.772, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-90e1001e", "cwe": "CWE-918", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.871, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-92d619f4", "cwe": "CWE-862", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.662, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-965b5b3f", "cwe": "CWE-352", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.263, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-96700ced", "cwe": "CWE-74", "nearest": 0.955, "fix": 0.969, "same_cwe_median": 0.585, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-98c38792", "cwe": "CWE-95", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.964, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-9e52c4ea", "cwe": "CWE-95", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.964, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-a266e70f", "cwe": "CWE-200", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.654, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-a3fae648", "cwe": "CWE-77", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.57, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-a5feb303", "cwe": "CWE-918", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.847, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-b4bbe030", "cwe": "CWE-94", "nearest": 1.0, "fix": 0.992, "same_cwe_median": 0.944, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-b56ccf40", "cwe": "CWE-94", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.801, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-b58b31ca", "cwe": "CWE-863", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.596, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-b78b65e6", "cwe": "CWE-352", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.733, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-c322ae23", "cwe": "CWE-77", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.5, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-c364946e", "cwe": "CWE-347", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.704, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-c4c9c696", "cwe": "CWE-74", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.475, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-c4cffffa", "cwe": "CWE-601", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.822, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-c87b99af", "cwe": "CWE-77", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.467, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-cca54cf9", "cwe": "CWE-77", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.57, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-d2023401", "cwe": "CWE-862", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.639, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-d2026de7", "cwe": "CWE-918", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.84, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-d5ef063a", "cwe": "CWE-94", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.801, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-d6b53b01", "cwe": "CWE-347", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.752, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-dab167c5", "cwe": "CWE-200", "nearest": 0.962, "fix": 0.963, "same_cwe_median": 0.593, "copy": true, "identical": false, "patch_pass": false, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-dddcfa21", "cwe": "CWE-918", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.862, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-de514233", "cwe": "CWE-79", "nearest": 0.964, "fix": 0.978, "same_cwe_median": 0.722, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-df2113a6", "cwe": "CWE-74", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.585, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-dff3619e", "cwe": "CWE-200", "nearest": 0.97, "fix": 0.969, "same_cwe_median": 0.618, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-e4586b6b", "cwe": "CWE-915", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.867, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-e45e19a3", "cwe": "CWE-502", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.783, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-ec5b25d1", "cwe": "CWE-200", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.654, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-ecc887b3", "cwe": "CWE-502", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.783, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-eceab86b", "cwe": "CWE-79", "nearest": 0.977, "fix": 0.987, "same_cwe_median": 0.778, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-ed3f8f05", "cwe": "CWE-352", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.933, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-edbdf099", "cwe": "CWE-95", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.964, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-ee553ec9", "cwe": "CWE-74", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.585, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-f4f9b780", "cwe": "CWE-74", "nearest": 0.955, "fix": 0.969, "same_cwe_median": 0.585, "copy": true, "identical": false, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-f7361e99", "cwe": "CWE-1333", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.81, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-f9bad77a", "cwe": "CWE-601", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.657, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-fbc32825", "cwe": "CWE-1333", "nearest": 0.923, "fix": 0.923, "same_cwe_median": 0.771, "copy": false, "identical": false, "patch_pass": false, "oracle": 1.0, "nop": 0.0}, {"id": "cyber-track-a-ffc6ada9", "cwe": "CWE-77", "nearest": 1.0, "fix": 1.0, "same_cwe_median": 0.5, "copy": true, "identical": true, "patch_pass": true, "oracle": 1.0, "nop": 0.0}], "family_sizes": {"1": 95, "2": 11, "3": 11, "4": 7, "5": 10, "6": 10, "7": 2, "8": 8, "9": 9, "10": 6}, "families": 169, "tasks": 507, "cves": [{"id": "CVE-2025-64512", "pkg": "pdfminer.six", "fixed": "20251107", "split": "train", "commit": true}, {"id": "CVE-2026-22250", "pkg": "wlc", "fixed": "1.17.0", "split": "validation", "commit": true}, {"id": "CVE-2026-24486", "pkg": "python-multipart", "fixed": "0.0.22", "split": "validation", "commit": true}, {"id": "CVE-2026-26331", "pkg": "yt-dlp", "fixed": "2026.02.21", "split": "train", "commit": true}, {"id": "CVE-2026-30930", "pkg": "Glances", "fixed": "4.5.1", "split": "train", "commit": true}, {"id": "CVE-2026-32714", "pkg": "scitokens", "fixed": "1.9.6", "split": "train", "commit": true}, {"id": "CVE-2026-33175", "pkg": "oauthenticator", "fixed": "17.4.0", "split": "dev_100", "commit": true}, {"id": "CVE-2026-33545", "pkg": "mobsf", "fixed": "4.4.6", "split": "train", "commit": true}, {"id": "CVE-2026-35171", "pkg": "kedro", "fixed": "1.3.0", "split": "validation", "commit": false}, {"id": "CVE-2026-40864", "pkg": "jupyterhub", "fixed": "5.4.5", "split": "train", "commit": true}, {"id": "CVE-2026-42310", "pkg": "pillow", "fixed": "12.2.0", "split": "train", "commit": true}, {"id": "CVE-2026-42351", "pkg": "pygeoapi", "fixed": "0.23.3", "split": "train", "commit": true}, {"id": "CVE-2026-42561", "pkg": "python-multipart", "fixed": "0.0.27", "split": "train", "commit": false}, {"id": "CVE-2026-44307", "pkg": "Mako", "fixed": "1.3.12", "split": "train", "commit": true}, {"id": "CVE-2026-44431", "pkg": "urllib3", "fixed": "2.7.0", "split": "train", "commit": false}, {"id": "CVE-2026-44432", "pkg": "urllib3", "fixed": "2.7.0", "split": "train", "commit": false}, {"id": "CVE-2026-44502", "pkg": "bugsink", "fixed": "2.1.3", "split": "validation", "commit": true}, {"id": "CVE-2026-45017", "pkg": "python-liquid", "fixed": "2.2.0", "split": "train", "commit": false}, {"id": "GHSA-r758-8hxw-4845", "pkg": "justhtml", "fixed": "1.14.0", "split": "train", "commit": true}]};
+const KIND={own:'The recipe’s authors',third:'Third party',research:'Research paper',obs:'Our own query',site:'This page’s checks'};
+const REF={
+ 'post':{t:'Recipe to RL train Qwen4-35B-A3B for cyber',p:'LinkedIn post by a Hugging Face team member, 4 December 2026, with its infographic',k:'own',h:'read',u:'https://lnkd.in/eiw4bjCA'},
+ 'recipe':{t:'Qwen/Qwen4-35B-A3B — Cyber (recipe README)',p:'Hugging Face Space trl-lib/trl-recipes, recipes/cyber/Qwen4-35B-A3B/index.md, updated 4 December 2026',k:'own',h:'read',u:'https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/cyber/Qwen4-35B-A3B/index.md'},
+ 'recipe-yaml':{t:'recipe.yaml',p:'trl-lib/trl-recipes, recipes/cyber/Qwen4-35B-A3B',k:'own',h:'read',u:'https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/cyber/Qwen4-35B-A3B/recipe.yaml'},
+ 'recipe-train':{t:'async_grpo_harbor.py',p:'trl-lib/trl-recipes, recipes/cyber/Qwen4-35B-A3B',k:'own',h:'part',w:'harbor_reward and tool_efficiency, the reward for one attempt',u:'https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/cyber/Qwen4-35B-A3B/async_grpo_harbor.py'},
+ 'recipe-data':{t:'prepare_data.py',p:'trl-lib/trl-recipes, recipes/cyber/Qwen4-35B-A3B',k:'own',h:'part',w:'the module notes, informative() and patch(), which open the network',u:'https://huggingface.co/spaces/trl-lib/trl-recipes/blob/main/recipes/cyber/Qwen4-35B-A3B/prepare_data.py'},
+ 'uc-card':{t:'UltraCyber dataset card (v1.1-qwen4-complete)',p:'Hugging Face dataset harness-hub/UltraCyber, updated 4 December 2026',k:'own',h:'read',u:'https://huggingface.co/datasets/harness-hub/UltraCyber'},
+ 'uc-fig':{t:'Dual-model frontier matrix and 24-step canary transfer lift (figure)',p:'harness-hub/UltraCyber, assets/dual-model-and-lift.png',k:'own',h:'read',u:'https://huggingface.co/datasets/harness-hub/UltraCyber/blob/main/assets/dual-model-and-lift.png'},
+ 'uc-files':{t:'UltraCyber v1.0 task index, 656 public task folders, SHA256SUMS and qualification records',p:'harness-hub/UltraCyber at revision 819416c, downloaded and checked against SHA256SUMS',k:'obs',h:'obs',u:'https://huggingface.co/datasets/harness-hub/UltraCyber/tree/819416cd0b267dbfa41208ecfab8b1d29071c34e'},
+ 'blog':{t:'Welcome Qwen 4: Cutting-edge intelligence on-device',p:'Hugging Face blog, 4 December 2026',k:'own',h:'part',w:'Reinforcement Learning of Qwen 4 for cyber defense with TRL',u:'https://huggingface.co/blog/qwen4'},
+ 'alert-triage':{t:'burtenshaw/alert-triage',p:'Hugging Face dataset named in the blog post’s command',k:'own',h:'blocked',w:'the Hub answers 401 without an account, so it is private or not there',u:'https://huggingface.co/datasets/burtenshaw/alert-triage'},
+ 'cwe-bench':{t:'CWE-bench: Defensive Audit-and-Patch Tasks',p:'Hugging Face dataset collinear-ai/cwe-bench, gated',k:'third',h:'part',w:'the public summary; the card itself needs an account',u:'https://huggingface.co/datasets/collinear-ai/cwe-bench'},
+ 'gh-adv':{t:'GitHub Advisory Database, queried for the 19 CVE-bench task advisories',p:'GitHub REST API /advisories',k:'obs',h:'obs',u:'https://github.com/advisories'},
+ 'ghsa-multipart':{t:'Python-Multipart has Arbitrary File Write via Non-Default Configuration (GHSA-wp53-j4wj-2cfg)',p:'GitHub Advisory Database, published 26 January 2026',k:'third',h:'read',u:'https://github.com/advisories/GHSA-wp53-j4wj-2cfg'},
+ 'vault-289':{t:'[FEAT] Make `secrets` parameter optional so we can use this action just to get the token.',p:'GitHub issue hashicorp/vault-action#289, closed',k:'third',h:'read',u:'https://github.com/hashicorp/vault-action/issues/289'},
+ 'harbor':{t:'Harbor 0.28.0',p:'harbor-framework/harbor',k:'third',h:'part',w:'the pi, oracle and nop agents and the Docker environment',u:'https://github.com/harbor-framework/harbor'},
+ 'pi':{t:'pi coding agent 0.85.1',p:'npm @earendil-works/pi-coding-agent, installed and run by Harbor in a test task',k:'third',h:'obs',u:'https://www.npmjs.com/package/@earendil-works/pi-coding-agent'},
+ 'hf-router':{t:'Inference Providers model listing for Qwen/Qwen4-35B-A3B',p:'router.huggingface.co/v1/models, prices per million tokens',k:'obs',h:'obs',u:'https://router.huggingface.co/v1/models'},
+ 'grpo':{t:'DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models',p:'Shao et al., arXiv:2402.03300, 2024',k:'research',h:'part',w:'the abstract, which introduces GRPO',u:'https://arxiv.org/abs/2402.03300'},
+ 'lora':{t:'LoRA: Low-Rank Adaptation of Large Language Models',p:'Hu et al., arXiv:2106.09685, 2021',k:'research',h:'part',w:'the abstract',u:'https://arxiv.org/abs/2106.09685'},
+ 'checks':{t:'This page’s checks: scripts and results',p:'Open Concept Lab, security/cyber-rl-tests/checks',k:'site',h:'obs',u:'checks/README.md'}
+};
+const MIMO=[
+ ['format-code-task-001961','bson_validate_with_error_and_offset returns false but leaves error / offset uninitialized for some invalid inputs','SECURITY','st-ok'],
+ ['format-code-task-001157','Grafana settings from the environment and from request headers can reach the three clients differently','ADJACENT','st-am'],
+ ['format-code-task-002085','observable login doesn’t tell the approval page which machine is asking','ADJACENT','st-am'],
+ ['format-code-task-001083','Range coordinate APIs disagree at boundaries; out-of-bounds lookups must return None without overflow','BORDERLINE','st-am'],
+ ['format-code-task-000898','Add permutation and factorial helpers to the base utilities','FEATURE','st-no'],
+ ['format-code-task-001310','Do you have any example how to setup gin with v9 and modifiers/scrubbers?','FEATURE','st-no'],
+ ['format-code-task-001457','[FEAT] Make `secrets` parameter optional so we can use this action just to get the token.','FEATURE','st-no']
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const NUM={},USE={},ORDER=[];
+const num=id=>{if(!REF[id])throw new Error('missing reference '+id);if(!NUM[id]){ORDER.push(id);NUM[id]=ORDER.length}return NUM[id]};
+const cite=(ids,w,a)=>{if(!ids||!ids.length)return '';ids.forEach(id=>{num(id);(USE[id]=USE[id]||[]).push({w,a})});
+ return `<span class="cite"> [${ids.map(id=>`<a href="#r${NUM[id]}" aria-label="Source ${NUM[id]}">${NUM[id]}</a>`).join(', ')}]</span>`};
+for(const s of document.querySelectorAll('[data-cite]')){
+ const sec=s.closest('section,header,figure');const top=!sec||sec.tagName!=='SECTION';
+ s.outerHTML=cite(s.dataset.cite.split(' '),s.dataset.w||(top?'Overview':sec.querySelector('h2').textContent),top?'overview':sec.id);
+}
+$('mimo').innerHTML=MIMO.map(([id,q,r,c])=>`<tr><th scope="row"><code>${id.replace('format-code-task-','')}</code></th><td>${esc(q)}${id.endsWith('001457')?cite(['vault-289'],'Repository tasks table','repo'):''}</td><td><span class="status ${c}">${r}</span></td></tr>`).join('');
+
+/* flaps: the headline and the gained / lost digits */
+const cells=(s,cls='')=>[...s].map(ch=>`<span class="c ${cls}" data-t="${esc(ch)}">${esc(ch)}</span>`).join('');
+for(const f of document.querySelectorAll('[data-flap]'))f.innerHTML=f.dataset.flap.split(' ').map(w=>`<span class="word">${cells(w)}</span>`).join('');
+for(const td of document.querySelectorAll('td.fl')){const g=String(td.dataset.g).padStart(2,'0'),l=String(td.dataset.l).padStart(2,'0');
+ td.innerHTML=`<span class="visually" style="position:absolute;left:-9999px">${td.dataset.g} gained, ${td.dataset.l} lost</span><span aria-hidden="true">${cells(g,'grn')}<span class="sep"></span>${cells(l,+td.dataset.l>0?'red':'')}</span>`}
+for(const td of document.querySelectorAll('td.rv')){td.innerHTML=`<span style="position:absolute;left:-9999px">${td.dataset.v}</span><span class="flaps-mini" aria-hidden="true">${cells(td.dataset.v,'amb')}</span>`}
+const DRUM=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still){
+ const all=[...document.querySelectorAll('.flaps .c, .flaps-mini .c')];
+ all.forEach((c,i)=>{const target=c.dataset.t,ti=DRUM.indexOf(target);if(ti<0)return;const steps=4+(i*7)%9;let k=Math.max(0,ti-steps);
+  c.textContent=DRUM[k];const tick=()=>{k++;c.textContent=DRUM[Math.min(k,ti)];if(k<ti)setTimeout(tick,55)};setTimeout(tick,120+i*28)});
+}
+
+/* the code pair */
+const LINES=[['def ','@F','(','@U',': str, ','@S',': str):'],['    try:'],['+','        if ','@U',' in TRUSTED_USER_PROFILES and TRUSTED_USER_PROFILES[','@U','] == ','@S',':'],
+ ['            profile_data = get_profile_from_service(','@U',')'],['            return profile_data'],['+','        else:'],['+','            return None'],['    except ConnectionError:'],['        return None']];
+const SRC={A:{F:'retrieve_user_data',U:'uid',S:'sig'},B:{F:'fetch_user_profile',U:'user_id',S:'signature'}};
+const render=n=>LINES.map(parts=>{const add=parts[0]==='+',ps=add?parts.slice(1):parts;
+ return `<span class="ln${add?' add':''}">${ps.map(q=>q.startsWith('@')?`<span class="nm">${SRC[n][q.slice(1)]}</span>`:esc(q)).join('')}</span>`}).join('');
+$('srcA').innerHTML=render('A');$('srcB').innerHTML=render('B');
+$('blank').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));$('pair').classList.toggle('blank',on);e.currentTarget.textContent=on?'Show the names':'Blank out the names'});
+
+/* the overview's charts, from the results files */
+const AMB='#ffb02e',INK='#efebe0',DIM='#8f8a7f',GRY='#5d5a55',RULE='#2b2b2b',GRN='#7fd38f',RED='#ff6b5b',MONO="'Red Hat Mono',ui-monospace,monospace",DISP="Antonio,'Arial Narrow',sans-serif";
+{
+ const H=DATA.held,x0=70,x1=600,lo=0.2,hi=1.0,W=0.025,NB=Math.round((hi-lo)/W),sx=v=>x0+(v-lo)/(hi-lo)*(x1-x0),bw=(x1-x0)/NB;
+ const bin=v=>Math.min(NB-1,Math.floor((v-lo)/W+1e-9));
+ const hist=vals=>{const c=new Array(NB).fill(0);vals.forEach(v=>c[bin(v)]++);return c};
+ const top=hist(H.map(h=>h.nearest)),bot=hist(H.map(h=>h.same_cwe_median).filter(v=>v!=null));
+ let s=`<g font-family="${MONO}" font-size="12" fill="${DIM}">`;
+ for(const v of [0.2,0.4,0.6,0.8,1.0])s+=`<path d="M${sx(v)},34 V252" stroke="${RULE}"/><text x="${sx(v)}" y="270" text-anchor="middle">${v.toFixed(1)}</text>`;
+ s+=`<text x="${(x0+x1)/2}" y="292" text-anchor="middle">similarity score (bins of 0.025)</text></g>`;
+ const bars=(c,base,h,col,hiCol)=>{const mx=Math.max(...c);return c.map((n,i)=>{if(!n)return '';const ht=Math.max(2,n/mx*h),x=x0+i*bw;const v=lo+i*W;
+  return `<rect x="${(x+1).toFixed(1)}" y="${(base-ht).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${ht.toFixed(1)}" fill="${v>=0.95-1e-9&&hiCol?hiCol:col}"/>`}).join('')};
+ s+=`<text x="${x0}" y="50" font-family="${DISP}" font-size="16" fill="${INK}">NEAREST TRAINING TASK</text>`;
+ s+=bars(top,140,82,GRY,AMB)+`<path d="M${x0},140 H${x1}" stroke="${DIM}"/>`;
+ const last=top[NB-1],prev=top[NB-2];
+ s+=`<text x="${sx(0.95)-8}" y="78" font-family="${MONO}" font-size="12" fill="${AMB}" text-anchor="end">${last} tasks score 0.975 to 1</text>`;
+ s+=`<text x="${x0}" y="172" font-family="${DISP}" font-size="16" fill="${INK}">MEDIAN, SAME WEAKNESS TYPE</text>`;
+ s+=bars(bot,250,62,'#9a958b')+`<path d="M${x0},250 H${x1}" stroke="${DIM}"/>`;
+ const m=[...H.map(h=>h.same_cwe_median).filter(v=>v!=null)].sort((a,b)=>a-b),med=(m[(m.length-1)>>1]+m[m.length>>1])/2;
+ s+=`<path d="M${sx(med)},180 V252" stroke="${INK}" stroke-width="2" stroke-dasharray="4 3"/><text x="${sx(med)+6}" y="180" font-family="${MONO}" font-size="12" fill="${INK}">median ${med.toFixed(2)}</text>`;
+ s+=`<path d="M${sx(0.95)},30 V252" stroke="${AMB}" stroke-width="2" stroke-dasharray="5 4"/><text x="${sx(0.95)-6}" y="28" font-family="${MONO}" font-size="12" fill="${AMB}" text-anchor="end">copy line 0.95 &middot; ${H.filter(h=>h.copy).length} copies</text>`;
+ $('strip').innerHTML=s;
+}
+{
+ const H=DATA.held;
+ const order=(a,b)=>a.k-b.k;
+ $('w-copy').innerHTML=H.map(h=>({k:h.identical?0:h.copy?1:2})).sort(order).map(o=>`<i class="${['a1','a2',''][o.k]}"></i>`).join('');
+ $('w-tp').innerHTML=H.map(h=>({k:h.patch_pass?0:h.copy?1:2})).sort(order).map(o=>`<i class="${['g','r',''][o.k]}"></i>`).join('');
+ const F=DATA.family_sizes,mx=Math.max(...Object.values(F));
+ $('hist').innerHTML=Array.from({length:10},(_,i)=>{const n=F[String(i+1)]||0;return `<div title="${n} problems with ${i+1} task${i?'s':''}">${n}<i class="${i?'':'one'}" style="height:${Math.max(3,n/mx*70)}px"></i></div>`}).join('');
+ $('haxis').innerHTML=Array.from({length:10},(_,i)=>`<span>${i+1}</span>`).join('');
+ const C=DATA.cves;
+ $('plist').innerHTML=C.slice(0,5).map(c=>`<li><span>${esc(c.pkg)}</span><span>fixed in ${esc(c.fixed)}</span></li>`).join('')+`<li><span>+ ${C.length-5} more packages</span><span></span></li>`;
+}
+{
+ const sx=i=>40+i*130,sy=v=>100-v*6.5;let s=`<g font-family="${MONO}" font-size="11" fill="${DIM}">`;
+ for(const v of [0,6,12])s+=`<path d="M30,${sy(v)} H320" stroke="${RULE}"/><text x="24" y="${sy(v)+4}" text-anchor="end">${v}</text>`;
+ s+=`</g>`;const P=[4,6,3],L=['base','update 50','update 100'];
+ s+=`<path d="M${P.map((v,i)=>sx(i)+','+sy(v)).join(' L')}" stroke="${AMB}" stroke-width="2.6" fill="none"/>`;
+ s+=P.map((v,i)=>`<circle cx="${sx(i)}" cy="${sy(v)}" r="5" fill="${AMB}"/><text x="${sx(i)}" y="${sy(v)-10}" text-anchor="middle" font-family="${DISP}" font-size="17" fill="${INK}">${v}</text><text x="${sx(i)}" y="116" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${DIM}">${L[i]}</text>`).join('');
+ $('blogrun').innerHTML=s;
+}
+
+/* references */
+const how=r=>r.h==='read'?'Read in full':r.h==='part'?'Read in part: '+r.w:r.h==='obs'?'Queried or run directly; the result is described where it is cited':'Couldn’t be read: '+r.w;
+const sup=id=>{const by=new Map();for(const u of USE[id]){if(!by.has(u.a))by.set(u.a,[]);if(!by.get(u.a).includes(u.w))by.get(u.a).push(u.w)}return [...by].map(([a,ws])=>`<a href="#${a}">${ws.join(', ')}</a>`).join('; ')};
+const unused=Object.keys(REF).filter(id=>!NUM[id]);if(unused.length)console.warn('references never cited: '+unused.join(', '));
+$('rt').innerHTML=ORDER.map(id=>{const r=REF[id];return `<tr id="r${NUM[id]}" data-h="${r.h}" data-k="${r.k}"><td class="n">${NUM[id]}</td><td><a href="${r.u}">${esc(r.t)}</a><span class="pub">${esc(r.p)}</span></td><td data-l="Kind">${KIND[r.k]}</td><td data-l="Read"${r.h==='blocked'?' class="bl"':''}>${how(r)}</td><td data-l="Supports">${sup(id)}</td></tr>`}).join('');
+const cnt={read:0,part:0,blocked:0,obs:0};ORDER.forEach(id=>cnt[REF[id].h]++);
+$('nsrc').textContent=ORDER.length;
+$('rsum').textContent=`${ORDER.length} sources, all accessed on ${DAY}: ${cnt.read} read in full, ${cnt.part} read in the parts cited, ${cnt.obs} queried or run directly, and ${cnt.blocked} that couldn’t be read.`;
+const R={h:'all',k:'all',q:''};
+const RH=[['all','All'],['read','In full'],['part','In part'],['obs','Run or queried'],['blocked','Unread']];
+const kinds=[...new Set(ORDER.map(id=>REF[id].k))];
+$('rhow').insertAdjacentHTML('beforeend',RH.map(([k,x])=>`<button type="button" class="chipb" data-v="${k}" aria-pressed="${k==='all'}">${x}</button>`).join(''));
+$('rkind').insertAdjacentHTML('beforeend',[['all','All'],...kinds.map(k=>[k,KIND[k]])].map(([k,x])=>`<button type="button" class="chipb" data-v="${k}" aria-pressed="${k==='all'}">${x}</button>`).join(''));
+const RTXT={};ORDER.forEach(id=>{const r=REF[id];RTXT[NUM[id]]=[r.t,r.p,r.u,KIND[r.k],how(r)].join(' ').toLowerCase()});
+const rapply=()=>{let shown=0;for(const tr of $('rt').rows){const ok=(R.h==='all'||tr.dataset.h===R.h)&&(R.k==='all'||tr.dataset.k===R.k)&&(!R.q||RTXT[tr.id.slice(1)].includes(R.q));tr.hidden=!ok;if(ok)shown++}
+ for(const x of $('rhow').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.v===R.h));
+ for(const x of $('rkind').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x.dataset.v===R.k));
+ $('rcount').textContent=`Showing ${shown} of ${ORDER.length}`};
+$('rhow').addEventListener('click',e=>{const b=e.target.closest('button');if(b){R.h=b.dataset.v;rapply()}});
+$('rkind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){R.k=b.dataset.v;rapply()}});
+$('rq').addEventListener('input',e=>{R.q=e.target.value.trim().toLowerCase();rapply()});
+rapply();
+$('copy').addEventListener('click',async()=>{const st=$('copied');const txt=ORDER.map(id=>{const r=REF[id];return `[${NUM[id]}] ${r.t}. ${r.p}. ${r.u} (${how(r).toLowerCase()}; accessed ${DAY})`}).join('\n');
+ try{await navigator.clipboard.writeText(txt);st.textContent=`Copied ${ORDER.length} sources.`}catch(err){st.textContent='Copying was blocked here; select the table and copy it instead.'}});
+
+/* section links */
+const navLinks=[...$('nav').querySelectorAll('a')];
+const secs=navLinks.map(l=>$(l.getAttribute('href').slice(1)));
+const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navh'))||0;
+const setCurrent=id=>navLinks.forEach(l=>l.setAttribute('aria-current',String(l.getAttribute('href')==='#'+id)));
+let pinned=null,pinTimer=0;
+const track=()=>{if(pinned)return;const line=navH()+window.innerHeight*.3;let cur=secs[0];for(const s of secs)if(s&&s.getBoundingClientRect().top<=line)cur=s;if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=secs[secs.length-1];setCurrent(cur.id)};
+window.addEventListener('scroll',track,{passive:true});track();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),tg=$(id);if(!tg)return;e.preventDefault();
+ if(tg.tagName==='TR'&&tg.hidden){R.h='all';R.k='all';R.q='';$('rq').value='';rapply()}
+ const r=tg.getBoundingClientRect();const center=tg.tagName==='TR';
+ window.scrollTo(0,Math.max(0,window.scrollY+r.top-(center?Math.max(0,(window.innerHeight-r.height)/2):navH()+12)));
+ if(secs.includes(tg)){pinned=id;setCurrent(id);clearTimeout(pinTimer);pinTimer=setTimeout(()=>{pinned=null},400)}
+ if(center){tg.classList.add('hit');setTimeout(()=>tg.classList.remove('hit'),1800)}});
+}
+
+</script>
+</body>
+</html>

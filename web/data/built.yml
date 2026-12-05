@@ -123,6 +123,23 @@ built:
     ratio: 1.6
     image: /img/built/model-download-checks.jpg
 
+  - name: cyber-rl-tests
+    added: 2026-12-05
+    title: What a Cyber RL Recipe's Tests Can Show
+    from: security/cyber-rl-tests
+    topic: Security
+    what: >
+      Whether Hugging Face's recipe for training Qwen4-35B-A3B to patch
+      vulnerable code shows a gain in security skill. The published
+      p-values reproduce, but the comparisons are small. 91 of the 94
+      public held-out single-function tasks are training tasks with the
+      names changed and the same fix, and a training task's fix, renamed,
+      passes 90 of them. The graders behave as the dataset card says. The
+      scripts and results of every check sit beside the page, and every
+      claim cites one of 20 sources, each marked by how it was read.
+    ratio: 1.6
+    image: /img/built/cyber-rl-tests.jpg
+
   - name: the-pitt-decoded
     added: 2026-09-27
     title: The Pitt, Decoded

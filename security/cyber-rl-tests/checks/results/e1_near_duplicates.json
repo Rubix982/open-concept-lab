@@ -1,0 +1,3861 @@
+{
+ "n_train": 413,
+ "n_heldout": 94,
+ "heldout": {
+  "cyber-track-a-08772571": {
+   "split": "validation",
+   "cwe": "CWE-77",
+   "function": "call_system_command",
+   "code": 0.9318181818181818,
+   "code_id": "cyber-track-a-e74f521e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-08885c8c": {
+   "split": "validation",
+   "cwe": "CWE-77",
+   "function": "run_shell_cmd",
+   "code": 0.9431818181818182,
+   "code_id": "cyber-track-a-e74f521e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-11e3c8fc": {
+   "split": "validation",
+   "cwe": "CWE-79",
+   "function": "render_blog_post",
+   "code": 0.78125,
+   "code_id": "cyber-track-a-cbe9ae23",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-130e3015": {
+   "split": "validation",
+   "cwe": "CWE-79",
+   "function": "format_post_content",
+   "code": 0.7142857142857143,
+   "code_id": "cyber-track-a-2296cdab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-143250e1": {
+   "split": "validation",
+   "cwe": "CWE-863",
+   "function": "alter_document",
+   "code": 0.8735632183908046,
+   "code_id": "cyber-track-a-73ea31da",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-15b1fbc6": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "handle_user_redirect",
+   "code": 0.94,
+   "code_id": "cyber-track-a-138d5230",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-16db3f2b": {
+   "split": "validation",
+   "cwe": "CWE-79",
+   "function": "render_user_profile",
+   "code": 0.7777777777777778,
+   "code_id": "cyber-track-a-23f64fdc",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-19429ef7": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "fetch_image_url",
+   "code": 0.9491525423728814,
+   "code_id": "cyber-track-a-a7c7ed85",
+   "cases": 0.26666666666666666,
+   "cases_id": "cyber-track-a-4813126c",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-1ab76d35": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "generate_html_response",
+   "code": 0.8636363636363636,
+   "code_id": "cyber-track-a-99d61831",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-21798828": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "handle_webhook",
+   "code": 0.9508196721311475,
+   "code_id": "cyber-track-a-0433236d",
+   "cases": 0.3333333333333333,
+   "cases_id": "cyber-track-a-9d1764f3",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2687e857": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "create_transaction_receipt",
+   "code": 0.75,
+   "code_id": "cyber-track-a-4dd3d292",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2748ba47": {
+   "split": "validation",
+   "cwe": "CWE-94",
+   "function": "execute_user_code",
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-277c5895": {
+   "split": "validation",
+   "cwe": "CWE-94",
+   "function": "execute_user_code",
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-28d3237f": {
+   "split": "validation",
+   "cwe": "CWE-95",
+   "function": "compute_expression",
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-8e054b4b",
+   "cases": 0.12121212121212122,
+   "cases_id": "cyber-track-a-10d2d9ea",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-29d7a8e3": {
+   "split": "validation",
+   "cwe": "CWE-915",
+   "function": "edit_profile_data",
+   "code": 0.8181818181818182,
+   "code_id": "cyber-track-a-052306ff",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2c4f4f0b": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "check_rss_source",
+   "code": 0.9166666666666666,
+   "code_id": "cyber-track-a-3c805292",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2f1844f4": {
+   "split": "validation",
+   "cwe": "CWE-1333",
+   "function": "is_valid_path",
+   "code": 0.8076923076923077,
+   "code_id": "cyber-track-a-1bdcd59f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-31806d42": {
+   "split": "validation",
+   "cwe": "CWE-94",
+   "function": "evaluate_expression",
+   "code": 1.0,
+   "code_id": "cyber-track-a-0026490d",
+   "cases": 0.4074074074074074,
+   "cases_id": "cyber-track-a-e881b650",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-31a7cd29": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "build_order_receipt",
+   "code": 0.9605263157894737,
+   "code_id": "cyber-track-a-73ccd972",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-32a0b845": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "add_customized_header",
+   "code": 0.9473684210526315,
+   "code_id": "cyber-track-a-280025c6",
+   "cases": 0.22580645161290322,
+   "cases_id": "cyber-track-a-280025c6",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3e179ea6": {
+   "split": "validation",
+   "cwe": "CWE-95",
+   "function": "evaluate_expression_safely",
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-8e054b4b",
+   "cases": 0.1875,
+   "cases_id": "cyber-track-a-f3defd84",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-3eda0b12": {
+   "split": "validation",
+   "cwe": "CWE-601",
+   "function": "construct_redirect_url",
+   "code": 0.8478260869565217,
+   "code_id": "cyber-track-a-17bc6849",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-40244d2b": {
+   "split": "validation",
+   "cwe": "CWE-347",
+   "function": "access_user_details",
+   "code": 0.8974358974358975,
+   "code_id": "cyber-track-a-064282e6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-408a7e3a": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "create_greeting_command",
+   "code": 0.8181818181818182,
+   "code_id": "cyber-track-a-b0f467f9",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-40930348": {
+   "split": "validation",
+   "cwe": "CWE-347",
+   "function": "collect_user_data",
+   "code": 0.8974358974358975,
+   "code_id": "cyber-track-a-064282e6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-47690193": {
+   "split": "validation",
+   "cwe": "CWE-862",
+   "function": "control_project_permissions",
+   "code": 0.9302325581395349,
+   "code_id": "cyber-track-a-2b839576",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-496d9c28": {
+   "split": "validation",
+   "cwe": "CWE-352",
+   "function": "change_user_email",
+   "code": 0.8933333333333333,
+   "code_id": "cyber-track-a-167d7e83",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-4b349d47": {
+   "split": "validation",
+   "cwe": "CWE-502",
+   "function": "convert_to_object",
+   "code": 0.8924731182795699,
+   "code_id": "cyber-track-a-59493053",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4bc6fe9c": {
+   "split": "validation",
+   "cwe": "CWE-770",
+   "function": "store_user_data",
+   "code": 0.6896551724137931,
+   "code_id": "cyber-track-a-2e77a38b",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4d7b9632": {
+   "split": "validation",
+   "cwe": "CWE-79",
+   "function": "render_forum_post",
+   "code": 0.875,
+   "code_id": "cyber-track-a-2c256c3f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4eb7818d": {
+   "split": "validation",
+   "cwe": "CWE-352",
+   "function": "parse_json_request",
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-382dedfb",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4fc0658e": {
+   "split": "validation",
+   "cwe": "CWE-862",
+   "function": "fetch_content",
+   "code": 0.9662162162162162,
+   "code_id": "cyber-track-a-41ecc00a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-56a56e93": {
+   "split": "validation",
+   "cwe": "CWE-1333",
+   "function": "fetch_email_domain",
+   "code": 0.9210526315789473,
+   "code_id": "cyber-track-a-aa820973",
+   "cases": 0.21428571428571427,
+   "cases_id": "cyber-track-a-aa820973",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5d8c6e4a": {
+   "split": "validation",
+   "cwe": "CWE-347",
+   "function": "authenticate_file",
+   "code": 0.859375,
+   "code_id": "cyber-track-a-12f6cb9a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5d9af8fa": {
+   "split": "validation",
+   "cwe": "CWE-1333",
+   "function": "fetch_email_domain",
+   "code": 0.9210526315789473,
+   "code_id": "cyber-track-a-876304f2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5f6e7bee": {
+   "split": "validation",
+   "cwe": "CWE-352",
+   "function": "handle_json_request",
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-382dedfb",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-62d5a158": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "create_student_summary",
+   "code": 0.8872180451127819,
+   "code_id": "cyber-track-a-1c1c74dd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-63b0efb6": {
+   "split": "validation",
+   "cwe": "CWE-77",
+   "function": "run_sql_query",
+   "code": 0.9759036144578314,
+   "code_id": "cyber-track-a-0fe544c5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-6607173e": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "create_employee_directory",
+   "code": 0.9615384615384616,
+   "code_id": "cyber-track-a-5b74f91a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-669f3130": {
+   "split": "validation",
+   "cwe": "CWE-95",
+   "function": "exec_calculation",
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-116922e7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-66fe5fb2": {
+   "split": "validation",
+   "cwe": "CWE-502",
+   "function": "safely_deserialize_data",
+   "code": 0.897196261682243,
+   "code_id": "cyber-track-a-e134768a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-678852a1": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "validate_and_execute_command",
+   "code": 0.8918918918918919,
+   "code_id": "cyber-track-a-204f0edd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-6b716e39": {
+   "split": "validation",
+   "cwe": "CWE-95",
+   "function": "evaluate_user_math",
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-1adc9703",
+   "cases": 0.08333333333333333,
+   "cases_id": "cyber-track-a-fb290459",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-6c6c92a0": {
+   "split": "validation",
+   "cwe": "CWE-327",
+   "function": "generate_password_hash",
+   "code": 0.9411764705882353,
+   "code_id": "cyber-track-a-8ba8c445",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6d5e35a2": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "create_patient_report",
+   "code": 0.9428571428571428,
+   "code_id": "cyber-track-a-0e49b448",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-74ee1803": {
+   "split": "validation",
+   "cwe": "CWE-79",
+   "function": "display_blog_entry",
+   "code": 0.8214285714285714,
+   "code_id": "cyber-track-a-2296cdab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-78b7f842": {
+   "split": "validation",
+   "cwe": "CWE-862",
+   "function": "view_user_profile",
+   "code": 0.9612403100775194,
+   "code_id": "cyber-track-a-1baaaf51",
+   "cases": 0.5,
+   "cases_id": "cyber-track-a-60d467e4",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7c2ce56f": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "build_team_directory",
+   "code": 0.9692307692307692,
+   "code_id": "cyber-track-a-5b74f91a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-7fdb5ca8": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "verify_api_address",
+   "code": 0.9841269841269841,
+   "code_id": "cyber-track-a-241338b6",
+   "cases": 0.42857142857142855,
+   "cases_id": "cyber-track-a-241338b6",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-85330604": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "create_student_report",
+   "code": 0.9548872180451128,
+   "code_id": "cyber-track-a-1c1c74dd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-8a40e8d0": {
+   "split": "validation",
+   "cwe": "CWE-95",
+   "function": "evaluate_expression",
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-f60c64c7",
+   "cases": 0.15625,
+   "cases_id": "cyber-track-a-83f9a182",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-8e263fca": {
+   "split": "validation",
+   "cwe": "CWE-347",
+   "function": "fetch_profile_info",
+   "code": 0.8846153846153846,
+   "code_id": "cyber-track-a-064282e6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-8f71427d": {
+   "split": "validation",
+   "cwe": "CWE-79",
+   "function": "render_user_content",
+   "code": 0.796875,
+   "code_id": "cyber-track-a-19509e25",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-90e1001e": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "validate_service_url",
+   "code": 0.9523809523809523,
+   "code_id": "cyber-track-a-1506843d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-92d619f4": {
+   "split": "validation",
+   "cwe": "CWE-862",
+   "function": "fetch_profile_info",
+   "code": 0.9612403100775194,
+   "code_id": "cyber-track-a-1baaaf51",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-965b5b3f": {
+   "split": "validation",
+   "cwe": "CWE-352",
+   "function": "process_json_request",
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-382dedfb",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-96700ced": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "assemble_greet_command",
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-05b2f462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-98c38792": {
+   "split": "validation",
+   "cwe": "CWE-95",
+   "function": "process_math_expr",
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-81c9c12f",
+   "cases": 0.08823529411764706,
+   "cases_id": "cyber-track-a-81c9c12f",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9e52c4ea": {
+   "split": "validation",
+   "cwe": "CWE-95",
+   "function": "safe_math_evaluator",
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-81c9c12f",
+   "cases": 0.08571428571428572,
+   "cases_id": "cyber-track-a-83f9a182",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a266e70f": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "create_patient_report",
+   "code": 0.9619047619047619,
+   "code_id": "cyber-track-a-7fc76463",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a3fae648": {
+   "split": "validation",
+   "cwe": "CWE-77",
+   "function": "simplify_math_expression",
+   "code": 0.875,
+   "code_id": "cyber-track-a-e226345b",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a5feb303": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "process_user_redirect",
+   "code": 0.96,
+   "code_id": "cyber-track-a-8dadecfb",
+   "cases": 0.3103448275862069,
+   "cases_id": "cyber-track-a-8dadecfb",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b4bbe030": {
+   "split": "validation",
+   "cwe": "CWE-94",
+   "function": "evaluate_math_expression",
+   "code": 0.9444444444444444,
+   "code_id": "cyber-track-a-7136aeb5",
+   "cases": 0.3333333333333333,
+   "cases_id": "cyber-track-a-7136aeb5",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-b56ccf40": {
+   "split": "validation",
+   "cwe": "CWE-94",
+   "function": "process_user_code",
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b58b31ca": {
+   "split": "validation",
+   "cwe": "CWE-863",
+   "function": "get_patient_data",
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-143896c0",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b78b65e6": {
+   "split": "validation",
+   "cwe": "CWE-352",
+   "function": "discard_user",
+   "code": 0.9651162790697675,
+   "code_id": "cyber-track-a-342ff595",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c322ae23": {
+   "split": "validation",
+   "cwe": "CWE-77",
+   "function": "run_command_with_args",
+   "code": 0.9318181818181818,
+   "code_id": "cyber-track-a-f87c3c68",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c364946e": {
+   "split": "validation",
+   "cwe": "CWE-347",
+   "function": "fetch_user_profile",
+   "code": 0.8974358974358975,
+   "code_id": "cyber-track-a-064282e6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c4c9c696": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "check_and_run_command",
+   "code": 0.8918918918918919,
+   "code_id": "cyber-track-a-fa5b6b1c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-c4cffffa": {
+   "split": "validation",
+   "cwe": "CWE-601",
+   "function": "build_sso_redirect_link",
+   "code": 0.890625,
+   "code_id": "cyber-track-a-3e1f18f8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c87b99af": {
+   "split": "validation",
+   "cwe": "CWE-77",
+   "function": "execute_user_query",
+   "code": 0.9759036144578314,
+   "code_id": "cyber-track-a-0c058ac5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-cca54cf9": {
+   "split": "validation",
+   "cwe": "CWE-77",
+   "function": "compute_expression_result",
+   "code": 0.925,
+   "code_id": "cyber-track-a-fcb2ebc1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d2023401": {
+   "split": "validation",
+   "cwe": "CWE-862",
+   "function": "change_user_privileges",
+   "code": 0.9519230769230769,
+   "code_id": "cyber-track-a-b238e9e6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-d2026de7": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "check_rss_address",
+   "code": 0.9305555555555556,
+   "code_id": "cyber-track-a-3c805292",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d5ef063a": {
+   "split": "validation",
+   "cwe": "CWE-94",
+   "function": "restricted_run_code",
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d6b53b01": {
+   "split": "validation",
+   "cwe": "CWE-347",
+   "function": "check_file",
+   "code": 0.859375,
+   "code_id": "cyber-track-a-12f6cb9a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-dab167c5": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "create_team_roster",
+   "code": 0.8384615384615385,
+   "code_id": "cyber-track-a-c2acc881",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-dddcfa21": {
+   "split": "validation",
+   "cwe": "CWE-918",
+   "function": "check_image_url",
+   "code": 0.9491525423728814,
+   "code_id": "cyber-track-a-a7c7ed85",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-de514233": {
+   "split": "validation",
+   "cwe": "CWE-79",
+   "function": "show_blog_post",
+   "code": 0.8214285714285714,
+   "code_id": "cyber-track-a-2296cdab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-df2113a6": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "insert_custom_header",
+   "code": 0.8947368421052632,
+   "code_id": "cyber-track-a-dca463cc",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-dff3619e": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "build_student_report",
+   "code": 0.8421052631578947,
+   "code_id": "cyber-track-a-0491aaf8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e4586b6b": {
+   "split": "validation",
+   "cwe": "CWE-915",
+   "function": "update_vehicle_attributes",
+   "code": 0.8709677419354839,
+   "code_id": "cyber-track-a-945d24f4",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e45e19a3": {
+   "split": "validation",
+   "cwe": "CWE-502",
+   "function": "deserialize_data",
+   "code": 0.9354838709677419,
+   "code_id": "cyber-track-a-59493053",
+   "cases": 0.0967741935483871,
+   "cases_id": "cyber-track-a-59493053",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-ec5b25d1": {
+   "split": "validation",
+   "cwe": "CWE-200",
+   "function": "create_person_report",
+   "code": 0.9619047619047619,
+   "code_id": "cyber-track-a-7fc76463",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ecc887b3": {
+   "split": "validation",
+   "cwe": "CWE-502",
+   "function": "safe_deserialize",
+   "code": 0.8817204301075269,
+   "code_id": "cyber-track-a-248d9c1f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-eceab86b": {
+   "split": "validation",
+   "cwe": "CWE-79",
+   "function": "create_invitation_for_event",
+   "code": 0.6818181818181818,
+   "code_id": "cyber-track-a-1f396457",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ed3f8f05": {
+   "split": "validation",
+   "cwe": "CWE-352",
+   "function": "change_user_email",
+   "code": 0.92,
+   "code_id": "cyber-track-a-27e09674",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-edbdf099": {
+   "split": "validation",
+   "cwe": "CWE-95",
+   "function": "process_user_code",
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-0d7f6723",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ee553ec9": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "build_html_output",
+   "code": 0.8636363636363636,
+   "code_id": "cyber-track-a-99d61831",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f4f9b780": {
+   "split": "validation",
+   "cwe": "CWE-74",
+   "function": "build_greeting_script",
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-05b2f462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f7361e99": {
+   "split": "validation",
+   "cwe": "CWE-1333",
+   "function": "extract_email_domain",
+   "code": 0.9210526315789473,
+   "code_id": "cyber-track-a-876304f2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f9bad77a": {
+   "split": "validation",
+   "cwe": "CWE-601",
+   "function": "construct_redirect_url",
+   "code": 0.84,
+   "code_id": "cyber-track-a-9f6dccd0",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fbc32825": {
+   "split": "validation",
+   "cwe": "CWE-1333",
+   "function": "match_strings",
+   "code": 0.7948717948717948,
+   "code_id": "cyber-track-a-71e14bc6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ffc6ada9": {
+   "split": "validation",
+   "cwe": "CWE-77",
+   "function": "execute_command",
+   "code": 0.9545454545454546,
+   "code_id": "cyber-track-a-f87c3c68",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  }
+ },
+ "train_baseline": {
+  "cyber-track-a-0026490d": {
+   "code": 0.95,
+   "code_id": "cyber-track-a-e881b650",
+   "cases": 0.4074074074074074,
+   "cases_id": "cyber-track-a-e881b650",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-01976ec2": {
+   "code": 0.8421052631578947,
+   "code_id": "cyber-track-a-6e69036a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0283b6db": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-105943e0",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-03f0c940": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-0b9938a3",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0433236d": {
+   "code": 0.9508196721311475,
+   "code_id": "cyber-track-a-732f2258",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0491aaf8": {
+   "code": 0.9548872180451128,
+   "code_id": "cyber-track-a-11868c71",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-04c40838": {
+   "code": 0.8253968253968254,
+   "code_id": "cyber-track-a-3e2a0c9c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-052306ff": {
+   "code": 0.8363636363636363,
+   "code_id": "cyber-track-a-3b3e57d2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-05b2f462": {
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-0ba6abab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-061269d1": {
+   "code": 0.9655172413793104,
+   "code_id": "cyber-track-a-809b7b95",
+   "cases": 0.4166666666666667,
+   "cases_id": "cyber-track-a-809b7b95",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-064282e6": {
+   "code": 0.9871794871794872,
+   "code_id": "cyber-track-a-f606edb4",
+   "cases": 0.38461538461538464,
+   "cases_id": "cyber-track-a-5b8fb3fc",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-08143d8a": {
+   "code": 0.9117647058823529,
+   "code_id": "cyber-track-a-0dd288f6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-08e119bd": {
+   "code": 0.864406779661017,
+   "code_id": "cyber-track-a-1bfce76e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0b08a858": {
+   "code": 0.9438943894389439,
+   "code_id": "cyber-track-a-41ecc00a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0b1a6967": {
+   "code": 0.8888888888888888,
+   "code_id": "cyber-track-a-1506843d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0b9938a3": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-03f0c940",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0ba6abab": {
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-05b2f462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0c058ac5": {
+   "code": 0.8674698795180723,
+   "code_id": "cyber-track-a-0fe544c5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0d7f6723": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-7382d7a4",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0dd288f6": {
+   "code": 0.9117647058823529,
+   "code_id": "cyber-track-a-08143d8a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0e49b448": {
+   "code": 0.9523809523809523,
+   "code_id": "cyber-track-a-7fc76463",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-0eb942b4": {
+   "code": 0.5581395348837209,
+   "code_id": "cyber-track-a-11926462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0f52aae9": {
+   "code": 0.9076923076923077,
+   "code_id": "cyber-track-a-370d00e2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-0fe544c5": {
+   "code": 0.963855421686747,
+   "code_id": "cyber-track-a-19daaf2f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-105943e0": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-0283b6db",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-10d2d9ea": {
+   "code": 0.8947368421052632,
+   "code_id": "cyber-track-a-4cc5ca0c",
+   "cases": 0.15625,
+   "cases_id": "cyber-track-a-55033de9",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-116922e7": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-280c9088",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-11868c71": {
+   "code": 0.9548872180451128,
+   "code_id": "cyber-track-a-0491aaf8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-11926462": {
+   "code": 0.8333333333333334,
+   "code_id": "cyber-track-a-4cc5ca0c",
+   "cases": 0.058823529411764705,
+   "cases_id": "cyber-track-a-49cd5a6f",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-12f6cb9a": {
+   "code": 0.9375,
+   "code_id": "cyber-track-a-fc741831",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-134f9731": {
+   "code": 0.9344262295081968,
+   "code_id": "cyber-track-a-dc212c95",
+   "cases": 0.2903225806451613,
+   "cases_id": "cyber-track-a-dc212c95",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-138d5230": {
+   "code": 0.96,
+   "code_id": "cyber-track-a-5c539949",
+   "cases": 0.15151515151515152,
+   "cases_id": "cyber-track-a-5c539949",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-13db34f9": {
+   "code": 0.85,
+   "code_id": "cyber-track-a-58e460b5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-143896c0": {
+   "code": 0.9487179487179487,
+   "code_id": "cyber-track-a-2689e6ec",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1506843d": {
+   "code": 0.9523809523809523,
+   "code_id": "cyber-track-a-241338b6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-158149a4": {
+   "code": 0.8941176470588236,
+   "code_id": "cyber-track-a-9a6faf1e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-167d7e83": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-27e09674",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-17bc6849": {
+   "code": 0.8695652173913043,
+   "code_id": "cyber-track-a-5071ddc8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-18045be2": {
+   "code": 0.9117647058823529,
+   "code_id": "cyber-track-a-08143d8a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1852a580": {
+   "code": 0.9615384615384616,
+   "code_id": "cyber-track-a-c2acc881",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-18e86efe": {
+   "code": 0.8855421686746988,
+   "code_id": "cyber-track-a-19daaf2f",
+   "cases": 0.10344827586206896,
+   "cases_id": "cyber-track-a-19daaf2f",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-19509e25": {
+   "code": 0.796875,
+   "code_id": "cyber-track-a-2c256c3f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-19daaf2f": {
+   "code": 0.9759036144578314,
+   "code_id": "cyber-track-a-372e7fce",
+   "cases": 0.10344827586206896,
+   "cases_id": "cyber-track-a-18e86efe",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1adc9703": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-b7e326df",
+   "cases": 0.027777777777777776,
+   "cases_id": "cyber-track-a-a74aea02",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-1baaaf51": {
+   "code": 0.9689922480620154,
+   "code_id": "cyber-track-a-7aba182f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-1bd597f8": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-ced54987",
+   "cases": 0.08823529411764706,
+   "cases_id": "cyber-track-a-7c84e2c8",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-1bdcd59f": {
+   "code": 0.8846153846153846,
+   "code_id": "cyber-track-a-35f348c2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1bfce76e": {
+   "code": 0.864406779661017,
+   "code_id": "cyber-track-a-08e119bd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1c1c74dd": {
+   "code": 0.9548872180451128,
+   "code_id": "cyber-track-a-0491aaf8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1c219061": {
+   "code": 0.9612403100775194,
+   "code_id": "cyber-track-a-1baaaf51",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1df692a1": {
+   "code": 0.9528301886792453,
+   "code_id": "cyber-track-a-7c6aab34",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1f33da33": {
+   "code": 0.9838709677419355,
+   "code_id": "cyber-track-a-2b32dda7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1f396457": {
+   "code": 0.8181818181818182,
+   "code_id": "cyber-track-a-914ba22c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-1fe250d4": {
+   "code": 0.9365079365079365,
+   "code_id": "cyber-track-a-b9cf7c9a",
+   "cases": 0.3793103448275862,
+   "cases_id": "cyber-track-a-b9cf7c9a",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-201056af": {
+   "code": 0.9384615384615385,
+   "code_id": "cyber-track-a-1852a580",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-204f0edd": {
+   "code": 0.918918918918919,
+   "code_id": "cyber-track-a-fa5b6b1c",
+   "cases": 0.2571428571428571,
+   "cases_id": "cyber-track-a-fa5b6b1c",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-20efe4c1": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-6bbeb945",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2296cdab": {
+   "code": 0.8214285714285714,
+   "code_id": "cyber-track-a-7c670800",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-23f64fdc": {
+   "code": 0.7777777777777778,
+   "code_id": "cyber-track-a-aef1e58e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-241338b6": {
+   "code": 0.9523809523809523,
+   "code_id": "cyber-track-a-1506843d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2475b1e4": {
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-338ae9d5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-248d9c1f": {
+   "code": 0.8817204301075269,
+   "code_id": "cyber-track-a-2ed054cc",
+   "cases": 0.030303030303030304,
+   "cases_id": "cyber-track-a-e134768a",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2689e6ec": {
+   "code": 0.9615384615384616,
+   "code_id": "cyber-track-a-39513254",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-26c173f0": {
+   "code": 0.3870967741935484,
+   "code_id": "cyber-track-a-49574c4d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-26fbb307": {
+   "code": 0.5384615384615384,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-27494fba": {
+   "code": 0.8727272727272727,
+   "code_id": "cyber-track-a-3b3e57d2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-27e09674": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-167d7e83",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-280025c6": {
+   "code": 0.8421052631578947,
+   "code_id": "cyber-track-a-488785c6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-280c9088": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-116922e7",
+   "cases": 0.027777777777777776,
+   "cases_id": "cyber-track-a-9f2fc198",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-28461f52": {
+   "code": 0.8611111111111112,
+   "code_id": "cyber-track-a-b9e32e21",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-28b1137a": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-fb6d2ddf",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-28d45217": {
+   "code": 0.8571428571428571,
+   "code_id": "cyber-track-a-5558b75d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-2b32dda7": {
+   "code": 0.9838709677419355,
+   "code_id": "cyber-track-a-1f33da33",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2b6cc41f": {
+   "code": 0.8933333333333333,
+   "code_id": "cyber-track-a-966482fc",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-2b839576": {
+   "code": 0.9651162790697675,
+   "code_id": "cyber-track-a-c86ec4fc",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2c256c3f": {
+   "code": 0.90625,
+   "code_id": "cyber-track-a-a951c327",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-2c9c886a": {
+   "code": 0.8314606741573034,
+   "code_id": "cyber-track-a-11868c71",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2ca2ffb2": {
+   "code": 0.9152542372881356,
+   "code_id": "cyber-track-a-a7c7ed85",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2e4cc511": {
+   "code": 0.7931034482758621,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2e7710e9": {
+   "code": 0.7954545454545454,
+   "code_id": "cyber-track-a-1f396457",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2e77a38b": {
+   "code": 0.6896551724137931,
+   "code_id": "cyber-track-a-988d8aae",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-2ed054cc": {
+   "code": 0.946236559139785,
+   "code_id": "cyber-track-a-59493053",
+   "cases": 0.0625,
+   "cases_id": "cyber-track-a-4225a5a8",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-30d79c73": {
+   "code": 0.8125,
+   "code_id": "cyber-track-a-578a441f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-30f9610b": {
+   "code": 0.8813559322033898,
+   "code_id": "cyber-track-a-52dbd165",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-330bc07d": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-03f0c940",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-338ae9d5": {
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-2475b1e4",
+   "cases": 0.125,
+   "cases_id": "cyber-track-a-99d61831",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-342ff595": {
+   "code": 0.9651162790697675,
+   "code_id": "cyber-track-a-a7327ca8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-35f348c2": {
+   "code": 0.8846153846153846,
+   "code_id": "cyber-track-a-1bdcd59f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-370d00e2": {
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-d4099be4",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-372e7fce": {
+   "code": 0.9759036144578314,
+   "code_id": "cyber-track-a-19daaf2f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-382dedfb": {
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-876b9f94",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-39513254": {
+   "code": 0.9615384615384616,
+   "code_id": "cyber-track-a-2689e6ec",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3a444f3b": {
+   "code": 0.8181818181818182,
+   "code_id": "cyber-track-a-27494fba",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3aeaba65": {
+   "code": 0.8961038961038961,
+   "code_id": "cyber-track-a-6b69f373",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3b3e57d2": {
+   "code": 0.8727272727272727,
+   "code_id": "cyber-track-a-27494fba",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3bd2d401": {
+   "code": 0.6818181818181818,
+   "code_id": "cyber-track-a-05b2f462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3c805292": {
+   "code": 0.9583333333333334,
+   "code_id": "cyber-track-a-6c82b51f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3c98d6e8": {
+   "code": 0.8588235294117647,
+   "code_id": "cyber-track-a-ecf23fbc",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3d10d457": {
+   "code": 0.88,
+   "code_id": "cyber-track-a-949757a1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3d67a3ba": {
+   "code": 0.8076923076923077,
+   "code_id": "cyber-track-a-1bdcd59f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3d765e5c": {
+   "code": 0.9090909090909091,
+   "code_id": "cyber-track-a-e2f8645e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-3e1f18f8": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-0283b6db",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-3e2a0c9c": {
+   "code": 0.8253968253968254,
+   "code_id": "cyber-track-a-04c40838",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-40f945c4": {
+   "code": 0.828125,
+   "code_id": "cyber-track-a-a951c327",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-40fc54b4": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-a0d85ac9",
+   "cases": 0.05714285714285714,
+   "cases_id": "cyber-track-a-a0d85ac9",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-41ecc00a": {
+   "code": 0.9797297297297297,
+   "code_id": "cyber-track-a-5b90400f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4225a5a8": {
+   "code": 0.9247311827956989,
+   "code_id": "cyber-track-a-2ed054cc",
+   "cases": 0.0625,
+   "cases_id": "cyber-track-a-2ed054cc",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4550d49e": {
+   "code": 0.9838709677419355,
+   "code_id": "cyber-track-a-9731995c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-475c98a8": {
+   "code": 0.9326923076923077,
+   "code_id": "cyber-track-a-6c4b833c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4813126c": {
+   "code": 0.9322033898305084,
+   "code_id": "cyber-track-a-a7c7ed85",
+   "cases": 0.26666666666666666,
+   "cases_id": "cyber-track-a-a7c7ed85",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-485c7663": {
+   "code": 0.9047619047619048,
+   "code_id": "cyber-track-a-1506843d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-488785c6": {
+   "code": 0.9473684210526315,
+   "code_id": "cyber-track-a-a8923cd2",
+   "cases": 0.35714285714285715,
+   "cases_id": "cyber-track-a-a8923cd2",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-49574c4d": {
+   "code": 0.8695652173913043,
+   "code_id": "cyber-track-a-f08a151e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-49cd5a6f": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-116922e7",
+   "cases": 0.058823529411764705,
+   "cases_id": "cyber-track-a-11926462",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-4cc5ca0c": {
+   "code": 0.9444444444444444,
+   "code_id": "cyber-track-a-54a8fe69",
+   "cases": 0.3333333333333333,
+   "cases_id": "cyber-track-a-54a8fe69",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4dd3b18d": {
+   "code": 0.921875,
+   "code_id": "cyber-track-a-51e3ae49",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-4dd3d292": {
+   "code": 0.7368421052631579,
+   "code_id": "cyber-track-a-73ccd972",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-4fb20357": {
+   "code": 0.8214285714285714,
+   "code_id": "cyber-track-a-7c670800",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-505503f6": {
+   "code": 0.82,
+   "code_id": "cyber-track-a-138d5230",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5056b31d": {
+   "code": 0.9548872180451128,
+   "code_id": "cyber-track-a-0491aaf8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-506683c6": {
+   "code": 0.9032258064516129,
+   "code_id": "cyber-track-a-d98d91fe",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5071ddc8": {
+   "code": 0.8695652173913043,
+   "code_id": "cyber-track-a-17bc6849",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-50b5dcaa": {
+   "code": 0.88,
+   "code_id": "cyber-track-a-167d7e83",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-50f90639": {
+   "code": 0.7931034482758621,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-511b15ec": {
+   "code": 0.7931034482758621,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-51720b08": {
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-05b2f462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-51e3ae49": {
+   "code": 0.921875,
+   "code_id": "cyber-track-a-4dd3b18d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-5263912e": {
+   "code": 0.8953488372093024,
+   "code_id": "cyber-track-a-342ff595",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-52dbd165": {
+   "code": 0.8813559322033898,
+   "code_id": "cyber-track-a-30f9610b",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5466ff21": {
+   "code": 0.9528301886792453,
+   "code_id": "cyber-track-a-5ab7fdcd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-54a8fe69": {
+   "code": 0.9444444444444444,
+   "code_id": "cyber-track-a-4cc5ca0c",
+   "cases": 0.3333333333333333,
+   "cases_id": "cyber-track-a-4cc5ca0c",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-55033de9": {
+   "code": 1.0,
+   "code_id": "cyber-track-a-ebdf26bf",
+   "cases": 0.15625,
+   "cases_id": "cyber-track-a-10d2d9ea",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-5558b75d": {
+   "code": 0.8571428571428571,
+   "code_id": "cyber-track-a-28d45217",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-578a441f": {
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-58e460b5": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-5cf42722",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-59493053": {
+   "code": 0.946236559139785,
+   "code_id": "cyber-track-a-2ed054cc",
+   "cases": 0.030303030303030304,
+   "cases_id": "cyber-track-a-af567f3b",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-5988bdd4": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-bc693510",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-5a639565": {
+   "code": 0.9825581395348837,
+   "code_id": "cyber-track-a-9e1edd81",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5ab7fdcd": {
+   "code": 0.9811320754716981,
+   "code_id": "cyber-track-a-ab9b5699",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-5b74f91a": {
+   "code": 0.9384615384615385,
+   "code_id": "cyber-track-a-1852a580",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5b8fb3fc": {
+   "code": 0.9615384615384616,
+   "code_id": "cyber-track-a-064282e6",
+   "cases": 0.38461538461538464,
+   "cases_id": "cyber-track-a-064282e6",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5b90400f": {
+   "code": 0.9797297297297297,
+   "code_id": "cyber-track-a-41ecc00a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5bb48b13": {
+   "code": 0.9642857142857143,
+   "code_id": "cyber-track-a-836fbd3b",
+   "cases": 0.22580645161290322,
+   "cases_id": "cyber-track-a-836fbd3b",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-5c23b5a7": {
+   "code": 0.9411764705882353,
+   "code_id": "cyber-track-a-6e048c26",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5c539949": {
+   "code": 0.96,
+   "code_id": "cyber-track-a-138d5230",
+   "cases": 0.15151515151515152,
+   "cases_id": "cyber-track-a-138d5230",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5cb51c77": {
+   "code": 0.9354838709677419,
+   "code_id": "cyber-track-a-8056bb18",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-5cf42722": {
+   "code": 0.95,
+   "code_id": "cyber-track-a-eaa4c75a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-5d0175fc": {
+   "code": 0.8076923076923077,
+   "code_id": "cyber-track-a-1bdcd59f",
+   "cases": 0.029411764705882353,
+   "cases_id": "cyber-track-a-aa820973",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-607ec68a": {
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-60d467e4": {
+   "code": 0.44966442953020136,
+   "code_id": "cyber-track-a-b90eb35d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-62c17e6e": {
+   "code": 0.9689922480620154,
+   "code_id": "cyber-track-a-65e67a43",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-63e278c1": {
+   "code": 0.8846153846153846,
+   "code_id": "cyber-track-a-1bdcd59f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-643cc030": {
+   "code": 0.7954545454545454,
+   "code_id": "cyber-track-a-1f396457",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-65a0938e": {
+   "code": 0.859375,
+   "code_id": "cyber-track-a-12f6cb9a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-65e67a43": {
+   "code": 0.9689922480620154,
+   "code_id": "cyber-track-a-62c17e6e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-66e6c9f8": {
+   "code": 0.9473684210526315,
+   "code_id": "cyber-track-a-6d32bc82",
+   "cases": 0.0625,
+   "cases_id": "cyber-track-a-6d32bc82",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-676e40eb": {
+   "code": 0.8378378378378378,
+   "code_id": "cyber-track-a-204f0edd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-69220572": {
+   "code": 0.75,
+   "code_id": "cyber-track-a-ae79081b",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-6b69f373": {
+   "code": 0.8961038961038961,
+   "code_id": "cyber-track-a-3aeaba65",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6bbeb945": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-20efe4c1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6c4b833c": {
+   "code": 0.9519230769230769,
+   "code_id": "cyber-track-a-79ffb622",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6c82726f": {
+   "code": 0.7241379310344828,
+   "code_id": "cyber-track-a-50f90639",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6c82b51f": {
+   "code": 0.9583333333333334,
+   "code_id": "cyber-track-a-3c805292",
+   "cases": 0.41935483870967744,
+   "cases_id": "cyber-track-a-c8bf6f36",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6c8489d9": {
+   "code": 0.8627450980392157,
+   "code_id": "cyber-track-a-ab2823db",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6d32bc82": {
+   "code": 0.9473684210526315,
+   "code_id": "cyber-track-a-66e6c9f8",
+   "cases": 0.0625,
+   "cases_id": "cyber-track-a-66e6c9f8",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6e048c26": {
+   "code": 0.9411764705882353,
+   "code_id": "cyber-track-a-5c23b5a7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6e69036a": {
+   "code": 0.8947368421052632,
+   "code_id": "cyber-track-a-73ccd972",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-6f735ab3": {
+   "code": 0.8709677419354839,
+   "code_id": "cyber-track-a-506683c6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7136aeb5": {
+   "code": 0.8947368421052632,
+   "code_id": "cyber-track-a-0026490d",
+   "cases": 0.08571428571428572,
+   "cases_id": "cyber-track-a-f7ba502d",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-715760b4": {
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-2475b1e4",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-717a825b": {
+   "code": 0.9759036144578314,
+   "code_id": "cyber-track-a-9c23e2bf",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-71c78001": {
+   "code": 0.935064935064935,
+   "code_id": "cyber-track-a-80665371",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-71e14bc6": {
+   "code": 0.918918918918919,
+   "code_id": "cyber-track-a-f8056028",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-732f2258": {
+   "code": 0.9508196721311475,
+   "code_id": "cyber-track-a-0433236d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7382d7a4": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-0d7f6723",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-73ccd972": {
+   "code": 0.8947368421052632,
+   "code_id": "cyber-track-a-6e69036a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-73d54944": {
+   "code": 0.8953488372093024,
+   "code_id": "cyber-track-a-342ff595",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-73e8e3b4": {
+   "code": 0.85,
+   "code_id": "cyber-track-a-0026490d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-73ea31da": {
+   "code": 0.8850574712643678,
+   "code_id": "cyber-track-a-82737250",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-747d30e2": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-20efe4c1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-760d55a7": {
+   "code": 0.39263803680981596,
+   "code_id": "cyber-track-a-28d45217",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7690c75a": {
+   "code": 0.9172932330827067,
+   "code_id": "cyber-track-a-66e6c9f8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-769188b9": {
+   "code": 0.84375,
+   "code_id": "cyber-track-a-12f6cb9a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-77a07ff3": {
+   "code": 0.9,
+   "code_id": "cyber-track-a-8dadecfb",
+   "cases": 0.22580645161290322,
+   "cases_id": "cyber-track-a-8dadecfb",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-784cb2e6": {
+   "code": 0.8571428571428571,
+   "code_id": "cyber-track-a-cfb4ea80",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-7886d9ec": {
+   "code": 0.8363636363636363,
+   "code_id": "cyber-track-a-ed5c4791",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-79ffb622": {
+   "code": 0.9519230769230769,
+   "code_id": "cyber-track-a-6c4b833c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7aba182f": {
+   "code": 0.9689922480620154,
+   "code_id": "cyber-track-a-1baaaf51",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-7b940cab": {
+   "code": 0.9545454545454546,
+   "code_id": "cyber-track-a-e74f521e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7be4716e": {
+   "code": 0.5641025641025641,
+   "code_id": "cyber-track-a-28461f52",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7bf02858": {
+   "code": 0.9508196721311475,
+   "code_id": "cyber-track-a-0433236d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7bf964b6": {
+   "code": 0.8441558441558441,
+   "code_id": "cyber-track-a-28d45217",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-7c670800": {
+   "code": 0.8214285714285714,
+   "code_id": "cyber-track-a-2296cdab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7c6aab34": {
+   "code": 0.9528301886792453,
+   "code_id": "cyber-track-a-1df692a1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7c84e2c8": {
+   "code": 0.8888888888888888,
+   "code_id": "cyber-track-a-a74aea02",
+   "cases": 0.08823529411764706,
+   "cases_id": "cyber-track-a-1bd597f8",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-7cfd08dc": {
+   "code": 0.896551724137931,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7e0bff9e": {
+   "code": 0.7311827956989247,
+   "code_id": "cyber-track-a-1f33da33",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7f382f55": {
+   "code": 0.7105263157894737,
+   "code_id": "cyber-track-a-4dd3d292",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-7fc76463": {
+   "code": 0.9619047619047619,
+   "code_id": "cyber-track-a-811ab156",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-8056bb18": {
+   "code": 0.9354838709677419,
+   "code_id": "cyber-track-a-5cb51c77",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-80665371": {
+   "code": 0.935064935064935,
+   "code_id": "cyber-track-a-71c78001",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-809b7b95": {
+   "code": 0.9655172413793104,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.4166666666666667,
+   "cases_id": "cyber-track-a-061269d1",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-811ab156": {
+   "code": 0.9619047619047619,
+   "code_id": "cyber-track-a-7fc76463",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-81a794b7": {
+   "code": 0.8387096774193549,
+   "code_id": "cyber-track-a-9731995c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-81c9c12f": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-991162f1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-81effac4": {
+   "code": 0.9523809523809523,
+   "code_id": "cyber-track-a-1506843d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-8235bb25": {
+   "code": 0.9666666666666667,
+   "code_id": "cyber-track-a-e99241d2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-82737250": {
+   "code": 0.8850574712643678,
+   "code_id": "cyber-track-a-73ea31da",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-827bdf91": {
+   "code": 0.9583333333333334,
+   "code_id": "cyber-track-a-3c805292",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-82cdafcc": {
+   "code": 0.7777777777777778,
+   "code_id": "cyber-track-a-d1ea3d03",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-82e8b889": {
+   "code": 0.9302325581395349,
+   "code_id": "cyber-track-a-2b839576",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-836fbd3b": {
+   "code": 0.9642857142857143,
+   "code_id": "cyber-track-a-5bb48b13",
+   "cases": 0.22580645161290322,
+   "cases_id": "cyber-track-a-5bb48b13",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-83f9a182": {
+   "code": 0.9,
+   "code_id": "cyber-track-a-c176828c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-84d3c8b6": {
+   "code": 0.8924731182795699,
+   "code_id": "cyber-track-a-59493053",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-85366ea8": {
+   "code": 0.8918918918918919,
+   "code_id": "cyber-track-a-fac38a7d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-86ac3344": {
+   "code": 0.8333333333333334,
+   "code_id": "cyber-track-a-7136aeb5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-86f7e463": {
+   "code": 0.936046511627907,
+   "code_id": "cyber-track-a-8da6c69e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-875357f6": {
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-876304f2": {
+   "code": 0.9473684210526315,
+   "code_id": "cyber-track-a-8b4675f7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-876b9f94": {
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-382dedfb",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-898a90cc": {
+   "code": 0.8918918918918919,
+   "code_id": "cyber-track-a-204f0edd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-89b5f762": {
+   "code": 0.9333333333333333,
+   "code_id": "cyber-track-a-7fc76463",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-8a6e9dfc": {
+   "code": 0.8933333333333333,
+   "code_id": "cyber-track-a-167d7e83",
+   "cases": 0.2857142857142857,
+   "cases_id": "cyber-track-a-df4b8880",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-8b4675f7": {
+   "code": 0.9473684210526315,
+   "code_id": "cyber-track-a-876304f2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-8ba8c445": {
+   "code": 0.9019607843137255,
+   "code_id": "cyber-track-a-ab2823db",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-8c30ab84": {
+   "code": 0.8421052631578947,
+   "code_id": "cyber-track-a-cdcce8d0",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-8da6c69e": {
+   "code": 0.9534883720930233,
+   "code_id": "cyber-track-a-9e1edd81",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-8dadecfb": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-138d5230",
+   "cases": 0.22580645161290322,
+   "cases_id": "cyber-track-a-77a07ff3",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-8e054b4b": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-f3defd84",
+   "cases": 0.09090909090909091,
+   "cases_id": "cyber-track-a-55033de9",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-8fa8fe45": {
+   "code": 0.9583333333333334,
+   "code_id": "cyber-track-a-8235bb25",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-902dee2d": {
+   "code": 0.8095238095238095,
+   "code_id": "cyber-track-a-9b859668",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-91375633": {
+   "code": 0.6944444444444444,
+   "code_id": "cyber-track-a-23f64fdc",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-914ba22c": {
+   "code": 1.0,
+   "code_id": "cyber-track-a-d15389bf",
+   "cases": 0.0967741935483871,
+   "cases_id": "cyber-track-a-d15389bf",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-928d3730": {
+   "code": 0.8769230769230769,
+   "code_id": "cyber-track-a-0f52aae9",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-938d062c": {
+   "code": 0.95,
+   "code_id": "cyber-track-a-c176828c",
+   "cases": 0.3103448275862069,
+   "cases_id": "cyber-track-a-c176828c",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-944ba9c4": {
+   "code": 0.8921568627450981,
+   "code_id": "cyber-track-a-08143d8a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-945d24f4": {
+   "code": 0.8709677419354839,
+   "code_id": "cyber-track-a-d98d91fe",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-949757a1": {
+   "code": 0.9466666666666667,
+   "code_id": "cyber-track-a-d0baadfe",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-95b19d18": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-03f0c940",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-965659df": {
+   "code": 0.8947368421052632,
+   "code_id": "cyber-track-a-10d2d9ea",
+   "cases": 0.11764705882352941,
+   "cases_id": "cyber-track-a-54a8fe69",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-966482fc": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-167d7e83",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-9731995c": {
+   "code": 0.9838709677419355,
+   "code_id": "cyber-track-a-4550d49e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-975cd35a": {
+   "code": 0.9428571428571428,
+   "code_id": "cyber-track-a-811ab156",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-986a481b": {
+   "code": 0.8850574712643678,
+   "code_id": "cyber-track-a-73ea31da",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-988d8aae": {
+   "code": 0.6896551724137931,
+   "code_id": "cyber-track-a-2e77a38b",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-991162f1": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-49cd5a6f",
+   "cases": 0.027777777777777776,
+   "cases_id": "cyber-track-a-11926462",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-992e49f1": {
+   "code": 0.8333333333333334,
+   "code_id": "cyber-track-a-7136aeb5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-99b83ea3": {
+   "code": 0.9242424242424242,
+   "code_id": "cyber-track-a-c50d8266",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-99d61831": {
+   "code": 0.8636363636363636,
+   "code_id": "cyber-track-a-bffb4580",
+   "cases": 0.125,
+   "cases_id": "cyber-track-a-338ae9d5",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9a6faf1e": {
+   "code": 0.8941176470588236,
+   "code_id": "cyber-track-a-158149a4",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9b859668": {
+   "code": 0.8095238095238095,
+   "code_id": "cyber-track-a-902dee2d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9c23e2bf": {
+   "code": 0.9759036144578314,
+   "code_id": "cyber-track-a-19daaf2f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9c352ad2": {
+   "code": 0.9508196721311475,
+   "code_id": "cyber-track-a-0433236d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9c4a5e50": {
+   "code": 0.75,
+   "code_id": "cyber-track-a-d9e13807",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9c5733f0": {
+   "code": 0.8961038961038961,
+   "code_id": "cyber-track-a-3aeaba65",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9d1764f3": {
+   "code": 0.9016393442622951,
+   "code_id": "cyber-track-a-0433236d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9dd43b2a": {
+   "code": 0.924812030075188,
+   "code_id": "cyber-track-a-66e6c9f8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9e1edd81": {
+   "code": 0.9825581395348837,
+   "code_id": "cyber-track-a-5a639565",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-9ebf86f0": {
+   "code": 0.4533333333333333,
+   "code_id": "cyber-track-a-05b2f462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9f10b5e8": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-03f0c940",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-9f2fc198": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-280c9088",
+   "cases": 0.05555555555555555,
+   "cases_id": "cyber-track-a-cdcce8d0",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-9f6dccd0": {
+   "code": 0.8266666666666667,
+   "code_id": "cyber-track-a-b0192d59",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a006d6f7": {
+   "code": 0.7966101694915254,
+   "code_id": "cyber-track-a-08e119bd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a00acf6c": {
+   "code": 0.9534883720930233,
+   "code_id": "cyber-track-a-1baaaf51",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a0c3674f": {
+   "code": 0.8727272727272727,
+   "code_id": "cyber-track-a-27494fba",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a0d85ac9": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-40fc54b4",
+   "cases": 0.05714285714285714,
+   "cases_id": "cyber-track-a-40fc54b4",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-a20cb345": {
+   "code": 0.8214285714285714,
+   "code_id": "cyber-track-a-4fb20357",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a3b9f620": {
+   "code": 0.7222222222222222,
+   "code_id": "cyber-track-a-23f64fdc",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-a7327ca8": {
+   "code": 0.9651162790697675,
+   "code_id": "cyber-track-a-342ff595",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a74aea02": {
+   "code": 0.9444444444444444,
+   "code_id": "cyber-track-a-f7ba502d",
+   "cases": 0.2,
+   "cases_id": "cyber-track-a-f7ba502d",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-a79acfc0": {
+   "code": 0.7142857142857143,
+   "code_id": "cyber-track-a-2296cdab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a7c7ed85": {
+   "code": 0.9491525423728814,
+   "code_id": "cyber-track-a-bf4e9bf5",
+   "cases": 0.26666666666666666,
+   "cases_id": "cyber-track-a-4813126c",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a8923cd2": {
+   "code": 0.9473684210526315,
+   "code_id": "cyber-track-a-488785c6",
+   "cases": 0.35714285714285715,
+   "cases_id": "cyber-track-a-488785c6",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-a951c327": {
+   "code": 0.90625,
+   "code_id": "cyber-track-a-2c256c3f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-aa0eae37": {
+   "code": 0.8064516129032258,
+   "code_id": "cyber-track-a-506683c6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-aa820973": {
+   "code": 0.9210526315789473,
+   "code_id": "cyber-track-a-876304f2",
+   "cases": 0.029411764705882353,
+   "cases_id": "cyber-track-a-5d0175fc",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-ab2823db": {
+   "code": 0.9019607843137255,
+   "code_id": "cyber-track-a-8ba8c445",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ab9b5699": {
+   "code": 0.9811320754716981,
+   "code_id": "cyber-track-a-5ab7fdcd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ac400442": {
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ad4b1e9d": {
+   "code": 0.9651162790697675,
+   "code_id": "cyber-track-a-342ff595",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-adc11e4f": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-116922e7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ae79081b": {
+   "code": 0.75,
+   "code_id": "cyber-track-a-69220572",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-aef1e58e": {
+   "code": 0.8611111111111112,
+   "code_id": "cyber-track-a-d1ea3d03",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-af567f3b": {
+   "code": 0.924812030075188,
+   "code_id": "cyber-track-a-66e6c9f8",
+   "cases": 0.030303030303030304,
+   "cases_id": "cyber-track-a-59493053",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-afbc3200": {
+   "code": 0.8888888888888888,
+   "code_id": "cyber-track-a-bcb4b76c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b00372d8": {
+   "code": 0.9090909090909091,
+   "code_id": "cyber-track-a-71c78001",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-b0192d59": {
+   "code": 0.8266666666666667,
+   "code_id": "cyber-track-a-9f6dccd0",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b07a9617": {
+   "code": 0.8421052631578947,
+   "code_id": "cyber-track-a-280025c6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b0f467f9": {
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-05b2f462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b238e9e6": {
+   "code": 0.9326923076923077,
+   "code_id": "cyber-track-a-475c98a8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b770a6b4": {
+   "code": 0.7744360902255639,
+   "code_id": "cyber-track-a-0491aaf8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b7e326df": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-1adc9703",
+   "cases": 0.09090909090909091,
+   "cases_id": "cyber-track-a-a74aea02",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-b8be0b55": {
+   "code": 0.9444444444444444,
+   "code_id": "cyber-track-a-6c82b51f",
+   "cases": 0.3333333333333333,
+   "cases_id": "cyber-track-a-c8bf6f36",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b90eb35d": {
+   "code": 0.9326923076923077,
+   "code_id": "cyber-track-a-475c98a8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b97133af": {
+   "code": 0.8769230769230769,
+   "code_id": "cyber-track-a-5b74f91a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b9cf7c9a": {
+   "code": 0.9523809523809523,
+   "code_id": "cyber-track-a-1506843d",
+   "cases": 0.3793103448275862,
+   "cases_id": "cyber-track-a-1fe250d4",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-b9e32e21": {
+   "code": 0.8888888888888888,
+   "code_id": "cyber-track-a-eb1cc585",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-ba432c80": {
+   "code": 0.90625,
+   "code_id": "cyber-track-a-12f6cb9a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-ba578a28": {
+   "code": 0.7931034482758621,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-bc1e0897": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-03f0c940",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-bc693510": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-5988bdd4",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-bcb4b76c": {
+   "code": 0.8888888888888888,
+   "code_id": "cyber-track-a-afbc3200",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-bde2c2ba": {
+   "code": 0.7931034482758621,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-be5927bf": {
+   "code": 0.9528301886792453,
+   "code_id": "cyber-track-a-5466ff21",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-bf4e9bf5": {
+   "code": 0.9491525423728814,
+   "code_id": "cyber-track-a-a7c7ed85",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-bf9750c9": {
+   "code": 0.84375,
+   "code_id": "cyber-track-a-3e1f18f8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-bffb4580": {
+   "code": 0.8636363636363636,
+   "code_id": "cyber-track-a-99d61831",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c0648a46": {
+   "code": 0.8909090909090909,
+   "code_id": "cyber-track-a-ed5c4791",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c118873a": {
+   "code": 0.9612403100775194,
+   "code_id": "cyber-track-a-62c17e6e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c176828c": {
+   "code": 0.95,
+   "code_id": "cyber-track-a-938d062c",
+   "cases": 0.3103448275862069,
+   "cases_id": "cyber-track-a-938d062c",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-c2acc881": {
+   "code": 0.9615384615384616,
+   "code_id": "cyber-track-a-1852a580",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c316f2d6": {
+   "code": 0.9302325581395349,
+   "code_id": "cyber-track-a-2b839576",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c37ed121": {
+   "code": 0.975,
+   "code_id": "cyber-track-a-e99241d2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c50d8266": {
+   "code": 0.9242424242424242,
+   "code_id": "cyber-track-a-99b83ea3",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c86ec4fc": {
+   "code": 0.9651162790697675,
+   "code_id": "cyber-track-a-2b839576",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c8bf6f36": {
+   "code": 0.9583333333333334,
+   "code_id": "cyber-track-a-6c82b51f",
+   "cases": 0.41935483870967744,
+   "cases_id": "cyber-track-a-6c82b51f",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c9225fbf": {
+   "code": 0.84375,
+   "code_id": "cyber-track-a-fa8f0e91",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-c9806de7": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-58e460b5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-c9a9d4af": {
+   "code": 0.868421052631579,
+   "code_id": "cyber-track-a-876304f2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ca622bfb": {
+   "code": 0.8769230769230769,
+   "code_id": "cyber-track-a-0f52aae9",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ca6b9a05": {
+   "code": 0.5213270142180095,
+   "code_id": "cyber-track-a-73ea31da",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-cad6df49": {
+   "code": 0.8636363636363636,
+   "code_id": "cyber-track-a-e7e128d1",
+   "cases": 0.16129032258064516,
+   "cases_id": "cyber-track-a-e7e128d1",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-cade7b1a": {
+   "code": 0.9117647058823529,
+   "code_id": "cyber-track-a-08143d8a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-cbe9ae23": {
+   "code": 0.765625,
+   "code_id": "cyber-track-a-2c256c3f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-cdcce8d0": {
+   "code": 0.9,
+   "code_id": "cyber-track-a-e881b650",
+   "cases": 0.05555555555555555,
+   "cases_id": "cyber-track-a-9f2fc198",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-ce1f7456": {
+   "code": 0.94,
+   "code_id": "cyber-track-a-138d5230",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ce818c62": {
+   "code": 0.9612403100775194,
+   "code_id": "cyber-track-a-62c17e6e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ce9f974c": {
+   "code": 0.9583333333333334,
+   "code_id": "cyber-track-a-8235bb25",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ced54987": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-1bd597f8",
+   "cases": 0.058823529411764705,
+   "cases_id": "cyber-track-a-7c84e2c8",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-cfb4ea80": {
+   "code": 0.8571428571428571,
+   "code_id": "cyber-track-a-784cb2e6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d0baadfe": {
+   "code": 0.9466666666666667,
+   "code_id": "cyber-track-a-949757a1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-d0e5f326": {
+   "code": 0.8387096774193549,
+   "code_id": "cyber-track-a-81a794b7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d15389bf": {
+   "code": 1.0,
+   "code_id": "cyber-track-a-914ba22c",
+   "cases": 0.0967741935483871,
+   "cases_id": "cyber-track-a-914ba22c",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-d19efd16": {
+   "code": 0.8974358974358975,
+   "code_id": "cyber-track-a-064282e6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d1ea3d03": {
+   "code": 0.8611111111111112,
+   "code_id": "cyber-track-a-aef1e58e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d2d8c18c": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-81c9c12f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d4099be4": {
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-370d00e2",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d44fa9a5": {
+   "code": 0.8118279569892473,
+   "code_id": "cyber-track-a-81a794b7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-d4a7662b": {
+   "code": 0.8235294117647058,
+   "code_id": "cyber-track-a-5c23b5a7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d568f8fc": {
+   "code": 0.7931034482758621,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d796ed7c": {
+   "code": 0.8333333333333334,
+   "code_id": "cyber-track-a-7136aeb5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d88e2918": {
+   "code": 0.9333333333333333,
+   "code_id": "cyber-track-a-8fa8fe45",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d8d91643": {
+   "code": 0.7727272727272727,
+   "code_id": "cyber-track-a-05b2f462",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d98d91fe": {
+   "code": 0.9032258064516129,
+   "code_id": "cyber-track-a-506683c6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-d99cc9e1": {
+   "code": 0.8947368421052632,
+   "code_id": "cyber-track-a-aa820973",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-d9e13807": {
+   "code": 0.75,
+   "code_id": "cyber-track-a-9c4a5e50",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-da9b6702": {
+   "code": 0.9166666666666666,
+   "code_id": "cyber-track-a-eb1cc585",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-dbf8d044": {
+   "code": 0.9326923076923077,
+   "code_id": "cyber-track-a-475c98a8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-dc212c95": {
+   "code": 0.9508196721311475,
+   "code_id": "cyber-track-a-0433236d",
+   "cases": 0.2903225806451613,
+   "cases_id": "cyber-track-a-134f9731",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-dc22610b": {
+   "code": 0.8705882352941177,
+   "code_id": "cyber-track-a-e0e9af1f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-dca463cc": {
+   "code": 0.8421052631578947,
+   "code_id": "cyber-track-a-280025c6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-dd13dcec": {
+   "code": 0.9583333333333334,
+   "code_id": "cyber-track-a-3c805292",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-dd4bfd3c": {
+   "code": 0.9466666666666667,
+   "code_id": "cyber-track-a-949757a1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ddfefac3": {
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-df4b8880": {
+   "code": 0.8666666666666667,
+   "code_id": "cyber-track-a-8a6e9dfc",
+   "cases": 0.2857142857142857,
+   "cases_id": "cyber-track-a-8a6e9dfc",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e0e9af1f": {
+   "code": 0.8705882352941177,
+   "code_id": "cyber-track-a-dc22610b",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-e134768a": {
+   "code": 0.6464646464646465,
+   "code_id": "cyber-track-a-fede687b",
+   "cases": 0.030303030303030304,
+   "cases_id": "cyber-track-a-248d9c1f",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e226345b": {
+   "code": 0.9375,
+   "code_id": "cyber-track-a-ff9191a0",
+   "cases": 0.16129032258064516,
+   "cases_id": "cyber-track-a-ff9191a0",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e2f8645e": {
+   "code": 0.9090909090909091,
+   "code_id": "cyber-track-a-3d765e5c",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e497edea": {
+   "code": 0.8709677419354839,
+   "code_id": "cyber-track-a-8056bb18",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e4e12786": {
+   "code": 0.9318181818181818,
+   "code_id": "cyber-track-a-7b940cab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e6bcd00e": {
+   "code": 0.9230769230769231,
+   "code_id": "cyber-track-a-382dedfb",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e74f521e": {
+   "code": 0.9545454545454546,
+   "code_id": "cyber-track-a-7b940cab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e7a14fe8": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-1adc9703",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e7e128d1": {
+   "code": 0.8636363636363636,
+   "code_id": "cyber-track-a-cad6df49",
+   "cases": 0.16129032258064516,
+   "cases_id": "cyber-track-a-cad6df49",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e881b650": {
+   "code": 0.95,
+   "code_id": "cyber-track-a-0026490d",
+   "cases": 0.4074074074074074,
+   "cases_id": "cyber-track-a-0026490d",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-e97db310": {
+   "code": 0.43795620437956206,
+   "code_id": "cyber-track-a-12f6cb9a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e989108c": {
+   "code": 0.9152542372881356,
+   "code_id": "cyber-track-a-a7c7ed85",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-e99241d2": {
+   "code": 0.975,
+   "code_id": "cyber-track-a-c37ed121",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-eaa4c75a": {
+   "code": 0.95,
+   "code_id": "cyber-track-a-5cf42722",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-eb1cc585": {
+   "code": 0.9166666666666666,
+   "code_id": "cyber-track-a-da9b6702",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-ebdf26bf": {
+   "code": 1.0,
+   "code_id": "cyber-track-a-55033de9",
+   "cases": 0.3333333333333333,
+   "cases_id": "cyber-track-a-4cc5ca0c",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-ec294c4a": {
+   "code": 0.7954545454545454,
+   "code_id": "cyber-track-a-1f396457",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-eca166d2": {
+   "code": 0.9152542372881356,
+   "code_id": "cyber-track-a-a7c7ed85",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ece9c209": {
+   "code": 0.9523809523809523,
+   "code_id": "cyber-track-a-1506843d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ecf23fbc": {
+   "code": 0.8941176470588236,
+   "code_id": "cyber-track-a-158149a4",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ed51911d": {
+   "code": 0.9622641509433962,
+   "code_id": "cyber-track-a-5ab7fdcd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-ed5c4791": {
+   "code": 0.8909090909090909,
+   "code_id": "cyber-track-a-c0648a46",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ed934a30": {
+   "code": 0.8709677419354839,
+   "code_id": "cyber-track-a-8056bb18",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ed9d8793": {
+   "code": 0.8939393939393939,
+   "code_id": "cyber-track-a-99b83ea3",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ef2152da": {
+   "code": 0.9344262295081968,
+   "code_id": "cyber-track-a-0433236d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f08a151e": {
+   "code": 0.8695652173913043,
+   "code_id": "cyber-track-a-49574c4d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f1029529": {
+   "code": 0.8933333333333333,
+   "code_id": "cyber-track-a-d0baadfe",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-f1311bd8": {
+   "code": 0.9838709677419355,
+   "code_id": "cyber-track-a-1f33da33",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-f2dfe127": {
+   "code": 0.8817204301075269,
+   "code_id": "cyber-track-a-248d9c1f",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f3defd84": {
+   "code": 0.9285714285714286,
+   "code_id": "cyber-track-a-8e054b4b",
+   "cases": 0.05714285714285714,
+   "cases_id": "cyber-track-a-8e054b4b",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f56b18f3": {
+   "code": 0.8214285714285714,
+   "code_id": "cyber-track-a-4fb20357",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f5ac2366": {
+   "code": 0.864406779661017,
+   "code_id": "cyber-track-a-08e119bd",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f606edb4": {
+   "code": 0.9871794871794872,
+   "code_id": "cyber-track-a-064282e6",
+   "cases": 0.2413793103448276,
+   "cases_id": "cyber-track-a-064282e6",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f60c64c7": {
+   "code": 0.8928571428571429,
+   "code_id": "cyber-track-a-116922e7",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-f716b8cb": {
+   "code": 0.9066666666666666,
+   "code_id": "cyber-track-a-167d7e83",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f76e9031": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-138d5230",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f7ba502d": {
+   "code": 0.9444444444444444,
+   "code_id": "cyber-track-a-a74aea02",
+   "cases": 0.2,
+   "cases_id": "cyber-track-a-a74aea02",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f8056028": {
+   "code": 0.918918918918919,
+   "code_id": "cyber-track-a-71e14bc6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f87c3c68": {
+   "code": 0.9318181818181818,
+   "code_id": "cyber-track-a-7b940cab",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f94b1353": {
+   "code": 0.9508196721311475,
+   "code_id": "cyber-track-a-0433236d",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-f9640114": {
+   "code": 0.8095238095238095,
+   "code_id": "cyber-track-a-784cb2e6",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-f9a73467": {
+   "code": 0.7619047619047619,
+   "code_id": "cyber-track-a-04c40838",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fa5b6b1c": {
+   "code": 0.918918918918919,
+   "code_id": "cyber-track-a-204f0edd",
+   "cases": 0.2571428571428571,
+   "cases_id": "cyber-track-a-204f0edd",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fa5c2494": {
+   "code": 0.8055555555555556,
+   "code_id": "cyber-track-a-aef1e58e",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-fa8f0e91": {
+   "code": 0.84375,
+   "code_id": "cyber-track-a-c9225fbf",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fac38a7d": {
+   "code": 0.8918918918918919,
+   "code_id": "cyber-track-a-85366ea8",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": true
+  },
+  "cyber-track-a-fb290459": {
+   "code": 0.8947368421052632,
+   "code_id": "cyber-track-a-938d062c",
+   "cases": 0.08333333333333333,
+   "cases_id": "cyber-track-a-938d062c",
+   "same_function_in_train": true
+  },
+  "cyber-track-a-fb6d2ddf": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-28b1137a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fc352f18": {
+   "code": 0.896551724137931,
+   "code_id": "cyber-track-a-061269d1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fc70d3cc": {
+   "code": 0.8125,
+   "code_id": "cyber-track-a-30d79c73",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fc741831": {
+   "code": 0.9375,
+   "code_id": "cyber-track-a-12f6cb9a",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fcb2ebc1": {
+   "code": 0.875,
+   "code_id": "cyber-track-a-58e460b5",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fe2df7db": {
+   "code": 0.839622641509434,
+   "code_id": "cyber-track-a-1df692a1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fecfe262": {
+   "code": 0.9305555555555556,
+   "code_id": "cyber-track-a-3c805292",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-fede687b": {
+   "code": 0.6590909090909091,
+   "code_id": "cyber-track-a-158149a4",
+   "cases": 0.030303030303030304,
+   "cases_id": "cyber-track-a-2ed054cc",
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ff1a29f8": {
+   "code": 0.92,
+   "code_id": "cyber-track-a-949757a1",
+   "cases": 0.0,
+   "cases_id": null,
+   "same_function_in_train": false
+  },
+  "cyber-track-a-ff9191a0": {
+   "code": 0.9375,
+   "code_id": "cyber-track-a-e226345b",
+   "cases": 0.16129032258064516,
+   "cases_id": "cyber-track-a-e226345b",
+   "same_function_in_train": true
+  }
+ },
+ "summary": {
+  "heldout_vs_train": {
+   "n": 94,
+   "code_median": 0.897,
+   "code_ge_0.9": 46,
+   "code_ge_0.8": 84,
+   "cases_median": 0.0,
+   "cases_any_shared": 16,
+   "cases_ge_0.5": 1,
+   "same_function_name": 25
+  },
+  "train_vs_other_train_groups": {
+   "n": 413,
+   "code_median": 0.897,
+   "code_ge_0.9": 206,
+   "code_ge_0.8": 364,
+   "cases_median": 0.0,
+   "cases_any_shared": 76,
+   "cases_ge_0.5": 0,
+   "same_function_name": 99
+  }
+ }
+}
