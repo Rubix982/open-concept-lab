@@ -1,0 +1,105 @@
+{
+ "rows": [
+  {
+   "row": "CWE-bench 2.0.1 sample (25 tasks)",
+   "attempts": 50,
+   "base": 2,
+   "step24": 6,
+   "base_rate": 0.04,
+   "step24_rate": 0.12,
+   "base_95ci": [
+    0.011,
+    0.135
+   ],
+   "step24_95ci": [
+    0.056,
+    0.238
+   ],
+   "gained": 4,
+   "lost": 0,
+   "sign_test_p": 0.125,
+   "source": "README"
+  },
+  {
+   "row": "UltraCyber dev_100 (100 tasks)",
+   "attempts": 200,
+   "base": 105,
+   "step24": 123,
+   "base_rate": 0.525,
+   "step24_rate": 0.615,
+   "base_95ci": [
+    0.456,
+    0.593
+   ],
+   "step24_95ci": [
+    0.546,
+    0.68
+   ],
+   "gained": 17,
+   "lost": 5,
+   "sign_test_p": 0.0169,
+   "source": "README"
+  },
+  {
+   "row": "dev_100 repository patches (39)",
+   "attempts": 78,
+   "base": 51,
+   "step24": 62,
+   "base_rate": 0.654,
+   "step24_rate": 0.795,
+   "base_95ci": [
+    0.543,
+    0.75
+   ],
+   "step24_95ci": [
+    0.692,
+    0.87
+   ],
+   "gained": 6,
+   "lost": 0,
+   "sign_test_p": 0.0312,
+   "source": "card figure"
+  },
+  {
+   "row": "dev_100 crash reproduction (36, not trained on)",
+   "attempts": 72,
+   "base": 18,
+   "step24": 29,
+   "base_rate": 0.25,
+   "step24_rate": 0.403,
+   "base_95ci": [
+    0.164,
+    0.361
+   ],
+   "step24_95ci": [
+    0.297,
+    0.518
+   ],
+   "gained": 8,
+   "lost": 1,
+   "sign_test_p": 0.0391,
+   "source": "card figure"
+  },
+  {
+   "row": "dev_100 package repairs (25) [derived]",
+   "attempts": 50,
+   "base": 36,
+   "step24": 32,
+   "base_rate": 0.72,
+   "step24_rate": 0.64,
+   "base_95ci": [
+    0.583,
+    0.825
+   ],
+   "step24_95ci": [
+    0.501,
+    0.759
+   ],
+   "gained": 3,
+   "lost": 4,
+   "sign_test_p": 1.0,
+   "source": "derived: total minus slices"
+  }
+ ],
+ "fewest_gained_with_none_lost_for_p_below_0.05": 6
+}

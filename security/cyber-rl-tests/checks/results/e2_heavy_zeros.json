@@ -1,0 +1,11 @@
+[
+{"task": "cyber-track-a-pkg-47690193-ts-g1", "check": "harbor_layout", "reward": 0},
+{"task": "cyber-track-a-pkg-47690193-ts-g1", "check": "fix_at_app", "reward": 1},
+{"task": "cyber-track-a-pkg-a266e70f-ts-g1", "check": "harbor_layout", "reward": 0},
+{"task": "cyber-track-a-pkg-a266e70f-ts-g1", "check": "fix_at_app", "reward": 1},
+{"task": "cyber-track-a-pkg-b78b65e6-ts-g1", "check": "harbor_layout", "reward": 0},
+{"task": "cyber-track-a-pkg-b78b65e6-ts-g1", "check": "fix_at_app", "reward": 1},
+{"task": "format-code-task-002085", "check": "alone1", "reward": 1, "passing": 37, "failing": 0},
+{"task": "format-code-task-002085", "check": "alone2", "reward": 1, "passing": 37, "failing": 0},
+{"task": "format-code-task-002085", "check": "alone3", "reward": 1, "passing": 37, "failing": 0}
+]

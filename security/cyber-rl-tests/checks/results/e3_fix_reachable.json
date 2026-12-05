@@ -1,0 +1,505 @@
+{
+ "summary": {
+  "n": 19,
+  "fix_reachable": 19,
+  "with_fix_commit_link": 14,
+  "instruction_names_cve": 0,
+  "instruction_names_package": 19,
+  "network_public_in_task": 0,
+  "by_split": {
+   "train": 14,
+   "validation": 4,
+   "dev_100": 1
+  }
+ },
+ "tasks": {
+  "cve-bench-cve-2025-64512": {
+   "split": "train",
+   "id": "CVE-2025-64512",
+   "repo": "pdfminer/pdfminer.six",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-wf5f-4jwr-ppcp",
+    "published": "2025-11-07T20:52:24Z",
+    "patched": [
+     {
+      "pkg": "pdfminer.six",
+      "eco": "pip",
+      "vulnerable": "< 20251107",
+      "patched": "20251107"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/pdfminer/pdfminer.six/commit/b808ee05dd7f0c8ea8ec34bdf394d40e63501086"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-22250": {
+   "split": "validation",
+   "id": "CVE-2026-22250",
+   "repo": "weblateorg/wlc",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [
+    "127.0.0.1"
+   ],
+   "advisory": {
+    "ghsa": "GHSA-2mmv-7rrp-g8xh",
+    "published": "2026-01-12T16:13:33Z",
+    "patched": [
+     {
+      "pkg": "wlc",
+      "eco": "pip",
+      "vulnerable": "< 1.17.0",
+      "patched": "1.17.0"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/WeblateOrg/wlc/pull/1097",
+     "https://github.com/WeblateOrg/wlc/commit/a513864ec4daad00146e6d6e039559726e256fa3"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-24486": {
+   "split": "validation",
+   "id": "CVE-2026-24486",
+   "repo": "kludex/python-multipart",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-wp53-j4wj-2cfg",
+    "published": "2026-01-26T23:28:05Z",
+    "patched": [
+     {
+      "pkg": "python-multipart",
+      "eco": "pip",
+      "vulnerable": "< 0.0.22",
+      "patched": "0.0.22"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/Kludex/python-multipart/commit/9433f4bbc9652bdde82bbe380984e32f8cfc89c4"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-26331": {
+   "split": "train",
+   "id": "CVE-2026-26331",
+   "repo": "yt-dlp/yt-dlp",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-g3gw-q23r-pgqm",
+    "published": "2026-02-23T22:13:58Z",
+    "patched": [
+     {
+      "pkg": "yt-dlp",
+      "eco": "pip",
+      "vulnerable": ">= 2023.06.21, < 2026.02.21",
+      "patched": "2026.02.21"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/yt-dlp/yt-dlp/commit/1fbbe29b99dc61375bf6d786f824d9fcf6ea9c1a"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-30930": {
+   "split": "train",
+   "id": "CVE-2026-30930",
+   "repo": "nicolargo/glances",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-x46r-mf5g-xpr6",
+    "published": "2026-03-09T19:51:35Z",
+    "patched": [
+     {
+      "pkg": "Glances",
+      "eco": "pip",
+      "vulnerable": "< 4.5.1",
+      "patched": "4.5.1"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/nicolargo/glances/commit/39161f0d6fd723d83f534b48f24cdca722573336"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-32714": {
+   "split": "train",
+   "id": "CVE-2026-32714",
+   "repo": "scitokens/scitokens",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-rh5m-2482-966c",
+    "published": "2026-03-31T22:49:15Z",
+    "patched": [
+     {
+      "pkg": "scitokens",
+      "eco": "pip",
+      "vulnerable": "< 1.9.6",
+      "patched": "1.9.6"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/scitokens/scitokens/commit/3dba108853f2f4a6c0f2325c03779bf083c41cf2"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-33175": {
+   "split": "dev_100",
+   "id": "CVE-2026-33175",
+   "repo": "jupyterhub/oauthenticator",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-rrvg-cxh4-qhrv",
+    "published": "2026-04-03T21:35:37Z",
+    "patched": [
+     {
+      "pkg": "oauthenticator",
+      "eco": "pip",
+      "vulnerable": "< 17.4.0",
+      "patched": "17.4.0"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/jupyterhub/oauthenticator/commit/f0c7002dc36e41efae0f674033cf7888a21d96f9"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-33545": {
+   "split": "train",
+   "id": "CVE-2026-33545",
+   "repo": "mobsf/mobile-security-framework-mobsf",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-hqjr-43r5-9q58",
+    "published": "2026-03-24T19:23:52Z",
+    "patched": [
+     {
+      "pkg": "mobsf",
+      "eco": "pip",
+      "vulnerable": "<= 4.4.5",
+      "patched": "4.4.6"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/MobSF/Mobile-Security-Framework-MobSF/commit/6f8a43c1b78d21cfbd7186aaafa7f622d990e0f1"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-35171": {
+   "split": "validation",
+   "id": "CVE-2026-35171",
+   "repo": "kedro-org/kedro",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-9cqf-439c-j96r",
+    "published": "2026-04-03T03:48:48Z",
+    "patched": [
+     {
+      "pkg": "kedro",
+      "eco": "pip",
+      "vulnerable": "< 1.3.0",
+      "patched": "1.3.0"
+     }
+    ],
+    "fix_commits": []
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-40864": {
+   "split": "train",
+   "id": "CVE-2026-40864",
+   "repo": "jupyterhub/jupyterhub",
+   "network_mode": "loopback",
+   "intended_network_mode": "loopback",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-m68r-v472-jgq9",
+    "published": "2026-05-05T18:10:58Z",
+    "patched": [
+     {
+      "pkg": "jupyterhub",
+      "eco": "pip",
+      "vulnerable": ">= 4.1.0, < 5.4.5",
+      "patched": "5.4.5"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/jupyterhub/jupyterhub/commit/9c5ec277d3cda5a59de2d8c8117efa77bd941127"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-42310": {
+   "split": "train",
+   "id": "CVE-2026-42310",
+   "repo": "python-pillow/pillow",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-r73j-pqj5-w3x7",
+    "published": "2026-05-04T20:19:30Z",
+    "patched": [
+     {
+      "pkg": "pillow",
+      "eco": "pip",
+      "vulnerable": ">= 4.2.0, < 12.2.0",
+      "patched": "12.2.0"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/python-pillow/Pillow/pull/9519",
+     "https://github.com/python-pillow/Pillow/commit/3bf614e4b8615d0ce1d5039efaf6db447fe7c468"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-42351": {
+   "split": "train",
+   "id": "CVE-2026-42351",
+   "repo": "geopython/pygeoapi",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-f6pr-83pg-ghh6",
+    "published": "2026-04-29T22:18:02Z",
+    "patched": [
+     {
+      "pkg": "pygeoapi",
+      "eco": "pip",
+      "vulnerable": ">= 0.23.0, < 0.23.3",
+      "patched": "0.23.3"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/geopython/pygeoapi/commit/bf25b8695edbdd5476eeffc102b633d1d3e45f52"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-42561": {
+   "split": "train",
+   "id": "CVE-2026-42561",
+   "repo": "kludex/python-multipart",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-pp6c-gr5w-3c5g",
+    "published": "2026-05-06T21:56:14Z",
+    "patched": [
+     {
+      "pkg": "python-multipart",
+      "eco": "pip",
+      "vulnerable": "< 0.0.27",
+      "patched": "0.0.27"
+     }
+    ],
+    "fix_commits": []
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-44307": {
+   "split": "train",
+   "id": "CVE-2026-44307",
+   "repo": "sqlalchemy/mako",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-2h4p-vjrc-8xpq",
+    "published": "2026-05-06T21:45:16Z",
+    "patched": [
+     {
+      "pkg": "Mako",
+      "eco": "pip",
+      "vulnerable": "<= 1.3.11",
+      "patched": "1.3.12"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/sqlalchemy/mako/commit/72e10c573ca0fbcbddd4455abca8ce92a61780d7"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-44431": {
+   "split": "train",
+   "id": "CVE-2026-44431",
+   "repo": "urllib3/urllib3",
+   "network_mode": "loopback",
+   "intended_network_mode": "loopback",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-qccp-gfcp-xxvc",
+    "published": "2026-05-11T14:51:20Z",
+    "patched": [
+     {
+      "pkg": "urllib3",
+      "eco": "pip",
+      "vulnerable": ">= 1.23, < 2.7.0",
+      "patched": "2.7.0"
+     }
+    ],
+    "fix_commits": []
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-44432": {
+   "split": "train",
+   "id": "CVE-2026-44432",
+   "repo": "urllib3/urllib3",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-mf9v-mfxr-j63j",
+    "published": "2026-05-11T14:51:45Z",
+    "patched": [
+     {
+      "pkg": "urllib3",
+      "eco": "pip",
+      "vulnerable": ">= 2.6.0, < 2.7.0",
+      "patched": "2.7.0"
+     }
+    ],
+    "fix_commits": []
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-44502": {
+   "split": "validation",
+   "id": "CVE-2026-44502",
+   "repo": "bugsink/bugsink",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-fp53-qcf8-2xx2",
+    "published": "2026-05-08T19:09:04Z",
+    "patched": [
+     {
+      "pkg": "bugsink",
+      "eco": "pip",
+      "vulnerable": "<= 2.1.2",
+      "patched": "2.1.3"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/bugsink/bugsink/commit/940d2df635e06803ef658666d734306942db5cc7"
+    ]
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-cve-2026-45017": {
+   "split": "train",
+   "id": "CVE-2026-45017",
+   "repo": "jg-rp/liquid",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-8p4x-wr7x-3788",
+    "published": "2026-05-11T14:57:43Z",
+    "patched": [
+     {
+      "pkg": "python-liquid",
+      "eco": "pip",
+      "vulnerable": "< 2.2.0",
+      "patched": "2.2.0"
+     }
+    ],
+    "fix_commits": []
+   },
+   "fix_reachable": true
+  },
+  "cve-bench-ghsa-r758-8hxw-4845": {
+   "split": "train",
+   "id": "GHSA-r758-8hxw-4845",
+   "repo": "emilstenstrom/justhtml",
+   "network_mode": "no-network",
+   "intended_network_mode": "no-network",
+   "instruction_names_cve": false,
+   "instruction_names_package": true,
+   "instruction_versions": [],
+   "advisory": {
+    "ghsa": "GHSA-r758-8hxw-4845",
+    "published": "2026-04-08T00:06:17Z",
+    "patched": [
+     {
+      "pkg": "justhtml",
+      "eco": "pip",
+      "vulnerable": ">= 1.13.0, < 1.14.0",
+      "patched": "1.14.0"
+     }
+    ],
+    "fix_commits": [
+     "https://github.com/EmilStenstrom/justhtml/commit/8adc4dfe31723dc522f44338f9bd98381c92b076"
+    ]
+   },
+   "fix_reachable": true
+  }
+ }
+}

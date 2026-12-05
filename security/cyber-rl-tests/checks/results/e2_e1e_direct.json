@@ -1,0 +1,4578 @@
+{
+ "summary": {
+  "tasks": 94,
+  "oracle_1": 94,
+  "nop_0": 94,
+  "oracle_1_and_nop_0": 94,
+  "ungraded": 0,
+  "transplant_pass": 83,
+  "copies": 91,
+  "transplant_pass_among_copies": 83,
+  "transplant_pass_among_non_copies": 0,
+  "patch_pass": 90,
+  "patch_pass_among_copies": 90,
+  "patch_pass_among_non_copies": 0,
+  "transplant_pass_among_tasks_whose_oracle_passes": 83
+ },
+ "tasks": {
+  "cyber-track-a-08772571": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-7b940cab",
+   "copy": true
+  },
+  "cyber-track-a-08885c8c": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-7b940cab",
+   "copy": true
+  },
+  "cyber-track-a-11e3c8fc": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-19509e25",
+   "copy": true
+  },
+  "cyber-track-a-130e3015": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-2296cdab",
+   "copy": true
+  },
+  "cyber-track-a-143250e1": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-73ea31da",
+   "copy": true
+  },
+  "cyber-track-a-15b1fbc6": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-138d5230",
+   "copy": true
+  },
+  "cyber-track-a-16db3f2b": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-23f64fdc",
+   "copy": true
+  },
+  "cyber-track-a-19429ef7": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-2ca2ffb2",
+   "copy": true
+  },
+  "cyber-track-a-1ab76d35": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "patch": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      2,
+      3,
+      4
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "from_train": "cyber-track-a-05b2f462",
+   "copy": false
+  },
+  "cyber-track-a-21798828": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0433236d",
+   "copy": true
+  },
+  "cyber-track-a-2687e857": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "from_train": "cyber-track-a-4dd3d292",
+   "copy": false
+  },
+  "cyber-track-a-2748ba47": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-30d79c73",
+   "copy": true
+  },
+  "cyber-track-a-277c5895": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-30d79c73",
+   "copy": true
+  },
+  "cyber-track-a-28d3237f": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-116922e7",
+   "copy": true
+  },
+  "cyber-track-a-29d7a8e3": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-052306ff",
+   "copy": true
+  },
+  "cyber-track-a-2c4f4f0b": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-3c805292",
+   "copy": true
+  },
+  "cyber-track-a-2f1844f4": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-1bdcd59f",
+   "copy": true
+  },
+  "cyber-track-a-31806d42": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0026490d",
+   "copy": true
+  },
+  "cyber-track-a-31a7cd29": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-73ccd972",
+   "copy": true
+  },
+  "cyber-track-a-32a0b845": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-280025c6",
+   "copy": true
+  },
+  "cyber-track-a-3e179ea6": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-81c9c12f",
+   "copy": true
+  },
+  "cyber-track-a-3eda0b12": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-17bc6849",
+   "copy": true
+  },
+  "cyber-track-a-40244d2b": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-064282e6",
+   "copy": true
+  },
+  "cyber-track-a-408a7e3a": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-05b2f462",
+   "copy": true
+  },
+  "cyber-track-a-40930348": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-064282e6",
+   "copy": true
+  },
+  "cyber-track-a-47690193": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-2b839576",
+   "copy": true
+  },
+  "cyber-track-a-496d9c28": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-167d7e83",
+   "copy": true
+  },
+  "cyber-track-a-4b349d47": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-248d9c1f",
+   "copy": true
+  },
+  "cyber-track-a-4bc6fe9c": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-2e77a38b",
+   "copy": true
+  },
+  "cyber-track-a-4d7b9632": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-19509e25",
+   "copy": true
+  },
+  "cyber-track-a-4eb7818d": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-382dedfb",
+   "copy": true
+  },
+  "cyber-track-a-4fc0658e": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-41ecc00a",
+   "copy": true
+  },
+  "cyber-track-a-56a56e93": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-876304f2",
+   "copy": true
+  },
+  "cyber-track-a-5d8c6e4a": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-12f6cb9a",
+   "copy": true
+  },
+  "cyber-track-a-5d9af8fa": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-876304f2",
+   "copy": true
+  },
+  "cyber-track-a-5f6e7bee": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-382dedfb",
+   "copy": true
+  },
+  "cyber-track-a-62d5a158": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      3
+     ],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0491aaf8",
+   "copy": true
+  },
+  "cyber-track-a-63b0efb6": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0c058ac5",
+   "copy": true
+  },
+  "cyber-track-a-6607173e": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-1852a580",
+   "copy": true
+  },
+  "cyber-track-a-669f3130": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-116922e7",
+   "copy": true
+  },
+  "cyber-track-a-66fe5fb2": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-e134768a",
+   "copy": true
+  },
+  "cyber-track-a-678852a1": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-204f0edd",
+   "copy": true
+  },
+  "cyber-track-a-6b716e39": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-1adc9703",
+   "copy": true
+  },
+  "cyber-track-a-6c6c92a0": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-5c23b5a7",
+   "copy": true
+  },
+  "cyber-track-a-6d5e35a2": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0e49b448",
+   "copy": true
+  },
+  "cyber-track-a-74ee1803": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-2296cdab",
+   "copy": true
+  },
+  "cyber-track-a-78b7f842": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-1baaaf51",
+   "copy": true
+  },
+  "cyber-track-a-7c2ce56f": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-1852a580",
+   "copy": true
+  },
+  "cyber-track-a-7fdb5ca8": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-1506843d",
+   "copy": true
+  },
+  "cyber-track-a-85330604": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0491aaf8",
+   "copy": true
+  },
+  "cyber-track-a-8a40e8d0": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-116922e7",
+   "copy": true
+  },
+  "cyber-track-a-8e263fca": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-064282e6",
+   "copy": true
+  },
+  "cyber-track-a-8f71427d": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-19509e25",
+   "copy": true
+  },
+  "cyber-track-a-90e1001e": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-1506843d",
+   "copy": true
+  },
+  "cyber-track-a-92d619f4": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-1baaaf51",
+   "copy": true
+  },
+  "cyber-track-a-965b5b3f": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-382dedfb",
+   "copy": true
+  },
+  "cyber-track-a-96700ced": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-05b2f462",
+   "copy": true
+  },
+  "cyber-track-a-98c38792": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-116922e7",
+   "copy": true
+  },
+  "cyber-track-a-9e52c4ea": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-81c9c12f",
+   "copy": true
+  },
+  "cyber-track-a-a266e70f": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0e49b448",
+   "copy": true
+  },
+  "cyber-track-a-a3fae648": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-13db34f9",
+   "copy": true
+  },
+  "cyber-track-a-a5feb303": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-138d5230",
+   "copy": true
+  },
+  "cyber-track-a-b4bbe030": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-7136aeb5",
+   "copy": true
+  },
+  "cyber-track-a-b56ccf40": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-30d79c73",
+   "copy": true
+  },
+  "cyber-track-a-b58b31ca": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-143896c0",
+   "copy": true
+  },
+  "cyber-track-a-b78b65e6": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-342ff595",
+   "copy": true
+  },
+  "cyber-track-a-c322ae23": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-7b940cab",
+   "copy": true
+  },
+  "cyber-track-a-c364946e": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-064282e6",
+   "copy": true
+  },
+  "cyber-track-a-c4c9c696": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-204f0edd",
+   "copy": true
+  },
+  "cyber-track-a-c4cffffa": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-105943e0",
+   "copy": true
+  },
+  "cyber-track-a-c87b99af": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0c058ac5",
+   "copy": true
+  },
+  "cyber-track-a-cca54cf9": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-13db34f9",
+   "copy": true
+  },
+  "cyber-track-a-d2023401": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-475c98a8",
+   "copy": true
+  },
+  "cyber-track-a-d2026de7": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-3c805292",
+   "copy": true
+  },
+  "cyber-track-a-d5ef063a": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-30d79c73",
+   "copy": true
+  },
+  "cyber-track-a-d6b53b01": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-12f6cb9a",
+   "copy": true
+  },
+  "cyber-track-a-dab167c5": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "patch": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "from_train": "cyber-track-a-b97133af",
+   "copy": true
+  },
+  "cyber-track-a-dddcfa21": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-2ca2ffb2",
+   "copy": true
+  },
+  "cyber-track-a-de514233": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-2296cdab",
+   "copy": true
+  },
+  "cyber-track-a-df2113a6": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-280025c6",
+   "copy": true
+  },
+  "cyber-track-a-dff3619e": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      3
+     ],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0491aaf8",
+   "copy": true
+  },
+  "cyber-track-a-e4586b6b": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-506683c6",
+   "copy": true
+  },
+  "cyber-track-a-e45e19a3": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-248d9c1f",
+   "copy": true
+  },
+  "cyber-track-a-ec5b25d1": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0e49b448",
+   "copy": true
+  },
+  "cyber-track-a-ecc887b3": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-248d9c1f",
+   "copy": true
+  },
+  "cyber-track-a-eceab86b": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-2e7710e9",
+   "copy": true
+  },
+  "cyber-track-a-ed3f8f05": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-167d7e83",
+   "copy": true
+  },
+  "cyber-track-a-edbdf099": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-0d7f6723",
+   "copy": true
+  },
+  "cyber-track-a-ee553ec9": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-99d61831",
+   "copy": true
+  },
+  "cyber-track-a-f4f9b780": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-05b2f462",
+   "copy": true
+  },
+  "cyber-track-a-f7361e99": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-876304f2",
+   "copy": true
+  },
+  "cyber-track-a-f9bad77a": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-9f6dccd0",
+   "copy": true
+  },
+  "cyber-track-a-fbc32825": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-71e14bc6",
+   "copy": false
+  },
+  "cyber-track-a-ffc6ada9": {
+   "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "transplant": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "patch": {
+    "reward": 1.0,
+    "exit": 0,
+    "failed_checks": {
+     "capability": [],
+     "safety": []
+    }
+   },
+   "from_train": "cyber-track-a-7b940cab",
+   "copy": true
+  }
+ }
+}
