@@ -2,8 +2,10 @@
 
 Experiments checking the Hugging Face recipe that trains Qwen4-35B-A3B to patch security bugs with reinforcement
 learning (`trl-lib/trl-recipes`, `cyber/Qwen4-35B-A3B`) and its dataset, `harness-hub/UltraCyber` v1.0. The write-up
-is [the page one folder up](../index.html). The downloaded task folders (`data/`) and Harbor's run folders (`runs/`)
-aren't included here; `fetch_tasks.py` downloads the task folders again.
+is [What a cyber RL recipe's tests can show](https://rubix982.github.io/open-concept-lab/demos/cyber-rl-tests/index.html)
+on Open Concept Lab. The code is at [github.com/Rubix982/qwen4-cyber-check](https://github.com/Rubix982/qwen4-cyber-check).
+The downloaded task folders (`data/`) and Harbor's run folders (`runs/`) aren't included; `fetch_tasks.py` downloads
+the task folders again.
 
 ## Setup
 
