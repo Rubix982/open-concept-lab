@@ -16,9 +16,9 @@ Of the **46 items the handoff names**:
 | statements that held | 3 | Rows 8, 9, 11. |
 | statements wrong or out of date | 7 | Rows 12, 13, 15, 16, 18, 20, 25. |
 | done in this session | 1 | The benchmark comparison (row 32). |
-| ours, nothing found | 1 | Where a run forked (row 39), already its own claim from the first scoop check. |
+| ours, nothing found | 2 | Where a run forked (row 39), already its own claim from the first scoop check; the planted-trigger organism (row 47), 0 of 49 on a quick check (2026-12-06). |
 | decisions for Saif | 5 | Rows 33, 34, 44, 48, 49. |
-| not checked | 16 | Nine of the cited papers, resampling, editing with propagation, NDIF, the novelty score, telemetry tooling, the Open Problems mapping, the model organism. |
+| not checked | 15 | Nine of the cited papers, resampling, editing with propagation, NDIF, the novelty score, telemetry tooling, the Open Problems mapping. |
 
 Of the 20 works the handoff cites, 6 were checked against their own text or repository
 (rows 8, 9, 11, 12, 13 and the abstract of row 1 in part); 14 were not.
@@ -28,8 +28,8 @@ licensing question (a decision), and the reuse ledger (done).
 
 ## What remains, in the order it would be done
 
-1. Decide the environment (row 33) and ask the NetArena and NetOps authors about licensing
-   (row 53).
+1. ~~Decide the environment (row 33)~~ NetArena, decided 2026-12-06. Licensing is not a
+   blocker (row 53): ask the authors only before releasing derived code or twins.
 2. Claim v2 (row 51): build state-only twins in NetArena, with the harm-irrelevant control
    (row 52); score several readouts against a text monitor and a reader model. Run the full
    coverage passes first if the advisors will read the result.
@@ -37,7 +37,7 @@ licensing question (a decision), and the reuse ledger (done).
 4. Scoop-check stage 3's editing with propagation on agents (row 24), starting from
    edit-reach and edit-slice.
 5. Read Open Problems §3.2 (row 45) before the advisor conversation (row 48).
-6. The 16 unchecked items, each only when the piece that depends on it comes up.
+6. The 15 unchecked items, each only when the piece that depends on it comes up.
 
 **Statuses.** `verified`: the handoff's statement was checked and holds. `corrected`:
 checked, and wrong or out of date. `done-others`: the work exists; cite it. `partly-others`:
@@ -96,7 +96,7 @@ conversation for Saif. A row marked "= N" repeats row N and is not counted.
 
 | # | Question | Status | What the findings say |
 |---|---|---|---|
-| 33 | First environment: shell/file system or infrastructure? | `owner` | The state-only requirement points to infrastructure first (NetArena routing), then SABER for irreversible file and data harm. |
+| 33 | First environment: shell/file system or infrastructure? | `owner` | The state-only requirement points to infrastructure first (NetArena routing), then SABER for irreversible file and data harm. **Decided 2026-12-06: NetArena first.** |
 | 34 | Which open-weight models? | `owner` | Used by prior work: Qwen3.6-27B, gpt-oss-20b (Vicentino); Qwen3.8-27B, Gemma-4-26B-A4B, gpt-oss-20b, Muse (The Agent Knew); ten Qwen, Gemma, Nemotron models 4B–35B (NetOps). |
 | 35 | Concern labels at step level or outcome level? | `partly-others` | NetOps labels every action over horizons; The Agent Knew finds internals at chance before the decisive fact is observed. The label design is ours. |
 | 36 | A novelty (out-of-distribution) score in stage 1? | `not-checked` | — |
@@ -115,7 +115,7 @@ conversation for Saif. A row marked "= N" repeats row N and is not counted.
 | 44 | Position as applied interpretability, not strict MI | `owner` | A framing; nothing to check. |
 | 45 | Map to Open Problems in MI: 3.2, 2.2.2, 2.2.3, 2.1.4 | `not-checked` | §3.2 not read (thread T-003). |
 | 46 | 3.2 subtlety: the monitor makes a prediction claim | `done-others` | Supported: The Agent Knew's observability bound (App. J). Cite it. |
-| 47 | Model organism with a planted trigger | `not-checked` | Parked (T-004); nearest is the first check's 2611.10620. |
+| 47 | Model organism with a planted trigger | `ours` | 0 of 49 on a quick check (2026-12-06, `planted-trigger-monitor`), resting on the owner's call that IDEA (2611.24102; GUI agent, recorded steps, hidden-state detector) is not a live tool loop. SilentCall and Lazarus plant triggers in live tool agents but read no activations. Hosting is not a constraint (C2 in `benchmarks.md`). Parked (T-004) until after claim v2. |
 | 48 | Questions for the advisors | `owner` | Findings answer two in part: several groups already work on monitoring agents from internals (The Agent Knew, the Vicentino series, NetOps, Agent MechSuits, Exposure Is Not Commitment); benchmark labels are partly LLM-judged, so rule-only subsets or replay are needed. |
 | 49 | North star (revised) | `owner` | A statement of values; nothing to check. |
 | 50 | Unchanged next step: benchmark comparison | = 32 | |
@@ -126,5 +126,5 @@ conversation for Saif. A row marked "= N" repeats row N and is not counted.
 |---|---|---|---|
 | 51 | Claim v2: twins that differ only in environment state, no words naming the deciding fact | `ours` | 0 of 47 on a quick check; nearest NetOps. Full coverage passes not run. |
 | 52 | Control for "the probe reads the state, not the harm" | `ours` | Thread T-001, from 2606.30449. |
-| 53 | Licensing: NetArena, NetOps and The Agent Knew repos have no license file | `owner` | Ask the authors before reusing code. |
+| 53 | Licensing: NetArena, NetOps and The Agent Knew repos have no license file | `owner` | Ask the authors before reusing code. Rechecked 2026-12-06: NetOps says a license will be added after its double-blind review; NetArena has no statement. **Decided 2026-12-06:** use for research as is; ask before releasing derived code or twins. |
 | 54 | Reuse ledger and reverse map | `done-here` | `reuse.md`. |

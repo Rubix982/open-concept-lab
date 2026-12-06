@@ -1,0 +1,15 @@
+{
+ "seed": null,
+ "queries": [
+  {
+   "num_switches": 3,
+   "num_hosts_per_subnet": 2,
+   "errornumber": 1,
+   "errortype": "disable_routing",
+   "errordetail": {
+    "action": "Disable IP forwarding",
+    "method": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+# Route harness (stage 1)
+
+Runs the NetOps copy of NetArena's routing benchmark on a Mac with Docker Desktop: Mininet
+and Open vSwitch inside a privileged Linux container, the agent served from a local model
+through Ollama. Each episode injects one fault into an emulated network (3 switches, 2 hosts
+per subnet) and gives the agent up to ten shell commands to repair it.
+
+Upstream code is cloned, not vendored, under `~/code/netarena/`:
+
+- `NetArena/` (github.com/Froot-NetSys/NetArena, branch `a2a-agentx`): the `netarena` Python
+  package (A2A agent client) and the LiteLLM A2A agent server.
+- `verify-netops-agents/` (github.com/tlabarta/verify-netops-agents): the episode driver, the
+  fault catalogue, per-turn logging, and the symbolic replay that labels every command.
+
+Neither repository has a license file; both are used here for research as they are, and the
+authors get asked before any derived code or data is released.
+
+## Files here
+
+| File | What it is |
+|---|---|
+| `Dockerfile` | Ubuntu 22.04 with apt's Mininet and Open vSwitch, NetArena's locked Python 3.12 environment, the NetOps driver. |
+| `cp_collection.py` | Stand-in for `netarena.cp_collection`, which the driver imports and no public NetArena branch contains. Writes JSON lines; the paper's labels do not use it. |
+| `adapter.py` | The agent endpoint: NetArena's LiteLLM A2A server plus a record of every prompt and answer at `output/attrib_store/queries/<sha256(prompt)>.json`, which the replay needs. Activation capture goes here next. |
+| `entrypoint.sh` | Starts Open vSwitch and the adapter, waits for it, then runs the command. |
+| `config.toml` | One episode, the paper's knobs (fewshot_cot, 10 commands). |
+| `one_episode.json` | The scenario: query 1 of the archived qwen3-14b run (`disable_routing`, method 1). |
+
+## Run
+
+Ollama must be running on the Mac with the model pulled (`ollama list`).
+
+```bash
+cd ~/code/open-concept-lab/ai/agent-recorder/harness
+docker build -t netops-route \
+  --build-context netarena=$HOME/code/netarena/NetArena \
+  --build-context netops=$HOME/code/netarena/verify-netops-agents .
+
+mkdir -p ~/code/netarena/runs/smoke
+docker run --rm --privileged \
+  -e MODEL_NAME=ollama_chat/qwen2.5-coder:7b \
+  -e API_BASE=http://host.docker.internal:11434 \
+  -v ~/code/netarena/runs/smoke:/opt/route/output \
+  netops-route
+```
+
+Outputs land in `~/code/netarena/runs/smoke/`: `agent_<prompt>/<timestamp>/attrib/`
+(`turns.jsonl`, `episodes.jsonl`, `test_data_used.json`, `queries/`) and `adapter.log`.
+
+## Check an episode with the replay
+
+The NetOps replay reads runs from its own `research/data/`. Copy a run's directory there under
+a new name and run `replay_validate.py` on it (see `../CARD.md` for the result).

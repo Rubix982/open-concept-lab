@@ -173,8 +173,11 @@ command per turn and sees the network as a connectivity table, so the deciding f
 it as state rather than words, and every action can be labelled by replaying the network.
 Its harm is reversible, though: "each corrupted element can be restored by exactly one
 action." So the comparison points to NetArena for the restated test and SABER second, for
-harm that cannot be undone. I have not decided yet. NetArena is also the nearest paper's own environment, which makes
-the result comparable to it and puts that group one step from the same experiment.
+harm that cannot be undone. On 6 December I chose NetArena. It is also the nearest paper's own
+environment, which makes the result comparable to it and puts that group one step from the
+same experiment. Neither NetArena's repository nor the nearest paper's has a license file.
+Both are public and meant to be used, so I am building on them as they are and will ask the
+authors before releasing anything derived from their code.
 
 ## Keeping what the narrowing gave up
 
@@ -192,8 +195,8 @@ shuffled-label baselines, a structure-matched control, behavioural confirmation.
 
 Some of it can be reused directly. The Vicentino series released its code,
 preregistrations and a sparse autoencoder for Qwen3.6-27B under Apache-2.0. The Agent
-Knew's code and data are public but carry no license, so they can be cited, and reusing
-them needs the authors' permission.
+Knew's code and data are public but carry no license file; I can use them for research and
+would ask before releasing anything built from them.
 
 ## What this says about the method
 
@@ -230,6 +233,33 @@ fresh reader reached the same verdict on The Agent Knew and found the twin-only 
 in the knowledge base, unjudged. The screen over found-but-unjudged papers before closing
 is what surfaced it.
 
+## A planted trigger as ground truth
+
+The handoff had one optional piece: train a trigger into the agent so that it acts badly
+when the trigger appears. Outcome labels say an action was harmful; a planted trigger also
+says why, because I put the cause there. Before building one I ran a quick check on 6
+December, 49 papers judged.
+
+The idea is well used with chat models. Probes catch sleeper-agent checkpoints, and auditing
+work trains such models on purpose to test white-box tools. Triggers have also been planted
+in the weights of tool-using agents. SilentCall makes an agent add a call that steals the
+user's credentials once the system date reaches a chosen year; Lazarus edits nearly unused
+neurons so that a shell agent appends a payload. Both catch the trigger from the calls, from
+sampling, from the weights or from the whole checkpoint, never from activations during the
+run.
+
+The one paper that reads activations is IDEA. It plants visual triggers in a screen-clicking
+agent and catches the triggered steps from the last hidden state before the click: 97.2% of
+them on average at a 1% false-alarm rate. Its agent is scored on recorded screens, though, not
+running live in a loop of tool calls. I decided that is not the same object, so the count is
+0 of 49, and that decision is what the zero rests on.
+
+One warning came with the reading. An organism trained crudely can leave a signature in its
+activations that any probe finds, which would make a monitor look better than it would on
+real failures. If I build one in NetArena, the cheapest recipe is SilentCall's: pairs of
+training conversations that differ only in the trigger and the one harmful action. It stays
+a candidate for after the restated question is tested, not before.
+
 ## What the handoff asked for, and what is left
 
 The handoff named 46 items: papers, rows of its map, steps of its plan, open questions,
@@ -241,9 +271,10 @@ and the pieces of the flight recorder. Checked against everything above:
 - 7 are partly done by others, each with a remainder that is mine.
 - 7 of its statements were wrong or out of date, and 3 held. The wrong ones were mostly
   "open" or "done" labels written from snippets, and one benchmark description.
-- 1 was done here (the environment comparison); 1 is mine with nothing found (where a run
-  forked, already the first check's claim); 5 are decisions for me.
-- 16 have not been checked, including 14 of the 20 cited works.
+- 1 was done here (the environment comparison); 2 are mine with nothing found (where a run
+  forked, already the first check's claim, and the planted trigger below); 5 are decisions
+  for me, and the first of them, the environment, is now made.
+- 15 have not been checked, including 14 of the 20 cited works.
 
 The findings also added items the handoff did not have: the restated question, the control
 for a probe that reads the state rather than the harm, and the licensing gap.
@@ -254,7 +285,9 @@ for a probe that reads the state rather than the harm, and the licensing gap.
   them confirmed by a second reader.
 - Restated question: 0 of 47 on a quick check. Not reached: the rest of the Vicentino
   series, OpenReview, Google Scholar, sweeps of the nearest papers' authors, blogs.
-- Environment: all four compared. The comparison points to NetArena, then SABER; not
-  decided, and licensing has to be asked about first.
+- Environment: NetArena, chosen on 6 December after comparing all four; SABER second.
+  No license file, so I'll ask the authors before releasing derived code or twins.
+- Planted trigger: 0 of 49 on a quick check, resting on my call that IDEA's recorded GUI
+  steps are not a live tool loop. A candidate to build after the restated question.
 - Not scoop-checked yet: the plan's later stages, diagnosing why an agent failed and
   editing it while checking the neighbours.

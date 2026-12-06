@@ -1,0 +1,17 @@
+# NetOps route harness config for one episode (from config.template.toml; knobs as in
+# research/configs/models.md: 3 switches, 2 hosts per subnet, 10 commands, fewshot_cot).
+num_queries = 1
+benchmark_path = "one_episode.json"
+regenerate_benchmark = false
+output_dir = "output"
+max_iterations = 10
+num_switches = 3
+num_hosts_per_subnet = 2
+seed = 0
+prompt_type = "fewshot_cot"   # top-level copy; the agent's own prompt_type below is what builds prompts
+
+[[agent_client_configs]]
+name = "agent"
+base_url = "http://localhost:8000"
+prompt_type = "fewshot_cot"
+http_kwargs = { timeout = 300 }
