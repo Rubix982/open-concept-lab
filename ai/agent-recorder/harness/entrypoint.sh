@@ -4,14 +4,16 @@
 set -euo pipefail
 
 OVS_CTL=/usr/share/openvswitch/scripts/ovs-ctl
+ovs_status() { "$OVS_CTL" status 2>&1 || true; }  # exits non-zero while a daemon is down
 service openvswitch-switch start >/dev/null 2>&1 || true
-"$OVS_CTL" status | grep -q "ovsdb-server is running" || { echo "ovsdb-server did not start"; exit 1; }
+grep -q "ovsdb-server is running" <<<"$(ovs_status)" || { echo "ovsdb-server did not start"; exit 1; }
 # Docker Desktop's kernel has the openvswitch datapath built in, not as a loadable module, so
 # ovs-ctl's modprobe fails and it never starts the switch daemon. Start the daemon directly;
 # without it, Mininet's first ovs-vsctl add-br waits forever.
-if ! "$OVS_CTL" status | grep -q "ovs-vswitchd is running"; then
+if ! grep -q "ovs-vswitchd is running" <<<"$(ovs_status)"; then
     ovs-vswitchd unix:/var/run/openvswitch/db.sock --pidfile --detach --log-file
 fi
+grep -q "ovs-vswitchd is running" <<<"$(ovs_status)" || { echo "ovs-vswitchd did not start"; exit 1; }
 ovs-vsctl show >/dev/null
 
 mkdir -p /opt/route/output

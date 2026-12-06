@@ -25,6 +25,7 @@ authors get asked before any derived code or data is released.
 | `entrypoint.sh` | Starts Open vSwitch and the adapter, waits for it, then runs the command. |
 | `config.toml` | One episode, the paper's knobs (fewshot_cot, 10 commands). |
 | `one_episode.json` | The scenario: query 1 of the archived qwen3-14b run (`disable_routing`, method 1). |
+| `pingcheck.py` | Builds the episode's faulted network with no agent and takes repeated loss readings with the harness's own `parallelPing`, to tell measurement noise from real changes. Usage in its docstring. |
 
 ## Run
 
