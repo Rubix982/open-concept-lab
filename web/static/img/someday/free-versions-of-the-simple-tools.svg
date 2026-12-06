@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Two sheets of text compared side by side, the changed lines marked in red and green. The price tag that was tied to them has had its string cut by a pair of scissors and drifts away. Beside them an open toolbox marked free spills small tools: a ruler, a pencil, a magnifier.">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.033" numOctaves="2" seed="41"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.1"/>
+    </filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="42"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.05 0"/></filter>
+  </defs>
+  <rect width="800" height="560" fill="#f4f1ea"/>
+  <rect width="800" height="560" filter="url(#grain)"/>
+
+  <!-- a warm wash behind the work, a cool one where the tag is going -->
+  <ellipse cx="400" cy="275" rx="310" ry="175" fill="#f2c46d" opacity="0.16"/>
+  <ellipse cx="700" cy="120" rx="110" ry="70" fill="#4338a8" opacity="0.06"/>
+
+  <g filter="url(#rough)" fill="none" stroke="#2b2a28" stroke-linecap="round" stroke-linejoin="round">
+    <!-- the two texts, side by side -->
+    <path d="M352 128 L498 120 L506 338 L360 346 Z" fill="#fffdf8" stroke-width="2.6"/>
+    <path d="M522 124 L668 130 L662 348 L516 342 Z" fill="#fffdf8" stroke-width="2.6"/>
+    <!-- what was taken out, on the left -->
+    <path d="M370 196 L488 190 L489 208 L371 214 Z" fill="#e8836b" fill-opacity="0.45" stroke="none"/>
+    <!-- what came in, on the right -->
+    <path d="M534 190 L652 195 L651 213 L533 208 Z" fill="#7fa98a" fill-opacity="0.5" stroke="none"/>
+    <path d="M532 262 L650 267 L649 285 L531 280 Z" fill="#7fa98a" fill-opacity="0.5" stroke="none"/>
+    <g stroke-width="1.8" opacity="0.7">
+      <path d="M374 160 L476 155 M375 180 L470 175 M376 204 L482 199 M377 228 L462 224 M378 252 L480 247 M379 276 L455 272 M380 300 L472 296 M381 322 L440 319"/>
+      <path d="M538 160 L640 164 M537 180 L630 184 M536 202 L644 206 M536 226 L620 229 M535 250 L638 254 M534 274 L640 278 M533 298 L612 301 M533 320 L630 323"/>
+    </g>
+    <!-- the lines that match, and the one that does not -->
+    <path d="M500 160 L518 161 M500 252 L516 252" stroke-width="1.6" stroke-dasharray="2 5" opacity="0.6"/>
+    <path d="M495 203 C 505 196, 515 196, 526 203" stroke="#a4442f" stroke-width="2"/>
+
+    <!-- the price tag, cut loose -->
+    <path d="M664 138 C 680 128, 690 122, 700 118" stroke-width="1.6"/>
+    <path d="M722 102 C 730 94, 738 84, 746 75" stroke-width="1.6"/>
+    <g transform="rotate(-24 730 78)">
+      <path d="M690 60 L740 60 L756 78 L740 96 L690 96 Z" fill="#f2c46d" stroke-width="2.4"/>
+      <circle cx="744" cy="78" r="4" fill="#f4f1ea" stroke-width="1.8"/>
+    </g>
+    <!-- the scissors that did it -->
+    <circle cx="688" cy="150" r="10" fill="#f4f1ea" stroke="#4338a8" stroke-width="2.4"/>
+    <circle cx="704" cy="158" r="10" fill="#f4f1ea" stroke="#4338a8" stroke-width="2.4"/>
+    <path d="M694 142 L724 100 M700 150 L732 116" stroke="#4338a8" stroke-width="2.6"/>
+
+    <!-- the toolbox, open, and the small tools in it -->
+    <path d="M78 348 L104 300 L292 300 L314 348" fill="#c96a54" fill-opacity="0.55" stroke-width="2.4"/>
+    <path d="M128 360 L150 262 L170 266 L148 364 Z" fill="#f2c46d" stroke-width="2.2"/>
+    <path d="M140 300 L152 302 M144 284 L154 286 M136 318 L148 320 M132 336 L144 338" stroke-width="1.4"/>
+    <path d="M196 354 L228 252" stroke-width="7" stroke="#4338a8" opacity="0.7"/>
+    <path d="M228 252 L234 232 L222 248 Z" fill="#2b2a28" stroke-width="1.6"/>
+    <circle cx="268" cy="268" r="20" fill="#fffdf8" stroke-width="2.6"/>
+    <path d="M256 284 L238 318" stroke-width="5"/>
+    <path d="M80 348 L316 348 L302 456 L94 456 Z" fill="#e8836b" fill-opacity="0.8" stroke-width="2.6"/>
+    <path d="M168 336 C 172 316, 222 316, 226 336" stroke-width="3"/>
+    <path d="M94 384 L302 384" stroke-width="1.6" opacity="0.5"/>
+
+    <path d="M60 470 L740 470" stroke-width="2" opacity="0.55"/>
+  </g>
+
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2b2a28">
+    <text x="198" y="428" font-size="30" font-style="italic" text-anchor="middle">free</text>
+    <text x="714" y="85" font-size="20" text-anchor="middle" transform="rotate(-24 730 78)">$</text>
+  </g>
+</svg>
