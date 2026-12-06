@@ -26,7 +26,9 @@ Conferences, journals, workshops and competitions, soonest deadline first, with 
   ICLR blogpost track, ACL, ICML, SemEval, the MIB leaderboard and the two
   journals. Every other date was worked out from the last edition, shows only
   its month, and is marked <em>unchecked</em>. Each of those needs reading again
-  once its call is published.
+  once its call is published. Three were added on 6 December 2026, each read
+  off its own page: MechIR at ECIR, the second phase of NDIF's Looped Lens
+  Challenge, and Martian's interpretability prize.
 </Notice>
 
 <details>
@@ -48,7 +50,7 @@ Conferences, journals, workshops and competitions, soonest deadline first, with 
 
 ## Where it gets judged
 
-Looking back at 2026: this field has **no competition culture to speak of** — one competition ran, against five workshops — and most of its venues are **non-archival**, so unfinished work is welcome and a submission does not spend the result.
+Looking back at 2026: this field ran **few competitions**, four against five workshops, and most of its venues are **non-archival**, so unfinished work is welcome and a submission does not spend the result.
 
 <Venues view="lookback" />
 
@@ -57,7 +59,7 @@ Looking back at 2026: this field has **no competition culture to speak of** — 
 <Notice>
   <strong>Every entry carries its own source, and unverified ones say so.</strong>
   A description read off a search result is not a verified fact even when the
-  name is right; this project has made that mistake twice. One of the seven is
+  name is right; this project has made that mistake twice. One of the ten is
   unchecked, a funding programme that exists only on grant aggregators, and it
   must not be cited or planned around until somebody has opened the primary page.
 </Notice>
@@ -68,7 +70,7 @@ NeurIPS 2026 runs across three sites, Sydney from 6 December and Atlanta and Par
 
 ## What these venues asked for that nothing here answers
 
-Read against the work, five of the six venues name something this notebook has no evidence for.
+Read against the work, five of the six venues read on 15 November name something this notebook has no evidence for.
 
 <div className="ocl-wide ocl-gaps">
 
