@@ -30,6 +30,64 @@ references:
 
 It started with a diff. I searched for an online diff checker, because comparing two random sets of text locally in an IDE is actually awkward. The site I landed on, Diffchecker, also sells premium features that I felt could be offered for free now. So I want to take something like that and make a large collection of tools for people who really need them but don't have the money to pay, which is still a very large part of this world.
 
+**What else people pay for.** Sorted by the person and the moment they get stuck, because that moment is when people pay. The catches are the common ones, not checked site by site.
+
+*Someone filling in a form before a deadline*
+
+- **Shrink a photo or a signature to an exact size.** Exam and job forms ask for a photo and a signature under a set number of kilobytes, at set pixel sizes. People pay a shop, or fight an ad-covered site, to get there.
+- **Passport and visa photos.** Crop to a country's size and head position, whiten the background, and lay six on one sheet, so a photo shop prints all of them for the price of one print.
+- **Compress a PDF under an upload limit.** Portals reject anything over a few megabytes, and free PDF sites often cap how many files a day.
+- **Sign a PDF.** Draw a signature once and place it. E-signature services sell a monthly plan for what is often a single signature.
+- **Type onto a scanned form.** Fill in a form that only ever existed as a scan.
+- **Phone photos of pages, into one clean PDF.** Straighten, crop, turn to black and white. Free scanner apps stamp their name on it.
+
+*A student*
+
+- **Citations in the right style** from a link or a DOI, without the ads.
+- **A lecture recording, as text.** Transcription is sold by the minute, and a speech model can now run in the browser, slowly.
+- **A PDF, read aloud.** The browser already has voices.
+- **Flashcards and printable quizzes** from a page of notes.
+
+*Someone looking for a job*
+
+- **A CV that downloads as a PDF.** The usual catch: building it is free and downloading it is not.
+- **A CV against a job post.** Which words from the post are missing from the CV. It's the diff checker again, pointed at something people care about.
+
+*A freelancer or a small shop*
+
+- **Invoices and receipts** with their own logo, as a PDF, with no watermark.
+- **A QR code that never expires.** Some free QR makers point the code through their own server, and it stops working when the trial ends. A plain QR code holds the link itself and works for as long as the link does.
+- **A menu or price list page** for a small restaurant, for that QR code to open.
+- **A product photo without its background.** Free versions often give a small image and charge for the full size.
+- **A video trimmed and compressed** to fit WhatsApp or an email. Free editors stamp a watermark.
+- **Two spreadsheets compared**, or one cleaned of duplicate rows. Diffchecker's free plan limits its Excel comparison as well.
+
+*A family, or a group of friends*
+
+- **A bill or a trip split** between people who paid different amounts.
+- **A committee tracked.** The rotating savings pool, common across South Asia and much of the world: who has paid this month, and whose turn it is to take the pot.
+- **Wedding and event invitations** without paying for each template.
+- **iPhone photos (HEIC) turned into JPGs** for the person whose computer won't open them.
+
+*Anyone, for privacy*
+
+- **A photo's location removed** before it is posted.
+- **Text blacked out in a PDF properly**, so the words under the box are gone and not just covered.
+- **A file locked with a password** before it is sent.
+
+**The shapes of the paywall.** Going down the list, the catch takes a handful of forms:
+
+- a one-time job sold as a monthly plan (signing one PDF)
+- free to make, paid to take away (the CV, the full-size photo)
+- a watermark on your own work (scans, videos)
+- a daily limit (PDF tools)
+- something that quietly stops working (the QR code)
+- ads around the thing you came for
+
+The first two hurt most, because people meet them at a deadline and pay to get past it.
+
+**If I started tomorrow.** Three tools that run entirely in the browser, are needed at a deadline, and sit behind one of those catches: a photo and signature shrunk to the form's exact size, a passport photo sheet, and signing a PDF.
+
 **What I'd want to know first.**
 
 - Which paid tools do people search for most, and which of their paid features could run entirely in the browser? Comparing two texts, converting a file or merging PDFs can. Saving and sharing need a server, and a server costs money every month.
