@@ -15,7 +15,7 @@ references:
   - group: "Free collections that already exist"
     title: "CyberChef, from GCHQ"
     url: "https://github.com/gchq/CyberChef"
-    note: "\"The Cyber Swiss Army Knife\": encoding, encryption, compression and data analysis, all in the browser. Apache-2.0, about 37,000 stars."
+    note: "\"The Cyber Swiss Army Knife\": encoding, encryption, compression and data analysis. Operations are dragged into a recipe that runs as you type, the recipe and input fit in the link (#recipe=...&input=...), and the README says none of the input \"is ever sent to the CyberChef web server\". Apache-2.0, about 37,000 stars."
   - group: "Free collections that already exist"
     title: "OmniTools"
     url: "https://github.com/iib0011/omni-tools"
@@ -86,15 +86,26 @@ It started with a diff. I searched for an online diff checker, because comparing
 
 The first two hurt most, because people meet them at a deadline and pay to get past it.
 
+**Recipes, the way CyberChef chains them.** CyberChef is worth copying in one way above all. You drag operations into a recipe, it runs them in order on your input every time something changes, and the whole recipe fits in a link, so it can be shared. All of it runs in the browser. It is Apache-2.0, so the code can be built on, though not its name.
+
+Everyday jobs are chains too:
+
+- a visa photo: remove the background, crop to the country's size, whiten, shrink under the form's limit
+- a job application: the CV as a PDF, compressed under the portal's limit, renamed the way the portal asks
+- a scanned form: photos into one PDF, straightened, black and white, signed, compressed
+- a product listing: background removed, cropped square, resized, compressed
+
+What CyberChef asks of its user is the problem. It starts from an empty recipe and a long list of operations named for what they do to data, like XOR and Base64. The everyday version would start from the job: someone picks "passport photo for a Schengen visa" and the chain is already built, shown as steps they can see and change. Because a recipe lives in a link, each one can also be its own page, titled in the words people search for, which is what the search problem below needs.
+
 **If I started tomorrow.** Three tools that run entirely in the browser, are needed at a deadline, and sit behind one of those catches: a photo and signature shrunk to the form's exact size, a passport photo sheet, and signing a PDF.
 
 **What I'd want to know first.**
 
 - Which paid tools do people search for most, and which of their paid features could run entirely in the browser? Comparing two texts, converting a file or merging PDFs can. Saving and sharing need a server, and a server costs money every month.
-- Free collections already exist: IT-Tools, CyberChef and OmniTools are open source and have tens of thousands of stars on GitHub between them. Do the people I have in mind ever find them? My guess is that someone who isn't a developer and types "compare two texts" into Google lands on the paid site, but that is a guess to check.
+- Free collections already exist: IT-Tools, CyberChef and OmniTools are open source and well known among developers. I write code for a living and had never heard of CyberChef or OmniTools, so the person filling in a form almost certainly hasn't. Do the people I have in mind ever find them? My guess is that someone who types "compress pdf to 200kb" into Google lands on a paid site, but that is a guess to check.
 - For a small job like comparing two texts, do people now just paste both into a chatbot instead of looking for a tool?
 
-**The hard part.** Building got cheap, but being found didn't. Search is how the person in the itch arrives, and the sites at the top have years of links behind them. When an AI summary sits above the results, people click a normal result less often: Pew measured 8% of visits against 15% in 2025, in the US. A search for a tool may lose less, since a summary can't compare two texts for anyone, but I haven't seen that measured.
+**The hard part.** Building got cheap, but being found didn't. Search is how the person in the itch arrives, and the sites at the top have years of links behind them. When an AI summary sits above the results, people click a normal result less often: Pew measured 8% of visits against 15% in 2025, in the US. A search for a tool may lose less, since a summary can't compare two texts for anyone, but I haven't seen that measured. Someone in a hurry types the task ("passport photo 35x45", "compare two texts") and uses the first page that works without signing up. Search matches pages to those words, so each tool needs a page of its own, named in them. A collection under one name, like CyberChef, says nothing about the task someone typed.
 
 **What keeps free free.** A tool that runs entirely in the browser is a static page, so it costs almost nothing to host and doesn't need ads to pay for itself. It is also private. Diffchecker promises "your files never leave your device" only on its paid desktop plans, and a browser-only tool could promise that to everyone. That could be the reason someone picks it.
 
