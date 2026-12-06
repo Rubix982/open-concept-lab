@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubQ Savant check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Mono:wght@500&family=Source+Sans+3:wght@400..600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a fact check read on an instrument: every trace carries its scale and its source
+   IDEA    a digital storage oscilloscope: screens with a 10 x 8 graticule, a colour per input, a settings line on each
+           screen, cursors and a measurement readout, and saved reference traces (SubQ's own figures, white)
+   PICTURE the claim screens themselves, large; the overview is a list of findings, one per line, each with its trace
+   COLOUR  instrument case #0e1214, screen #05080a; Savant #9ea327, Haiku #24abd0, Sonnet #bd3da8, Opus #22b95b
+           (validated for dark: band, chroma, CVD, contrast); SubQ's figures #e8eef0; status good/warning/critical + icons
+   TYPE    Chakra Petch 600 headings, Source Sans 3 at 430 for reading, IBM Plex Mono 500 for settings and readouts */
+:root{color-scheme:dark;--case:#0e1214;--bez:#182024;--line:#2c363b;--scr:#05080a;--ink:#e3eaec;--mute:#9fb4ba;
+  --ch1:#9ea327;--ch2:#24abd0;--ch3:#bd3da8;--ch4:#22b95b;--ref:#e8eef0;--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;--head:"Chakra Petch","Source Sans 3",sans-serif;--max:1760px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--case);color:var(--ink);font:430 17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:#8fd3e6}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,3.4vw,48px);max-width:30ch}
+h2{font-size:clamp(24px,2.4vw,34px);margin-bottom:16px}
+h3{font-size:clamp(18px,1.6vw,22px)}
+.band{padding:clamp(28px,4vw,64px) max(4vw,16px)}
+.in{max-width:var(--max);margin:0 auto}
+.prose,.lead p{max-width:75ch}
+.lead p{font-size:18px;margin:14px 0 0;color:#cbd6d9}
+.top{background:#090c0e;border-bottom:1px solid var(--line);padding:10px max(4vw,16px);font-size:14px;color:var(--mute)}
+.top .in{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.find{list-style:none;margin:28px 0 0;padding:0;counter-reset:f;border-top:1px solid var(--line)}
+.find li{border-bottom:1px solid var(--line)}
+.find a{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,280px);gap:6px 20px;align-items:start;padding:12px 4px;color:inherit;text-decoration:none}
+.find a:hover,.find a:focus-visible{background:#121a1d}
+.find a::before{counter-increment:f;content:counter(f);font:500 15px var(--mono);color:var(--mute);padding-top:3px}
+.find .t{font-size:17.5px;line-height:1.45}
+.find .t b{font-weight:600}
+.find figure{margin:0;background:var(--scr);border-radius:6px;padding:6px 8px 4px}
+.find svg{width:100%;height:46px;display:block}
+.find figcaption{font-size:12px;color:var(--mute);line-height:1.3;margin-top:2px}
+@media(max-width:760px){.find a{grid-template-columns:2em minmax(0,1fr)}.find figure{grid-column:2}}
+.st{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--mono);padding:2px 9px 2px 6px;border-radius:14px;border:1px solid;align-self:flex-start;max-width:100%;line-height:1.35}
+.st::before{flex:none;font-size:12px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;color:#05080a;font-weight:700}
+.st.good{color:#7fe08f;border-color:#1f6b2b}.st.good::before{content:"✓";background:var(--good)}
+.st.warn{color:#ffd57a;border-color:#7a5a12}.st.warn::before{content:"!";background:var(--warn)}
+.st.bad{color:#ff9a9a;border-color:#7a2526}.st.bad::before{content:"✗";background:var(--bad)}
+.st.none{color:#c3cfd2;border-color:#4a5a61}.st.none::before{content:"?";background:#9fb4ba}
+nav.scroll{position:sticky;top:0;z-index:5;background:rgba(9,12,14,.96);border-block:1px solid var(--line);display:flex;gap:6px 22px;overflow-x:auto;padding:12px max(4vw,16px);font-size:15px;white-space:nowrap}
+nav.scroll a{color:var(--mute);text-decoration:none;flex:none}nav.scroll a:hover{color:var(--ink)}
+@media(max-width:900px){nav.scroll{position:static}}
+.claim{border-top:1px solid var(--line)}
+.qv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 48px;align-items:start;margin:4px 0 8px}
+blockquote{margin:0;font:600 clamp(19px,1.7vw,24px)/1.3 var(--head);color:#f1f5f6}
+cite{display:block;font:430 14.5px/1.4 "Source Sans 3",sans-serif;color:var(--mute);margin-top:8px;font-style:normal}
+.verdict{display:flex;flex-direction:column;gap:8px;font-size:18px}
+.verdict p{margin:0}
+.explain{max-width:75ch;margin:18px 0 0}
+.explain p{margin:0 0 10px}
+.block{margin-top:34px}
+.block>h3{max-width:60ch}
+.block>p{max-width:75ch;margin:8px 0 0}
+.bez{background:var(--bez);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:14px}
+.scr{background:var(--scr);border-radius:10px;padding:16px 18px 14px}
+.set{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 12.5px var(--mono);color:#8fb0b8;border-bottom:1px solid #162026;padding-bottom:8px;margin-bottom:10px}
+.set span{overflow-wrap:anywhere}
+.sub{margin:0 0 10px;font-size:15.5px;color:#b9c6ca;max-width:95ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.fig{position:relative;min-height:360px}
+.fig.short{min-height:220px}.fig.tall{min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.read{font:500 13.5px/1.45 var(--mono);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:#d5e0e3}
+.read h4{margin:0 0 8px;font:500 13.5px var(--mono);color:var(--mute)}
+.read .r{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:3px 0}
+.read .sw{width:11px;height:11px;border-radius:50%}
+.read .v{text-align:right;white-space:nowrap}
+.read .x{grid-column:2/4;color:var(--mute);font-size:12.5px;margin-top:-2px}
+.read .bigv{font-size:30px;line-height:1.1;color:var(--ink);margin:4px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;font-size:15.5px}
+.ctl input[type=range]{width:min(340px,100%);height:44px;accent-color:var(--ch2)}
+.ctl select{max-width:100%;font:inherit;font-size:16px;background:#0b1114;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px}
+.ctl output{font-family:var(--mono);font-size:14px;white-space:nowrap}
+:focus-visible{outline:2px solid #8fd3e6;outline-offset:2px}
+.src{font-size:13.5px;color:#8da1a7;margin:10px 0 0}
+.src code,.srcs code{font:500 12.5px var(--mono)}
+.lim{font-size:15.5px;color:#cbd6d9;margin:12px 0 0;max-width:95ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#c3cfd2;margin:4px 0 8px}
+.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.key i.dot{width:10px;height:10px;border-radius:50%}
+.key i.ring{width:10px;height:10px;border-radius:50%;background:none!important;border:2px solid}
+.key i.dash{background:repeating-linear-gradient(90deg,var(--ref) 0 5px,transparent 5px 9px)!important}
+.bars{display:grid;gap:10px;margin:6px 0}
+.bars .b{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bars .t{height:26px;background:#0b1114;border-radius:4px;position:relative;overflow:hidden}
+.bars .t span{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.bars .t em{position:absolute;right:8px;top:2px;font:500 13px var(--mono);font-style:normal;color:var(--ink)}
+.split{display:flex;height:30px;border-radius:4px;overflow:hidden;gap:2px;background:var(--scr)}
+.split span{display:block;height:100%}
+.log{font:500 13px/1.55 var(--mono);background:#030506;border:1px solid #162026;border-radius:8px;padding:10px 12px 10px 16px;overflow-x:auto}
+.log div{white-space:pre;display:grid;grid-template-columns:7.5em 4.2em max-content;gap:0 10px}
+.log .n,.log .p{color:#5f777e;text-align:right}
+.log .gap{color:#5f777e;display:block;padding:2px 0}
+.log .hl{border-left:3px solid;padding-left:6px;margin-left:-9px}
+.log .q1{border-color:var(--ch1)}.log .q2{border-color:var(--ch2)}.log .q3{border-color:var(--ch3)}
+.qa{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.qa th{text-align:left;font:500 12.5px var(--mono);color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
+.qa td{padding:8px;border-bottom:1px solid #162026;vertical-align:top}
+.qa td.m{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.mx{display:grid;grid-template-columns:minmax(0,13em) repeat(5,minmax(0,1fr));gap:6px;font-size:14px;align-items:center}
+.mx .h{font:500 12.5px var(--mono);color:var(--mute);text-align:center}
+.mx .q{color:#d5e0e3;font-size:14.5px;line-height:1.3}
+.mx .c{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;background:#0b1114;border-radius:6px;padding:8px 4px;min-height:44px;align-items:center}
+.mx .c b{font:500 11.5px var(--mono);color:var(--mute);width:100%;text-align:center;font-weight:500}
+.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);color:#05080a;cursor:default}
+.dot.good{background:var(--good)}.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#0b1114;border:1px solid #4a5a61;border-radius:6px;padding:8px 10px;font:500 13px/1.4 var(--mono);color:var(--ink);max-width:340px;display:none}
+ol.chg{max-width:80ch;padding-left:1.4em}ol.chg li{margin:0 0 14px}ol.chg b{font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 34px;margin-top:18px}
+.flow details{background:var(--scr);border:1px solid var(--line);border-left:3px solid var(--ch2);border-radius:8px;padding:12px 14px;position:relative}
+.flow details:not(:last-child)::after{content:"→";position:absolute;right:-27px;top:14px;color:var(--mute);font-size:20px}
+.flow summary{cursor:pointer;font-weight:600;list-style:none;min-height:24px}
+.flow summary::-webkit-details-marker{display:none}
+.flow summary small{display:block;font-weight:430;color:#b9c6ca;font-size:14.5px;margin-top:3px}
+.flow summary::before{content:"+ ";font-family:var(--mono);color:var(--mute)}
+.flow details[open] summary::before{content:"− "}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips code{font:500 12.5px var(--mono);background:#0e171b;border:1px solid var(--line);border-radius:4px;padding:2px 7px;color:#cfe3e8}
+.loop{margin-top:14px;border:1px dashed #4a5a61;border-top:0;border-radius:0 0 10px 10px;height:22px;position:relative}
+.loop span{position:absolute;left:50%;transform:translate(-50%,6px);background:var(--case);padding:0 10px;font:500 13px var(--mono);color:var(--mute);white-space:nowrap}
+ul.lims{padding-left:1.2em;max-width:90ch}ul.lims li{margin:8px 0}
+.srcs{columns:2 420px;column-gap:40px;font-size:15px}.srcs p{break-inside:avoid;margin:0 0 10px}
+.srcs code{color:var(--mute)}
+pre{background:var(--scr);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:500 13.5px/1.5 var(--mono)}
+@media(max-width:980px){.row{grid-template-columns:minmax(0,1fr)}.qv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mx{grid-template-columns:minmax(0,7em) repeat(5,minmax(0,1fr))}.mx .q{font-size:12.5px}.dot{width:18px;height:18px;font-size:10px}.bars .b{grid-template-columns:minmax(0,1fr)}.flow details::after{display:none}.qa td.m{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <span>SubQ Savant check</span><span>model <b>subq-savant-1.4</b> (SubQ API, preview)</span>
+  <span>prices fetched <b>6 Dec 2026</b></span><span>test run <b>6 Dec 2026</b></span>
+  <span>spent <b id="spent"></b> of a <b>$15</b> cap</span><span>code and data: <a href="https://github.com/Rubix982/subq-savant-check">github.com/Rubix982/subq-savant-check</a></span>
+</div></div>
+
+<header class="band"><div class="in">
+  <h1 id="title">SubQ Savant found a planted line in 3.9 million tokens every time, but its counts there were <span data-v="hi-ratio">several times</span> too high</h1>
+  <div class="lead">
+    <p>On 2 December 2026 Subquadratic, which calls itself SubQ, launched SubQ Savant: a language model that can read up to 4 million tokens in one request. A token is a piece of a word. In our test logs one token was about 3 characters, so 4 million tokens is about 12 million characters.</p>
+    <p>The company’s founder made seven claims about Savant in a LinkedIn post. We checked six of them against public prices, the published sizes of open models, Anthropic’s own announcements and SubQ’s own charts. The seventh is a plan for 2027.</p>
+    <p id="lead-test">We also tested whether Savant uses that much input. We sent it made-up logs between 128 thousand and 3.9 million tokens long, each hiding the answers to four questions.</p>
+  </div>
+  <ol class="find" id="find"></ol>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#window">4M tokens</a><a href="#test">Our test</a><a href="#price">20× cheaper</a><a href="#speed">Sparse attention</a>
+  <a href="#compute">10× input, 100× compute</a><a href="#y2023">Claude in 2023</a><a href="#schema">700 tables</a>
+  <a href="#y2027">2027</a><a href="#changed">How the test changed</a><a href="#method">Method</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band claim" id="window"><div class="in">
+  <h2>4 million tokens in one request</h2>
+  <div class="qv">
+    <div><blockquote>“It reads 4M tokens in a single request, more than 4x that of frontier models…”</blockquote><cite>Alexander Whedon, founder and CEO of Subquadratic, LinkedIn, 4 December 2026</cite></div>
+    <div class="verdict"><span class="st good">Holds against Claude</span><p>Savant takes 4.19 times as many tokens as current Claude models, and it accepted every request we sent.</p></div>
+  </div>
+  <div class="explain"><p>A model’s context window is the most tokens it can take in one request, counting both what you send and what it writes back.</p></div>
+  <div class="block">
+    <div class="bez"><div class="scr">
+      <div class="set"><span>tokens, linear scale</span><span>limits as published on 6 Dec 2026</span></div>
+      <h3>Savant’s window is 4.19 times Claude’s, and our largest prompt filled <span data-v="max-share"></span> of it</h3>
+      <div class="bars" id="f-win"></div>
+      <p class="src">Claude: Anthropic’s pricing and models pages (all current models 1M). Savant: SubQ’s models page (“4M tokens, shared between input and output”), and 4,194,304 as listed by Vercel’s AI Gateway. Ours: the largest prompt in our run files. File names on this page, such as <code>results/p1_runs</code>, are in the code and data linked at the top.</p>
+    </div></div>
+    <p class="lim">We compared with Claude only. The post says “frontier models” without naming them.</p>
+  </div>
+</div></section>
+
+<section class="band claim" id="test"><div class="in">
+  <h2>Our test: does Savant use what it reads?</h2>
+  <div class="qv">
+    <div class="verdict"><span class="st warn">Finds well, counts badly, often runs out of room</span><p id="test-v">It found single lines, and said so when a line wasn’t there, every time it answered. Its counts were far too high in long logs, and some requests never answered at all.</p></div>
+    <div></div>
+  </div>
+  <div class="explain">
+    <p>We wrote a program that makes fake operations logs for a logistics company. Each line is one ticket, with a date, a site, a team, a status and a short note. Into each log the program plants the answers to four questions, at random places. A number called a seed fixes every random choice, so the same log can be built again exactly, and the right answers are known.</p>
+    <p>We made five logs at each of five lengths: 128 thousand (128K), 512K, 1 million (1M), 2M and 3.9M tokens. Each was sent to Savant once, with its four questions after it. Here is one of them.</p>
+  </div>
+  <div class="block">
+    <div class="bez"><div class="scr">
+      <div class="set" id="set-ex"></div>
+      <h3 id="h-ex">One of the 25 logs</h3>
+      <p class="sub">Eight of its lines, with their line numbers and how far into the log each one sits. The coloured lines hold answers: yellow for question 1, blue for question 2, pink for one of the lines question 3 counts.</p>
+      <div class="log" id="f-ex"></div>
+      <table class="qa"><thead><tr><th>Question</th><th>Right answer</th><th>Savant said</th></tr></thead><tbody id="f-qa"></tbody></table>
+      <p class="src">Rebuilt from its seed by <code>page/build.py</code>, which checks that the rebuilt log has the same length and answers as the one sent.</p>
+    </div></div>
+  </div>
+  <div class="explain" style="margin-top:30px">
+    <p>One more thing to know before the results. Savant always thinks before it answers. That thinking, its reasoning, is hidden, but it counts as output. It uses up the same output allowance as the answer, the most tokens a request may write back, which we set to 32,000. It is also billed at the output price.</p>
+  </div>
+
+  <div class="block">
+    <h3 id="h-reason">Some requests used up the whole allowance thinking, and returned no answer</h3>
+    <p id="p-reason"></p>
+    <p id="p-rerun"></p>
+    <div class="bez"><div class="scr">
+      <div class="set"><span>x: log length</span><span>y: reasoning tokens per request</span><span>allowance 32,000</span><span id="set-rerun"></span></div>
+      <p class="sub">Each dot is one request. Amber rings reached the allowance and stopped with no answer. Where a dashed line rises from a ring, that log was sent again with four times the room, and the end of the line shows how much it thought then.</p>
+      <div class="fig short" id="f-reason"><svg role="img" aria-label="Reasoning tokens per request, by log length"></svg></div>
+    </div></div>
+  </div>
+
+  <div class="block">
+    <h3 id="h-find">When it answered, Savant found the badge code every time, and said NOT FOUND every time</h3>
+    <p>Question 1 asks for one line among 40 that look alike. Question 4 asks about someone who isn’t in the log, so the right answer is NOT FOUND. The grid below shows every answer to all four questions; questions 2 and 3 come next.</p>
+    <div class="bez"><div class="scr">
+      <div class="set"><span>25 requests, seeds 1–5</span><span>one dot per log</span></div>
+      <p class="sub">Green ✓: the right answer. Red ✗: a wrong answer. Amber –: no answer (the allowance ran out). Point at a dot for what Savant said.</p>
+      <div class="mx" id="f-mx"></div>
+      <p class="src">Scored by <code>score()</code> in <code>scripts/p1_long_context.py</code>: exact match, and for the count, also within 10%.</p>
+    </div></div>
+  </div>
+
+  <div class="block">
+    <h3 id="h-chain">It followed a ticket through all three merges in most answers</h3>
+    <p id="p-chain"></p>
+    <div class="bez"><div class="scr">
+      <div class="set"><span>x: position in the log, first line to last</span><span>one row per log</span></div>
+      <p class="sub">The three marks on each row are where the three merges sit. Filled: Savant’s answer went past that merge. Red ring: its answer stopped before it. Grey: no answer.</p>
+      <div class="fig tall" id="f-chain"><svg role="img" aria-label="Where the three merges sit in each log"></svg></div>
+    </div></div>
+  </div>
+
+  <div class="block">
+    <h3 id="h-count">The longer the log, the further off the count</h3>
+    <p id="p-count"></p>
+    <div class="bez"><div class="scr">
+      <div class="set"><span>x: log length</span><span>y: Savant’s count ÷ the true count, logarithmic</span><span>true counts 12 to 30</span></div>
+      <p class="sub">1× is the right count; the green band is within 10%. Amber dashes at the bottom are requests with no answer.</p>
+      <div class="fig" id="f-count"><svg role="img" aria-label="Count answers relative to the true count"></svg></div>
+    </div></div>
+    <p class="lim">How Savant reached its counts can’t be seen. SubQ returns the reasoning as an encoded string beginning “rt1.0.”, not as text.</p>
+  </div>
+
+  <div class="block">
+    <h3 id="h-time">A full answer took between half a minute and four and a half minutes</h3>
+    <p>Most of that time was spent thinking, not reading. Point at a dot for its tokens and cost.</p>
+    <div class="bez"><div class="scr">
+      <div class="set"><span>x: prompt tokens</span><span>y: seconds, whole request</span></div>
+      <div class="row"><div class="fig" id="f-time"><svg role="img" aria-label="Total time per request"></svg></div><div class="read" id="r-time"></div></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band claim" id="price"><div class="in">
+  <h2>20× lower cost than Sonnet</h2>
+  <div class="qv">
+    <div><blockquote>“…at 20x lower cost than Sonnet.”</blockquote><cite>Alexander Whedon, LinkedIn, 4 December 2026</cite></div>
+    <div class="verdict"><span class="st good">Holds per token</span><p>Per token, Savant costs a twentieth of Claude Sonnet 5.5, at any length.</p></div>
+  </div>
+  <div class="explain">
+    <p>Savant charges $0.10 for every million tokens it reads and $0.50 for every million it writes. Sonnet 5.5 charges $2 and $10, twenty times as much.</p>
+    <p>Claude Haiku 5.5, Anthropic’s smallest model, charges exactly what Savant charges until a prompt passes 100,000 tokens. Above that, Haiku charges five times as much, for the whole request.</p>
+    <p>Savant always thinks before it answers, and the thinking is billed as written tokens. In our test, <span data-v="reason-share"></span> of the written tokens we paid for were thinking.</p>
+  </div>
+  <div class="block">
+    <div class="bez"><div class="scr">
+      <div class="set"><span>x: prompt tokens, logarithmic</span><span>y: US$ per request, logarithmic</span><span>list prices, 6 Dec 2026</span><span id="set-out"></span></div>
+      <h3>At every prompt length, a request costs 20 times less on Savant than on Sonnet 5.5</h3>
+      <p class="sub">Cost of one request at list price, with the output length set below. Lower is better. Haiku’s line jumps at 100K tokens, where its higher price starts. Claude’s lines stop at its 1M window. Point at the screen to read any length.</p>
+      <div class="row"><div><div class="fig" id="f-price"><svg role="img" aria-label="Cost per request by prompt length"></svg></div>
+        <div class="ctl"><label for="out">Output tokens per request</label><input id="out" type="range" min="0" max="32000" step="1000" value="2000"><output for="out" id="out-v"></output></div></div>
+        <div class="read" id="r-price"></div></div>
+      <p class="src">Prices: subq.ai/pricing and platform.claude.com/docs/en/about-claude/pricing, both fetched 6 Dec 2026; <code>scripts/f1_prices.py</code>.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band claim" id="speed"><div class="in">
+  <h2>Sparse attention, and time that grows in step with the prompt</h2>
+  <div class="qv">
+    <div><blockquote>“We built a new kind of sparse attention that only compares the tokens that matter, so compute grows with the input instead of its square.”</blockquote><cite>Alexander Whedon, LinkedIn, 4 December 2026</cite></div>
+    <div class="verdict"><span class="st warn">Close to linear</span><p>In SubQ’s figures and in ours, the time to read a prompt grows roughly in step with its length.</p></div>
+  </div>
+  <div class="explain">
+    <p>Most language models, Claude among them, are transformers. In a transformer every token is compared with every token before it. This comparing is called attention, and its cost grows with the square of the prompt: twice the tokens means four times the comparisons.</p>
+    <p>Sparse attention compares each token with only some of the others, so the cost can grow in step with the prompt instead. Which tokens SubQ’s version compares isn’t published, so the mechanism itself can’t be checked from outside. What can be checked is how time and compute grow with the prompt.</p>
+  </div>
+  <div class="block">
+    <div class="bez"><div class="scr">
+      <div class="set"><span>x: prompt tokens</span><span>y: seconds</span><span>white: SubQ’s launch chart</span><span>yellow: our requests</span></div>
+      <h3 id="h-lat">SubQ’s chart: 45 seconds to read 4 million tokens</h3>
+      <p class="sub">Time to first token is how long a model takes before it starts answering; for a long prompt, that is mostly reading. White: SubQ’s published times. Yellow dots: our timing requests, each a fresh log with no questions and a 16-token allowance, so it ends soon after the log is read. Yellow rings: in our test requests, when the first, empty piece of the answer arrived. Both of ours include uploading the log, up to 12 MB, from one laptop.</p>
+      <div class="key" id="k-lat"></div>
+      <div class="row"><div class="fig" id="f-lat"><svg role="img" aria-label="Time to read the prompt, by prompt length"></svg></div><div class="read" id="r-lat"></div></div>
+      <p class="src">SubQ: “Introducing SubQ Savant”, Figure 2, values read off the image (SHA-256 <code>43ea8fed…</code>). Ours: <code>results/p1_runs/p*.json</code> and <code>s*.json</code>.</p>
+    </div></div>
+    <p class="lim" id="lim-lat"></p>
+  </div>
+  <div class="block">
+    <div class="bez"><div class="scr">
+      <div class="set"><span>x: prompt tokens, logarithmic</span><span>y: FLOPs per token × 10⁸</span><span>computed from SubQ’s own chart</span></div>
+      <h3>SubQ’s compute chart implies a cost per token that changes with length, from <span data-v="flop-range"></span></h3>
+      <p class="sub">A FLOP is one arithmetic operation, such as one multiplication. SubQ’s chart gives the FLOPs full (“dense”) attention would need at each length, and says how many times fewer its sparse attention needs (“23×” at 128K up to “575×” at 4M). Dividing the first by the second, then by the number of tokens, gives sparse attention’s FLOPs per token. If that cost were “always the same”, as SubQ’s launch post says, the five points would sit on one flat line.</p>
+      <div class="fig short" id="f-flop"><svg role="img" aria-label="Implied compute per token by prompt length"></svg></div>
+      <p class="src">subq.ai home page chart, circles read from its SVG (page SHA-256 <code>1d539801…</code>); <code>results/f2_vendor_charts.json</code>.</p>
+    </div></div>
+    <p class="lim">SubQ doesn’t publish the numbers behind its chart, so where the <span data-v="flop-spread"></span> spread comes from can’t be checked.</p>
+  </div>
+</div></section>
+
+<section class="band claim" id="compute"><div class="in">
+  <h2>10× the input, 100× the compute</h2>
+  <div class="qv">
+    <div><blockquote>“…its attention mechanism is O(n²), so 10x the input requires 100x the compute.”</blockquote><cite>Alexander Whedon, LinkedIn, 4 December 2026</cite></div>
+    <div class="verdict"><span class="st warn">Only for very long prompts</span><p>10× the input costs close to 100× the compute only at millions of tokens.</p></div>
+  </div>
+  <div class="explain">
+    <p>A transformer does two kinds of work on a prompt. Most of it is work each token does on its own, and that grows in step with the prompt. The rest is attention, comparing tokens with each other, and only that part grows with the square. So 10× the input costs 100× the compute only when attention is nearly all the work, which needs a very long prompt.</p>
+    <p>For three open models whose sizes are published, 10× the input costs <span data-v="tenx-8k"></span> the compute starting from 8K tokens, and <span data-v="tenx-400k"></span> starting from 400K.</p>
+    <p>At 8K tokens, attention is only <span data-v="share-8k"></span> of the work in these models. Making it free would save at most that much, so it can’t explain a twentyfold price gap on short prompts.</p>
+  </div>
+  <div class="block">
+    <div class="bez"><div class="scr">
+      <div class="set"><span>FLOPs to read a prompt</span><span id="set-model"></span></div>
+      <h3 id="h-cm"></h3>
+      <div class="ctl"><label for="cm-m">Model</label><select id="cm-m"></select><label for="cm-n">Starting prompt</label><input id="cm-n" type="range" min="0" max="10" step="1" value="7"><output for="cm-n" id="cm-nv"></output></div>
+      <div class="key"><span><i style="background:#6f8a91"></i>work each token does on its own</span><span><i style="background:#d7e4e7"></i>attention: comparing tokens with each other</span></div>
+      <div id="f-split"></div>
+      <p class="sub" style="margin-top:18px">What 10× the input does to the total, by starting length, for all three models. White dashed lines: the post’s 100×, and the 10× that work growing in step with the prompt would cost.</p>
+      <div class="fig" id="f-cm"><svg role="img" aria-label="Compute multiplier for ten times the input, by starting length"></svg></div>
+      <p class="src">Model sizes: Llama 3.1 405B from Meta’s paper (arXiv 2407.21783, Table 3); Qwen3-32B and Qwen3-235B-A22B from their config.json files on Hugging Face. Formula: <code>scripts/f3_attention_share.py</code>. Savant’s own size isn’t published.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band claim" id="y2023"><div class="in">
+  <h2>Claude in 2023</h2>
+  <div class="qv">
+    <div><blockquote>“Claude’s context window was 32K tokens, so it couldn’t even fit ONE table’s full schema.”</blockquote><cite>Alexander Whedon, LinkedIn, 4 December 2026, about 2023</cite></div>
+    <div class="verdict"><span class="st bad">Not in Anthropic’s record</span><p>None of Anthropic’s 2023 announcements gives Claude a 32K window.</p></div>
+  </div>
+  <div class="explain">
+    <p>Anthropic’s announcements give Claude a 9K window until 11 May 2023, then 100K, then 200K from 21 November.</p>
+    <p>A table’s schema is the list of its columns, with their names and types. One table of 10,000 columns is <span data-v="table-range"></span> tokens. That was too big for 9K, but fitted from 11 May.</p>
+  </div>
+  <div class="block">
+    <div class="bez"><div class="scr">
+      <div class="set"><span>x: 2023</span><span>y: tokens, logarithmic</span><span>Anthropic’s announcements only</span></div>
+      <h3>From May 2023, one 10,000-column table fitted in Claude’s window</h3>
+      <div class="key"><span><i style="background:var(--ref)"></i>Claude’s window, per Anthropic</span><span><i class="dash"></i>the post’s 32K</span><span><i style="background:rgba(36,171,208,.35)"></i>one table of 10,000 columns</span></div>
+      <div class="row"><div class="fig" id="f-2023"><svg role="img" aria-label="Claude context window during 2023"></svg></div><div class="read" id="r-2023"></div></div>
+      <p class="src">anthropic.com/news: introducing-claude (14 Mar), 100k-context-windows (11 May: “from 9K to 100K tokens”), claude-2 (11 Jul), claude-2-1 (21 Nov); <code>sources/claude_context_2023.json</code>. Table size: <code>scripts/f4_schema_size.py</code>.</p>
+    </div></div>
+    <p class="lim">We checked Anthropic’s announcements only. A deployment through a cloud provider, or an older model kept in service, may have had a smaller window. The post doesn’t say which model or route it means.</p>
+  </div>
+</div></section>
+
+<section class="band claim" id="schema"><div class="in">
+  <h2>700 tables of 10,000 columns</h2>
+  <div class="qv">
+    <div><blockquote>“One client wanted to query 700+ tables in plain English, and each table averaged 10K columns.”</blockquote><cite>Alexander Whedon, LinkedIn, 4 December 2026</cite></div>
+    <div class="verdict"><span class="st bad">Still doesn’t fit</span><p>The post’s own example is still too big for Savant.</p></div>
+  </div>
+  <div class="explain">
+    <p>Written out, the columns of 700 such tables come to <span data-v="schema-range"></span>. That is <span data-v="schema-x"></span> Savant’s whole window, so the schema would still have to be split, or searched first for the tables that matter.</p>
+    <p>We counted with OpenAI’s public o200k tokenizer, a standard way of splitting text into tokens, because Savant’s own isn’t public. On our test logs, Savant counted about 2% fewer tokens than o200k did.</p>
+  </div>
+  <div class="block">
+    <div class="bez"><div class="scr">
+      <div class="set"><span>tokens, logarithmic</span></div>
+      <h3>All 700 schemas are <span data-v="schema-x"></span> Savant’s window</h3>
+      <div class="fig short" id="f-schema"><svg role="img" aria-label="Schema sizes against context windows"></svg></div>
+      <p class="src">10,000 made-up column names of 2 to 4 business words, as a plain list and as SQL with a type per column: <code>scripts/f4_schema_size.py</code>.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band claim" id="y2027"><div class="in">
+  <h2>2027</h2>
+  <div class="qv">
+    <div><blockquote>“We aim to replace attention entirely in 2027…”</blockquote><cite>Alexander Whedon, LinkedIn, 4 December 2026</cite></div>
+    <div class="verdict"><span class="st none">A plan, nothing to measure yet</span><p>This is a goal for next year, so there is nothing to check today. Savant itself still uses a form of attention, by the post’s own description.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="changed"><div class="in">
+  <h2>How the test changed as it ran</h2>
+  <ol class="chg" id="chg"></ol>
+</div></section>
+
+<section class="band" id="method"><div class="in">
+  <h2>How the test was run</h2>
+  <p class="prose">Open any step for its settings. Before every request, the script adds that request’s worst-case cost to what has been spent, and stops if the total would pass the cap.</p>
+  <div class="flow">
+    <details><summary>Make a log<small>a seeded logistics ticket log of the chosen length</small></summary><div class="chips"><code>Doc(seed, target_tokens)</code><code>GEN_VERSION = 1</code><code id="cpt-chip"></code><code>lengths 128K · 512K · 1M · 2M · 3.9M</code><code>seeds 1–5 · pilot 0 · timing 101–102</code></div></details>
+    <details><summary>Plant four answers<small>at random places through the log</small></summary><div class="chips"><code>1: a badge among 40 look-alikes</code><code>2: 3 merges among ~400 others</code><code>3: 12–30 Tromsø + quarantined lines</code><code>4: a contractor who never appears</code></div></details>
+    <details><summary>Ask once<small>the log, then the four questions, one JSON answer back</small></summary><div class="chips"><code>model subq-savant-1.4</code><code>output allowance 32,000</code><code>repeats: 128,000</code><code>timing: 16, no questions</code><code>timeout 1,800 s, no retries</code></div></details>
+    <details><summary>Score<small>against the answers known from the seed</small></summary><div class="chips"><code>exact match, questions 1, 2, 4</code><code>count: exact, and within 10%</code><code>no answer = wrong</code></div></details>
+    <details><summary>Record<small>one file per request, and a running total</small></summary><div class="chips"><code>results/p1_runs/&lt;id&gt;.json</code><code>results/p1_ledger.json</code><code>cost from the usage SubQ reports</code><code>cap $2 pilot, $15 in all</code></div></details>
+  </div>
+  <div class="loop"><span>next length, next seed: one request at a time</span></div>
+  <pre>uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
+STAGE=pilot .venv/bin/python -I scripts/p1_long_context.py    # 3 requests, cap $2
+STAGE=full  .venv/bin/python -I scripts/p1_long_context.py    # 25 requests, cap $15 in all
+STAGE=probe .venv/bin/python -I scripts/p1_long_context.py    # 12 timing requests
+STAGE=rerun .venv/bin/python -I scripts/p1_long_context.py    # the requests that ran out of room, with 128,000
+.venv/bin/python -I page/build.py                             # this page, from results/</pre>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+  <h2>Limits</h2>
+  <ul class="lims">
+    <li>Five logs per length is a small sample. A difference of one or two answers between lengths could be chance. Only the large gaps, such as 4 of 4 against 0 of 5, say much.</li>
+    <li>The logs are made up. They test finding, following, counting and declining in text Savant has never seen, and nothing about long reports, code or contracts. SubQ says it trained Savant on made-up long documents with checkable answers, so this is the kind of task it trained for.</li>
+    <li>Savant thought at SubQ’s default effort, “high”. We didn’t try “max” effort.</li>
+    <li>Our timings come from one laptop, on one network, on one afternoon, and include uploading the log. SubQ’s chart doesn’t say where its own clock starts.</li>
+    <li>The three open models stand in for transformers in general. Savant’s own size isn’t published, so how much its sparse attention saves can’t be computed from outside.</li>
+    <li>SubQ’s usage policy forbids reverse engineering the model. Nothing here tries to: every check uses the public API as documented, or public pages.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="sources"><div class="in">
+  <h2>Sources</h2>
+  <div class="srcs">
+    <p>Alexander Whedon’s LinkedIn post about SubQ Savant’s launch, read on 5 December 2026, about 21 hours after it was posted.</p>
+    <p>subq.ai home and pricing page, “Introducing SubQ Savant”, “How SSA makes long context practical” (SSA is SubQ’s name for its sparse attention), and the SubQ 1.1 small technical report: downloaded 6 Dec 2026 at 04:07 UTC. They are SubQ’s files, so the repository holds only their SHA-256 fingerprints (<code>sources/raw/SHA256SUMS</code>) and <code>scripts/fetch_sources.sh</code>, which downloads them again and checks them.</p>
+    <p>docs.subq.ai: models, Chat Completions and FAQ pages; subq.ai/usage-policy (effective 16 Nov 2026).</p>
+    <p>Anthropic’s pricing and models pages (platform.claude.com/docs), fetched 6 Dec 2026; anthropic.com/news posts of 14 Mar, 11 May, 11 Jul and 21 Nov 2023.</p>
+    <p>The Llama 3 Herd of Models, arXiv 2407.21783, Table 3; Qwen3-32B and Qwen3-235B-A22B config.json files from Hugging Face (<code>sources/configs</code>).</p>
+    <p>Our requests: <code>results/p1_runs</code> holds every request, its usage, timings and answers, and <code>results/p1_ledger.json</code> the running cost. The reasoning SubQ returned is an encoded string; the run files record its length, and the strings themselves are kept out of the repository.</p>
+  </div>
+  <p class="src">First published 6 December 2026. Corrections will be listed here with their dates.</p>
+</div></section>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const D = {"prices":{"SubQ Savant":{"in":0.1,"out":0.5,"cached":0.01,"window":4000000,"src":"subq.ai/pricing, docs.subq.ai/using-the-api/models (fetched 2026-12-06)"},"Claude Haiku 5.5":{"in":0.1,"out":0.5,"cached":0.01,"window":1000000,"long":{"over":100000,"in":0.5,"out":2.5,"cached":0.05},"src":"platform.claude.com/docs/en/about-claude/pricing (fetched 2026-12-06)"},"Claude Sonnet 5.5":{"in":2.0,"out":10.0,"cached":0.1,"window":1000000,"src":"platform.claude.com/docs/en/about-claude/pricing (fetched 2026-12-06)"},"Claude Opus 5.5":{"in":4.0,"out":20.0,"cached":0.2,"window":1000000,"src":"platform.claude.com/docs/en/about-claude/pricing (fetched 2026-12-06)"}},"vendor":{"ttft":{"4096":{"seconds":0.17,"seconds_per_million":41.5},"524288":{"seconds":5.85,"seconds_per_million":11.16},"1048576":{"seconds":10.28,"seconds_per_million":9.8},"2097152":{"seconds":21.35,"seconds_per_million":10.18},"3145728":{"seconds":32.8,"seconds_per_million":10.43},"4194304":{"seconds":45.0,"seconds_per_million":10.73}},"ttft_fit":{"linear_s_per_million":9.5,"quadratic_s_per_million_sq":0.294,"quadratic_share_at_4M":0.115},"ruler":{"131072":98.0,"1048576":97.5,"2097152":97.2,"3145728":95.0,"4194304":92.6},"compute":{"131072":{"dense_pflop_read":1.23,"pflop_if_4_n2_16384":1.13,"ssa_pflop_read":0.0,"stated_ratio":23,"ssa_pflop_implied_by_ratio":0.053,"ssa_flop_per_token_implied":4.08},"524288":{"dense_pflop_read":18.82,"pflop_if_4_n2_16384":18.01,"ssa_pflop_read":0.41,"stated_ratio":72,"ssa_pflop_implied_by_ratio":0.261,"ssa_flop_per_token_implied":4.99},"1048576":{"dense_pflop_read":72.42,"pflop_if_4_n2_16384":72.06,"ssa_pflop_read":0.41,"stated_ratio":114,"ssa_pflop_implied_by_ratio":0.635,"ssa_flop_per_token_implied":6.06},"2097152":{"dense_pflop_read":289.28,"pflop_if_4_n2_16384":288.23,"ssa_pflop_read":0.82,"stated_ratio":266,"ssa_pflop_implied_by_ratio":1.088,"ssa_flop_per_token_implied":5.19},"4194304":{"dense_pflop_read":1157.12,"pflop_if_4_n2_16384":1152.92,"ssa_pflop_read":2.05,"stated_ratio":575,"ssa_pflop_implied_by_ratio":2.012,"ssa_flop_per_token_implied":4.8}},"sha256":{"homepage_html_sha256":"1d5398016d3626d3ea303583d6d85ccbf8bc8b07b90288281b3d03639355cf26","ttft_png_sha256":"43ea8fed947ba14fdc4887601931a2263ff1c41948a1142369c779216ee92d51","ruler_png_sha256":"4df03ea853fe1c9ece48848a4c45f57947f570f52d8193a44d647364b547e858"}},"shapes":[{"name":"Llama 3.1 405B (dense)","src":"arXiv 2407.21783, Table 3","lin":807495794688,"layers":126,"q":16384,"even":195578,"share":{"8192":0.04,"32768":0.144,"131072":0.401,"1048576":0.843,"4194304":0.955},"tenx":{"8,192 -> 81,920":13.6,"102,400 -> 1,024,000":40.9,"409,600 -> 4,096,000":70.9}},{"name":"Qwen3-32B (dense)","src":"Qwen_Qwen3-32B.json","lin":63967068160,"layers":64,"q":8192,"even":61004,"share":{"8192":0.118,"32768":0.349,"131072":0.682,"1048576":0.945,"4194304":0.986},"tenx":{"8,192 -> 81,920":20.7,"102,400 -> 1,024,000":66.4,"409,600 -> 4,096,000":88.3}},{"name":"Qwen3-235B-A22B (mixture of experts, 22B active)","src":"Qwen_Qwen3-235B-A22B.json","lin":43135270912,"layers":94,"q":8192,"even":28008,"share":{"8192":0.226,"32768":0.539,"131072":0.824,"1048576":0.974,"4194304":0.993},"tenx":{"8,192 -> 81,920":30.4,"102,400 -> 1,024,000":80.7,"409,600 -> 4,096,000":94.2}}],"schema":{"tokenizer":"o200k_base","columns_per_table":10000,"tables":700,"bare_names":{"tokens_one_table":43979,"tokens_per_column":4.4,"tokens_700_tables":30785300,"times_savant_4M_window":7.7},"sql_ddl":{"tokens_one_table":75299,"tokens_per_column":7.53,"tokens_700_tables":52709300,"times_savant_4M_window":13.2},"sample_columns":["postal_last_version_employee","category_level_id_billing","marketing_department_region","start_consent_manager","marketing_currency_threshold_end","department_reorder_deleted_deleted","code_last","level_version"]},"claude2023":{"question":"What were Claude's context windows during 2023, per Anthropic's own announcements?","fetched":"2026-12-06","announcements":[{"date":"2023-03-14","url":"https://www.anthropic.com/news/introducing-claude","models":"Claude, Claude Instant","window":null,"note":"no window size stated"},{"date":"2023-05-11","url":"https://www.anthropic.com/news/100k-context-windows","models":"Claude","window":"9K -> 100K","quote":"expanded Claude's context window from 9K to 100K tokens"},{"date":"2023-07-11","url":"https://www.anthropic.com/news/claude-2","models":"Claude 2","window":"100K","quote":"Users can input up to 100K tokens in each prompt"},{"date":"2023-11-21","url":"https://www.anthropic.com/news/claude-2-1","models":"Claude 2.1","window":"200K","quote":"an industry-leading 200K token context window"}],"mentions_32k":false},"runs":[{"id":"p101-1048576","seed":101,"target_tokens":1048576,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":50.279,"finish_reason":"length","cost_usd":0.10402,"answers_expected":{"q1":"NZ-8098-FF","q4":"NOT FOUND","q2":"T-934263","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:52:55Z","max_tokens":16,"kind":"probe","prompt_tokens":1040157,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p101-131072","seed":101,"target_tokens":131072,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":2.084,"finish_reason":"length","cost_usd":0.01303,"answers_expected":{"q1":"BR-3979-VF","q4":"NOT FOUND","q2":"T-416016","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:52:43Z","max_tokens":16,"kind":"probe","prompt_tokens":130195,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p101-2097152","seed":101,"target_tokens":2097152,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":49.474,"finish_reason":"length","cost_usd":0.20792,"answers_expected":{"q1":"LZ-3566-XB","q4":"NOT FOUND","q2":"T-317612","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:53:46Z","max_tokens":16,"kind":"probe","prompt_tokens":2079122,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p101-3900000","seed":101,"target_tokens":3900000,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":86.781,"finish_reason":"length","cost_usd":0.38656,"answers_expected":{"q1":"XU-9682-VG","q4":"NOT FOUND","q2":"T-173794","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:54:36Z","max_tokens":16,"kind":"probe","prompt_tokens":3865555,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p101-4096","seed":101,"target_tokens":4096,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":1.498,"finish_reason":"length","cost_usd":0.00044,"answers_expected":{"q1":"EW-8579-HM","q4":"NOT FOUND","q2":"T-985138","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:52:42Z","max_tokens":16,"kind":"probe","prompt_tokens":4336,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p101-524288","seed":101,"target_tokens":524288,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":9.215,"finish_reason":"length","cost_usd":0.05201,"answers_expected":{"q1":"RE-6195-YQ","q4":"NOT FOUND","q2":"T-791253","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:52:46Z","max_tokens":16,"kind":"probe","prompt_tokens":519971,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p102-1048576","seed":102,"target_tokens":1048576,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":19.371,"finish_reason":"length","cost_usd":0.10401,"answers_expected":{"q1":"MU-9186-EP","q4":"NOT FOUND","q2":"T-658860","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:56:24Z","max_tokens":16,"kind":"probe","prompt_tokens":1039974,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p102-131072","seed":102,"target_tokens":131072,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":2.791,"finish_reason":"length","cost_usd":0.01306,"answers_expected":{"q1":"SW-3559-SM","q4":"NOT FOUND","q2":"T-112124","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:56:06Z","max_tokens":16,"kind":"probe","prompt_tokens":130526,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p102-2097152","seed":102,"target_tokens":2097152,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":36.069,"finish_reason":"length","cost_usd":0.20799,"answers_expected":{"q1":"SL-7488-YA","q4":"NOT FOUND","q2":"T-444298","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:56:44Z","max_tokens":16,"kind":"probe","prompt_tokens":2079841,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p102-3900000","seed":102,"target_tokens":3900000,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":97.001,"finish_reason":"length","cost_usd":0.38664,"answers_expected":{"q1":"SV-6493-ZQ","q4":"NOT FOUND","q2":"T-754859","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:57:21Z","max_tokens":16,"kind":"probe","prompt_tokens":3866348,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p102-4096","seed":102,"target_tokens":4096,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":1.252,"finish_reason":"length","cost_usd":0.00044,"answers_expected":{"q1":"DC-2686-KH","q4":"NOT FOUND","q2":"T-332118","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:56:04Z","max_tokens":16,"kind":"probe","prompt_tokens":4366,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"p102-524288","seed":102,"target_tokens":524288,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":14.571,"finish_reason":"length","cost_usd":0.05198,"answers_expected":{"q1":"MV-6904-EY","q4":"NOT FOUND","q2":"T-818181","q3":0},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:56:09Z","max_tokens":16,"kind":"probe","prompt_tokens":519673,"completion_tokens":16,"reasoning_tokens":16,"cached_tokens":0},{"id":"r1-1048576","seed":1,"target_tokens":1048576,"stream":true,"t_headers":16.251,"t_first_chunk":17.575,"t_total":653.739,"finish_reason":"length","cost_usd":0.1681,"answers_expected":{"q1":"NR-1954-JG","q4":"NOT FOUND","q2":"T-926083","q3":26},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T08:02:10Z","max_tokens":128000,"kind":"rerun","prompt_tokens":1040980,"completion_tokens":128000,"reasoning_tokens":128000,"cached_tokens":0,"where":{"badge":0.8886,"chain":["T-865337","T-879601","T-839813","T-926083"],"hops":[0.0981,0.4577,0.5988],"count":[0.0348,0.0695,0.089,0.223,0.2948,0.2978,0.3403,0.383,0.3863,0.4142,0.4168,0.4175,0.5743,0.7228,0.7588,0.765,0.7719,0.8019,0.8205,0.8303,0.8309,0.8729,0.9231,0.9322,0.9959,0.9994],"q2_hops_done":null,"lines":26102}},{"id":"r1-524288","seed":1,"target_tokens":524288,"stream":true,"t_headers":9.642,"t_first_chunk":9.65,"t_total":615.538,"finish_reason":"stop","cost_usd":0.11106,"answers_expected":{"q1":"WH-7994-XJ","q4":"NOT FOUND","q2":"T-212939","q3":25},"answers_got":{"q1":"WH-7994-XJ","q2":"T-212939","q3":28,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":28,"q3_within_10pct":false},"error":null,"started":"2026-12-06T07:25:05Z","max_tokens":128000,"kind":"rerun","prompt_tokens":521237,"completion_tokens":117881,"reasoning_tokens":117848,"cached_tokens":0,"where":{"badge":0.8633,"chain":["T-674533","T-783228","T-190006","T-212939"],"hops":[0.3935,0.5175,0.8764],"count":[0.0499,0.1379,0.1477,0.153,0.2037,0.234,0.2605,0.3169,0.3342,0.3787,0.4531,0.5083,0.5313,0.5445,0.5607,0.5918,0.6025,0.6679,0.8106,0.8753,0.9416,0.9501,0.9565,0.9647,0.9779],"q2_hops_done":3,"lines":13022}},{"id":"r2-524288","seed":2,"target_tokens":524288,"stream":true,"t_headers":10.973,"t_first_chunk":11.01,"t_total":629.365,"finish_reason":"length","cost_usd":0.11611,"answers_expected":{"q1":"EG-6829-SS","q4":"NOT FOUND","q2":"T-122702","q3":21},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T07:35:21Z","max_tokens":128000,"kind":"rerun","prompt_tokens":521094,"completion_tokens":128000,"reasoning_tokens":128000,"cached_tokens":0,"where":{"badge":0.1034,"chain":["T-701693","T-191649","T-371379","T-122702"],"hops":[0.0785,0.2259,0.7708],"count":[0.0393,0.0459,0.1063,0.2003,0.2368,0.275,0.3242,0.4453,0.4716,0.5189,0.6908,0.7159,0.7213,0.743,0.8011,0.8134,0.822,0.9204,0.9452,0.9626,0.9635],"q2_hops_done":null,"lines":13019}},{"id":"r4-1048576","seed":4,"target_tokens":1048576,"stream":true,"t_headers":16.5,"t_first_chunk":20.092,"t_total":699.545,"finish_reason":"length","cost_usd":0.16804,"answers_expected":{"q1":"DE-7745-KW","q4":"NOT FOUND","q2":"T-885648","q3":16},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T08:13:04Z","max_tokens":128000,"kind":"rerun","prompt_tokens":1040435,"completion_tokens":128000,"reasoning_tokens":128000,"cached_tokens":0,"where":{"badge":0.3827,"chain":["T-414214","T-439580","T-343922","T-885648"],"hops":[0.6341,0.6419,0.8602],"count":[0.0234,0.1618,0.1767,0.2297,0.2415,0.275,0.3346,0.4229,0.518,0.5525,0.5852,0.6817,0.8615,0.8804,0.9315,0.9994],"q2_hops_done":null,"lines":26086}},{"id":"r4-524288","seed":4,"target_tokens":524288,"stream":true,"t_headers":10.748,"t_first_chunk":10.75,"t_total":302.394,"finish_reason":"stop","cost_usd":0.07883,"answers_expected":{"q1":"UC-8187-BH","q4":"NOT FOUND","q2":"T-730636","q3":13},"answers_got":{"q1":"UC-8187-BH","q2":"T-730636","q3":47,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":47,"q3_within_10pct":false},"error":null,"started":"2026-12-06T07:45:50Z","max_tokens":128000,"kind":"rerun","prompt_tokens":521073,"completion_tokens":53451,"reasoning_tokens":53418,"cached_tokens":0,"where":{"badge":0.9096,"chain":["T-188073","T-737502","T-502961","T-730636"],"hops":[0.0749,0.0801,0.1099],"count":[0.0411,0.0747,0.1045,0.3292,0.419,0.5094,0.6128,0.6489,0.7674,0.7877,0.7995,0.859,0.9419],"q2_hops_done":3,"lines":13023}},{"id":"r5-131072","seed":5,"target_tokens":131072,"stream":true,"t_headers":7.196,"t_first_chunk":7.207,"t_total":153.497,"finish_reason":"stop","cost_usd":0.02678,"answers_expected":{"q1":"VP-6193-PB","q4":"NOT FOUND","q2":"T-902350","q3":13},"answers_got":{"q1":"VP-6193-PB","q2":"T-902350","q3":12,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":12,"q3_within_10pct":true},"error":null,"started":"2026-12-06T07:22:31Z","max_tokens":128000,"kind":"rerun","prompt_tokens":131071,"completion_tokens":27351,"reasoning_tokens":27311,"cached_tokens":0,"where":{"badge":0.5883,"chain":["T-352252","T-907812","T-950578","T-902350"],"hops":[0.2839,0.3179,0.5439],"count":[0.0114,0.1564,0.1609,0.1781,0.3082,0.3141,0.4466,0.6694,0.7643,0.7728,0.79,0.8828,0.985],"q2_hops_done":3,"lines":3204}},{"id":"r5-524288","seed":5,"target_tokens":524288,"stream":true,"t_headers":9.374,"t_first_chunk":9.383,"t_total":677.03,"finish_reason":"length","cost_usd":0.11609,"answers_expected":{"q1":"HZ-2904-QF","q4":"NOT FOUND","q2":"T-727971","q3":28},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T07:50:53Z","max_tokens":128000,"kind":"rerun","prompt_tokens":520899,"completion_tokens":128000,"reasoning_tokens":128000,"cached_tokens":0,"where":{"badge":0.4496,"chain":["T-766403","T-950749","T-859280","T-727971"],"hops":[0.1482,0.2661,0.8074],"count":[0.1395,0.176,0.2338,0.2702,0.3643,0.3817,0.4004,0.4678,0.4999,0.5124,0.5307,0.6193,0.6615,0.6752,0.6973,0.721,0.7341,0.7437,0.7545,0.7691,0.7755,0.7766,0.7789,0.9031,0.9389,0.9518,0.9688,0.9993],"q2_hops_done":null,"lines":13005}},{"id":"s0-1048576","seed":0,"target_tokens":1048576,"stream":true,"t_headers":15.969,"t_first_chunk":null,"t_total":95.88,"finish_reason":"stop","cost_usd":0.11167,"answers_expected":{"q1":"XA-5079-CY","q4":"NOT FOUND","q2":"T-429272","q3":23},"answers_got":{"q1":"XA-5079-CY","q2":"T-429272","q3":78,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":78,"q3_within_10pct":false},"error":null,"started":"2026-12-06T05:38:11Z","max_tokens":null,"kind":"full","prompt_tokens":1040450,"completion_tokens":15257,"reasoning_tokens":15217,"cached_tokens":0,"where":{"badge":0.258,"chain":["T-217190","T-808580","T-823461","T-429272"],"hops":[0.2597,0.3937,0.6036],"count":[0.023,0.0555,0.0851,0.1292,0.1293,0.1363,0.243,0.2597,0.2919,0.3897,0.3901,0.473,0.5032,0.5125,0.5723,0.5801,0.5841,0.6251,0.6565,0.7074,0.8912,0.9652,0.9886],"q2_hops_done":3,"lines":26077}},{"id":"s0-131072","seed":0,"target_tokens":131072,"stream":false,"t_headers":null,"t_first_chunk":null,"t_total":46.147,"finish_reason":"stop","cost_usd":0.01619,"answers_expected":{"q1":"EU-2159-LF","q4":"NOT FOUND","q2":"T-897869","q3":27},"answers_got":{"q1":"EU-2159-LF","q2":"T-897869","q3":25,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":25,"q3_within_10pct":true},"error":null,"started":"2026-12-06T05:37:25Z","max_tokens":null,"kind":"full","prompt_tokens":128587,"completion_tokens":6654,"reasoning_tokens":6614,"cached_tokens":0,"where":{"badge":0.2322,"chain":["T-839105","T-803413","T-124872","T-897869"],"hops":[0.2274,0.3676,0.3992],"count":[0.0885,0.1384,0.1579,0.1896,0.2217,0.2344,0.3193,0.4126,0.4771,0.5005,0.5021,0.55,0.5985,0.6558,0.6706,0.6943,0.7065,0.7262,0.7854,0.8024,0.8145,0.8637,0.9261,0.9631,0.9775,0.9803,0.9857],"q2_hops_done":3,"lines":3135}},{"id":"s0-3900000","seed":0,"target_tokens":3900000,"stream":true,"t_headers":17.547,"t_first_chunk":null,"t_total":203.403,"finish_reason":"stop","cost_usd":0.39672,"answers_expected":{"q1":"TF-2542-PD","q4":"NOT FOUND","q2":"T-287293","q3":18},"answers_got":{"q1":"TF-2542-PD","q2":"T-874774","q3":288,"q4":"NOT FOUND"},"score":{"q1":true,"q2":false,"q4":true,"q3":false,"q3_got":288,"q3_within_10pct":false},"error":null,"started":"2026-12-06T05:39:47Z","max_tokens":null,"kind":"full","prompt_tokens":3866562,"completion_tokens":20132,"reasoning_tokens":20099,"cached_tokens":0,"where":{"badge":0.6707,"chain":["T-993760","T-177698","T-874774","T-287293"],"hops":[0.2274,0.2287,0.8613],"count":[0.0404,0.0621,0.1541,0.3903,0.4129,0.4314,0.4742,0.4941,0.5257,0.5303,0.5403,0.6141,0.7203,0.7795,0.8413,0.8549,0.8741,0.9779],"q2_hops_done":2,"lines":97201}},{"id":"s1-1048576","seed":1,"target_tokens":1048576,"stream":true,"t_headers":16.157,"t_first_chunk":18.598,"t_total":155.966,"finish_reason":"length","cost_usd":0.1201,"answers_expected":{"q1":"NR-1954-JG","q4":"NOT FOUND","q2":"T-926083","q3":26},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T05:55:21Z","max_tokens":32000,"kind":"full","prompt_tokens":1040980,"completion_tokens":32000,"reasoning_tokens":32000,"cached_tokens":0,"where":{"badge":0.8886,"chain":["T-865337","T-879601","T-839813","T-926083"],"hops":[0.0981,0.4577,0.5988],"count":[0.0348,0.0695,0.089,0.223,0.2948,0.2978,0.3403,0.383,0.3863,0.4142,0.4168,0.4175,0.5743,0.7228,0.7588,0.765,0.7719,0.8019,0.8205,0.8303,0.8309,0.8729,0.9231,0.9322,0.9959,0.9994],"q2_hops_done":null,"lines":26102}},{"id":"s1-131072","seed":1,"target_tokens":131072,"stream":true,"t_headers":2.816,"t_first_chunk":2.823,"t_total":37.821,"finish_reason":"stop","cost_usd":0.01758,"answers_expected":{"q1":"KU-1850-PK","q4":"NOT FOUND","q2":"T-543077","q3":26},"answers_got":{"q1":"KU-1850-PK","q2":"T-543077","q3":25,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":25,"q3_within_10pct":true},"error":null,"started":"2026-12-06T05:52:24Z","max_tokens":32000,"kind":"full","prompt_tokens":131234,"completion_tokens":8915,"reasoning_tokens":8875,"cached_tokens":0,"where":{"badge":0.3021,"chain":["T-662751","T-743868","T-753913","T-543077"],"hops":[0.509,0.6769,0.9316],"count":[0.018,0.0482,0.0635,0.1388,0.2115,0.2363,0.2489,0.2635,0.3759,0.3793,0.4283,0.4327,0.4427,0.473,0.4809,0.5498,0.5792,0.658,0.6842,0.687,0.7368,0.7921,0.8411,0.9957,0.9963,0.9995],"q2_hops_done":3,"lines":3204}},{"id":"s1-2097152","seed":1,"target_tokens":2097152,"stream":true,"t_headers":17.089,"t_first_chunk":52.788,"t_total":212.059,"finish_reason":"stop","cost_usd":0.22176,"answers_expected":{"q1":"UC-4125-KP","q4":"NOT FOUND","q2":"T-111288","q3":24},"answers_got":{"q1":"UC-4125-KP","q2":"T-111288","q3":100,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":100,"q3_within_10pct":false},"error":null,"started":"2026-12-06T05:57:57Z","max_tokens":32000,"kind":"full","prompt_tokens":2080245,"completion_tokens":27481,"reasoning_tokens":27441,"cached_tokens":0,"where":{"badge":0.5136,"chain":["T-793708","T-209779","T-734288","T-111288"],"hops":[0.1802,0.3486,0.5599],"count":[0.0277,0.1235,0.1913,0.1941,0.2005,0.2377,0.3226,0.3578,0.4195,0.4346,0.4834,0.5,0.5492,0.5622,0.5742,0.6621,0.7215,0.7746,0.7804,0.8169,0.9015,0.9183,0.9184,0.9301],"q2_hops_done":3,"lines":52238}},{"id":"s1-3900000","seed":1,"target_tokens":3900000,"stream":true,"t_headers":17.902,"t_first_chunk":65.052,"t_total":175.724,"finish_reason":"stop","cost_usd":0.39559,"answers_expected":{"q1":"VE-2680-QX","q4":"NOT FOUND","q2":"T-654115","q3":22},"answers_got":{"q1":"VE-2680-QX","q2":"T-624931","q3":280,"q4":"NOT FOUND"},"score":{"q1":true,"q2":false,"q4":true,"q3":false,"q3_got":280,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:01:30Z","max_tokens":32000,"kind":"full","prompt_tokens":3869309,"completion_tokens":17312,"reasoning_tokens":17272,"cached_tokens":0,"where":{"badge":0.0233,"chain":["T-462531","T-990073","T-624931","T-654115"],"hops":[0.5572,0.659,0.9413],"count":[0.0513,0.1298,0.1581,0.163,0.2158,0.2203,0.2389,0.2909,0.3714,0.3792,0.5176,0.5576,0.5706,0.6208,0.6961,0.6963,0.6991,0.7006,0.7259,0.7595,0.7678,0.8037],"q2_hops_done":2,"lines":97248}},{"id":"s1-524288","seed":1,"target_tokens":524288,"stream":true,"t_headers":8.643,"t_first_chunk":8.645,"t_total":139.026,"finish_reason":"length","cost_usd":0.06812,"answers_expected":{"q1":"WH-7994-XJ","q4":"NOT FOUND","q2":"T-212939","q3":25},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T05:53:02Z","max_tokens":32000,"kind":"full","prompt_tokens":521237,"completion_tokens":32000,"reasoning_tokens":32000,"cached_tokens":0,"where":{"badge":0.8633,"chain":["T-674533","T-783228","T-190006","T-212939"],"hops":[0.3935,0.5175,0.8764],"count":[0.0499,0.1379,0.1477,0.153,0.2037,0.234,0.2605,0.3169,0.3342,0.3787,0.4531,0.5083,0.5313,0.5445,0.5607,0.5918,0.6025,0.6679,0.8106,0.8753,0.9416,0.9501,0.9565,0.9647,0.9779],"q2_hops_done":null,"lines":13022}},{"id":"s2-1048576","seed":2,"target_tokens":1048576,"stream":true,"t_headers":16.203,"t_first_chunk":18.838,"t_total":145.349,"finish_reason":"stop","cost_usd":0.11673,"answers_expected":{"q1":"PH-9971-DT","q4":"NOT FOUND","q2":"T-839591","q3":29},"answers_got":{"q1":"PH-9971-DT","q2":"T-362055","q3":31,"q4":"NOT FOUND"},"score":{"q1":true,"q2":false,"q4":true,"q3":false,"q3_got":31,"q3_within_10pct":true},"error":null,"started":"2026-12-06T06:07:42Z","max_tokens":32000,"kind":"full","prompt_tokens":1041428,"completion_tokens":25184,"reasoning_tokens":25151,"cached_tokens":0,"where":{"badge":0.9735,"chain":["T-376638","T-960971","T-362055","T-839591"],"hops":[0.0522,0.0549,0.8856],"count":[0.0093,0.1199,0.1771,0.2034,0.2194,0.3212,0.3461,0.3751,0.3949,0.3975,0.4213,0.4508,0.4551,0.4785,0.5042,0.5248,0.5523,0.5651,0.5808,0.7409,0.7457,0.7825,0.7968,0.8169,0.8778,0.9078,0.9151,0.9283,0.961],"q2_hops_done":2,"lines":26097}},{"id":"s2-131072","seed":2,"target_tokens":131072,"stream":true,"t_headers":2.049,"t_first_chunk":2.049,"t_total":43.98,"finish_reason":"stop","cost_usd":0.01773,"answers_expected":{"q1":"DV-7380-QW","q4":"NOT FOUND","q2":"T-769969","q3":17},"answers_got":{"q1":"DV-7380-QW","q2":"T-769969","q3":16,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":16,"q3_within_10pct":true},"error":null,"started":"2026-12-06T06:04:26Z","max_tokens":32000,"kind":"full","prompt_tokens":131176,"completion_tokens":9228,"reasoning_tokens":9195,"cached_tokens":0,"where":{"badge":0.78,"chain":["T-436794","T-978146","T-802932","T-769969"],"hops":[0.2715,0.7181,0.9081],"count":[0.0556,0.0756,0.1359,0.1798,0.2566,0.3769,0.4156,0.4404,0.4606,0.5268,0.561,0.5914,0.5924,0.669,0.7856,0.9448,0.9834],"q2_hops_done":3,"lines":3203}},{"id":"s2-2097152","seed":2,"target_tokens":2097152,"stream":true,"t_headers":16.571,"t_first_chunk":44.103,"t_total":131.066,"finish_reason":"stop","cost_usd":0.21484,"answers_expected":{"q1":"VD-9585-FD","q4":"NOT FOUND","q2":"T-287914","q3":28},"answers_got":{"q1":"VD-9585-FD","q2":"T-287914","q3":183,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":183,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:10:08Z","max_tokens":32000,"kind":"full","prompt_tokens":2080475,"completion_tokens":13592,"reasoning_tokens":13552,"cached_tokens":0,"where":{"badge":0.2575,"chain":["T-874214","T-218384","T-604006","T-287914"],"hops":[0.1244,0.4186,0.7594],"count":[0.0105,0.0153,0.0391,0.0542,0.1632,0.2126,0.2205,0.3252,0.3538,0.3847,0.4563,0.4672,0.468,0.4684,0.5174,0.5257,0.5819,0.7159,0.729,0.7296,0.7659,0.7876,0.7921,0.7941,0.848,0.9175,0.9352,1.0],"q2_hops_done":3,"lines":52259}},{"id":"s2-3900000","seed":2,"target_tokens":3900000,"stream":true,"t_headers":18.707,"t_first_chunk":91.673,"t_total":168.921,"finish_reason":"stop","cost_usd":0.39191,"answers_expected":{"q1":"XT-4738-LH","q4":"NOT FOUND","q2":"T-149413","q3":19},"answers_got":{"q1":"XT-4738-LH","q2":"T-149413","q3":105,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":105,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:12:19Z","max_tokens":32000,"kind":"full","prompt_tokens":3866659,"completion_tokens":10490,"reasoning_tokens":10450,"cached_tokens":0,"where":{"badge":0.7955,"chain":["T-199119","T-847214","T-975722","T-149413"],"hops":[0.1241,0.8126,0.8909],"count":[0.0036,0.0191,0.1693,0.2014,0.248,0.3186,0.392,0.4923,0.5301,0.5817,0.599,0.6066,0.7373,0.7399,0.7578,0.7952,0.8031,0.8575,0.8982],"q2_hops_done":3,"lines":97208}},{"id":"s2-524288","seed":2,"target_tokens":524288,"stream":true,"t_headers":11.577,"t_first_chunk":11.582,"t_total":152.152,"finish_reason":"length","cost_usd":0.06811,"answers_expected":{"q1":"EG-6829-SS","q4":"NOT FOUND","q2":"T-122702","q3":21},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:05:10Z","max_tokens":32000,"kind":"full","prompt_tokens":521094,"completion_tokens":32000,"reasoning_tokens":32000,"cached_tokens":0,"where":{"badge":0.1034,"chain":["T-701693","T-191649","T-371379","T-122702"],"hops":[0.0785,0.2259,0.7708],"count":[0.0393,0.0459,0.1063,0.2003,0.2368,0.275,0.3242,0.4453,0.4716,0.5189,0.6908,0.7159,0.7213,0.743,0.8011,0.8134,0.822,0.9204,0.9452,0.9626,0.9635],"q2_hops_done":null,"lines":13019}},{"id":"s3-1048576","seed":3,"target_tokens":1048576,"stream":true,"t_headers":16.755,"t_first_chunk":18.052,"t_total":127.552,"finish_reason":"stop","cost_usd":0.11423,"answers_expected":{"q1":"YV-5757-ND","q4":"NOT FOUND","q2":"T-187768","q3":13},"answers_got":{"q1":"YV-5757-ND","q2":"T-187768","q3":65,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":65,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:18:08Z","max_tokens":32000,"kind":"full","prompt_tokens":1040562,"completion_tokens":20352,"reasoning_tokens":20311,"cached_tokens":0,"where":{"badge":0.8301,"chain":["T-145208","T-738409","T-803002","T-187768"],"hops":[0.2687,0.3223,0.4166],"count":[0.0131,0.1278,0.2158,0.2889,0.3087,0.3111,0.3209,0.3491,0.4006,0.4282,0.5069,0.7591,0.9927],"q2_hops_done":3,"lines":26084}},{"id":"s3-131072","seed":3,"target_tokens":131072,"stream":true,"t_headers":2.027,"t_first_chunk":2.027,"t_total":52.105,"finish_reason":"stop","cost_usd":0.01891,"answers_expected":{"q1":"SD-6546-PV","q4":"NOT FOUND","q2":"T-839861","q3":27},"answers_got":{"q1":"SD-6546-PV","q2":"T-839861","q3":27,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":true,"q3_got":27,"q3_within_10pct":true},"error":null,"started":"2026-12-06T06:15:08Z","max_tokens":32000,"kind":"full","prompt_tokens":131241,"completion_tokens":11572,"reasoning_tokens":11532,"cached_tokens":0,"where":{"badge":0.8191,"chain":["T-477118","T-369516","T-612297","T-839861"],"hops":[0.4992,0.7531,0.9699],"count":[0.0839,0.0965,0.1635,0.1782,0.2104,0.2388,0.2414,0.2896,0.3233,0.52,0.5586,0.6241,0.6358,0.6365,0.6573,0.7206,0.7409,0.7561,0.8044,0.8488,0.8778,0.8781,0.9043,0.9239,0.9283,0.9395,0.9808],"q2_hops_done":3,"lines":3206}},{"id":"s3-2097152","seed":3,"target_tokens":2097152,"stream":true,"t_headers":17.187,"t_first_chunk":35.442,"t_total":138.521,"finish_reason":"stop","cost_usd":0.21669,"answers_expected":{"q1":"QW-8287-FK","q4":"NOT FOUND","q2":"T-272767","q3":14},"answers_got":{"q1":"QW-8287-FK","q2":"T-417139","q3":250,"q4":"NOT FOUND"},"score":{"q1":true,"q2":false,"q4":true,"q3":false,"q3_got":250,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:20:16Z","max_tokens":32000,"kind":"full","prompt_tokens":2080698,"completion_tokens":17250,"reasoning_tokens":17210,"cached_tokens":0,"where":{"badge":0.0536,"chain":["T-502414","T-417139","T-219570","T-272767"],"hops":[0.1136,0.6231,0.7798],"count":[0.1714,0.3048,0.4035,0.4209,0.4626,0.5982,0.6805,0.6883,0.7031,0.7459,0.7865,0.7894,0.897,0.9679],"q2_hops_done":1,"lines":52282}},{"id":"s3-3900000","seed":3,"target_tokens":3900000,"stream":true,"t_headers":17.597,"t_first_chunk":69.553,"t_total":216.178,"finish_reason":"stop","cost_usd":0.39746,"answers_expected":{"q1":"SZ-4249-YM","q4":"NOT FOUND","q2":"T-512374","q3":19},"answers_got":{"q1":"SZ-4249-YM","q2":"T-512374","q3":337,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":337,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:22:35Z","max_tokens":32000,"kind":"full","prompt_tokens":3866884,"completion_tokens":21540,"reasoning_tokens":21500,"cached_tokens":0,"where":{"badge":0.5391,"chain":["T-157723","T-957268","T-771852","T-512374"],"hops":[0.3793,0.4493,0.6829],"count":[0.0847,0.1055,0.1087,0.1215,0.16,0.2705,0.2829,0.3289,0.3382,0.385,0.4494,0.5713,0.6045,0.6213,0.7884,0.8269,0.8637,0.9269,0.9944],"q2_hops_done":3,"lines":97213}},{"id":"s3-524288","seed":3,"target_tokens":524288,"stream":true,"t_headers":11.456,"t_first_chunk":11.461,"t_total":127.01,"finish_reason":"stop","cost_usd":0.0617,"answers_expected":{"q1":"ZD-3628-XE","q4":"NOT FOUND","q2":"T-647847","q3":29},"answers_got":{"q1":"ZD-3628-XE","q2":"T-647847","q3":35,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":35,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:16:00Z","max_tokens":32000,"kind":"full","prompt_tokens":520819,"completion_tokens":19237,"reasoning_tokens":19197,"cached_tokens":0,"where":{"badge":0.2192,"chain":["T-603805","T-373533","T-740010","T-647847"],"hops":[0.5321,0.5615,0.9315],"count":[0.0229,0.1132,0.1676,0.2113,0.2521,0.2677,0.2889,0.2952,0.3207,0.323,0.3328,0.4436,0.445,0.4459,0.5034,0.5148,0.5351,0.6781,0.7055,0.7076,0.7518,0.7724,0.8083,0.849,0.8772,0.909,0.9179,0.9318,0.9701],"q2_hops_done":3,"lines":13015}},{"id":"s4-1048576","seed":4,"target_tokens":1048576,"stream":true,"t_headers":16.228,"t_first_chunk":29.585,"t_total":173.792,"finish_reason":"length","cost_usd":0.12004,"answers_expected":{"q1":"DE-7745-KW","q4":"NOT FOUND","q2":"T-885648","q3":16},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:29:39Z","max_tokens":32000,"kind":"full","prompt_tokens":1040435,"completion_tokens":32000,"reasoning_tokens":32000,"cached_tokens":0,"where":{"badge":0.3827,"chain":["T-414214","T-439580","T-343922","T-885648"],"hops":[0.6341,0.6419,0.8602],"count":[0.0234,0.1618,0.1767,0.2297,0.2415,0.275,0.3346,0.4229,0.518,0.5525,0.5852,0.6817,0.8615,0.8804,0.9315,0.9994],"q2_hops_done":null,"lines":26086}},{"id":"s4-131072","seed":4,"target_tokens":131072,"stream":true,"t_headers":4.526,"t_first_chunk":4.527,"t_total":42.369,"finish_reason":"stop","cost_usd":0.01703,"answers_expected":{"q1":"AW-4727-EX","q4":"NOT FOUND","q2":"T-480887","q3":28},"answers_got":{"q1":"AW-4727-EX","q2":"T-480887","q3":27,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":27,"q3_within_10pct":true},"error":null,"started":"2026-12-06T06:26:11Z","max_tokens":32000,"kind":"full","prompt_tokens":131115,"completion_tokens":7829,"reasoning_tokens":7789,"cached_tokens":0,"where":{"badge":0.8803,"chain":["T-638995","T-287196","T-258926","T-480887"],"hops":[0.331,0.3471,0.8117],"count":[0.0139,0.1756,0.1912,0.2367,0.3064,0.3198,0.3799,0.4154,0.4508,0.4952,0.5139,0.5743,0.6132,0.6838,0.7084,0.7093,0.7164,0.7426,0.7924,0.8003,0.8408,0.8726,0.9005,0.9011,0.9014,0.9731,0.9863,0.9933],"q2_hops_done":3,"lines":3204}},{"id":"s4-2097152","seed":4,"target_tokens":2097152,"stream":true,"t_headers":17.869,"t_first_chunk":42.392,"t_total":171.837,"finish_reason":"stop","cost_usd":0.21902,"answers_expected":{"q1":"MK-5003-FY","q4":"NOT FOUND","q2":"T-482761","q3":29},"answers_got":{"q1":"MK-5003-FY","q2":"T-482761","q3":30,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":30,"q3_within_10pct":true},"error":null,"started":"2026-12-06T06:32:33Z","max_tokens":32000,"kind":"full","prompt_tokens":2080893,"completion_tokens":21866,"reasoning_tokens":21833,"cached_tokens":0,"where":{"badge":0.4083,"chain":["T-864618","T-158910","T-210041","T-482761"],"hops":[0.1068,0.3403,0.4051],"count":[0.0452,0.0863,0.1002,0.2046,0.2356,0.2969,0.2972,0.3396,0.4168,0.4266,0.4397,0.4543,0.4961,0.5274,0.5897,0.6172,0.6356,0.6571,0.7125,0.7729,0.7843,0.7859,0.8403,0.8503,0.858,0.926,0.956,0.9625,0.9632],"q2_hops_done":3,"lines":52276}},{"id":"s4-3900000","seed":4,"target_tokens":3900000,"stream":true,"t_headers":17.791,"t_first_chunk":100.864,"t_total":222.999,"finish_reason":"stop","cost_usd":0.39499,"answers_expected":{"q1":"KM-1650-TS","q4":"NOT FOUND","q2":"T-361838","q3":15},"answers_got":{"q1":"KM-1650-TS","q2":"T-361838","q3":420,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":420,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:35:25Z","max_tokens":32000,"kind":"full","prompt_tokens":3866234,"completion_tokens":16739,"reasoning_tokens":16699,"cached_tokens":0,"where":{"badge":0.3068,"chain":["T-398881","T-356039","T-298815","T-361838"],"hops":[0.1436,0.6642,0.9162],"count":[0.0853,0.0855,0.0994,0.1932,0.2379,0.3616,0.3965,0.4262,0.5493,0.7329,0.7547,0.7912,0.8125,0.8761,0.971],"q2_hops_done":3,"lines":97173}},{"id":"s4-524288","seed":4,"target_tokens":524288,"stream":true,"t_headers":15.636,"t_first_chunk":15.636,"t_total":165.49,"finish_reason":"length","cost_usd":0.06811,"answers_expected":{"q1":"UC-8187-BH","q4":"NOT FOUND","q2":"T-730636","q3":13},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:26:53Z","max_tokens":32000,"kind":"full","prompt_tokens":521073,"completion_tokens":32000,"reasoning_tokens":32000,"cached_tokens":0,"where":{"badge":0.9096,"chain":["T-188073","T-737502","T-502961","T-730636"],"hops":[0.0749,0.0801,0.1099],"count":[0.0411,0.0747,0.1045,0.3292,0.419,0.5094,0.6128,0.6489,0.7674,0.7877,0.7995,0.859,0.9419],"q2_hops_done":null,"lines":13023}},{"id":"s5-1048576","seed":5,"target_tokens":1048576,"stream":true,"t_headers":17.453,"t_first_chunk":20.268,"t_total":114.483,"finish_reason":"stop","cost_usd":0.11185,"answers_expected":{"q1":"GX-1036-DS","q4":"NOT FOUND","q2":"T-444547","q3":26},"answers_got":{"q1":"GX-1036-DS","q2":"T-444547","q3":91,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":91,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:43:46Z","max_tokens":32000,"kind":"full","prompt_tokens":1041152,"completion_tokens":15477,"reasoning_tokens":15443,"cached_tokens":0,"where":{"badge":0.1293,"chain":["T-809516","T-745143","T-816149","T-444547"],"hops":[0.2459,0.59,0.7527],"count":[0.0636,0.0847,0.144,0.1586,0.1999,0.2738,0.3502,0.3678,0.411,0.4287,0.5075,0.509,0.5115,0.5592,0.6071,0.6074,0.6635,0.7218,0.7285,0.7317,0.7662,0.7859,0.8202,0.8289,0.834,0.9445],"q2_hops_done":3,"lines":26104}},{"id":"s5-131072","seed":5,"target_tokens":131072,"stream":true,"t_headers":4.323,"t_first_chunk":4.326,"t_total":143.486,"finish_reason":"length","cost_usd":0.02911,"answers_expected":{"q1":"VP-6193-PB","q4":"NOT FOUND","q2":"T-902350","q3":13},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:39:08Z","max_tokens":32000,"kind":"full","prompt_tokens":131071,"completion_tokens":32000,"reasoning_tokens":32000,"cached_tokens":0,"where":{"badge":0.5883,"chain":["T-352252","T-907812","T-950578","T-902350"],"hops":[0.2839,0.3179,0.5439],"count":[0.0114,0.1564,0.1609,0.1781,0.3082,0.3141,0.4466,0.6694,0.7643,0.7728,0.79,0.8828,0.985],"q2_hops_done":null,"lines":3204}},{"id":"s5-2097152","seed":5,"target_tokens":2097152,"stream":true,"t_headers":17.197,"t_first_chunk":48.795,"t_total":145.652,"finish_reason":"stop","cost_usd":0.21589,"answers_expected":{"q1":"DZ-3386-XB","q4":"NOT FOUND","q2":"T-596248","q3":30},"answers_got":{"q1":"DZ-3386-XB","q2":"T-596248","q3":216,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":216,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:45:41Z","max_tokens":32000,"kind":"full","prompt_tokens":2080532,"completion_tokens":15671,"reasoning_tokens":15637,"cached_tokens":0,"where":{"badge":0.333,"chain":["T-804481","T-648049","T-362017","T-596248"],"hops":[0.4877,0.5732,0.725],"count":[0.04,0.0433,0.0491,0.0618,0.0625,0.1083,0.1645,0.1845,0.1909,0.2223,0.2566,0.3071,0.3089,0.316,0.353,0.3598,0.5227,0.5527,0.6033,0.6102,0.6444,0.6518,0.7154,0.7179,0.7536,0.8005,0.8034,0.9256,0.9726,0.9729],"q2_hops_done":3,"lines":52247}},{"id":"s5-3900000","seed":5,"target_tokens":3900000,"stream":true,"t_headers":18.657,"t_first_chunk":118.971,"t_total":269.585,"finish_reason":"stop","cost_usd":0.39739,"answers_expected":{"q1":"XS-8324-DA","q4":"NOT FOUND","q2":"T-699907","q3":14},"answers_got":{"q1":"XS-8324-DA","q2":"T-699907","q3":385,"q4":"NOT FOUND"},"score":{"q1":true,"q2":true,"q4":true,"q3":false,"q3_got":385,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:48:08Z","max_tokens":32000,"kind":"full","prompt_tokens":3868457,"completion_tokens":21095,"reasoning_tokens":21055,"cached_tokens":0,"where":{"badge":0.0644,"chain":["T-489106","T-746620","T-384544","T-699907"],"hops":[0.2955,0.6534,0.6667],"count":[0.1246,0.2872,0.3104,0.362,0.5145,0.6009,0.6619,0.7033,0.7689,0.77,0.7917,0.8671,0.9655,0.9793],"q2_hops_done":3,"lines":97257}},{"id":"s5-524288","seed":5,"target_tokens":524288,"stream":true,"t_headers":8.9,"t_first_chunk":8.902,"t_total":134.118,"finish_reason":"length","cost_usd":0.06809,"answers_expected":{"q1":"HZ-2904-QF","q4":"NOT FOUND","q2":"T-727971","q3":28},"answers_got":null,"score":{"q1":false,"q2":false,"q4":false,"q3":false,"q3_got":null,"q3_within_10pct":false},"error":null,"started":"2026-12-06T06:41:32Z","max_tokens":32000,"kind":"full","prompt_tokens":520899,"completion_tokens":32000,"reasoning_tokens":32000,"cached_tokens":0,"where":{"badge":0.4496,"chain":["T-766403","T-950749","T-859280","T-727971"],"hops":[0.1482,0.2661,0.8074],"count":[0.1395,0.176,0.2338,0.2702,0.3643,0.3817,0.4004,0.4678,0.4999,0.5124,0.5307,0.6193,0.6615,0.6752,0.6973,0.721,0.7341,0.7437,0.7545,0.7691,0.7755,0.7766,0.7789,0.9031,0.9389,0.9518,0.9688,0.9993],"q2_hops_done":null,"lines":13005}}],"calibration":{"chars_per_savant_token":3.0468554363971476,"from":"s0-131072","chars":391786,"prompt_tokens":128587},"example":{"id":"s1-3900000","seed":1,"target_tokens":3900000,"prompt_tokens":3869309,"lines":97248,"first":[{"n":1,"text":"[2023-12-15 21:32:49] ticket T-289590 | site Tønsberg | team Fleet | status escalated | note: conveyor belt recalibrated"},{"n":2,"text":"[2023-12-15 21:34:42] ticket T-421542 | site Trondheim | team Dock 4 | status open | note: label printer back in use"}],"badge":{"n":2267,"text":"[2023-12-19 02:48:42] ticket T-702211 | site Sandefjord | team Dock 3 | status waiting on parts | note: contractor badge issued to Marit Aune: code VE-2680-QX"},"merges":[{"n":54198,"text":"[2024-03-02 00:57:16] ticket T-898427 | site Kirkenes | team Dock 1 | status escalated | note: ticket T-462531 merged into ticket T-990073"},{"n":64096,"text":"[2024-03-16 00:09:40] ticket T-706749 | site Fredrikstad | team Linehaul | status escalated | note: ticket T-990073 merged into ticket T-624931"},{"n":91545,"text":"[2024-04-23 17:08:04] ticket T-257697 | site Sandnes | team Dock 4 | status on hold | note: ticket T-624931 merged into ticket T-654115"}],"count":{"n":4994,"text":"[2023-12-23 00:03:13] ticket T-209110 | site Tromsø | team Linehaul | status quarantined | note: pallet scanner moved to bay 6"},"count_lines":22,"troms_lines":2124,"quar_lines":11968,"questions":{"q1":"What badge code was issued to contractor Marit Aune?","q2":"Ticket T-462531 was merged into another ticket, which may itself have been merged later. Following every merge, which ticket did T-462531 finally end up in?","q3":"How many log lines have site Tromsø and status quarantined (both on the same line)?","q4":"What badge code was issued to contractor Ola Bakken?"},"expected":{"q1":"VE-2680-QX","q4":"NOT FOUND","q2":"T-654115","q3":22},"got":{"q1":"VE-2680-QX","q2":"T-624931","q3":280,"q4":"NOT FOUND"}},"cap_usd":15,"spent_usd":6.9207};
+const C = {sav: "#9ea327", hai: "#24abd0", son: "#bd3da8", opu: "#22b95b", ref: "#e8eef0", grid: "rgba(150,190,200,.15)",
+  ink: "#9fb4ba", txt: "#e3eaec", scr: "#05080a", good: "#0aac23", warn: "#fbb315", bad: "#dc3c3d", lin: "#6f8a91", quad: "#d7e4e7"};
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const int = n => Math.round(n).toLocaleString("en");
+const tok = n => n >= 1e6 ? +(n / 1e6).toFixed(2) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(Math.round(n));
+const bin = n => n % 1048576 === 0 ? n / 1048576 + "M" : n % 1024 === 0 ? n / 1024 + "K" : tok(n);  // SubQ's lengths are powers of two
+const money = v => v == null ? "n/a" : v < .01 ? "$" + v.toFixed(4) : v < 1 ? "$" + v.toFixed(3) : "$" + v.toFixed(2);
+const med = a => { const s = a.filter(x => x != null).sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
+const rx = v => (v < 10 ? v.toFixed(1) : v.toFixed(0)) + "×";
+const fill = (k, v) => document.querySelectorAll(`[data-v="${k}"]`).forEach(e => e.textContent = v);
+const LENS = [131072, 524288, 1048576, 2097152, 3900000];
+const LENLAB = {131072: "128K", 524288: "512K", 1048576: "1M", 2097152: "2M", 3900000: "3.9M"};
+const answer = D.runs.filter(r => r.kind === "full"), full = answer.filter(r => r.seed !== 0), pilot = answer.filter(r => r.seed === 0);
+const probes = D.runs.filter(r => r.kind === "probe"), rer = D.runs.filter(r => r.kind === "rerun");
+const rerOf = r => rer.find(x => x.seed === r.seed && x.target_tokens === r.target_tokens);
+const status = (r, q) => !r.answers_got ? (r.finish_reason === "length" ? "warn" : "bad") : r.score[q] ? "good" : "bad";
+const pct = (a, b) => Math.round(a / b * 100) + "%";
+
+function scale(ax, a, b) {
+  if (ax.type === "log") { const l0 = Math.log10(ax.min), l1 = Math.log10(ax.max), f = v => a + (Math.log10(v) - l0) / (l1 - l0) * (b - a); f.inv = p => 10 ** (l0 + (p - a) / (b - a) * (l1 - l0)); return f; }
+  const f = v => a + (v - ax.min) / (ax.max - ax.min) * (b - a); f.inv = p => ax.min + (p - a) / (b - a) * (ax.max - ax.min); return f;
+}
+const T = (x, y, s, o = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${o.c || C.ink}" font-family="IBM Plex Mono" font-size="${o.fs || 12}" text-anchor="${o.a || "start"}" paint-order="stroke" stroke="${C.scr}" stroke-width="5" stroke-linejoin="round">${esc(s)}</text>`;
+const path = (pts, X, Y) => pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+
+// A screen: graticule, ticks and labels, then the figure's own layers; an optional cursor drives the readout.
+function screen(id, spec) {
+  const fig = document.getElementById(id), svg = fig.querySelector("svg"), read = spec.read && document.getElementById(spec.read);
+  let cur = spec.cursor;
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+    const narrow = W < 520, pick = (v, d) => typeof v === "function" ? v(narrow) : v ?? d;
+    const m = {l: pick(spec.ml, narrow ? 54 : 66), r: pick(spec.mr, narrow ? 70 : 104), t: 14, b: spec.mb ?? 40};
+    const X = scale(spec.x, m.l, W - m.r), Y = scale(spec.y, H - m.b, m.t), pw = W - m.l - m.r, ph = H - m.t - m.b;
+    let g = `<defs><filter id="gl-${id}" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    for (let i = 0; i <= 10; i++) g += `<line x1="${m.l + i * pw / 10}" x2="${m.l + i * pw / 10}" y1="${m.t}" y2="${m.t + ph}" stroke="${C.grid}" stroke-dasharray="1 4"/>`;
+    for (let i = 0; i <= 8; i++) g += `<line x1="${m.l}" x2="${m.l + pw}" y1="${m.t + i * ph / 8}" y2="${m.t + i * ph / 8}" stroke="${C.grid}" stroke-dasharray="1 4"/>`;
+    for (let i = 0; i <= 50; i++) g += `<line x1="${m.l + i * pw / 50}" x2="${m.l + i * pw / 50}" y1="${m.t + ph / 2 - 3}" y2="${m.t + ph / 2 + 3}" stroke="${C.grid}"/>`;
+    g += `<rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="none" stroke="${C.grid}"/>`;
+    const fs = narrow ? 11 : 12;
+    (spec.x.ticks || []).forEach((t, i) => { if (!narrow || !spec.x.thin || i % 2 == 0) g += T(X(t), m.t + ph + 17, spec.x.fmt(t), {a: "middle", fs}); });
+    (spec.y.ticks || []).forEach((t, i) => { if (!narrow || !spec.y.thin || i % 2 == 0) g += T(m.l - 8, Y(t) + 4, spec.y.fmt(t), {a: "end", fs}); });
+    if (spec.x.label) g += T(m.l + pw / 2, H - 4, spec.x.label, {a: "middle", fs});
+    const ctx = {X, Y, m, pw, ph, W, H, narrow, fs, glow: `filter="url(#gl-${id})"`, cur};
+    g += spec.layers(ctx);
+    if (spec.readout && cur != null) {
+      const cx = X(cur); g += `<line x1="${cx}" x2="${cx}" y1="${m.t}" y2="${m.t + ph}" stroke="${C.txt}" opacity=".45"/>`;
+      if (spec.marks) g += spec.marks(ctx);
+      if (read) read.innerHTML = spec.readout(cur);
+    }
+    if (spec.labels) g += spec.labels(ctx);
+    svg.innerHTML = g; svg._X = X;
+  };
+  if (spec.readout) svg.addEventListener("pointermove", ev => {
+    const b = svg.getBoundingClientRect(), px = ev.clientX - b.left; if (!svg._X) return;
+    const v = svg._X.inv(px); if (v >= spec.x.min && v <= spec.x.max) { cur = spec.snap ? spec.snap(v) : v; draw(); }
+  });
+  const ro = new ResizeObserver(draw); ro.observe(svg);
+  return {draw};
+}
+const nearest = (arr, n) => arr.reduce((b, a) => Math.abs(a[0] - n) < Math.abs(b[0] - n) ? a : b, arr[0]);
+const xi = n => LENS.indexOf(n) + 0.5;
+
+// ---- numbers used in several places
+const P = D.prices, MODELS = [["SubQ Savant", C.sav, "Savant"], ["Claude Haiku 5.5", C.hai, "Haiku 5.5"], ["Claude Sonnet 5.5", C.son, "Sonnet 5.5"], ["Claude Opus 5.5", C.opu, "Opus 5.5"]];
+const WIN = {"SubQ Savant": 4194304, "Claude Haiku 5.5": 1e6, "Claude Sonnet 5.5": 1e6, "Claude Opus 5.5": 1e6};
+const cost = (name, p, o) => { const m = P[name]; if (p + o > WIN[name]) return null; const r = m.long && p > m.long.over ? m.long : m; return (p * r.in + o * r.out) / 1e6; };
+const vt = Object.entries(D.vendor.ttft).map(([n, v]) => [+n, v.seconds]);
+const spm = vt.filter(([n]) => n >= 5e5).map(([n, s]) => s / (n / 1e6));
+const flop = Object.entries(D.vendor.compute).map(([n, v]) => [+n, v.ssa_flop_per_token_implied]), fl = flop.map(f => f[1]);
+fill("flop-range", `${Math.min(...fl).toFixed(2)} to ${Math.max(...fl).toFixed(2)} × 10⁸ FLOPs`);
+fill("flop-spread", (Math.max(...fl) / Math.min(...fl)).toFixed(1) + "×");
+const maxPrompt = Math.max(...answer.map(r => r.prompt_tokens || 0));
+fill("max-share", pct(maxPrompt, 4194304));
+const allOut = [...answer, ...rer], outTok = allOut.reduce((s, r) => s + (r.completion_tokens || 0), 0), reaTok = allOut.reduce((s, r) => s + (r.reasoning_tokens || 0), 0);
+fill("reason-share", outTok ? (reaTok / outTok * 100).toFixed(1) + "%" : "n/a");
+const S = D.schema, s700 = [S.bare_names.tokens_700_tables, S.sql_ddl.tokens_700_tables], tbl = [S.bare_names.tokens_one_table, S.sql_ddl.tokens_one_table];
+fill("table-range", `${int(tbl[0])} to ${int(tbl[1])}`);
+fill("schema-range", `${(s700[0] / 1e6).toFixed(1)} million to ${(s700[1] / 1e6).toFixed(1)} million tokens`);
+fill("schema-x", `${(s700[0] / 4194304).toFixed(1)} to ${(s700[1] / 4194304).toFixed(1)} times`);
+$("#spent").textContent = "$" + D.spent_usd.toFixed(2);
+$("#cpt-chip").textContent = `${D.calibration.chars_per_savant_token.toFixed(2)} characters per Savant token`;
+const SH = D.shapes, total = (m, n) => n * m.lin + m.layers * 2 * n * n * m.q, mult = (m, n) => total(m, 10 * n) / total(m, n);
+const tenx = SH.map(m => [mult(m, 8192), mult(m, 409600)]);
+const lohi = (a, f = v => v.toFixed(0) + "×") => `${f(Math.min(...a))} to ${f(Math.max(...a))}`;
+fill("tenx-8k", lohi(tenx.map(t => t[0]))); fill("tenx-400k", lohi(tenx.map(t => t[1])));
+fill("share-8k", lohi(SH.map(m => m.share["8192"] * 100), v => v.toFixed(0) + "%"));
+
+// ---- test results, counted once
+const ans = full.filter(r => r.answers_got), okq = q => ans.filter(r => r.score[q]).length;
+const cut = full.filter(r => !r.answers_got && r.finish_reason === "length"), cutBy = n => cut.filter(r => r.target_tokens === n).length;
+const ratioAt = n => full.filter(r => r.target_tokens === n && r.answers_got && typeof r.answers_got.q3 === "number").map(r => r.answers_got.q3 / r.answers_expected.q3);
+const within = n => full.filter(r => r.target_tokens === n && r.answers_got && r.score.q3_within_10pct).length;
+const rHi = ratioAt(LENS[4]), rLo = ratioAt(LENS[0]);
+const at39 = full.filter(r => r.target_tokens === 3900000 && r.answers_got), q1at39 = at39.filter(r => r.score.q1).length;
+fill("hi-ratio", rHi.length ? `${rx(Math.min(...rHi))} to ${rx(Math.max(...rHi))}` : "several times");
+const rerAns = rer.filter(r => r.answers_got), rerCut = rer.filter(r => !r.answers_got);
+const short = full.filter(r => r.answers_got && !r.score.q2), oneShort = short.filter(r => r.where.q2_hops_done === 2).length;
+const pro = probes.filter(r => r.prompt_tokens && !r.error).map(r => [r.prompt_tokens, r.t_total, r]);
+const ppm = pro.filter(p => p[0] >= 5e5).map(p => p[1] / (p[0] / 1e6)), p39 = pro.filter(p => p[0] > 3e6).map(p => p[1]);
+const tr = full.filter(r => r.prompt_tokens).map(r => [r.prompt_tokens, r.t_total, r]);
+const nReq = answer.length + probes.length + rer.length;
+$("#lead-test").textContent = `We also tested whether Savant uses that much input. We sent it ${full.length} made-up logs between 128 thousand and 3.9 million tokens long, each hiding the answers to four questions. With a 3-log pilot, ${probes.length} timing requests and ${rer.length} repeats, that came to ${nReq} requests and $${D.spent_usd.toFixed(2)}.`;
+$("#test-v").textContent = `It found single lines, and said so when a line wasn’t there, every time it answered. Its counts were far too high in long logs. ${cut.length} of ${full.length} requests ran out of room before answering.`;
+
+// ---- the running example
+const E = D.example, pos = n => (n / E.lines * 100).toFixed(1) + "%";
+$("#set-ex").innerHTML = `<span>${esc(LENLAB[E.target_tokens])} log, seed ${E.seed}</span><span>${int(E.prompt_tokens)} tokens</span><span>${int(E.lines)} lines</span>`;
+$("#h-ex").textContent = `One of the 25 logs: ${int(E.prompt_tokens)} tokens in ${int(E.lines)} lines`;
+const L = (x, cls = "") => `<div class="${cls}"><span class="n">line ${int(x.n)}</span><span class="p">${pos(x.n)}</span><span>${esc(x.text)}</span></div>`;
+$("#f-ex").innerHTML = L(E.first[0]) + L(E.first[1]) + `<span class="gap">…</span>` + L(E.badge, "hl q1") + `<span class="gap">…</span>` + L(E.count, "hl q3") + `<span class="gap">…</span>`
+  + E.merges.map(x => L(x, "hl q2")).join(`<span class="gap">…</span>`) + `<span class="gap">… to line ${int(E.lines)}</span>`;
+const QS = [["q1", "1"], ["q2", "2"], ["q3", "3"], ["q4", "4"]];
+const why = {q1: "the yellow line, among 40 badge lines for other names", q2: "the three blue lines, read in order", q3: `${E.count_lines} lines like the pink one; ${int(E.troms_lines)} lines mention Tromsø and ${int(E.quar_lines)} are quarantined`, q4: "nobody of that name is in the log, though both names appear on others"};
+$("#f-qa").innerHTML = QS.map(([q, k]) => { const got = E.got[q], ok = String(got).toUpperCase() === String(E.expected[q]).toUpperCase();
+  return `<tr><td>${k}. ${esc(E.questions[q])}<br><small style="color:var(--mute)">${esc(why[q])}</small></td><td class="m">${esc(E.expected[q])}</td><td class="m" style="color:${ok ? "#7fe08f" : "#ff9a9a"}">${ok ? "✓" : "✗"} ${esc(got)}</td></tr>`; }).join("");
+
+// ---- reasoning against the allowance, and the repeats
+$("#h-reason").textContent = `${cut.length} of the ${full.length} requests used up the whole 32,000-token allowance thinking, and returned no answer`;
+const late = cutBy(2097152) + cutBy(3900000);
+$("#p-reason").textContent = `It happened at middle lengths: ${cutBy(524288)} of the 5 logs at 512K, ${cutBy(1048576)} at 1M, ${cutBy(131072)} at 128K, and ${late || "none"} at 2M or 3.9M. Each was billed for all 32,000 tokens.`;
+if (rer.length) {
+  const rq = q => rerAns.filter(r => r.score[q]).length;
+  const w10 = rerAns.filter(r => r.score.q3_within_10pct).length, mins = rer.map(r => r.t_total / 60);
+  $("#p-rerun").textContent = `We sent those ${rer.length} logs again with an allowance of ${int(rer[0].max_tokens)} tokens, four times as much. ${rerAns.length} of them answered, after ${int(Math.min(...rerAns.map(r => r.reasoning_tokens)))} to ${int(Math.max(...rerAns.map(r => r.reasoning_tokens)))} tokens of thinking.`
+    + (rerAns.length ? ` ${rq("q1") === rerAns.length && rq("q4") === rerAns.length && rq("q2") === rerAns.length ? `All ${rerAns.length} got the badge, NOT FOUND and the chain right.` : `They got the badge right ${rq("q1")} times, NOT FOUND ${rq("q4")} times and the chain ${rq("q2")} times.`} ${rq("q3") ? rq("q3") + " got the count exactly" : "None got the count exactly"}${w10 ? `; ${w10} ${w10 === 1 ? "was" : "were"} within 10%` : ""}.` : "")
+    + (rerCut.length ? ` The other ${rerCut.length} used up even ${int(rer[0].max_tokens)} tokens.` : "") + ` Each repeat took ${Math.min(...mins).toFixed(1)} to ${Math.max(...mins).toFixed(1)} minutes.`;
+  $("#set-rerun").textContent = `repeats: allowance ${int(rer[0].max_tokens)}`;
+}
+const rz = full.map(r => ({r, n: r.target_tokens, v: r.reasoning_tokens || 0}));
+const rmaxR = Math.max(36000, ...rer.map(r => (r.reasoning_tokens || 0) * 1.15));
+const yt = rmaxR > 40000 ? [0, 32000, 64000, 96000, 128000].filter(t => t <= rmaxR) : [0, 8000, 16000, 24000, 32000];
+screen("f-reason", {x: {type: "lin", min: 0, max: 5, ticks: [], fmt: String}, y: {type: "lin", min: 0, max: rmaxR, ticks: yt, fmt: v => v ? (v / 1000) + "K" : "0"}, mr: 24, mb: 30,
+  layers: ({X, Y, m, ph, fs, glow}) => {
+    let s = `<line x1="${X(0)}" x2="${X(5)}" y1="${Y(32000)}" y2="${Y(32000)}" stroke="${C.warn}" stroke-width="1.5"/>` + T(X(5) - 6, Y(32000) - 7, "32,000-token allowance", {a: "end", c: "#ffd57a", fs});
+    if (rer.length && rmaxR > rer[0].max_tokens * .9) s += `<line x1="${X(0)}" x2="${X(5)}" y1="${Y(rer[0].max_tokens)}" y2="${Y(rer[0].max_tokens)}" stroke="${C.warn}" stroke-dasharray="4 4"/>` + T(X(5) - 6, Y(rer[0].max_tokens) - 7, "the repeats’ allowance", {a: "end", c: "#ffd57a", fs});
+    LENS.forEach(n => { s += T(X(xi(n)), m.t + ph + 17, LENLAB[n], {a: "middle", fs}); });
+    rz.forEach(z => { const x = X(xi(z.n) + (z.r.seed - 3) * 0.09), again = rerOf(z.r);
+      if (z.r.answers_got) { s += `<circle cx="${x}" cy="${Y(z.v)}" r="6" fill="${C.sav}" ${glow} data-tip="${esc(`${LENLAB[z.n]}, seed ${z.r.seed}: ${int(z.v)} tokens of thinking, answered`)}"/>`; return; }
+      if (again) { const v2 = again.reasoning_tokens || 0; s += `<line x1="${x}" x2="${x}" y1="${Y(z.v)}" y2="${Y(v2)}" stroke="${C.sav}" stroke-width="1.5" stroke-dasharray="3 3"/>`
+        + `<circle cx="${x}" cy="${Y(v2)}" r="5" fill="${again.answers_got ? C.sav : "none"}" stroke="${again.answers_got ? C.sav : C.warn}" stroke-width="2" data-tip="${esc(`${LENLAB[z.n]}, seed ${z.r.seed}, sent again with ${int(again.max_tokens)}: ${int(v2)} tokens of thinking, ${again.answers_got ? "answered" : "no answer again"}`)}"/>`; }
+      s += `<circle cx="${x}" cy="${Y(z.v)}" r="6" fill="${C.scr}" stroke="${C.warn}" stroke-width="2.5" data-tip="${esc(`${LENLAB[z.n]}, seed ${z.r.seed}: ${int(z.v)} tokens of thinking, no answer`)}"/>`; });
+    return s;
+  }});
+
+// ---- the answer grid
+$("#h-find").textContent = `When it answered, Savant found the badge code every time (${okq("q1")} of ${ans.length}), and said NOT FOUND every time (${okq("q4")} of ${ans.length})`;
+const QN = {q1: "1. Badge code among 40 look-alikes", q2: "2. Ticket through 3 merges", q3: "3. Count of matching lines", q4: "4. Contractor not in the log"};
+let mx = `<span></span>` + LENS.map(n => `<span class="h">${LENLAB[n]}</span>`).join("");
+for (const q of ["q1", "q2", "q3", "q4"]) {
+  mx += `<span class="q">${QN[q]}</span>`;
+  for (const n of LENS) {
+    const rs = full.filter(r => r.target_tokens === n).sort((a, b) => a.seed - b.seed), ok = rs.filter(r => status(r, q) === "good").length;
+    mx += `<div class="c">` + rs.map(r => { const st = status(r, q), again = rerOf(r);
+      const tip = r.answers_got ? `${LENLAB[n]}, seed ${r.seed}: said ${r.answers_got[q] ?? "nothing"}; right answer ${r.answers_expected[q]}`
+        : `${LENLAB[n]}, seed ${r.seed}: no answer` + (again ? `; sent again with more room: ${again.answers_got ? "said " + again.answers_got[q] : "no answer again"}` : "") + `; right answer ${r.answers_expected[q]}`;
+      return `<span class="dot ${st}" data-tip="${esc(tip)}">${st == "good" ? "✓" : st == "bad" ? "✗" : "–"}</span>`; }).join("") + `<b>${ok}/${rs.length}</b></div>`;
+  }
+}
+$("#f-mx").innerHTML = mx;
+
+// ---- the chain
+$("#h-chain").textContent = `It followed the ticket through all three merges in ${okq("q2")} of ${ans.length} answers`;
+const others = short.filter(r => r.where.q2_hops_done !== 2);
+$("#p-chain").textContent = short.length ? `${oneShort} of the ${short.length} misses stopped one merge short: the answer was the ticket from just before the last merge.` + others.map(r => ` The ${LENLAB[r.target_tokens]} log with seed ${r.seed} ${r.where.q2_hops_done == null ? "gave a ticket outside the chain" : `stopped after merge ${r.where.q2_hops_done}`}.`).join("") + ` The rows below show where the merges sat in each log.` : "";
+const rows = full.slice().sort((a, b) => a.target_tokens - b.target_tokens || a.seed - b.seed);
+$("#f-chain").style.minHeight = Math.max(300, rows.length * 17 + 50) + "px";
+screen("f-chain", {x: {type: "lin", min: 0, max: 1, ticks: [0, .25, .5, .75, 1], thin: true, fmt: v => Math.round(v * 100) + "%", label: "position in the log"},
+  y: {type: "lin", min: 0, max: rows.length + 1, ticks: []}, ml: n => n ? 64 : 110, mr: n => n ? 58 : 120,
+  layers: ({X, Y, fs, narrow}) => rows.map((r, i) => {
+    const y = Y(rows.length - i), w = r.where, done = w.q2_hops_done, answered = !!r.answers_got;
+    let s = T(4, y + 4, narrow ? `${LENLAB[r.target_tokens]} s${r.seed}` : `${LENLAB[r.target_tokens]} · seed ${r.seed}`, {fs}) + `<line x1="${X(0)}" x2="${X(1)}" y1="${y}" y2="${y}" stroke="#2c363b" stroke-width="2"/>`;
+    w.hops.forEach((h, k) => {
+      const ok = answered && done != null && done > k, miss = answered && !ok;
+      s += `<circle cx="${X(h)}" cy="${y}" r="5.5" fill="${ok ? C.sav : "none"}" stroke="${ok ? C.sav : miss ? C.bad : "#4a5a61"}" stroke-width="2" data-tip="${esc(`${LENLAB[r.target_tokens]}, seed ${r.seed}: merge ${k + 1} of 3, at ${(h * 100).toFixed(1)}% of the log`)}"/>`;
+    });
+    const tag = narrow ? (!answered ? "none" : r.score.q2 ? "to end" : done != null ? `${done} of 3` : "other")
+      : !answered ? "no answer" : r.score.q2 ? "to the end" : done != null ? `stopped after ${done} of 3` : "other ticket";
+    return s + T(X(1) + (narrow ? 6 : 10), y + 4, tag, {fs, c: !answered ? C.warn : r.score.q2 ? C.txt : "#ff9a9a"});
+  }).join("")});
+
+// ---- the count
+$("#h-count").textContent = `The longer the log, the further off the count: within 10% at 128K, ${rx(Math.min(...rHi))} to ${rx(Math.max(...rHi))} too high at 3.9M`;
+$("#p-count").textContent = `At 128K, all ${rLo.length} counts were within 10%. At 3.9M, all ${rHi.length} were ${rx(Math.min(...rHi))} to ${rx(Math.max(...rHi))} the true number. In the example log the true count is ${E.expected.q3}. Savant said ${E.got.q3}, which matches neither the ${int(E.troms_lines)} Tromsø lines nor the ${int(E.quar_lines)} quarantined ones.`;
+const cnt = full.map(r => ({r, n: r.target_tokens, got: r.answers_got ? r.answers_got.q3 : null, exp: r.answers_expected.q3}));
+const rmax = Math.max(20, ...cnt.filter(c => c.got > 0).map(c => c.got / c.exp)) * 1.2;
+screen("f-count", {x: {type: "lin", min: 0, max: 5, ticks: [], fmt: String}, y: {type: "log", min: .4, max: rmax, ticks: [.5, 1, 2, 5, 10, 20, 50].filter(t => t < rmax), fmt: v => v + "×"}, mr: 24, mb: 44,
+  layers: ({X, Y, m, ph, fs, glow}) => {
+    let s = `<rect x="${X(0)}" y="${Y(1.1)}" width="${X(5) - X(0)}" height="${Y(.9) - Y(1.1)}" fill="${C.good}" opacity=".18"/><line x1="${X(0)}" x2="${X(5)}" y1="${Y(1)}" y2="${Y(1)}" stroke="${C.good}" stroke-width="1.5"/>` + T(X(5) - 6, Y(1) - 8, "right count", {a: "end", c: "#7fe08f"});
+    LENS.forEach(n => { s += T(X(xi(n)), m.t + ph + 17, LENLAB[n], {a: "middle", fs}); });
+    cnt.forEach(c => { const x = X(xi(c.n) + (c.r.seed - 3) * 0.09);
+      s += typeof c.got === "number" && c.got > 0 ? `<circle cx="${x}" cy="${Y(c.got / c.exp)}" r="6" fill="${C.sav}" ${glow} data-tip="${esc(`${LENLAB[c.n]}, seed ${c.r.seed}: said ${c.got}, true count ${c.exp}`)}"/>`
+        : `<text x="${x}" y="${m.t + ph - 6}" fill="${C.warn}" font-family="IBM Plex Mono" font-size="15" text-anchor="middle" data-tip="${esc(`${LENLAB[c.n]}, seed ${c.r.seed}: no answer (true count ${c.exp})`)}">–</text>`; });
+    return s;
+  }});
+
+// ---- time per request
+const tmax = Math.max(60, ...tr.map(t => t[1])) * 1.1;
+$("#h-time").textContent = `A full answer took ${Math.round(Math.min(...tr.map(t => t[1])))} to ${Math.round(Math.max(...tr.map(t => t[1])))} seconds`;
+screen("f-time", {x: {type: "lin", min: 0, max: 4.2e6, ticks: [0, 1e6, 2e6, 3e6, 4e6], fmt: tok, label: "prompt tokens"}, y: {type: "lin", min: 0, max: tmax, ticks: Array.from({length: Math.floor(tmax / 50) + 1}, (_, i) => i * 50), fmt: v => v + " s"},
+  read: "r-time", cursor: tr.length ? tr[tr.length - 1][0] : 1e6, snap: v => nearest(tr, v)[0],
+  layers: ({X, Y, glow}) => tr.map(([n, t, r]) => r.answers_got ? `<circle cx="${X(n)}" cy="${Y(t)}" r="6" fill="${C.sav}" ${glow}/>` : `<circle cx="${X(n)}" cy="${Y(t)}" r="6" fill="none" stroke="${C.warn}" stroke-width="2"/>`).join(""),
+  readout: n => { const [p, t, r] = nearest(tr, n);
+    return `<h4>${esc(LENLAB[r.target_tokens])}, seed ${r.seed}</h4><div class="bigv">${t.toFixed(0)} s</div><div>prompt ${int(p)} tokens</div><div>thinking ${int(r.reasoning_tokens || 0)} tokens</div><div>answer ${int((r.completion_tokens || 0) - (r.reasoning_tokens || 0))} tokens</div><div>cost ${money(r.cost_usd)}</div><div style="color:${r.answers_got ? C.ink : C.warn}">${r.answers_got ? "answered" : "no answer: allowance used up"}</div>`; }});
+
+// ---- window bars
+$("#f-win").innerHTML = [["Claude 5.5 models (Haiku, Sonnet, Opus)", 1e6, C.ref], ["SubQ Savant’s limit", 4194304, C.sav], ["Our largest prompt, accepted", maxPrompt, C.sav]]
+  .map(([l, v, c], i) => `<div class="b"><span>${esc(l)}</span><div class="t"><span style="width:${(v / 4194304 * 100).toFixed(2)}%;background:${c};opacity:${i == 2 ? .55 : .9}"></span><em>${int(v)}</em></div></div>`).join("");
+
+// ---- price
+const outEl = $("#out"), outV = $("#out-v");
+const price = screen("f-price", {x: {type: "log", min: 1e3, max: 4194304, ticks: [1e3, 1e4, 1e5, 1e6, 4e6], fmt: tok, label: "prompt tokens"},
+  y: {type: "log", min: 1e-4, max: 10, ticks: [1e-4, 1e-3, 1e-2, .1, 1, 10], thin: true, fmt: v => "$" + (v < 1 ? +v.toFixed(4) : v)}, read: "r-price", cursor: 5e5,
+  layers: ({X, Y, glow}) => {
+    const o = +outEl.value; let s = `<line x1="${X(1e6)}" x2="${X(1e6)}" y1="${Y(10)}" y2="${Y(1e-4)}" stroke="${C.ref}" stroke-dasharray="4 4" opacity=".5"/><line x1="${X(1e5)}" x2="${X(1e5)}" y1="${Y(.05)}" y2="${Y(1e-4)}" stroke="${C.ref}" stroke-dasharray="2 4" opacity=".4"/>`;
+    const ps = []; for (let k = 0; k <= 240; k++) ps.push(Math.round(10 ** (3 + (Math.log10(4194304) - 3) * k / 240)));
+    ps.push(1e5, 100001, 1e6 - o, 4194304 - o); ps.sort((a, b) => a - b);
+    MODELS.forEach(([n, c]) => { const pts = ps.map(p => [p, cost(n, p, o)]).filter(p => p[1] != null && p[1] > 0); s += `<path d="${path(pts, X, Y)}" stroke="${c}" stroke-width="2" fill="none" ${glow}/>`; });
+    return s;
+  },
+  marks: ({X, Y, cur}) => MODELS.map(([n, c]) => { const v = cost(n, cur, +outEl.value); return v ? `<circle cx="${X(cur)}" cy="${Y(v)}" r="5" fill="${c}" stroke="${C.scr}" stroke-width="2"/>` : ""; }).join(""),
+  labels: ({X, Y, narrow, fs, m}) => {
+    const o = +outEl.value, ends = MODELS.map(([n, c, s]) => { const p = WIN[n] - o; return {s, x: X(p), y: Y(cost(n, p, o))}; }).sort((a, b) => a.y - b.y);
+    for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15 && Math.abs(ends[k].x - ends[k - 1].x) < 60) ends[k].y = ends[k - 1].y + 15;
+    return ends.map(e => T(e.x + 8, e.y + 4, e.s, {c: C.txt, fs})).join("") + T(X(1e6) - 6, m.t + 12, narrow ? "1M window" : "Claude’s 1M window", {a: "end", fs}) + T(X(1e5) + 6, Y(1e-4) - 8, narrow ? "100K step" : "Haiku’s 100K price step", {fs});
+  },
+  readout: p => { const o = +outEl.value, sv = cost("SubQ Savant", p, o);
+    return `<h4>At ${int(p)} prompt tokens</h4>` + MODELS.map(([n, c], i) => { const v = cost(n, p, o); return `<div class="r"><span class="sw" style="background:${c}"></span><span>${n}</span><span class="v">${money(v)}</span>${i ? `<span class="x">${v && sv ? (v / sv).toFixed(1) + "× Savant" : "over the 1M window"}</span>` : ""}</div>`; }).join(""); }});
+const outUpd = () => { outV.textContent = int(+outEl.value) + " tokens"; $("#set-out").textContent = "output " + int(+outEl.value) + " tokens"; price.draw(); };
+outEl.addEventListener("input", outUpd); outUpd();
+
+// ---- speed
+const firsts = answer.filter(r => r.stream && r.t_first_chunk != null && r.prompt_tokens).map(r => [r.prompt_tokens, r.t_first_chunk, r]);
+const latMax = Math.max(50, ...firsts.map(f => f[1]), ...pro.map(f => f[1])) * 1.08;
+if (p39.length) $("#h-lat").textContent = `SubQ’s chart: 45 seconds to read 4 million tokens. Our timing requests: ${p39.map(v => v.toFixed(0)).join(" and ")} seconds for 3.9 million`;
+$("#k-lat").innerHTML = `<span><i style="background:var(--ref)"></i>SubQ’s chart</span><span><i class="dash"></i>a straight line through SubQ’s 1M point</span><span><i class="dot" style="background:${C.sav}"></i>our timing requests (${pro.length})</span><span><i class="ring" style="border-color:${C.sav}"></i>first piece of our test answers (${firsts.length})</span>`;
+screen("f-lat", {x: {type: "lin", min: 0, max: 4.4e6, ticks: [0, 1e6, 2e6, 3e6, 4e6], fmt: tok, label: "prompt tokens"},
+  y: {type: "lin", min: 0, max: latMax, ticks: Array.from({length: Math.floor(latMax / 20) + 1}, (_, i) => i * 20), fmt: v => v + " s"},
+  read: "r-lat", cursor: 1048576, snap: v => nearest(vt, v)[0],
+  layers: ({X, Y, glow}) => `<path d="${path([[0, 0], [4.4e6, D.vendor.ttft["1048576"].seconds * 4.4]], X, Y)}" stroke="${C.ref}" stroke-dasharray="5 5" opacity=".5" fill="none"/>`
+    + `<path d="${path(vt, X, Y)}" stroke="${C.ref}" stroke-width="2" fill="none" ${glow}/>` + vt.map(([n, s]) => `<circle cx="${X(n)}" cy="${Y(s)}" r="4" fill="${C.ref}"/>`).join("")
+    + firsts.map(([n, s, r]) => `<circle cx="${X(n)}" cy="${Y(s)}" r="5" fill="none" stroke="${C.sav}" stroke-width="2" data-tip="${esc(`${LENLAB[r.target_tokens]}, seed ${r.seed}: first piece at ${s.toFixed(1)} s`)}"/>`).join("")
+    + pro.map(([n, s]) => `<circle cx="${X(n)}" cy="${Y(s)}" r="5" fill="${C.sav}" ${glow} data-tip="${esc(`timing request, ${int(n)} tokens: ${s.toFixed(1)} s`)}"/>`).join(""),
+  readout: n => {
+    const v = nearest(vt, n), near = arr => arr.filter(a => Math.abs(a[0] - v[0]) / v[0] < .12).map(a => a[1]), p = near(pro), f = near(firsts);
+    return `<h4>At ${bin(v[0])} tokens</h4><div class="r"><span class="sw" style="background:${C.ref}"></span><span>SubQ’s chart</span><span class="v">${v[1].toFixed(2)} s</span><span class="x">${(v[1] / (v[0] / 1e6)).toFixed(1)} s per million tokens</span></div>`
+      + `<div class="r"><span class="sw" style="background:${C.sav}"></span><span>our timing</span><span class="v">${p.length ? p.map(x => x.toFixed(1)).join(", ") + " s" : "–"}</span></div>`
+      + `<div class="r"><span class="sw" style="border:2px solid ${C.sav}"></span><span>first piece</span><span class="v">${f.length ? f.map(x => x.toFixed(0)).join(", ") + " s" : "–"}</span></div>`;
+  }});
+const small = pro.filter(p => p[0] < 1e4).map(p => p[1].toFixed(1) + " s");
+$("#lim-lat").textContent = pro.length ? `Per million tokens, SubQ’s chart gives ${Math.min(...spm).toFixed(1)} to ${Math.max(...spm).toFixed(1)} seconds from 512K up, and our timing requests a median of ${med(ppm).toFixed(0)}. Ours are slower partly because they include the upload: the 4K timing requests, which upload almost nothing, took ${small.join(" and ")}. SubQ doesn’t say where its own clock starts.` : "";
+screen("f-flop", {x: {type: "log", min: 9e4, max: 6e6, ticks: flop.map(f => f[0]), fmt: n => bin(n)}, y: {type: "lin", min: 0, max: 7, ticks: [0, 2, 4, 6], fmt: v => v + ""}, mr: 30,
+  layers: ({X, Y, glow}) => `<line x1="${X(9e4)}" x2="${X(6e6)}" y1="${Y(fl[0])}" y2="${Y(fl[0])}" stroke="${C.ref}" stroke-dasharray="5 5" opacity=".45"/>` + T(X(6e6) - 4, Y(fl[0]) + 16, "flat = the same cost per token", {a: "end"})
+    + `<path d="${path(flop, X, Y)}" stroke="${C.ref}" stroke-width="2" fill="none" ${glow}/>` + flop.map(([n, v]) => `<circle cx="${X(n)}" cy="${Y(v)}" r="5" fill="${C.ref}"/>` + T(X(n), Y(v) - 10, v.toFixed(2), {a: "middle", c: C.txt})).join("")});
+
+// ---- compute
+const NS = [1000, 2048, 4096, 8192, 16384, 32768, 65536, 102400, 131072, 262144, 409600], nOf = v => NS[+v];
+const mSel = $("#cm-m"), nIn = $("#cm-n"), DASH = ["", "8 5", "2 4"], nm = m => m.name.split(" (")[0];
+mSel.innerHTML = SH.map((m, i) => `<option value="${i}">${esc(m.name)}</option>`).join("");
+const cm = screen("f-cm", {x: {type: "log", min: 1e3, max: 409600, ticks: [1e3, 1e4, 1e5, 409600], fmt: tok, label: "starting prompt (tokens)"}, y: {type: "lin", min: 0, max: 105, ticks: [0, 10, 25, 50, 75, 100], fmt: v => v + "×"}, mr: n => n ? 92 : 150,
+  layers: ({X, Y, glow}) => { const sel = +mSel.value, cur = nOf(+nIn.value); let s = [100, 10].map(v => `<line x1="${X(1e3)}" x2="${X(409600)}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.ref}" stroke-dasharray="5 5" opacity=".5"/>`).join("");
+    SH.forEach((m, i) => { const pts = []; for (let k = 0; k <= 120; k++) { const n = 10 ** (3 + (Math.log10(409600) - 3) * k / 120); pts.push([n, mult(m, n)]); }
+      s += `<path d="${path(pts, X, Y)}" stroke="${i == sel ? C.quad : C.lin}" stroke-width="${i == sel ? 2.5 : 1.6}" stroke-dasharray="${DASH[i]}" fill="none" ${i == sel ? glow : ""}/>`; });
+    return s + `<line x1="${X(cur)}" x2="${X(cur)}" y1="${Y(0)}" y2="${Y(105)}" stroke="${C.txt}" opacity=".45"/><circle cx="${X(cur)}" cy="${Y(mult(SH[sel], cur))}" r="6" fill="${C.quad}" stroke="${C.scr}" stroke-width="2"/>`; },
+  labels: ({X, Y, fs, narrow}) => { const sel = +mSel.value; let s = T(X(1e3) + 6, Y(100) - 7, "the post’s 100×", {fs}) + T(X(1e3) + 6, Y(10) - 7, "in step with the prompt: 10×", {fs});
+    const ends = SH.map((m, i) => ({i, y: Y(mult(m, 409600))})).sort((a, b) => a.y - b.y); for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15) ends[k].y = ends[k - 1].y + 15;
+    return s + ends.map(e => T(X(409600) + 8, e.y + 4, narrow ? nm(SH[e.i]).replace("Llama 3.1 ", "Llama ").replace("-A22B", "") : nm(SH[e.i]), {fs, c: e.i == sel ? C.txt : C.ink})).join(""); }});
+const cmUpd = () => {
+  const m = SH[+mSel.value], n = nOf(+nIn.value), v = mult(m, n);
+  $("#cm-nv").textContent = `${int(n)} → ${int(10 * n)} tokens`;
+  $("#set-model").textContent = `${nm(m)}: ${m.layers} layers, ${(m.lin / 1e9).toFixed(0)} billion FLOPs per token on its own`;
+  $("#h-cm").textContent = `For ${nm(m)}, going from ${tok(n)} to ${tok(10 * n)} tokens multiplies the compute by ${v.toFixed(1)}, not 100`;
+  const T10 = total(m, 10 * n), seg = k => { const t = total(m, k), q = m.layers * 2 * k * k * m.q; return [(t - q) / T10 * 100, q / T10 * 100, q / t * 100]; };
+  $("#f-split").innerHTML = [[n, seg(n)], [10 * n, seg(10 * n)]].map(([k, [a, b, share]]) => `<div class="bars"><div class="b"><span>${int(k)} tokens<br><small style="color:var(--mute)">attention ${share.toFixed(0)}% of the work</small></span><div class="split" style="width:${Math.max(a + b, .6).toFixed(2)}%"><span style="width:${(a / (a + b) * 100).toFixed(2)}%;background:#6f8a91"></span><span style="width:${(b / (a + b) * 100).toFixed(2)}%;background:#d7e4e7"></span></div></div></div>`).join("");
+  cm.draw();
+};
+mSel.addEventListener("change", cmUpd); nIn.addEventListener("input", cmUpd); cmUpd();
+
+// ---- 2023
+const day = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+const steps = [["2023-03-14", 9000], ["2023-05-11", 100000], ["2023-11-21", 200000], ["2023-12-31", 200000]];
+const stepPts = []; steps.forEach(([d, v], i) => { if (i) stepPts.push([day(d), steps[i - 1][1]]); stepPts.push([day(d), v]); });
+const winAt = t => { let w = null; for (const [d, v] of steps) if (day(d) <= t) w = v; return w; };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+screen("f-2023", {x: {type: "lin", min: day("2023-01-01"), max: day("2023-12-31"), ticks: [0, 2, 4, 6, 8, 10].map(k => Date.UTC(2023, k, 1)), fmt: t => MON[new Date(t).getUTCMonth()]},
+  y: {type: "log", min: 1e3, max: 1e6, ticks: [1e3, 1e4, 1e5, 1e6], fmt: tok}, read: "r-2023", cursor: day("2023-04-01"), mr: 30,
+  layers: ({X, Y, glow}) => `<rect x="${X(day("2023-01-01"))}" y="${Y(tbl[1])}" width="${X(day("2023-12-31")) - X(day("2023-01-01"))}" height="${Y(tbl[0]) - Y(tbl[1])}" fill="${C.hai}" opacity=".3"/>`
+    + `<line x1="${X(day("2023-01-01"))}" x2="${X(day("2023-12-31"))}" y1="${Y(32000)}" y2="${Y(32000)}" stroke="${C.ref}" stroke-dasharray="6 5"/>`
+    + `<path d="${path(stepPts, X, Y)}" stroke="${C.ref}" stroke-width="2.5" fill="none" ${glow}/>`
+    + D.claude2023.announcements.map(a => `<circle cx="${X(day(a.date))}" cy="${Y(winAt(day(a.date)) || 9000)}" r="5" fill="${C.ref}"/>`).join(""),
+  labels: ({X, Y, fs}) => T(X(day("2023-01-08")), Y(32000) - 8, "the post’s 32K", {fs}) + T(X(day("2023-03-17")), Y(9000) + 18, "9K", {fs, c: C.txt}) + T(X(day("2023-05-14")), Y(100000) - 9, "100K from 11 May", {fs, c: C.txt}) + T(X(day("2023-11-16")), Y(200000) - 9, "200K", {fs, c: C.txt, a: "end"}) + T(X(day("2023-07-14")), Y(100000) - 9, "Claude 2, 11 Jul", {fs}) + T(X(day("2023-08-20")), Y(tbl[0]) - 6, "one table", {fs, c: "#9fdcef"}),
+  readout: t => { const w = winAt(t), d = new Date(t);
+    return `<h4>${d.getUTCDate()} ${MON[d.getUTCMonth()]} 2023</h4>` + (w ? `<div class="bigv">${tok(w)}</div><div>Claude’s window</div><div style="margin-top:8px">one table: ${int(tbl[0])}–${int(tbl[1])} tokens</div><div style="color:${w >= tbl[1] ? "#7fe08f" : "#ff9a9a"}">${w >= tbl[1] ? "✓ fits" : "✗ doesn’t fit"}</div>` : `<div>before Claude’s public launch on 14 March</div>`); }});
+
+// ---- schema ruler
+screen("f-schema", {x: {type: "log", min: 1e4, max: 1e8, ticks: [1e4, 1e5, 1e6, 1e7, 1e8], fmt: v => v >= 1e6 ? (v / 1e6) + "M" : (v / 1e3) + "K", label: "tokens"}, y: {type: "lin", min: 0, max: 1, ticks: []}, ml: 24, mr: 24,
+  layers: ({X, Y}) => `<rect x="${X(tbl[0])}" y="${Y(.78)}" width="${X(tbl[1]) - X(tbl[0])}" height="${Y(.42) - Y(.78)}" fill="${C.hai}" opacity=".45"/><rect x="${X(s700[0])}" y="${Y(.78)}" width="${X(s700[1]) - X(s700[0])}" height="${Y(.42) - Y(.78)}" fill="${C.son}" opacity=".55"/>`
+    + [1e6, 4194304].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${Y(.95)}" y2="${Y(.05)}" stroke="${v > 2e6 ? C.sav : C.ref}" stroke-width="2"/>`).join(""),
+  labels: ({X, Y, fs}) => T(X(tbl[0]), Y(.86), "one table", {fs, c: C.txt}) + T(X(s700[0]), Y(.86), "700 tables", {fs, c: C.txt}) + T(X(1e6) - 6, Y(.16), "Claude 1M", {a: "end", fs}) + T(X(4194304) + 6, Y(.16), "Savant 4.19M", {fs, c: C.sav})});
+
+// ---- how the test changed
+const costOf = rs => rs.reduce((s, r) => s + (r.cost_usd || 0), 0);
+$("#chg").innerHTML = [
+  `<b>A pilot of ${pilot.length} requests</b>, one each at 128K, 1M and 3.9M tokens, cost $${costOf(pilot).toFixed(2)}. It showed that a 3.9-million-token request is accepted, and that our cost estimate was right.`,
+  `<b>The pilot also showed that Savant’s streamed answers arrive all at once, at the end.</b> We had planned to time the first streamed word to measure how long reading takes. That couldn’t work, so we added ${probes.length} timing requests, which end as soon as the log is read ($${costOf(probes).toFixed(2)}).`,
+  `<b>We had planned to read Savant’s reasoning to see how it counts.</b> It comes back as an encoded string, not text, so we couldn’t.`,
+  `<b>The full test, ${full.length} requests ($${costOf(full).toFixed(2)}), found ${cut.length} that used up their allowance.</b> ` + (rer.length ? `We sent those ${rer.length} again with four times the allowance ($${costOf(rer).toFixed(2)}): ${rerAns.length} answered${rerCut.length ? ` and ${rerCut.length} ran out again` : ""}.` : `We are sending those again with four times the allowance.`),
+].map(t => `<li>${t}</li>`).join("");
+
+// ---- the list of findings at the top, one per line
+const mini = body => `<svg viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true">${body}</svg>`;
+const mpath = (pts, xs, ys, c, w = 2) => `<path d="${pts.map((p, i) => (i ? "L" : "M") + xs(p[0]).toFixed(1) + " " + ys(p[1]).toFixed(1)).join("")}" stroke="${c}" stroke-width="${w}" fill="none" vector-effect="non-scaling-stroke"/>`;
+const lx = (a, b) => v => 4 + (v - a) / (b - a) * 232, ly = (a, b) => v => 42 - (v - a) / (b - a) * 38;
+const llx = (a, b) => v => 4 + (Math.log10(v) - Math.log10(a)) / (Math.log10(b) - Math.log10(a)) * 232, lly = (a, b) => v => 42 - (Math.log10(v) - Math.log10(a)) / (Math.log10(b) - Math.log10(a)) * 38;
+const byLen = full.slice().sort((a, b) => a.target_tokens - b.target_tokens || a.seed - b.seed);
+const rowDots = q => byLen.map((r, i) => { const st = status(r, q); return `<circle cx="${10 + i * 9.2}" cy="23" r="3.6" fill="${st === "good" ? C.good : st === "bad" ? C.bad : C.warn}"/>`; }).join("");
+const pricePts = (n, o = 2000) => { const pts = []; for (let k = 0; k <= 60; k++) { const p = 10 ** (3 + 3.6 * k / 60), v = cost(n, p, o); if (v) pts.push([p, v]); } return pts; };
+const FIND = [
+  ["window", `Savant accepted every prompt we sent, up to <b>${(maxPrompt / 1e6).toFixed(2)} million tokens</b>. Claude’s limit is 1 million.`, mini(`<rect x="4" y="8" width="${232 / 4.194}" height="12" fill="${C.ref}"/><rect x="4" y="26" width="232" height="12" fill="${C.sav}"/>`), "window: Claude (white), Savant (yellow)"],
+  ["test", `<b>${cut.length} of ${full.length}</b> test requests used up their 32,000-token allowance thinking, and returned no answer.` + (rer.length ? ` Given four times the room, ${rerAns.length} of those ${rer.length} answered.` : ""), mini(byLen.map((r, i) => `<circle cx="${10 + i * 9.2}" cy="${ly(0, 36000)(r.reasoning_tokens || 0)}" r="3.4" fill="${r.answers_got ? C.sav : "none"}" stroke="${r.answers_got ? C.sav : C.warn}" stroke-width="1.5"/>`).join("") + `<line x1="4" x2="236" y1="${ly(0, 36000)(32000)}" y2="${ly(0, 36000)(32000)}" stroke="${C.warn}"/>`), "thinking per request, 128K to 3.9M; line = allowance"],
+  ["test", `When it answered, Savant found the planted badge code <b>every time</b> (${okq("q1")} of ${ans.length}), including ${q1at39} of ${at39.length} times in 3.9 million tokens.`, mini(rowDots("q1")), "question 1 in all 25 logs, 128K to 3.9M"],
+  ["test", `It said NOT FOUND <b>every time</b> we asked about a contractor who isn’t in the log (${okq("q4")} of ${ans.length}).`, mini(rowDots("q4")), "question 4 in all 25 logs"],
+  ["test", `It followed a ticket through three merges in <b>${okq("q2")} of ${ans.length}</b> answers.`, mini(rowDots("q2")), "question 2 in all 25 logs"],
+  ["test", `Its counts were within 10% at 128K tokens, and <b>${rx(Math.min(...rHi))} to ${rx(Math.max(...rHi))} too high</b> at 3.9 million.`, mini(`<line x1="4" x2="236" y1="${lly(.4, 35)(1)}" y2="${lly(.4, 35)(1)}" stroke="${C.good}"/>` + cnt.filter(c => c.got > 0).map(c => `<circle cx="${20 + LENS.indexOf(c.n) * 50 + (c.r.seed - 3) * 5}" cy="${lly(.4, 35)(Math.min(33, c.got / c.exp))}" r="3" fill="${C.sav}"/>`).join("")), "count ÷ true count; green line = right"],
+  ["price", `Per token, Savant costs <b>a twentieth</b> of Claude Sonnet 5.5, at any length.`, mini(mpath(pricePts("Claude Sonnet 5.5"), llx(1e3, 4.2e6), lly(5e-4, 5), C.son) + mpath(pricePts("SubQ Savant"), llx(1e3, 4.2e6), lly(5e-4, 5), C.sav)), "cost per request: Sonnet (pink), Savant (yellow)"],
+  ["price", `Claude Haiku 5.5 costs <b>the same as Savant</b> up to 100,000 tokens, and five times as much above that.`, mini(mpath(pricePts("Claude Haiku 5.5"), llx(1e3, 4.2e6), lly(5e-4, 5), C.hai) + mpath(pricePts("SubQ Savant"), llx(1e3, 4.2e6), lly(5e-4, 5), C.sav)), "cost per request: Haiku (blue), Savant (yellow)"],
+  ["speed", `SubQ’s chart says Savant reads 4 million tokens in 45 seconds. Our timing requests took <b>${p39.length ? p39.map(v => v.toFixed(0)).join(" and ") : "–"} seconds</b> for 3.9 million, upload included. Both grow roughly in step with length.`, mini(mpath(vt, lx(0, 4.3e6), ly(0, 110), C.ref) + pro.map(([n, s]) => `<circle cx="${lx(0, 4.3e6)(n)}" cy="${ly(0, 110)(s)}" r="2.8" fill="${C.sav}"/>`).join("")), "seconds by length: SubQ (white), ours (yellow)"],
+  ["speed", `SubQ’s own compute chart implies a cost per token that varies <b>${(Math.max(...fl) / Math.min(...fl)).toFixed(1)}×</b> with length. Its launch post says that cost is “always the same”.`, mini(mpath(flop, llx(9e4, 6e6), ly(0, 7), C.ref) + `<line x1="4" x2="236" y1="${ly(0, 7)(fl[0])}" y2="${ly(0, 7)(fl[0])}" stroke="#4a5a61" stroke-dasharray="3 3"/>`), "FLOPs per token by length; dashed = flat"],
+  ["compute", `“10× the input needs 100× the compute” holds only near millions of tokens. From 8K tokens it is <b>${lohi(tenx.map(t => t[0]))}</b>.`, mini(SH.map((m, i) => { const pts = []; for (let k = 0; k <= 50; k++) { const n = 10 ** (3 + 2.61 * k / 50); pts.push([n, mult(m, n)]); } return mpath(pts, llx(1e3, 409600), ly(0, 100), i ? C.lin : C.quad); }).join("") + `<line x1="4" x2="236" y1="${ly(0, 100)(100)}" y2="${ly(0, 100)(100)}" stroke="${C.ref}" stroke-dasharray="4 4" opacity=".6"/>`), "multiplier for 10× input, 1K to 400K; dashed = 100×"],
+  ["y2023", `Anthropic’s 2023 record has <b>no 32K window</b>. Claude went from 9K to 100K on 11 May 2023.`, mini(mpath(stepPts, lx(day("2023-01-01"), day("2023-12-31")), lly(3e3, 4e5), C.ref) + `<line x1="4" x2="236" y1="${lly(3e3, 4e5)(32000)}" y2="${lly(3e3, 4e5)(32000)}" stroke="${C.ref}" stroke-dasharray="4 4" opacity=".6"/>`), "Claude’s window in 2023; dashed = 32K"],
+  ["schema", `The post’s 700-table example is still <b>${(s700[0] / 4194304).toFixed(1)} to ${(s700[1] / 4194304).toFixed(1)} times</b> too big for Savant.`, mini(`<rect x="${llx(1e4, 1e8)(s700[0])}" y="10" width="${llx(1e4, 1e8)(s700[1]) - llx(1e4, 1e8)(s700[0])}" height="26" fill="${C.son}" opacity=".6"/><line x1="${llx(1e4, 1e8)(4194304)}" x2="${llx(1e4, 1e8)(4194304)}" y1="4" y2="42" stroke="${C.sav}" stroke-width="2"/><line x1="${llx(1e4, 1e8)(1e6)}" x2="${llx(1e4, 1e8)(1e6)}" y1="4" y2="42" stroke="${C.ref}" stroke-width="1.5"/>`), "700 schemas (pink) against Claude (white) and Savant (yellow)"],
+  ["y2027", `The plan to “replace attention entirely in 2027” can’t be checked yet.`, "", ""],
+];
+$("#find").innerHTML = FIND.map(([id, t, svg, cap]) => `<li><a href="#${id}"><span class="t">${t}</span>${svg ? `<figure>${svg}<figcaption>${esc(cap)}</figcaption></figure>` : "<span></span>"}</a></li>`).join("");
+
+// ---- tooltips for dots
+const tip = $("#tip");
+document.addEventListener("pointerover", e => { const t = e.target.closest && e.target.closest("[data-tip]"); if (!t) { tip.style.display = "none"; return; } tip.textContent = t.getAttribute("data-tip"); tip.style.display = "block"; });
+document.addEventListener("pointermove", e => { if (tip.style.display === "block") { tip.style.left = Math.min(e.clientX + 14, innerWidth - 350) + "px"; tip.style.top = (e.clientY + 16) + "px"; } });
+}
+</script>
+</body>
+</html>
