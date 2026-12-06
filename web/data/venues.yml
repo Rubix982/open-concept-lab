@@ -99,7 +99,68 @@ aimo-interp-2026:
     Judge from a model's internals whether its correct answer to an olympiad
     problem survives perturbation, or rests on a spurious pattern. Ranked on how
     accurately each problem–model pair is classified as robust or spurious.
-  note: $12,500 prize pool. The only competition this field ran in 2026.
+  note: $12,500 prize pool.
+
+looped-lens-2026:
+  name: Looped Lens Challenge, Phase 1
+  series: NDIF
+  kind: competition
+  when: Opened 23 November; closed 4 December 2026; winners announced 7 December
+  held: "2026-12-04"
+  where: Online, run on NDIF
+  archival: "no"
+  platform: NDIF, with the organisers' own leaderboard
+  url: https://ndif.us/looped-lens-challenge/
+  verified: true
+  asks: >
+    Build a lens for Inkling 2 Mini, a model that runs some of its layers
+    several times over: code that reads its activations at chosen layer visits
+    and names, as tokens, an intermediate answer the model works out, sometimes
+    one it never writes. Scored on how often the readouts vote for the right one
+    of several close options.
+  note: >
+    $1,500, $1,000 and $500 for the top three on the final leaderboard, $500 for
+    the top public submission and $500 for the best scientific contribution, paid
+    after the whole competition ends. Organised by David Bau's group at NDIF with
+    Thinking Machines and Goodfire; entries are published under the MIT licence.
+
+lie-detection-2026:
+  name: Lie Detection Competition
+  series: NDIF / Cadenza Labs / Schmidt Sciences
+  kind: competition
+  when: Red-team proposals closed 31 March 2026, datasets were due 15 June, and the blue-team competition was planned for late summer 2026
+  where: Online, models run on NDIF
+  archival: "no"
+  url: https://cadenza-labs.github.io/red-team-rfp/
+  verified: true
+  asks: >
+    Red teams build scenarios in which a model says something that contradicts
+    what it believes. Blue teams then build detectors, black-box, white-box or
+    both, that run on the provided models on NDIF and return only whether each
+    response is a lie.
+  note: >
+    Red teams received a $10,000 stipend and up to $2,000 of compute, and
+    $15,000 more if selected for the final. No page read on 6 December says
+    whether the blue-team round has run, how a blue team joins, or what it wins.
+
+steerability-2026:
+  name: The Steerability Challenge
+  series: NeurIPS
+  kind: competition
+  when: Competition session 13 December 2026
+  held: "2026-12-13"
+  where: Paris
+  archival: "no"
+  url: https://neurips.cc/virtual/2026/competition/137682
+  verified: true
+  asks: >
+    Design steering interventions for a language model that reduce dishonest
+    behaviour while doing as little harm as possible to its general
+    capabilities, built with the competition's Steerability toolkit.
+  note: >
+    Steering changes the model and is judged on its behaviour, so this sits
+    beside interpretability rather than inside it. Its NeurIPS page gives no
+    submission deadline or prize.
 
 ai-forge-2026:
   name: AI Forge
@@ -202,7 +263,10 @@ iclr-workshops-2027:
   asks: Depends on which workshops are accepted; the 2027 list was not out.
   note: >
     The deadline is a guess from past years, when workshop papers were due
-    around the start of February. Check the accepted list before planning.
+    around the start of February. Check the accepted list before planning; ICLR
+    sends its workshop decisions on 7 December 2026. One proposal found on
+    6 December, STEPS, on interpretability for the science of training, gives
+    1 February 2027 for papers, but its page returned 404 when opened.
 
 colm-2027:
   name: COLM
@@ -309,6 +373,28 @@ blackboxnlp-2027:
     Analysing and interpreting neural networks for NLP. In 2026 it also ran a
     track for reproducing established interpretability results.
   note: Not announced. Whether the reproducibility track returns is not known.
+
+mechir-ecir-2027:
+  name: MechIR, Mechanistic Interpretability for Information Retrieval
+  series: ECIR
+  kind: workshop
+  year: 2027
+  deadline: "2027-01-11"
+  due: 11 January 2027 (AoE)
+  when: 25 March 2027, to be confirmed; ECIR runs 21–25 March
+  where: Southampton, UK
+  archival: "no"
+  url: https://mechinterp.uniud.it/
+  verified: true
+  asks: >
+    Short papers, up to four pages in Springer LNCS format, on mechanistic
+    interpretability for information retrieval. Negative and null results are
+    welcome, and work already published elsewhere can be sent in its original
+    format.
+  note: >
+    Planned as non-archival, with posters and no proceedings, which the page says
+    "may change depending on the number of submissions". Notification 28 January
+    2027.
 
 tmlr:
   name: TMLR
@@ -436,6 +522,47 @@ mib-leaderboard:
     The one standing competition in this list that is interpretability. In the
     2025 round, three teams entered eight methods, and ensembles of existing
     methods did best.
+
+looped-lens-phase2-2027:
+  name: Looped Lens Challenge, Phase 2
+  series: NDIF
+  kind: competition
+  year: 2027
+  due: announced 7 December 2026; its dates are not out
+  when: Follows Phase 1, which closed 4 December 2026, with a larger prize pool
+  where: Online, run on NDIF
+  archival: "no"
+  platform: NDIF, with the organisers' own leaderboard
+  url: https://ndif.us/looped-lens-challenge/
+  verified: true
+  asks: >
+    As in Phase 1, a lens that reads Inkling 2 Mini's intermediate answers from
+    its activations, and the page says the questions get harder as the
+    competition goes on. The format was not published on 6 December; a branch of
+    the challenge's code read that day calls each lens with only the state at the
+    question's last token.
+  note: >
+    Prizes for both phases are paid after the whole competition ends, "which may
+    be after the New Year".
+
+martian-prize-2027:
+  name: Martian Interpretability Challenge
+  series: Martian
+  kind: competition
+  year: 2027
+  due: next round not announced
+  when: The first round, $1M, has closed; the page says Martian "may start another prize round later this year"
+  where: Online
+  archival: "no"
+  url: https://withmartian.com/prize
+  verified: true
+  asks: >
+    Interpretability work, with a focus on code generation: grants for promising
+    research directions, and awards for completed work judged to have made
+    significant progress.
+  note: >
+    The page is undated, so "later this year" cannot be pinned to a year. It
+    links a mailing list, the Interp Insider List, for news of the next round.
 
 aimo-2027:
   name: AIMO Progress Prize
