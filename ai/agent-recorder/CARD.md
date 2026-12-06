@@ -39,7 +39,36 @@ Closes with: "Episode ran: yes/no; replay gate: pass/fail (matrix X%, initial lo
   archived bare-JSON answers unchanged).
 - The Mac ran low on memory during the run (Ollama's 7B model plus Docker Desktop on 16 GB);
   Claude Code stopped the background `docker run` client, the container finished on its own.
-- Next: episode 2 with the fix, for a replay check on commands that change the network.
+- `entrypoint.sh` again: `ovs-ctl status` exits non-zero while a daemon is down, which broke
+  the startup check under `pipefail`; fixed, and both daemons now start on their own.
+- Episode 2 (same model and scenario, run dir `20261206-091736`): ran all 10 turns in 1 h 29
+  min; success false, loss 57 → 69. Turns 0–4 parsed and were all read-only diagnostics. On
+  turn 5 the model proposed a real repair (`ip addr add 192.168.2.2/24 dev p1_r0-eth2`) without
+  naming a machine, so it was not run; turn 6 was prose; from turn 7 it copied the harness's
+  log lines ("Machine: None / Command: <agent error>"), and most calls hit the 10-minute LiteLLM
+  timeout. Prompts stayed under ~2,700 tokens, inside Ollama's 4,096 context. No command
+  changed the network (the replay counts 0 mutating turns).
+- The loss readings are noisy. Commands that change nothing moved loss from 57 to 66, 69 and
+  71 (turns 4, 5, 6, 9), and the harness labelled the read-only `ip addr show` on turn 4 as
+  "broke a working link". The Mac was out of memory during the run (188 MB free, 4.2 GB
+  compressed; Docker Desktop's cap was 14,336 MB of 16 GB, the model 4.8 GB). Pings timing
+  out under that load is a guess, not tested.
+- Replay on episode 2: initial loss 1/1, matrix 9/10 (90%), scalar 6/10. GATE FAIL. The four
+  scalar misses equal the four turns where loss moved with nothing changed.
+- Pingall check with no agent (`harness/pingcheck.py`, Docker cap still 14,336 MB, Mac at
+  74–98 MB free): 21 of 21 readings at 57% with the same failed pairs — 10 back to back at the
+  harness's 0.1 s timeout, 3 pairs of (90 s idle, reading, read-only command, reading), 5 at a
+  1 s timeout. So the harness's reading is steady at rest, and memory pressure alone does not
+  move it.
+- What the noisy turns share: in the harness, the "after" reading is the first one taken after
+  the model call. After the 4 calls under a minute (8–55 s) it read 57 every time; after the 6
+  calls of 2 min 40 s or longer it read 71, 66, 69, 57, 57, 69. The next reading, a few seconds
+  later, was back at 57 (59 once). Working guess: while Ollama generates, the Docker VM is
+  starved, and the first round of 0.1 s pings afterwards misses some pairs. Not yet tested.
+- Next: lower Docker Desktop's memory cap to 6 GB (owner approved; the restart has to be done
+  by hand), then rerun `pingcheck.py` with the model generating during each idle gap. If loss
+  holds at 57, the cap fixed it and the episode is rerun; if it still moves, the fix belongs on
+  the measurement side (for example a warm-up round of pings before the "after" reading).
 
 ---
 
