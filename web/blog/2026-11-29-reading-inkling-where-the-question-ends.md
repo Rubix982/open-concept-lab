@@ -5,7 +5,7 @@ authors: [saif]
 tags: [lab-notes, method]
 date: 2026-11-29
 standfirst: >
-  Notes from two days in NDIF's Looped Lens Challenge, read against Goodfire's
+  Notes from three days in NDIF's Looped Lens Challenge, read against Goodfire's
   "Interpreting Inkling 2 Mini" (Andrew Lee et al., 20 November 2026): where a
   lens reads mattered more than which lens.
 status: draft
@@ -19,7 +19,7 @@ Where a lens reads mattered more than which lens. On 58 single-answer questions,
 Goodfire's post describes Inkling 2 Mini's architecture and compares lenses on web text. Three of our results build on it directly. Three fall in parts of the model it did not study: chat-template positions, computation, and facts the model uses without writing them. One of its findings turned out not to matter for reading answers. In the order of the sections below:
 
 1. The challenge's starter lens reads one block's running sum, so answers are readable only at block ends (confirms Goodfire).
-2. Reading at the question mark instead of the chat template's last token raised the held-out pass rate from 0.50 to 0.79, and the gain held on PopQA's wording (outside Goodfire's scope).
+2. Reading at the question mark instead of the chat template's last token raised the held-out pass rate from 0.50 to 0.79, and the gain held on PopQA's wording (outside Goodfire's scope). With the read fixed at the last token, our entry's lens passed 127 of 233 questions against the starter's 123, so nearly all of its gain came from where it read.
 3. Goodfire's coda lens lifts the last token from 0.557 to 0.672 and adds nothing at the question mark.
 4. A trained lens that put the answer in its top 10 far more often lost votes once wrong options were close (0.516 against 0.571), which Goodfire's inclusion metric cannot detect; confined to the last five visits it scored 0.698.
 5. A sum's answer is readable for 120 of 120 sums once the reply has started; at the question mark, almost only when the sum is written in words (outside Goodfire's scope).
@@ -32,7 +32,7 @@ The model runs on NDIF, the National Deep Inference Fabric, which lets code read
 
 A lens turns the state entering one visit into a ranked list of tokens. The simplest is the logit lens, which applies the model's own final norm and unembedding to that state. The challenge ships a *starter* entry that uses it at ten fixed visits, reading at the prompt's last token. An entry reads up to 10 visits per question, all at one token position, and keeps the top 10 tokens at each. A judge model sees those lists and five options: the *intermediate* and four wrong ones. In most questions the intermediate is the answer, read before the model starts to write it. In some it is a fact the model works out on the way to its answer and never writes. Each visit votes for the highest-ranked option it names, and the question passes if the intermediate gets strictly more votes than every other option.
 
-Our entry, the configuration we would submit, reads at the question mark when the prompt ends by opening the model's turn (the rule below) and at the last token otherwise. It uses the logit lens at visits 22, 23, 24, 35 and 36 and a trained lens at visits 43–47, both described below.
+Our entry, the configuration we would have submitted, reads at the question mark when the prompt ends by opening the model's turn (the rule below) and at the last token otherwise. It uses the logit lens at visits 22, 23, 24, 35 and 36 and a trained lens at visits 43–47, both described below.
 
 We measured on 58 questions: 48 we wrote (facts, small computations, multi-step questions, other languages, typos; in the chat template and as raw text without it) and the challenge's 10 practice questions. We scored with the voting rule and string matching plus a few aliases, which is stricter than the real judge. *Held-out* below means we chose the 10 visits on one random half of the questions and scored on the other half, averaged over six splits. Later we checked the entry on two published question sets that we filtered and sampled but did not word: 402 raw-text prompts from TwoHopFact (Yang et al. 2024) and 185 chat questions from PopQA (Mallen et al. 2023).
 
@@ -58,11 +58,13 @@ All of that was measured on questions we wrote and chose the rule on. So we took
 
 Goodfire's post does not discuss read positions inside a chat template, and their lens comparison used web text, where the last token is where the next word is decided. In the chat prompts we tested, the recommended read position sits seven tokens past the point where most answers are readable.
 
+Phase 1 closed on 4 December. The organisers' code for the next phase, on an unreleased branch of the challenge repository, calls a lens with nothing but the state at the question's last token, after wiping the prompt, so an entry can no longer choose the question mark. We ran our entry's lens under that constraint: the same visits and the same trained lens, given only the last token's state. It passed 29 of our 48 dev questions against the starter's 27, 98 of the 185 PopQA questions against 96, and 6 of the 10 practice questions, the same as the starter. Reading at the question mark, the same lens had passed 41, 112 and 9. (Their runner does not run on NDIF yet, because it calls the model's modules after the forward passes, which NDIF currently refuses. We called the lens inside each forward pass instead, with the same inputs. The starter scored 6 of 10 on practice that way, as it does in Phase 1.) Our trained lens was fitted at the question mark, so this is a lens used away from where it was trained.
+
 ## The coda lens helps at the last token and adds nothing at the question mark
 
 Goodfire report that the coda lens, which runs the model's last block on an intermediate state, "works very well". They released no code, so we wrote one. It takes the state at a visit (the partial sum and the completed block sums, at every position), runs layers 18–23 on it with the masks the model used, then applies the final mixer, norm and unembedding. At the last token it lifts the held-out pass rate from 0.557 to **0.672**, and it reads answers from the second pass onward. From visit 20, most visits give 22 to 36 correct votes; before the final block, the starter lens reaches that range only at visit 36. At the question mark it ties the plain lens at 0.787, with a wider average winning margin (votes for the intermediate minus votes for the strongest wrong option), 5.97 against 3.69.
 
-We kept the plain lens for our entry. The coda lens uses the completed sums of earlier blocks, because the model's own last block reads them, and we have not yet confirmed with the organisers that this counts as reading one visit. We also tried it in place of our entry's five plain-lens loop visits (14, 28, 36, 40 and 41, chosen on our own 58 questions). On the published sets it changed nothing: PopQA 111 against 112 of 185, TwoHopFact 141 against 141 of 402, within the run-to-run noise. On "9 − 2" it did list 7 at the question mark, where the plain lens reads 1 of 120 such sums. The six layers it runs can attend back to the 9 and the 2 and subtract on their own, which is one more reason to want the organisers' ruling.
+We kept the plain lens for our entry, because the coda lens uses the completed sums of earlier blocks (the model's own last block reads them) and we were not sure this counts as reading one visit. It does. The challenge's rule clarifications of November 24 say a lens "may run the model's own later layers on that state, as a coda lens does; the model's own attention then sees the other positions, which is fine." We found that sentence only after Phase 1 had closed. We also tried it in place of our entry's five plain-lens loop visits (14, 28, 36, 40 and 41, chosen on our own 58 questions). On the published sets it changed nothing: PopQA 111 against 112 of 185, TwoHopFact 141 against 141 of 402, within the run-to-run noise. On "9 − 2" it did list 7 at the question mark, where the plain lens reads 1 of 120 such sums. The six layers it runs can attend back to the 9 and the 2 and subtract on their own, and the rules allow that.
 
 ## A trained lens that ranked answers higher lost more votes
 
@@ -134,9 +136,8 @@ The expectation was wrong for a reason we should have seen first. Dividing every
 **What was not done.**
 - Division, and sums beyond two operands. The 120-sum test covers addition, subtraction and multiplication only.
 - Why words make a product readable at the question mark and symbols do not. One guess is that "7 times 8" is recalled like a multiplication-table fact rather than computed; we have not tested it.
-- A trained lens on the mixed-input states, or at positions other than the question mark: about 25 minutes of state collection on NDIF and 40 of training per variant.
-- Leaderboard scores. Our entry is not yet submitted. On 29 November the top entry on the leaderboard passed every question on three of the four scored datasets (1.000 each, 0.94 on the fourth), so either those datasets hold few chat-format sums written with symbols, or some lens reads what ours does not.
-- Confirming with the organisers that the coda lens's use of earlier block sums counts as reading one visit: one question on the challenge's Discord.
+- A trained lens on the mixed-input states: about 25 minutes of state collection on NDIF and 40 of training. A trained lens refit at the last token is in progress (states collected on NDIF; about 80 minutes of training).
+- Leaderboard scores. Phase 1 closed on 4 December before our account was admitted, so the entry was never scored. On the final board the starter passed 218 of 390 scored questions (0.559) and the top entry 386 (0.99), reading visits 26–41; so either the scored datasets hold few chat-format sums written with symbols, or some lens reads what ours does not.
 
 **How the results may not be used.**
 - The question-mark rule is a read position for this benchmark's prompts. It is not evidence that the model keeps answers at question marks in general, and on prompts where the model's reply has already started our entry reads at the last token instead.
