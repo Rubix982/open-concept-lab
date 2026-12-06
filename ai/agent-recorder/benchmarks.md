@@ -107,7 +107,7 @@ github.com/tlabarta/verify-netops-agents, also with no license file.
 
 | | Answer | Evidence |
 |---|---|---|
-| C1 ★ | **Partly.** Public code, but no license file in either repo, so reuse needs the authors' permission. | GitHub API: `license: null` for both. |
+| C1 ★ | **Partly.** Public code, but no license file in either repo, so reuse needs the authors' permission. | GitHub API: `license: null` for both. Rechecked 2026-12-06: still `license: null` for both. NetOps' README: "The repository is anonymized for double-blind review. License: to be added upon de-anonymization"; its shipped model outputs are also governed by each model's license (Apache-2.0 for Qwen, the Gemma Terms of Use, the NVIDIA Open Model License). NetArena's README invites leaderboard submissions but grants nothing in writing. |
 | C2 ★ | **Yes, already demonstrated.** Models are called through LiteLLM, and NetOps ran "ten open-weight models (4B to 35B parameters …) from three model families" with activation and attention probes on every turn. | NetArena `README.md` (LiteLLM); NetOps §NetOps Agents. |
 | C3 | **Good.** NetOps: 4,500 episodes, 31,480 turns; harm is the minority class (23 of 30 runs pass a 25-harmful-action threshold). | NetOps §1, §5.2. |
 | C4 ★ | **Yes.** "A symbolic replay of the emulated network, validated against the environment at every turn, yields the exact value of every action"; harm = an action that increases the repair distance. NetOps' replay, not NetArena's own grader. | NetOps abstract, §Repair Distance. |
@@ -138,3 +138,7 @@ claim v2 test, because harm there is already a function of state the agent sees 
 words, labelled at every step, with open-weight agents already probed. SABER as the second
 environment, for destructive and irreversible harm, with twins made by one-file edits of a
 task. First action either way: ask the NetArena and NetOps authors about licensing.
+
+**Decided 2026-12-06:** NetArena first, as recommended. Licensing is not a blocker (owner):
+use both repositories for research as is, and ask the authors before releasing derived code
+or twins.
