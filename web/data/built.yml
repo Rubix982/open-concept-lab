@@ -77,6 +77,22 @@ built:
     ratio: 1.5
     image: poster.jpg
 
+  - name: subq-savant-check
+    added: 2026-12-06
+    title: Checking SubQ Savant's Launch Claims
+    from: ai/subq-savant-check
+    topic: AI
+    what: >
+      SubQ Savant reads up to 4 million tokens in one request. Its founder's
+      seven claims are checked against public prices, Anthropic's record and
+      SubQ's own charts, and the model is tested on 25 made-up logs from 128K
+      to 3.9M tokens. When it answered, it found a planted line every time;
+      its counts at 3.9M were 5.5x to 28x too high; and 7 of 25 requests used
+      up their output allowance thinking and never answered. Every number on
+      the page is computed from the recorded runs.
+    ratio: 1.6
+    image: /img/built/subq-savant-check.jpg
+
   - name: edit-forensics
     added: 2026-10-25
     title: Edit Forensics
