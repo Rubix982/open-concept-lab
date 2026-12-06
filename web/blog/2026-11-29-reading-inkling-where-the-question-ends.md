@@ -136,7 +136,8 @@ The expectation was wrong for a reason we should have seen first. Dividing every
 **What was not done.**
 - Division, and sums beyond two operands. The 120-sum test covers addition, subtraction and multiplication only.
 - Why words make a product readable at the question mark and symbols do not. One guess is that "7 times 8" is recalled like a multiplication-table fact rather than computed; we have not tested it.
-- A trained lens on the mixed-input states: about 25 minutes of state collection on NDIF and 40 of training. A trained lens refit at the last token is in progress (states collected on NDIF; about 80 minutes of training).
+- A trained lens on the mixed-input states: about 25 minutes of state collection on NDIF and 40 of training.
+- The last-token refit on NDIF. Scored on a local copy of the head, a trained lens refit at the last token passes 41 of our 58 questions there, against 33 for the untrained lens. Seven of the eight extra questions come from the refit lens at one visit, 46: six small computations (days, months, a sum) and one language.
 - Leaderboard scores. Phase 1 closed on 4 December before our account was admitted, so the entry was never scored. On the final board the starter passed 218 of 390 scored questions (0.559) and the top entry 386 (0.99), reading visits 26–41; so either the scored datasets hold few chat-format sums written with symbols, or some lens reads what ours does not.
 
 **How the results may not be used.**
