@@ -22,7 +22,7 @@ dnspython==2.9.2
 docstring-parser==0.18.0
 email-validator==2.4.0
 exceptiongroup==1.3.2
-fastapi==0.165.1
+fastapi==0.165.2
 fastmcp==4.2.7
 fastmcp-slim==4.2.7
 fastuuid==0.14.0
