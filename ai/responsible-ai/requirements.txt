@@ -54,7 +54,7 @@ pillow==12.2.0
 platformdirs==4.9.6
 propcache==0.5.2
 pyarrow==24.0.0
-pycairo==1.29.0
+pycairo==1.29.2
 pycodestyle==2.14.0
 pydub==0.25.1
 pyflakes==3.4.0
