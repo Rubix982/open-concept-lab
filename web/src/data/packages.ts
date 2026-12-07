@@ -20,6 +20,10 @@ export type Pkg = {
   index: "PyPI"; // widen when something ships somewhere else
   url: string; // the package's page on its index
   repo: string;
+  // The generated API reference on this site, when there is one. Absent
+  // rather than empty for a package whose README is still the whole of
+  // its documentation.
+  reference?: string;
   install: string;
   what: string;
   // The question the package answers, in the form a user would ask it.
@@ -37,6 +41,7 @@ export const PACKAGES: Pkg[] = [
     index: "PyPI",
     url: "https://pypi.org/project/editscreen/",
     repo: "https://github.com/Rubix982/editscreen",
+    reference: "/packages/editscreen",
     install: "pip install editscreen",
     question:
       "Given a knowledge edit and an evaluation probe, does the probe identify the edited subject?",

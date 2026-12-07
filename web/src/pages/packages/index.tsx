@@ -50,6 +50,7 @@ function Entry({ pkg }: { pkg: Pkg }): ReactNode {
       </ul>
 
       <p className="ocl-pkg__actions">
+        {pkg.reference && <Link to={pkg.reference}>Reference</Link>}
         <a href={pkg.url} target="_blank" rel="noreferrer">On {pkg.index} ↗</a>
         <a href={pkg.repo} target="_blank" rel="noreferrer">Source ↗</a>
       </p>

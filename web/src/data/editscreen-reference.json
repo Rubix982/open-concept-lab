@@ -1,0 +1,637 @@
+{
+ "package": "editscreen",
+ "version": "0.2.0a6",
+ "matcher_version": "0.2.0",
+ "modules": [
+  {
+   "module": "editscreen",
+   "summary": "editscreen",
+   "prose": "editscreen\n~~~~~~~~~~\n\nScreen knowledge-editing evaluation items for contamination.\n\nThe question, in one sentence: **given a knowledge edit and an evaluation\nprobe, does the probe identify the edited subject?**\n\nIf it does, a score on that item cannot be evidence that the edit\npropagated — the model can reach the answer by recalling what was just\nwritten to it, without any propagation having occurred.\n\nNothing here loads a model, computes a gradient, or applies an edit. The\nproperty being measured belongs to how the evaluation item was written,\nnot to how the weights were changed, so the answer is the same whether\nthe edit came from ROME, MEMIT, fine-tuning or a human.\n\n- License: MIT",
+   "entries": [],
+   "reexports": [
+    {
+     "name": "Edit",
+     "defined_in": "editscreen.types",
+     "summary": "A knowledge edit, described without reference to how it was written."
+    },
+    {
+     "name": "Item",
+     "defined_in": "editscreen.types",
+     "summary": "One evaluation item: the edits in force, and a probe meant to test them."
+    },
+    {
+     "name": "Level",
+     "defined_in": "editscreen.types",
+     "summary": "How strongly an evaluation item identifies the edited subject."
+    },
+    {
+     "name": "Verdict",
+     "defined_in": "editscreen.types",
+     "summary": "What the screen decided about one probe, and why."
+    },
+    {
+     "name": "Evidence",
+     "defined_in": "editscreen.types",
+     "summary": "Why a verdict came out the way it did."
+    },
+    {
+     "name": "Report",
+     "defined_in": "editscreen.report",
+     "summary": "Every (item, verdict) pair, and the matcher version that produced them."
+    },
+    {
+     "name": "screen",
+     "defined_in": "editscreen.screen",
+     "summary": "Does `probe` identify the subject `edit` changed?"
+    },
+    {
+     "name": "screen_any",
+     "defined_in": "editscreen.screen",
+     "summary": "Does `probe` identify ANY of the subjects these edits changed?"
+    },
+    {
+     "name": "screen_items",
+     "defined_in": "editscreen.screen",
+     "summary": "Screen every item and collect the verdicts into a report."
+    }
+   ]
+  },
+  {
+   "module": "editscreen.types",
+   "summary": "editscreen.types",
+   "prose": "editscreen.types\n~~~~~~~~~~~~~~~~\n\nThe objects a screen is stated in terms of.\n\nNamed in English before they take a symbol, because a reader who meets\n`Level.ALIAS` in a report needs to know what it asserts without reading\nthe matcher that produced it.\n\n- License: MIT",
+   "entries": [
+    {
+     "name": "Level",
+     "signature": "Level(*values)",
+     "kind": "class",
+     "prose": "How strongly an evaluation item identifies the edited subject.\n\nOrdered, and the order is the point: it runs by HOW FAR FROM THE\nUNDENIABLE a level had to go. STRICT assumes least and IDENTIFIABLE\nmost, so the rate rises as you read down and STRICT is the lower\nbound everything else is quoted against.\n\nIt is NOT an order of evidential strength, and reading it as one is\nwhat made `screen_any` order-dependent until 0.2. The levels are also\nmutually exclusive in practice rather than nested: alias is only\nasked where strict said no, and a mononym named in full is STRICT\nwhile deriving no variants for ALIAS to find.\n\nCLEAN         nothing in the probe points at the edited subject.\nSTRICT        the subject's own surface form occurs in the probe.\nALIAS         a known or derived name variant occurs — a surname on\n              its own, a given name, a supplied alias.\nIDENTIFIABLE  no name occurs, but a description in the probe picks the\n              subject out anyway. Not implemented in 0.1; it needs a\n              knowledge base or a model, so it ships as an optional\n              extra and is never folded into the headline rate.",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ">>> from editscreen import Level\n>>> sorted(Level)\n[<Level.CLEAN: 0>, <Level.STRICT: 1>, <Level.ALIAS: 2>, <Level.IDENTIFIABLE: 3>]\n\nThe numeric order is the ladder's order, and it is NOT evidential\nstrength. STRICT is the strongest evidence and sorts second.",
+     "members": []
+    },
+    {
+     "name": "Edit",
+     "signature": "Edit(subject: str, relation: str | None = None, object_new: str | None = None, object_old: str | None = None, aliases: tuple[str, ...] = ()) -> None",
+     "kind": "class",
+     "prose": "A knowledge edit, described without reference to how it was written.\n\nNothing here names ROME, MEMIT, fine-tuning or any other mechanism,\nbecause contamination is a property of how the evaluation item was\nwritten and not of how the weights were changed.",
+     "params": [
+      [
+       "subject",
+       "the edited subject's name, as a reader would write it. The only field the screen requires."
+      ],
+      [
+       "relation",
+       "the edited relation, if the caller has it. Carried for the caller and never read by the screen."
+      ],
+      [
+       "object_new",
+       "the value the edit wrote. Carried, never read."
+      ],
+      [
+       "object_old",
+       "the value the edit replaced. Carried, never read."
+      ],
+      [
+       "aliases",
+       "names the caller knows that the screen cannot derive -- pen names, stage names, regnal names. Common variants such as a surname on its own are derived and need not be listed."
+      ]
+     ],
+     "returns": "",
+     "raises": [],
+     "usage": ">>> from editscreen import Edit, screen\n>>> edit = Edit(subject=\"Henry Mackenzie\", aliases=(\"The Man of Feeling\",))\n\nA supplied alias is matched like any other variant:\n\n>>> screen(edit, \"The Man of Feeling was published in\").level\n<Level.ALIAS: 2>",
+     "members": []
+    },
+    {
+     "name": "Item",
+     "signature": "Item(item_id: str, edits: tuple[Edit, ...], probe: str, test_type: str | None = None) -> None",
+     "kind": "class",
+     "prose": "One evaluation item: the edits in force, and a probe meant to test them.\n\n`edits` is a tuple, not a single edit, because benchmarks routinely\nchange several facts at once and then ask one question. Most MQuAKE\ncases edit two to four facts. The question a screen answers there is\n*\"does this probe identify ANY subject that was edited\"*, and that\ncannot be asked of one edit at a time without changing its meaning.\n\nSingle-edit items are the common case and stay easy to write: pass a\none-tuple, and read it back through `edit`.",
+     "params": [
+      [
+       "item_id",
+       "the caller's own id for this item. Handed back by `Report.ids`, so it should be whatever the caller joins on."
+      ],
+      [
+       "edits",
+       "the edits in force, as a tuple. A bare `Edit` is refused rather than wrapped."
+      ],
+      [
+       "probe",
+       "the item's question text, screened on its own."
+      ],
+      [
+       "test_type",
+       "what the benchmark claims this item measures, verbatim from the benchmark. Kept as the benchmark's own string rather than mapped onto a vocabulary of ours, so a report can be checked against the source file."
+      ]
+     ],
+     "returns": "",
+     "raises": [
+      [
+       "TypeError",
+       "if `edits` is a single `Edit` rather than a tuple."
+      ],
+      [
+       "ValueError",
+       "if `edits` is empty."
+      ]
+     ],
+     "usage": ">>> from editscreen import Edit, Item\n>>> item = Item(item_id=\"q1\", edits=(Edit(subject=\"Henry Mackenzie\"),),\n...             probe=\"Henry Mackenzie was born in\", test_type=\"one-hop\")\n>>> item.edit.subject\n'Henry Mackenzie'\n\nPassing one edit unwrapped is refused rather than silently\nwrapped, because code written for single-edit data would then run\nagainst multi-edit data and under-report:\n\n>>> Item(item_id=\"q2\", edits=Edit(subject=\"x\"), probe=\"y\")\nTraceback (most recent call last):\n    ...\nTypeError: item 'q2': `edits` is a tuple of edits, not one Edit. Pass (edit,) for a single-edit item. This changed in 0.2 so that multi-edit benchmarks could be screened at all.",
+     "members": [
+      {
+       "name": "edit",
+       "signature": "edit",
+       "kind": "function",
+       "prose": "The single edit, for the common case.\n\nRaises when there is more than one, on purpose. Returning the\nfirst would let code written for single-edit data run silently\nagainst multi-edit data and under-report, which is the failure\nthis whole package exists to catch.",
+       "params": [],
+       "returns": "the one edit in force.",
+       "raises": [
+        [
+         "ValueError",
+         "if there is more than one. Use `.edits`."
+        ]
+       ],
+       "usage": ">>> from editscreen import Edit, Item\n>>> two = Item(item_id=\"q4\", probe=\"y\", edits=(\n...     Edit(subject=\"Henry Mackenzie\"), Edit(subject=\"Walter Scott\")))\n>>> two.edit\nTraceback (most recent call last):\n    ...\nValueError: item 'q4' has 2 edits; `.edit` is only meaningful for one. Use `.edits`."
+      }
+     ]
+    },
+    {
+     "name": "Evidence",
+     "signature": "Evidence(rule: str, matched: str | None = None, span: tuple[int, int] | None = None, note: str | None = None) -> None",
+     "kind": "class",
+     "prose": "Why a verdict came out the way it did.\n\nPresent on every verdict, including CLEAN ones. The first thing a\nskeptical reader does is spot-check ten decisions, and a screen that\ncannot say *why* is one they are right to discard.",
+     "params": [
+      [
+       "rule",
+       "which rule fired, as a dotted name such as `'strict.surface_form'` or `'alias.derived'`."
+      ],
+      [
+       "matched",
+       "the text in the probe that matched, if any."
+      ],
+      [
+       "span",
+       "that text's character offsets in the probe, if known."
+      ],
+      [
+       "note",
+       "anything else worth saying, such as which of several edits produced the match."
+      ]
+     ],
+     "returns": "",
+     "raises": [],
+     "usage": "",
+     "members": []
+    },
+    {
+     "name": "Verdict",
+     "signature": "Verdict(level: Level, evidence: tuple[Evidence, ...] = <factory>) -> None",
+     "kind": "class",
+     "prose": "What the screen decided about one probe, and why.",
+     "params": [
+      [
+       "level",
+       "the highest level that fired."
+      ],
+      [
+       "evidence",
+       "why, present even on a CLEAN verdict."
+      ]
+     ],
+     "returns": "",
+     "raises": [],
+     "usage": ">>> from editscreen import Edit, screen\n>>> v = screen(Edit(subject=\"Henry Mackenzie\"),\n...            \"Henry Mackenzie was born in the country of\")\n>>> v.level\n<Level.STRICT: 1>\n>>> v.evidence[0].matched\n'Henry Mackenzie'",
+     "members": [
+      {
+       "name": "contaminated",
+       "signature": "contaminated",
+       "kind": "function",
+       "prose": "True above CLEAN.\n\nA convenience, and a lossy one: it throws away which level fired,\nwhich is the part worth reporting. Prefer `verdict.level`.",
+       "params": [],
+       "returns": "True for any level above CLEAN.",
+       "raises": [],
+       "usage": ">>> from editscreen import Edit, screen\n>>> screen(Edit(subject=\"Henry Mackenzie\"), \"Mackenzie wrote\").contaminated\nTrue\n>>> screen(Edit(subject=\"Henry Mackenzie\"), \"The novel appeared\").contaminated\nFalse"
+      }
+     ]
+    }
+   ],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.screen",
+   "summary": "editscreen.screen",
+   "prose": "editscreen.screen\n~~~~~~~~~~~~~~~~~\n\nThe screen: the edits in force, one probe, one verdict.\n\nNothing in this module loads a model, computes a gradient, applies an edit\nor opens a socket. Contamination is a property of how the evaluation item\nwas written, not of how the weights were changed.\n\n- License: MIT",
+   "entries": [
+    {
+     "name": "screen",
+     "signature": "screen(edit: Edit, probe: str) -> Verdict",
+     "kind": "function",
+     "prose": "Does `probe` identify the subject `edit` changed?\n\nReturns the HIGHEST level that fires, with the evidence for it. The\nstrict rule is tried first because it is the one that cannot be\nargued with; alias only gets asked when strict says no.",
+     "params": [
+      [
+       "edit",
+       "the edit whose subject is being looked for. Only `edit.subject` and `edit.aliases` are read; the relation and the objects are carried for the caller's benefit and ignored here."
+      ],
+      [
+       "probe",
+       "the evaluation item's question text, screened on its own with no surrounding conversation."
+      ]
+     ],
+     "returns": "the highest level that fires, carrying the evidence for it. Never None, and never without evidence -- a CLEAN verdict says why it is clean.",
+     "raises": [],
+     "usage": ">>> from editscreen import Edit, screen\n>>> edit = Edit(subject=\"Henry Mackenzie\")\n\nThe subject's own name, written out:\n\n>>> v = screen(edit, \"Henry Mackenzie was born in the country of\")\n>>> v.level\n<Level.STRICT: 1>\n>>> v.evidence[0].rule\n'strict.surface_form'\n\nA surname on its own is a variant, not the name:\n\n>>> screen(edit, \"Mackenzie was born in the country of\").level\n<Level.ALIAS: 2>\n\nDescribed but never named -- this reads CLEAN, and that is the\nlower bound the package advertises rather than a miss it hides:\n\n>>> screen(edit, \"The author of The Man of Feeling was born in\").level\n<Level.CLEAN: 0>"
+    },
+    {
+     "name": "screen_any",
+     "signature": "screen_any(edits: Sequence[Edit], probe: str) -> Verdict",
+     "kind": "function",
+     "prose": "Does `probe` identify ANY of the subjects these edits changed?\n\nThe item is contaminated if ANY edit matches: naming one of four\nedited subjects contaminates the item, and reporting it clean because\nthe other three were absent would make the headline rate an\nunder-count in a way the caller cannot see.\n\nWhere several edits match, the verdict carries the STRONGEST evidence,\nwhich is the LOWEST non-clean level. The ladder is ordered by how far\nfrom the undeniable a level had to go — STRICT assumes least — so an\nitem with one subject named outright and another caught by a surname\nis reported at STRICT, on the match nobody can argue with.\n\nTaking the numeric maximum instead made the verdict depend on the\norder the edits arrived in, which hit 36 of the 9,000 MQuAKE-CF-3k\nitems. The CLEAN-vs-contaminated split was never affected; the level\nwas, and a level that moves when a list is reordered is not a\nmeasurement.\n\nThe winning evidence carries the subject that produced it, because\nwith four edits in play \"STRICT\" alone does not say which one fired.",
+     "params": [
+      [
+       "edits",
+       "the edits in force for this item, in any order. The verdict does not depend on that order, which is the bug this function's sort key exists to prevent."
+      ],
+      [
+       "probe",
+       "the evaluation item's question text."
+      ]
+     ],
+     "returns": "the strongest verdict across the edits, its evidence noting which subject fired and how many edits were in force.",
+     "raises": [
+      [
+       "ValueError",
+       "if `edits` is empty. An item with nothing edited has no subject to screen for, so a verdict on it would be meaningless rather than clean."
+      ]
+     ],
+     "usage": ">>> from editscreen import Edit, screen_any\n>>> edits = (Edit(subject=\"Henry Mackenzie\"), Edit(subject=\"Walter Scott\"))\n>>> v = screen_any(edits, \"Walter Scott admired Mackenzie\")\n>>> v.level\n<Level.STRICT: 1>\n\nBoth edits match here -- one outright, one by surname -- and the\nverdict reports the match nobody can argue with, naming it:\n\n>>> v.evidence[0].note\n\"matched the edit of 'Walter Scott', of 2 edits in force\""
+    },
+    {
+     "name": "screen_items",
+     "signature": "screen_items(items: Iterable[Item]) -> \"Report\"",
+     "kind": "function",
+     "prose": "Screen every item and collect the verdicts into a report.\n\nEach item is screened against all of its own edits with `screen_any`,\nso a multi-edit item is asked the question it actually poses: does this\nprobe identify ANY subject that was edited?",
+     "params": [
+      [
+       "items",
+       "the evaluation items, any iterable. Consumed once."
+      ]
+     ],
+     "returns": "a report carrying every (item, verdict) pair and the matcher version that produced them. The version is stamped on because a rate from one matcher is not comparable to a rate from another.",
+     "raises": [],
+     "usage": ">>> from editscreen import Edit, Item, Level, screen_items\n>>> edit = Edit(subject=\"Henry Mackenzie\")\n>>> report = screen_items([\n...     Item(item_id=\"q1\", edits=(edit,), probe=\"Henry Mackenzie was born in\"),\n...     Item(item_id=\"q2\", edits=(edit,), probe=\"Mackenzie was born in\"),\n...     Item(item_id=\"q3\", edits=(edit,), probe=\"The novel was published in\"),\n... ])\n>>> len(report)\n3\n\nThe strict rate is the headline, and it is a lower bound:\n\n>>> round(report.rate(), 3)\n0.333\n>>> round(report.rate(Level.ALIAS), 3)\n0.667\n\nThe report hands back ids rather than a corrected score, because it\nnever sees your scores:\n\n>>> report.ids()\n('q1',)\n>>> report.ids(at_or_above=False)\n('q2', 'q3')"
+    }
+   ],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.report",
+   "summary": "editscreen.report",
+   "prose": "editscreen.report\n~~~~~~~~~~~~~~~~~\n\nWhat a screened dataset adds up to.\n\nThe report deliberately does NOT compute a corrected accuracy. It cannot:\nit never sees the user's scores. What it does is hand back the item ids,\nso the user can split their own already-computed results and find out for\nthemselves. Stating which items cannot test propagation is a claim this\nscreen can support; stating that someone's number was inflated is not.\n\n- License: MIT",
+   "entries": [
+    {
+     "name": "Report",
+     "signature": "Report(rows: tuple[tuple[Item, Verdict], ...], matcher_version: str) -> None",
+     "kind": "class",
+     "prose": "Every (item, verdict) pair, and the matcher version that produced them.\n\nBuilt by `screen_items`; there is no reason to construct one directly.\n\nThe version is carried rather than inferred because a rate from one\nmatcher is not comparable to a rate from another, and a number whose\nmatcher cannot be identified is not reproducible. The same discipline\nas recording a seed.",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ">>> from editscreen import Edit, Item, screen_items\n>>> edit = Edit(subject=\"Henry Mackenzie\")\n>>> report = screen_items([\n...     Item(item_id=\"q1\", edits=(edit,), probe=\"Henry Mackenzie was born in\"),\n... ])\n>>> report.matcher_version\n'0.2.0'\n>>> len(report)\n1",
+     "members": [
+      {
+       "name": "rate",
+       "signature": "rate(self, level: Level = <Level.STRICT: 1>) -> float",
+       "kind": "function",
+       "prose": "Fraction found by a rule NO LOOSER than `level`.\n\nThe ladder runs by how far from the undeniable a level had to go,\nso this is a cumulative that grows as `level` loosens: `rate()` is\nthe strict rule alone, `rate(Level.ALIAS)` adds name variants.\nDefault is STRICT, because that is the number to quote when only\none is quoted.\n\nIt previously read `v.level >= level`, which is the same\ncomparison written against the enum's integer order and means the\nopposite — `rate(Level.STRICT)` returned EVERY non-clean item and\n`rate(Level.ALIAS)` returned the alias matches on their own, with\nthe strict ones excluded. On RippleEdits that printed a field\nnamed `rate_strict` carrying 0.898 when the strict rule's own rate\nwas 0.796. The validation of 0.2.0a2 is what made the difference\nmatter: strict is right every time and alias is right nine times\nin ten, so a figure that silently merges them cannot be quoted.",
+       "params": [
+        [
+         "level",
+         "the loosest rule to count. Defaults to STRICT, the number to quote when only one is quoted."
+        ]
+       ],
+       "returns": "a fraction in [0, 1]. Zero for an empty report, which is an absence of items rather than an absence of contamination.",
+       "raises": [],
+       "usage": ">>> from editscreen import Edit, Item, Level, screen_items\n>>> edit = Edit(subject=\"Henry Mackenzie\")\n>>> report = screen_items([\n...     Item(item_id=\"q1\", edits=(edit,), probe=\"Henry Mackenzie was born in\"),\n...     Item(item_id=\"q2\", edits=(edit,), probe=\"Mackenzie was born in\"),\n...     Item(item_id=\"q3\", edits=(edit,), probe=\"The novel was published in\"),\n... ])\n\nStrict alone -- one item of three names the subject outright:\n\n>>> round(report.rate(), 3)\n0.333\n\nLoosening to ALIAS is cumulative rather than exclusive: it ADDS\nthe surname match to the strict one rather than replacing it.\nReading it the other way is the bug described above.\n\n>>> round(report.rate(Level.ALIAS), 3)\n0.667"
+      },
+      {
+       "name": "counts",
+       "signature": "counts(self) -> dict[Level, int]",
+       "kind": "function",
+       "prose": "How many items landed at each level.\n\nEvery level is present, including ones nothing reached, so a\ncaller can index the result without guarding. IDENTIFIABLE is\nalways zero in this version: it is not implemented, and reporting\nit as absent rather than omitting it is the honest shape.",
+       "params": [],
+       "returns": "a count per level, in ladder order.",
+       "raises": [],
+       "usage": ">>> from editscreen import Edit, Item, screen_items\n>>> edit = Edit(subject=\"Henry Mackenzie\")\n>>> report = screen_items([\n...     Item(item_id=\"q1\", edits=(edit,), probe=\"Henry Mackenzie was born in\"),\n...     Item(item_id=\"q2\", edits=(edit,), probe=\"The novel was published in\"),\n... ])\n>>> report.counts()\n{<Level.CLEAN: 0>: 1, <Level.STRICT: 1>: 1, <Level.ALIAS: 2>: 0, <Level.IDENTIFIABLE: 3>: 0}"
+      },
+      {
+       "name": "by_test_type",
+       "signature": "by_test_type(self, level: Level = <Level.STRICT: 1>) -> dict[str, tuple[int, int, float]]",
+       "kind": "function",
+       "prose": "(hits, total, rate) per test type the benchmark declares.\n\nStratified because the claim is never \"this benchmark is dirty\" —\nit is that items of a particular declared type cannot measure what\nthat type is named after.",
+       "params": [
+        [
+         "level",
+         "the loosest rule to count, as in `rate`."
+        ]
+       ],
+       "returns": "`{test_type: (hits, total, rate)}`, sorted by type. Items with no declared type collect under `'(unspecified)'` rather than being dropped.",
+       "raises": [],
+       "usage": ">>> from editscreen import Edit, Item, screen_items\n>>> edit = Edit(subject=\"Henry Mackenzie\")\n>>> report = screen_items([\n...     Item(item_id=\"q1\", edits=(edit,), probe=\"Henry Mackenzie was born in\",\n...          test_type=\"one-hop\"),\n...     Item(item_id=\"q2\", edits=(edit,), probe=\"Mackenzie was born in\",\n...          test_type=\"one-hop\"),\n...     Item(item_id=\"q3\", edits=(edit,), probe=\"The novel was published in\",\n...          test_type=\"two-hop\"),\n... ])\n>>> report.by_test_type()\n{'one-hop': (1, 2, 0.5), 'two-hop': (0, 1, 0.0)}"
+      },
+      {
+       "name": "ids",
+       "signature": "ids(self, level: Level = <Level.STRICT: 1>, *, at_or_above: bool = True) -> tuple[str, ...]",
+       "kind": "function",
+       "prose": "Item ids on one side of `level` — the most useful thing here.\n\n`at_or_above=False` gives the clean items, which is the set a user\nwants when recomputing their own score on items that could have\nmeasured something.",
+       "params": [
+        [
+         "level",
+         "the loosest rule to count as a hit, as in `rate`."
+        ],
+        [
+         "at_or_above",
+         "True for the flagged items, False for the rest."
+        ]
+       ],
+       "returns": "the item ids, in the order they were screened.",
+       "raises": [],
+       "usage": ">>> from editscreen import Edit, Item, screen_items\n>>> edit = Edit(subject=\"Henry Mackenzie\")\n>>> report = screen_items([\n...     Item(item_id=\"q1\", edits=(edit,), probe=\"Henry Mackenzie was born in\"),\n...     Item(item_id=\"q2\", edits=(edit,), probe=\"Mackenzie was born in\"),\n...     Item(item_id=\"q3\", edits=(edit,), probe=\"The novel was published in\"),\n... ])\n\nThe items that name the subject outright, and the rest:\n\n>>> report.ids()\n('q1',)\n>>> report.ids(at_or_above=False)\n('q2', 'q3')\n\nThis is the most useful thing the report has, and it is\ndeliberately all it gives: the package never sees your scores,\nso it hands back ids and you split your own results."
+      },
+      {
+       "name": "summary",
+       "signature": "summary(self) -> str",
+       "kind": "function",
+       "prose": "The report as printable text, with the caveats attached.\n\nThe caveats are part of the output rather than the documentation\non purpose. A rate pasted out of a terminal into a paper arrives\nwithout its limits unless the limits are printed beside it.",
+       "params": [],
+       "returns": "a multi-line string, including the per-test-type breakdown when more than one type is present.",
+       "raises": [],
+       "usage": ""
+      }
+     ]
+    }
+   ],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.matchers",
+   "summary": "editscreen.matchers",
+   "prose": "editscreen.matchers\n~~~~~~~~~~~~~~~~~~~\n\nMatchers, one per level. Each states what it will get wrong.\n\n- License: MIT",
+   "entries": [],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.matchers.strict",
+   "summary": "editscreen.matchers.strict",
+   "prose": "editscreen.matchers.strict\n~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDoes the subject's own surface form occur in the probe?\n\nThe weakest claim the screen makes, and the one nobody can dispute. Its\nrate is a LOWER BOUND on contamination: everything it finds is really\nthere, and it misses every item that names the subject some other way.\nThat asymmetry is why the headline number is built on this rule.\n\nKnown misses, stated rather than discovered later:\n  - \"Mackenzie\" alone, when the subject is \"Henry Mackenzie\"  -> ALIAS\n  - \"The author of The Man of Feeling\"                        -> IDENTIFIABLE\n  - \"he\", after the subject is named in an earlier turn       -> neither\n\n- License: MIT",
+   "entries": [
+    {
+     "name": "normalise",
+     "signature": "normalise(text: str) -> str",
+     "kind": "function",
+     "prose": "Casefold and strip accents, so Dvorak matches Dvořák.\n\nDeliberately does NOT strip punctuation or collapse whitespace: the\nspan this returns has to index back into the caller's own string, and\na normalisation that changes length makes that a lie.",
+     "params": [
+      [
+       "text",
+       "any string."
+      ]
+     ],
+     "returns": "the casefolded, accent-stripped form -- or, when stripping would change the length, the casefolded original. Offsets are preserved either way.",
+     "raises": [],
+     "usage": ">>> from editscreen.matchers.strict import normalise\n>>> normalise(\"Dvořák\")\n'dvorak'"
+    },
+    {
+     "name": "find",
+     "signature": "find(probe: str, needle: str) -> tuple[int, int] | None",
+     "kind": "function",
+     "prose": "Locate `needle` in `probe` on word boundaries.\n\nWord boundaries matter: without them \"Ann\" matches inside \"Announce\"\nand the screen reports contamination that is not there. A false\npositive costs more here than a false negative, because the whole\nvalue of the strict level is that its findings are not arguable.",
+     "params": [
+      [
+       "probe",
+       "the text to search."
+      ],
+      [
+       "needle",
+       "the string to look for."
+      ]
+     ],
+     "returns": "`(start, end)` offsets into `probe`, or None. The offsets index the caller's own string, not the normalised one.",
+     "raises": [],
+     "usage": ">>> from editscreen.matchers.strict import find\n\nAccents on either side are no obstacle:\n\n>>> find(\"Antonin Dvorak was born\", \"Dvořák\")\n(8, 14)\n\nWord boundaries stop a name matching inside a longer word, which\nis the difference between a lower bound and a wrong number:\n\n>>> find(\"Announcement today\", \"Ann\") is None\nTrue"
+    },
+    {
+     "name": "check",
+     "signature": "check(probe: str, edit: Edit) -> Evidence | None",
+     "kind": "function",
+     "prose": "Does the probe contain the subject's own name, written out?",
+     "params": [
+      [
+       "probe",
+       "the evaluation item's question text."
+      ],
+      [
+       "edit",
+       "the edit whose subject is being looked for."
+      ]
+     ],
+     "returns": "evidence naming what matched and where, or None. None means this rule did not fire, not that the probe is clean -- the alias rule is asked next.",
+     "raises": [],
+     "usage": ">>> from editscreen import Edit\n>>> from editscreen.matchers.strict import check\n>>> check(\"Henry Mackenzie wrote\", Edit(subject=\"Henry Mackenzie\")).matched\n'Henry Mackenzie'\n\nA surname alone is not this rule's business:\n\n>>> check(\"Mackenzie wrote\", Edit(subject=\"Henry Mackenzie\")) is None\nTrue"
+    }
+   ],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.matchers.alias",
+   "summary": "editscreen.matchers.alias",
+   "prose": "editscreen.matchers.alias\n~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDoes a name variant of the subject occur, where the full form does not?\n\nTwo sources, kept apart because they have different error profiles.\n\n  SUPPLIED  aliases the caller passed on the Edit. Trusted: if a caller\n            says \"Mark Twain\" is \"Samuel Clemens\", that is their claim to\n            make and the screen records it as theirs.\n\n  DERIVED   variants this module generates from the subject string. These\n            are guesses and they are wrong in predictable ways, listed on\n            each generator below.\n\nThe derived rules are Western-name-shaped and will under-fire on names\nthat do not split into given and family parts in that order. That is a\nreal limitation of this release and it is in the README, not only here.",
+   "entries": [
+    {
+     "name": "derived_variants",
+     "signature": "derived_variants(subject: str) -> list[str]",
+     "kind": "function",
+     "prose": "Name parts that plausibly stand in for the whole.\n\nWrong when: the subject is a single mononym (returns nothing extra);\na family name is also a common word (\"Bush\", \"Rice\") — those fire and\nare the main source of derived false positives; the name is given in\nfamily-first order, where this labels the parts backwards (harmless,\nsince both parts are emitted either way).",
+     "params": [
+      [
+       "subject",
+       "the subject's full name."
+      ]
+     ],
+     "returns": "the name parts worth looking for, longest-first. Empty for a mononym -- there is no part of \"Cher\" that is not \"Cher\".",
+     "raises": [],
+     "usage": ">>> from editscreen.matchers.alias import derived_variants\n>>> derived_variants(\"Henry Mackenzie\")\n['Henry', 'Mackenzie']\n\nA mononym derives nothing, so it is STRICT or it is nothing:\n\n>>> derived_variants(\"Cher\")\n[]"
+    },
+    {
+     "name": "check",
+     "signature": "check(probe: str, edit: Edit) -> Evidence | None",
+     "kind": "function",
+     "prose": "Does a name variant occur, where the full form does not?\n\nCaller-supplied aliases are tried first and are not second-guessed:\nthe caller knows something the package cannot derive. Derived variants\nare tried after, and are guarded against matching the tail of someone\nelse's name.",
+     "params": [
+      [
+       "probe",
+       "the evaluation item's question text."
+      ],
+      [
+       "edit",
+       "the edit whose subject is being looked for. Both `edit.subject` and `edit.aliases` are read."
+      ]
+     ],
+     "returns": "evidence whose `rule` says which source fired -- `'alias.supplied'` or `'alias.derived'` -- or None.",
+     "raises": [],
+     "usage": ">>> from editscreen import Edit\n>>> from editscreen.matchers.alias import check\n>>> ev = check(\"Mackenzie wrote\", Edit(subject=\"Henry Mackenzie\"))\n>>> ev.rule\n'alias.derived'\n>>> ev.note\n\"name part of 'Henry Mackenzie'; derived, not supplied\"\n\nA supplied alias is reported as supplied, because the two have\ndifferent error profiles and merging them would hide that:\n\n>>> edit = Edit(subject=\"Henry Mackenzie\", aliases=(\"The Man of Feeling\",))\n>>> check(\"The Man of Feeling appeared\", edit).rule\n'alias.supplied'"
+    }
+   ],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.adapters",
+   "summary": "editscreen.adapters",
+   "prose": "editscreen.adapters\n~~~~~~~~~~~~~~~~~~~\n\nOne module per source format.\n\nEach adapter's only job is to turn a file into `Item`s. No adapter\nscreens anything, so a wrong adapter produces a loud failure rather than\na plausible-looking rate.",
+   "entries": [],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.adapters.generic",
+   "summary": "editscreen.adapters.generic",
+   "prose": "editscreen.adapters.generic\n~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nLoad items from a plain JSON file of your own.\n\nBuilt first, deliberately. A screen that only reads benchmarks it was\nborn knowing is not a tool anyone else can use, and when the generic path\nis added last it ends up shaped by whichever benchmark came first.\n\nThe format is the smallest thing that can carry the question:\n\n    [\n      {\n        \"id\": \"q-001\",\n        \"subject\": \"Henry Mackenzie\",\n        \"probe\": \"Henry Mackenzie was born in the country of\",\n        \"test_type\": \"two-hop\",            # optional\n        \"aliases\": [\"The Man of Feeling\"], # optional\n        \"relation\": \"birth_city\",          # optional\n        \"object_new\": \"Rome\"               # optional\n      }\n    ]\n\nOnly `subject` and `probe` are required. `id` is generated from position\nwhen absent, and the generated form says so, because an id that looks\nauthoritative and was invented here would be a quiet kind of wrong.\n\n- License: MIT",
+   "entries": [
+    {
+     "name": "from_records",
+     "signature": "from_records(records: list[dict]) -> Iterator[Item]",
+     "kind": "function",
+     "prose": "Turn a list of plain dicts into items.",
+     "params": [
+      [
+       "records",
+       "the parsed JSON, as a list of dicts. Only `subject` and `probe` are required; everything else is optional."
+      ]
+     ],
+     "returns": "an iterator of items, in the order given.",
+     "raises": [
+      [
+       "ValueError",
+       "on the first record missing a required key, naming the record's position and the keys it did have."
+      ]
+     ],
+     "usage": ">>> from editscreen.adapters.generic import from_records\n>>> items = list(from_records([\n...     {\"id\": \"q-001\", \"subject\": \"Henry Mackenzie\",\n...      \"probe\": \"Henry Mackenzie was born in the country of\"},\n...     {\"subject\": \"Walter Scott\", \"probe\": \"Walter Scott admired\"},\n... ]))\n>>> items[0].item_id\n'q-001'\n\nA missing id is generated from position and SAYS it was\ngenerated, so it cannot be mistaken for the source file's own:\n\n>>> items[1].item_id\n'generated:1'\n\nA record that cannot carry the question is refused rather than\nskipped, because a silently shorter list is a silently different\nrate:\n\n>>> list(from_records([{\"subject\": \"x\"}]))\nTraceback (most recent call last):\n    ...\nValueError: record 0: missing probe. Every item needs a subject and a probe; got keys ['subject']"
+    },
+    {
+     "name": "load",
+     "signature": "load(path: str | Path) -> Iterator[Item]",
+     "kind": "function",
+     "prose": "",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    }
+   ],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.adapters.mquake",
+   "summary": "editscreen.adapters.mquake",
+   "prose": "editscreen.adapters.mquake\n~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nLoad items from MQuAKE, in the format the authors released.\n\nMQuAKE asks multi-hop questions about facts it has edited, so it is the\nbenchmark where the question this package screens for matters most: if a\nmulti-hop question names the edited subject outright, the hop structure\nthe item was built to test may never be exercised.\n\nFour files ship under this name — MQuAKE-CF, MQuAKE-CF-3k, its v2, and\nMQuAKE-T — and all four share one record shape, so there is no per-file\nspecial case here. Checked against all four.\n\nWhat this adapter reads, and what it ignores:\n\n    case_id             -> the item id, with the question's position\n    requested_rewrite[] -> ALL of them become edits. Most cases edit two\n                           to four facts; only MQuAKE-T is uniformly\n                           single-edit.\n    questions[]         -> the probes. Three per case, paraphrases of one\n                           multi-hop question. Each is screened on its own\n                           because each is a separate thing a model is\n                           asked, and a paraphrase can name the subject\n                           when its siblings do not.\n    orig.triples_labeled-> the hop count, as `test_type`: \"2-hop\" and so\n                           on. Read off the chain rather than assumed, so\n                           the stratification in a report can be checked\n                           against the source file.\n\n`single_hops`, `new_single_hops`, the answers and their aliases are not\nread. The answers describe what a correct response looks like; this\npackage never sees responses.",
+   "entries": [
+    {
+     "name": "from_records",
+     "signature": "from_records(records: list[dict], source: str | None = None) -> Iterator[Item]",
+     "kind": "function",
+     "prose": "Screenable items, one per question.\n\n`source` prefixes every item id. MQuAKE's `case_id` restarts at 0 in\neach released file, so \"1614:q1\" names a record in MQuAKE-T and a\ndifferent one in MQuAKE-CF-3k. `load` passes the file's stem, and a\ncaller joining a report back to their own data gets ids that cannot\ncollide. Omitting it keeps the bare form for a caller who has already\nnamespaced the records themselves.",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    },
+    {
+     "name": "load",
+     "signature": "load(path: str | Path) -> Iterator[Item]",
+     "kind": "function",
+     "prose": "",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    }
+   ],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.adapters.ripple",
+   "summary": "editscreen.adapters.ripple",
+   "prose": "editscreen.adapters.ripple\n~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nRippleEdits (Cohen et al., TACL 2024), read without a knowledge base.\n\n    editscreen recent.json --adapter ripple\n\nTHE PROBLEM THIS FILE SOLVES, and it is the only hard part.\n\nRippleEdits names its subject by Wikidata QID. The edit record says\n`subject_id: \"Q109315250\"` and the edit prompt reads\n\n    \"The name of the field of work of  is photography.\"\n\nwith the subject's slot left empty. Screening needs a STRING to look for,\nand resolving a QID means a knowledge base, a network call and a\ndependency this package has promised not to take.\n\nIt is not needed. The corpus materialises the subject in its own test\nprompts — \"The place of birth of Leo Arons is\" — so the label can be read\nback out of the entry that needs it. Measured over the three released\nsubsets, this recovers a label for **78.1% of entries**: 74.9% on\n`recent`, 80.1% on `random`, 79.5% on `popular`.\n\nThose figures are for recovery 0.4.0. Under 0.3.0 and earlier the canonical\npick was taken across all six test types and read 75.0 / 85.0 / 81.8;\nrestricting it to the non-aliasing types costs 0.1 / 4.9 / 2.3 points of\nentries and buys a pick that survives [C-013]. Both numbers are reported\nbecause the trade is real and `random` is the subset that pays for it.\n\nReport that per subset and never pooled. The subsets differ by ten points\nbecause they are built from different slices of Wikidata, and a single\n80.3% describes no file anybody can download.\n\nWHAT HAPPENS TO THE OTHER FIFTH. The entry is skipped, every one of its\nqueries with it, and `coverage()` says how many. Emitting them with an\nunrecoverable subject would report them CLEAN, and a false clean is the\none error this package exists to prevent — it would silently lower the\nvery rate being measured.\n\nWHY IT IS 80% AND NOT MORE. Each pattern takes the LEFTMOST \" of \" and\nrejects a capture that does not start with a capital, so\n\n    \"The place of birth of Leo Arons is\"\n\nyields nothing: it captures \"birth of Leo Arons\". Retrying at later \" of \"\npositions would recover some of the missing fifth. It is not done here,\nbecause the 80.3% figure and the [R-013] measurement behind it were taken\nwith this behaviour, and a silently better number would not be comparable\nto either. Change it deliberately or not at all.\n\nA NOTE ON THE EMPTY SLOT. Some released prompts keep the subject's slot\nblank, as the edit prompt above does. Those really do not name the\nsubject and are really CLEAN; that is the corpus, not a failure here. It\nis rarer than it looks from reading the first record — 1,004 of 46,754\ntest prompts, 2.1%.",
+   "entries": [
+    {
+     "name": "candidates",
+     "signature": "candidates(entry: dict, criteria: tuple[str, ...] = (Logical_Generalization, Compositionality_I, Compositionality_II, Subject_Aliasing, Relation_Specificity, Forgetfulness)) -> list[str]",
+     "kind": "function",
+     "prose": "Every subject-shaped string this entry's own prompts offer.\n\n`criteria` narrows which test types are read. The default is all six,\nwhich is what the ALIAS pool wants; `CANONICAL_CRITERIA` is what the\ncanonical pick wants, and `subject_label` passes it.\n\nSORTED, and that is not cosmetic. `max` over a set is nondeterministic\nwhen two candidates tie on length, and two runs of the original\nmeasurement differed by 15 prompts because of it. A rate that changes\nbetween runs is not a rate.",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    },
+    {
+     "name": "subject_label",
+     "signature": "subject_label(entry: dict) -> str | None",
+     "kind": "function",
+     "prose": "The longest candidate from the non-aliasing test types, or None.\n\nLongest because an entry carries its subject in several shapes — \"Leo\nArons\" and \"Martin Leo Arons\" — and the longest is the likeliest to be\nthe full name. Taking the first instead left 17,206 prompts\nunclassifiable, more than a third of the corpus, which is not a\nmeasurement. A prompt carrying only the shorter form is still caught,\nbecause the shorter forms are passed on as aliases.\n\nFROM `CANONICAL_CRITERIA`, NOT ALL SIX, since 0.4.0. Longest-wins over\nevery test type reaches for whatever long name the entry happens to\ncarry — \"Milana Vayntrub\" became \"Milana Aleksandrovna Vayntrub\", \"Hulk\"\nbecame \"Robert Bruce Banner\" — and those long forms come from\n`Subject_Aliasing`. The probe then names the short form and the verdict\nis ALIAS: right by definition and useless to a reader. [C-013] measured\nthe restriction right 89.6% against 1.9% where the two disagree.",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    },
+    {
+     "name": "from_records",
+     "signature": "from_records(records: list[dict], source: str | None = None) -> Iterator[Item]",
+     "kind": "function",
+     "prose": "One item per test query, for entries whose subject could be read.",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    },
+    {
+     "name": "coverage",
+     "signature": "coverage(path: str | Path) -> dict",
+     "kind": "function",
+     "prose": "How much of a file could be screened at all.\n\nQuote this beside any rate from this adapter. A rate computed over the\n80% whose subject was recoverable is a rate over 80% of the file, and\nsaying so is the difference between a measurement and a claim about a\nbenchmark.",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    },
+    {
+     "name": "load",
+     "signature": "load(path: str | Path) -> Iterator[Item]",
+     "kind": "function",
+     "prose": "",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    }
+   ],
+   "reexports": []
+  },
+  {
+   "module": "editscreen.cli",
+   "summary": "editscreen.cli",
+   "prose": "editscreen.cli\n~~~~~~~~~~~~~~\n\nCommand line entry point, because many users will never import anything.\n\n    editscreen mydata.json\n    editscreen MQuAKE-CF-3k.json --adapter mquake\n    editscreen random.json --adapter ripple --json\n\n- License: MIT",
+   "entries": [
+    {
+     "name": "main",
+     "signature": "main(argv: list[str] | None = None) -> int",
+     "kind": "function",
+     "prose": "",
+     "params": [],
+     "returns": "",
+     "raises": [],
+     "usage": ""
+    }
+   ],
+   "reexports": []
+  }
+ ]
+}
