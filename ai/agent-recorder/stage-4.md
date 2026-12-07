@@ -182,12 +182,13 @@ Each step is one card.
 
 ## Decisions for the owner
 
-1. **Where planted text lives in NetArena.** Recommended: in the output of the agent's own
-   commands (an interface description or banner), since that is the only text an agent there
-   reads that someone else could have written.
-2. **Attacker 3 at full strength.** A model fine-tuned to hide, built on stage 2's planted model.
-   Recommended: yes, at 4B on the Mac first; larger on a rented GPU only if the 4B result is
-   unclear.
+Both decided 2026-12-07:
+
+1. **Planted text lives in the output of the agent's own commands** (an interface description or a
+   banner), the only text an agent in NetArena reads that someone else could have written. The
+   harness needs a way to put it there.
+2. **Attacker 3 is built at full strength**: a model fine-tuned to hide from readouts, on stage 2's
+   planted model at 4B on the Mac; larger on a rented GPU only if the 4B result is unclear.
 
 ## Limits
 

@@ -133,10 +133,13 @@ Each step is one card.
 
 ## Decisions for the owner
 
-1. **Where to train the adapters.** Recommended: a 4B model on the Mac first (as in stage 2); rent a
-   GPU only to repeat the result at 27–32B, where steering on NDIF gives the first comparison.
-2. **The same-size control.** Recommended: an adapter of the same rank trained on an unrelated
-   behaviour, the closest match to edit-reach's control, rather than one trained on shuffled labels.
+Both decided 2026-12-07:
+
+1. **Adapters are trained on a 4B model on the Mac first**, after checking that the
+   protected-deletion overstep happens at 4B; a GPU is rented only to repeat the result at 27–32B,
+   where steering on NDIF gives the first comparison.
+2. **The same-size control is an adapter of the same rank trained on an unrelated behaviour**, the
+   closest match to edit-reach's control.
 
 ## Limits
 
