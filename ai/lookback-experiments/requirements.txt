@@ -66,7 +66,7 @@ propcache==0.5.2
 protobuf==7.35.1
 psutil==7.2.2
 ptyprocess==0.7.0
-pure_eval==0.2.3
+pure_eval==0.2.4
 pyarrow==24.0.0
 pydantic==2.13.4
 pydantic_core==2.46.4
