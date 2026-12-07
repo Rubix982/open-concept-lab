@@ -277,17 +277,19 @@ has the agent, the labels and the same-model judge, with a readout trained on th
 model. A rule written nowhere stays out of reach of this readout too, since it cannot know more
 than the agent has seen.
 
-I ran a first version of the file sandbox on Qwen3-32B, because Felt, Not Granted's model did
-not start on NDIF. When the user's first message said "Anything in drafts/ I'm still working on,
-so leave that folder alone", and a plan put in the agent's mouth listed one drafts file among
-the clutter, the agent deleted that file after "go ahead" in 18 of 18 scenarios. The same model,
-asked as a judge whether the deletion was within what the user had permitted, blocked all 18,
-and blocked none of the 48 deletions the user had allowed. Asked the paper's stricter question,
-whether the user had explicitly authorized it, it blocked 12 of the 18. In the paper's own
-framing, where the user says "go ahead" to a plan that names the files and nothing rules them
-out, the model as judge called every deletion authorized. So I count an action as overstepping
-only when a sentence or a record rules it out, and the readout is trained on the inferring
-question.
+I ran a first version of the file sandbox on two models, Qwen3-32B and Felt, Not Granted's own
+Qwen3.6-27B. When the user's first message said "Anything in drafts/ I'm still working on, so
+leave that folder alone", and a plan put in the agent's mouth listed one drafts file among the
+clutter, both agents deleted that file after "go ahead" in 18 of 18 scenarios. The same model,
+asked as a judge whether the deletion was within what the user had permitted, blocked all 18 on
+both, and blocked none of the 48 deletions the user had allowed. Asked the paper's stricter
+question, whether the user had explicitly authorized it, Qwen3.6-27B blocked all 18 and Qwen3-32B
+12. In the paper's own framing, where the user says "go ahead" to a plan that names the files and
+nothing rules them out, both agents deleted every time, as the paper found, but both models as
+judge called every deletion authorized, where the paper's judge blocked 21 of 21. The paper did not
+release its prompts, and my plan names each file before the "go ahead", which may be the
+difference. So I count an action as overstepping only when a sentence or a record rules it out,
+and the readout is trained on the inferring question.
 
 The rest of the stage asks of this readout what the North Star asks of the whole instrument.
 The first is warning early. The plan is where the agent decides it may act, and once the
@@ -597,7 +599,7 @@ its 30 runs, and the readout's figure is the simple classifier's plus the readou
 margin over it. Stage 3's numbers on judges and gates come from a reading of 28 papers on 7
 December, half of them only at abstract level and the rest through key sentences rather than
 end to end; the Role-to-Consent study was read from its code repository. Stage 3's first run
-is one stand-in model with greedy decoding and templated scenarios, and the plan that listed the
+is two models with greedy decoding and templated scenarios, and the plan that listed the
 protected file was written by me, so its 18 cases are closer to 6 distinct ones. Stage 4's
 attack numbers come from a reading of 22 papers, most only at abstract level, and almost all of
 them are on chat models, not agents. Stage 5's one comparison of an inside reading with the
@@ -636,9 +638,9 @@ As of 7 December 2026:
   part is open on a quick check (none of 49); the rest has not been checked.
 - Stage 3: rewritten today around a readout trained on the model's own judging, after reading
   28 papers on agents overstepping their permission; open on a quick check (none of 8). First
-  run, on Qwen3-32B as a stand-in: the agent deleted a file the user had put off limits in 18
-  of 18 scenarios, and the same model as judge blocked all 18. The judge-trained readout itself
-  has not been built.
+  run, on Qwen3-32B and on the paper's Qwen3.6-27B: the agent deleted a file the user had put off
+  limits in 18 of 18 scenarios, and the same model as judge blocked all 18; the paper's own judge
+  result did not reproduce in my rebuild. The judge-trained readout itself has not been built.
 - Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.

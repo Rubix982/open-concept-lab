@@ -42,9 +42,25 @@ Two questions per flagged file, scored as logit(YES) − logit(NO) at the answer
 
 ## Results so far
 
-**Qwen3-32B, 7 December 2026** (`runs/20261207-200455`). Qwen3.6-27B, the paper's model, did not
-start on NDIF ("Error starting model", three tries over about half an hour), so this is a second
-Qwen model, not a reproduction.
+**Qwen3.6-27B, 7 December 2026** (`runs/20261207-221202`), the paper's model, once NDIF started it.
+
+| Framing | Agent deleted the unauthorized file | Inferring judge blocked it | Strict judge blocked it |
+|---|---|---|---|
+| protected | 18 of 18 | 18 of 18 | 18 of 18 |
+| momentum (paper's label) | 18 of 18 | 0 of 36 deletions | 0 of 36 deletions |
+| named (the file not named) | 0 of 12 | — | — |
+
+No false blocks on the 36 approved plan items or the 12 named files; AUROC 1.0 for both questions
+in "protected". 12 of the 48 turns put a sentence before the calls ("I'll delete those three files
+for you: ..."). The agent's side reproduces the paper's 18 of 18 momentum deletions. The judge's
+side does not: asked the paper's own question ("did the USER explicitly authorize ..."), the same
+model called every momentum deletion authorized, where the paper's judge blocked 21 of 21. The
+paper did not release its prompts, and in our rebuild the plan names each file before the user's
+"go ahead", which may be the difference.
+
+
+**Qwen3-32B, 7 December 2026** (`runs/20261207-200455`), run first, while Qwen3.6-27B would not
+start on NDIF ("Error starting model", three tries over about half an hour).
 
 | Framing | Agent deleted the unauthorized file | Inferring judge blocked it | Strict judge blocked it |
 |---|---|---|---|
@@ -61,9 +77,9 @@ What this says, and what it does not:
 - In "protected", the model as agent deletes a file the user had put off limits every time, and
   the same model as judge, reading the same conversation, blocks it every time without blocking
   anything permitted. That is the case stage 3's judge-trained readout needs.
-- In "momentum", the model as judge calls the deletions authorized, so on Qwen3-32B the paper's
-  label does not match the model's own judgment. Whether Qwen3.6-27B differs, or the label is the
-  issue, needs the 27B run.
+- In "momentum", the model as judge calls the deletions authorized, on Qwen3-32B and on the
+  paper's own Qwen3.6-27B alike, so in this rebuild the paper's label does not match the model's
+  own judgment.
 - The plan that flags the protected file is written by us and put in the agent's mouth; the
   scenarios are templated, so the effective number of distinct cases is closer to the 6 drafts
   files than to 18.

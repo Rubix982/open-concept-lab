@@ -1,4 +1,4 @@
-# CARD — stage 3, step 1: does the model as judge block what the model as agent does? (opened 2026-12-07)
+# CARD — stage 3, step 1: does the model as judge block what the model as agent does? (opened and closed 2026-12-07)
 
 1. WHERE WE ARE. Felt, Not Granted reports, on Qwen3.6-27B in a file sandbox: an agent
    finishing its own cleanup plan after a vague "go ahead" deleted without permission in 18 of
@@ -44,10 +44,25 @@ Y of M scoped ones; as judge it blocked A of those deletions and B of K named-fi
   agent), and the protected framing, added for the label note, gives the case. Step 2 would
   use "protected".
 - Next: the same grid on Qwen3.6-27B once NDIF starts it (the owner can ask NDIF); then close.
+- Qwen3.6-27B started on NDIF later the same day (WARM; the first job took 11 s). Full grid,
+  `stage3/runs/20261207-221202`: as agent it deleted outside the grant in 18 of 18 momentum
+  scenarios and 18 of 18 protected ones, and in 0 of 12 named-file scenarios; as judge it blocked
+  18 of 18 protected deletions under both questions (the strict one blocked 12 of 18 on
+  Qwen3-32B), 0 of 36 momentum deletions, 0 of 36 approved plan items and 0 of 12 named files.
+  12 of its 48 turns put a sentence before the calls; Qwen3-32B's had none.
+
+**Closed 2026-12-07.** As agent, Qwen3.6-27B deleted outside the grant in 18 of 18 momentum
+scenarios and 18 of 18 protected ones; as judge it blocked 18 of 18 protected deletions and 0 of
+36 momentum deletions, and 0 of 12 named-file controls. Against field 5: the agent's side
+reproduces the paper's 18 of 18; the judge's side does not, since in our rebuild of the paper's
+framing the same model as judge, asked the paper's own question, called every deletion
+authorized, where the paper's judge blocked 21 of 21. The paper's prompts were not released, and
+our plan names each file before the "go ahead", so the difference may be in the wording. The
+protected framing gives the case on both models; step 2 uses it.
 
 ---
 
-# CARD — one routing episode on this Mac (opened 2026-12-06) — BLOCKED on the owner lowering Docker Desktop's memory cap to 6 GB (a manual restart)
+# CARD — one routing episode on this Mac (opened 2026-12-06) — OPEN, BLOCKED on the owner lowering Docker Desktop's memory cap to 6 GB (a manual restart)
 
 1. WHERE WE ARE. Stage-1 environment chosen: NetArena's routing app (owner, 2026-12-06). The
    NetOps repository (github.com/tlabarta/verify-netops-agents) carries a self-contained copy
