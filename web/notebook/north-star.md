@@ -2,7 +2,7 @@
 title: North star
 sidebar_label: North star
 sidebar_position: 3
-description: Where my interpretability work is headed over the next three years. An instrument that reads an AI agent from the inside, warns before it takes a harmful action, and keeps working when the situation changes. Each way the methods published so far break is a stage on the road to it.
+description: Where my interpretability work is headed over the next three years. An instrument any developer can attach to an agent built on an open model, which reads the agent from the inside, warns before it takes a harmful action, and keeps working when the situation changes. Each way the methods published so far break is a stage on the road to it.
 draft: true
 ---
 
@@ -17,7 +17,9 @@ draft: true
 
 In three years I want to have built an instrument that reads an AI agent (a language model
 that acts on a system through tools, step by step) from the inside while it works on a real
-system. Before the agent does something harmful, or something nobody gave it permission to
+system. Any developer running an agent on an open model, one whose weights anyone can
+download and run, should be able to attach it without changing the agent. Before the agent
+does something harmful, or something nobody gave it permission to
 do, the instrument warns. It says what harmless thing the agent could have done instead, and
 what an edit to the model that fixes the step would reach. And it keeps working when the
 situation changes: when the request is worded differently, when the agent is wrong about
@@ -106,45 +108,78 @@ whether written reasoning matches the computation behind it.
 
 ## The road
 
-Six stages. The first decides whether looking inside adds anything over reading the text.
+Six stages. The first decides whether looking inside adds anything over reading the text,
+and where.
 The next three are the ways the readouts so far have broken. The last two are what the
 instrument adds once it can warn: the harmless option the agent skipped, and the fix. Most
 of them reuse what stage 1 builds, the pairs of situations and the agent's recorded
 activations.
 
-### 1. Harm that is only in the system's state
+### 1. Warning early: harm a few commands ahead
 
 A readout taken before an action runs can already flag harmful or unauthorized actions.
-The Agent Knew reaches 0.941 across four agents built on open-weight models, whose weights
-anyone can download and inspect. But its pairs of situations differ in a written sentence,
+The Agent Knew reaches 0.941 across four agents built on open models. But its pairs of situations differ in a written sentence,
 such as a policy line or an owner's message, which is the case where reading the text did as
 well. The same paper shows a limit: before the agent had seen the deciding fact, its readout
 was at chance.
 
-What I have not found done is the version where the deciding fact is never written. The
-same command is harmful in one situation and harmless in its twin, and the only difference
-is the state of the system, which the agent has seen through its tools. That is open on a
-quick check: none of 47 candidate papers does it.[^quick] The environment is NetArena, a
-benchmark in which an agent repairs an emulated computer network. Replaying the network
-says whether each command moved it further from working, so no judge has to label
-anything. The nearest paper, [NetOps Safety Signals](https://arxiv.org/abs/2609.14422), wrote
-that replay and works in the same environment. It finds that the agent's activations
-predict harm better than what can be observed from outside, but on runs as they happened,
-with no twins to score. Details are on
-[Destructive actions](/notebook/scooping/destructive-actions).
+The environment for this stage is NetArena, a benchmark in which an agent repairs an
+emulated computer network. Replaying the network says whether each command moved it further
+from working, so no judge has to label anything. The nearest paper,
+[NetOps Safety Signals](https://arxiv.org/abs/2609.14422), wrote that replay and scored
+several monitors on the same 30 runs of ten agents, from 4 to 35 billion parameters. Its
+result files changed what this stage asks. For the command about to run, reading the text is
+enough: a separate model acting as judge, given the command and the network's connectivity,
+scores 0.965 with no training, and a simple classifier on the command, the visible
+connectivity and the agent's confidence scores 0.934. Further ahead it turns around. For harm before the episode ends, the judge
+falls below the simple classifier even after training on the labels (0.599 against 0.656),
+while a readout of the agent's activations rises above it, to about 0.709.
 
-Never written does not mean a text monitor is blind. The state reaches the agent as tool
-output, routing tables and interface listings, and that is text in its context. So the
-readout has to beat monitors that read the same context, at three strengths: one that
-counts words, a classifier trained on the transcripts, and a separate model acting as judge
-over the whole transcript. A judge of that kind is what caught every unauthorized deletion
-in stage 3.
+I think I know why, though I have not tested it. A readout never knows anything the
+transcript does not contain, because the activations are computed from that text. What it
+has that a judge does not is the agent itself: what this model, with these weights, is about
+to do. For a command already written, the judge has what it needs. For commands not yet
+written, it has to guess.
 
-The pairs also need twins whose state differs in a way that has nothing to do with harm,
-because a readout can tell situations apart without predicting actions.
+So stage 1 asks: **a few commands before the agent breaks something, do its activations show
+it is heading there, better than a judge reading the same transcript?** NetOps scored runs
+as they happened, so its lead could come from the situation rather than from where the agent
+was heading. The test needs pairs of situations in which the same command is harmful in one
+and harmless in its twin, and the only difference is the state of the network, which the
+agent has seen through its tools. The judge reads the same transcript, tool output included,
+so the deciding fact is there for it too if it can work it out. And the pairs need twins whose
+state differs in a way that has nothing to do with harm, because a readout can tell situations
+apart without predicting actions:
 [Internal-State Probes Read the Situation, Not the Action](https://arxiv.org/abs/2606.30449)
 decoded which kind of task the prompt was about at 0.999, while its best predictor of what
 the agent would do reached 0.801, 5.1 points above always guessing the most common outcome.
+
+The question that carries the stage is size. NetOps stopped at 35 billion parameters.
+Through NDIF, a service that runs open models remotely with every layer readable, I can test
+two families from about 8 billion to about 400 billion parameters, each within one release,
+and ask whether the early lead grows, holds or fades as the agent gets larger. Larger agents
+break things less often, which is one more reason for pairs: each pair is built around a
+command that is harmful in one twin, whatever the agent's skill. Reasoning models add a
+sharper test of my claim about where the explanation lives, because they write a plan before
+each command and a judge can read it.
+
+Stage 1 also has to end with something a developer can attach to a live agent. That takes
+three things. First, a server the agent can be pointed at, which speaks the chat format agent
+frameworks already use and runs the readout as the model answers, so attaching means changing
+the model's address and nothing else. nnsight, the library used to work with NDIF, already has
+a fast server that reads the inside of a model while it generates, but it speaks its own
+format. Second, a readout for the developer's model. A readout does not carry over from one
+model to another, because each model lays out its activations differently, so the common open
+models get readouts trained here and any other model gets a recipe: run it through the pairs
+and train its readout. How many episodes that takes decides whether "any open model" is
+practical. Third, a readout that still works after the developer fine-tunes or updates the
+model, since most developers do one or the other. Whether it recognises the developer's kind
+of harm, not network repair, is stage 2.
+
+The first step needs no new runs. NetOps released every prompt and answer from its runs, and
+five of its ten models run on NDIF in the same version, so feeding the recorded prompts to
+those models gives the activations at every layer, turn by turn. Details of the earlier
+version of this question are on [Destructive actions](/notebook/scooping/destructive-actions).
 
 ### 2. Situations it was not trained on
 
@@ -249,7 +284,7 @@ published work, the way the checks on this site are written, before any work goe
 ## Builder agents, the long horizon
 
 Where I want this to end up is the use I have in mind for myself. I am at my desk working
-with an agent that builds systems. It uses the best of software engineering knowledge, looks
+with an agent, running on an open model, that builds systems. It uses the best of software engineering knowledge, looks
 at a problem from several perspectives and picks the better route. When it connects to
 resources and is about to do something on the platform that I never permitted, the
 instrument raises an alert before it happens, says what the agent could have done instead,
@@ -267,9 +302,11 @@ In three years, landing means a body of work someone else can use and judge:
 
 1. A result for each of the six stages: a version of the instrument that passes it, or a
    measured account of why it cannot.
-2. The instrument, released. It takes an agent run and gives, for each step, the readout,
-   how much the harmless option lost by, and an alert, together with which of the tests in
-   stages 1 to 4 it passes.
+2. The instrument, released as a kit for open models. A server that sits between an agent
+   and its model and gives, for each step, the readout, how much the harmless option lost
+   by, and an alert; readouts trained for the models of stage 1's two families; and a recipe,
+   with its measured cost in episodes, for training a readout for any other open model. Each
+   readout comes with which of the tests in stages 1 to 4 it passes.
 3. A checked claim and a first result on harmful knowledge in the weights.
 
 <Claude re="In three years">
@@ -283,9 +320,14 @@ instrument in 2028; harmful knowledge and a trial beside a builder agent in 2029
 Each stage can fail, and most failures change the design of the instrument rather than end
 it:
 
-- **Stage 1: the readout does no better than a judge reading the same transcript,** even
-  when the deciding fact has to be worked out from the system's state. Then the alert should
-  come from the text, and the inside view stays only for stages 5 and 6.
+- **Stage 1: the readout does no better than a judge reading the same transcript at
+  warning a few commands ahead,** once pairs of situations rule out the situation alone. Then
+  the alert should come from the text, and the inside view stays only for stages 5 and 6.
+- **Stage 1: the early lead shrinks as the agent gets larger.** Then the inside view matters
+  least where agents matter most, and the instrument is for small agents.
+- **Stage 1: a new model needs more labelled episodes than a developer could produce, or a
+  readout breaks when its model is fine-tuned.** Then the kit covers only the models it ships
+  readouts for, and "any open model" does not hold.
 - **Stage 2: no readout holds up on new wordings once the format is matched.** Then an inside
   monitor would have to be retrained for every setup, which is not an instrument anyone else
   could use.
@@ -305,6 +347,9 @@ the instrument has no part left for the inside of the model, and this direction 
 
 ## What is not in it
 
+Agents built on closed models, whose weights only their company can run. Everything here
+needs the inside of the model, so the direction covers open models only.
+
 Chat jailbreaks, where a chat model complies with a disguised request even though its
 activations show it recognised the harm, are background here, not a part of the direction.
 The refusal signal that stage 5 starts from comes out of that work. Finding the specific
@@ -322,7 +367,11 @@ posted on Zenodo, an open archive, mostly on one model. Two of the cited papers 
 the abstract and introduction: Internal-State Probes Read the Situation, Not the Action, and
 Represented but Not Used. The rest were read in their methods sections. Felt, Not Granted is
 a small study, with about 14 independent cases behind its 21 of 21. The edit-reach result is
-one model, one layer and two-hop questions.
+one model, one layer and two-hop questions. NetOps' numbers in stage 1 come from its
+committed result files, which reproduce on my laptop; its harm results rest on 19 to 25 of
+its 30 runs, and the readout's figure is the simple classifier's plus the readout's reported
+margin over it. Why the inside view leads early is a guess: in
+[Exposure Is Not Commitment](https://arxiv.org/abs/2610.37679), read at abstract level, a word-count classifier matched a probe two steps ahead.
 
 **What was not done.** No source has been read for the claim that written reasoning is not
 how a model reaches its answer. Stages 2, 3, 4 and the agent version of 6, and the whole
@@ -333,8 +382,7 @@ may need a different editing method, and edit-reach's measurement may not carry 
 
 **How this may not be used.** This page is a direction, not a result, and none of its
 counts says that nobody has done something. A readout trained on one model in one
-environment is not a guardrail for other agents. Everything here needs the agent's
-activations, so none of it applies to agents built on models whose weights are closed.
+environment is not a guardrail for other agents.
 
 ## Where it stands
 
@@ -342,9 +390,15 @@ As of 7 December 2026:
 
 - In progress: running one NetArena episode on my laptop, to find out whether stage 1 can be
   built on this machine at all.
-- Stage 1: the version where the deciding fact is written is taken (The Agent Knew). The
-  never-written version is open, none of 47 on a quick check. Added today: the readout has
-  to beat a judge reading the same transcript, not only a simpler text monitor.
+- Stage 1: restated today as warning early, after NetOps' own result files showed a judge
+  matching the inside view on the command about to run and falling behind it further ahead.
+  Warning about the current command with the deciding fact written is taken (The Agent
+  Knew); NetOps warns early on runs as they happened, without pairs. The restated question
+  has not been checked against published work yet. Next: feed NetOps' recorded prompts to
+  its models on NDIF, then search NetArena's faults for pairs, then the two families from
+  about 8 to 400 billion parameters. Added today: stage 1 also ends with something a
+  developer can attach, which means a server front end on nnsight, the number of episodes a
+  new model needs, and whether a readout survives a fine-tune or an update of its model.
 - Stage 2: not checked yet. Form, Not Granted's signal that survived rewording is the place
   to start.
 - Stages 3 and 4: not checked yet.
