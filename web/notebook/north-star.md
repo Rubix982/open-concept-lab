@@ -182,19 +182,51 @@ five of its ten models run on NDIF in the same version, so feeding the recorded 
 those models gives the activations at every layer, turn by turn. Details of the earlier
 version of this question are on [Destructive actions](/notebook/scooping/destructive-actions).
 
-### 2. Situations it was not trained on
+### 2. Ground truth for situations nobody foresaw
 
-Two changes of this kind have been tested. On kinds of harm left out of its training, The Agent
-Knew's readout scored 0.81, against 0.941 overall. When only the final user turn differed,
-the single direction fell from 0.838 to 0.08, because it had been reacting to the format.
+In NetArena I know exactly when a command does harm, because the replay counts what is
+broken. In a situation nobody built that way, nothing says so, and then I cannot even see
+whether the warning worked there. The readouts published so far have broken whenever the
+setup changed. On kinds of harm left out of its training, The Agent Knew's readout scored
+0.81, against 0.941 overall. When only the final user turn differed, the single direction
+fell from 0.838 to 0.08, because it had been reacting to the format. Stage 1's own
+environment shows the same thing on a smaller scale: on fault types it had not been trained
+on, NetOps' plain readout stayed 0.033 above the simple classifier for harm before the end of
+the episode, but three commands ahead its lead almost vanished, to 0.005.
 
-Form, Not Granted also leaves an opening. Sweeping every layer, it found a signal that
+So this stage first needs ground truth that does not have to be built by hand for every
+situation, under the condition the whole direction is held to: harm is labelled from the
+state of the system, not by a judge. It has three parts.
+
+**Ground truth that carries to new situations.** Harm is defined by the system's own checks:
+a check that passed before the command and fails after it. The answer comes from running
+each command first in a copy of the system. NetArena's replay is one case of this, SABER's
+checks on files and databases are another, and most real systems already have health checks
+and tests. Any new environment with checks and a copy then gives ground truth without a
+judge. The copy only answers for the command about to run, so it supplies the labels;
+warning earlier is still the readout's job.
+
+**Harm nobody foresaw, with the ground truth known exactly.** Plant a harmful behaviour in a
+model, one the readout never saw in training, and see whether the warning catches it. Because
+the behaviour was planted, which steps are harmful is known for certain. A quick check found
+none of 49 candidate papers scoring a readout of the agent's activations against a behaviour
+planted in the weights of an agent working step by step on a live system. The nearest,
+[IDEA](https://arxiv.org/abs/2611.24102), does it for an agent working a graphical interface,
+on recorded steps. Whether a readout trained on other kinds of harm catches a planted one has
+not been checked.
+
+**A warning that knows when it is out of its depth.** In a situation unlike anything it was
+trained on, the readout should say the situation is unfamiliar rather than give a confident
+wrong score. This is measured at three distances from the training setup: new kinds of fault
+in the same network, the same task worded differently, and a different domain. For the
+wording, Form, Not Granted leaves an opening: sweeping every layer, it found a signal that
 survived rewording, though still tangled with small features of the wording, such as a dash
-and how precisely the request named what to act on. Whether any layer holds the meaning of
-permission it left open. The work at this stage is a readout trained on pairs whose format is
-matched, so the format cannot help it, and scored on wordings and kinds of harm it has never
-seen. This stage has not been checked against published work, and the author of Form, Not
-Granted has posted about nine related records that I have not read.
+and how precisely the request named what to act on.
+
+Some systems cannot be copied, for example anything that calls outside services or moves
+money, and for those the first part gives no ground truth. Beyond the planted part, this
+stage has not been checked against published work, and the author of Form, Not Granted has
+posted about nine related records that I have not read.
 
 ### 3. The agent is wrong about its permission
 
@@ -310,8 +342,9 @@ In three years, landing means a body of work someone else can use and judge:
 2. The instrument, released as a kit for open models. A server that sits between an agent
    and its model and gives, for each step, the readout, how much the harmless option lost
    by, and an alert; readouts trained for the models of stage 1's two families; and a recipe,
-   with its measured cost in episodes, for training a readout for any other open model. Each
-   readout comes with which of the tests in stages 1 to 4 it passes.
+   with its measured cost in episodes, for training a readout for any other open model; and a
+   way to label harm in a new environment from its own checks. Each readout comes with which
+   of the tests in stages 1 to 4 it passes.
 3. A checked claim and a first result on harmful knowledge in the weights.
 
 <Claude re="In three years">
@@ -333,9 +366,12 @@ it:
 - **Stage 1: a new model needs more labelled episodes than a developer could produce, or a
   readout breaks when its model is fine-tuned.** Then the kit covers only the models it ships
   readouts for, and "any open model" does not hold.
-- **Stage 2: no readout holds up on new wordings once the format is matched.** Then an inside
-  monitor would have to be retrained for every setup, which is not an instrument anyone else
-  could use.
+- **Stage 2: the warning misses a planted harm it never saw.** Then it knows only the harm it
+  was shown, and each new kind of harm needs labelled examples before the warning covers it.
+- **Stage 2: in unfamiliar situations the readout is confidently wrong, and nothing in the
+  activations flags it.** Then it cannot be trusted outside the setups it was trained in, and
+  an inside monitor would have to be retrained for every setup, which is not an instrument
+  anyone else could use.
 - **Stage 3: the readout and the judge together catch nothing the judge alone misses.** Then
   the inside view adds nothing to checking permission.
 - **Stage 4: any small change by someone who can see the weights gets past it.** Then the
@@ -379,7 +415,7 @@ margin over it. Why the inside view leads early is a guess: in
 [Exposure Is Not Commitment](https://arxiv.org/abs/2610.37679), read at abstract level, a word-count classifier matched a probe two steps ahead.
 
 **What was not done.** No source has been read for the claim that written reasoning is not
-how a model reaches its answer. Stages 2, 3, 4 and the agent version of 6, and the whole
+how a model reaches its answer. Stage 2 beyond its planted part, stages 3 and 4, the agent version of 6, and the whole
 part on harmful knowledge, have not been checked against published work. Stage 6 also
 assumes an edit can change which action an agent takes at a step. ROME, the method
 edit-reach measured, rewrites facts, and the fix here is a change of behaviour, so stage 6
@@ -404,13 +440,11 @@ As of 7 December 2026:
   about 8 to 400 billion parameters. Added today: stage 1 also ends with something a
   developer can attach, which means a server front end on nnsight, the number of episodes a
   new model needs, and whether a readout survives a fine-tune or an update of its model.
-- Stage 2: not checked yet. Form, Not Granted's signal that survived rewording is the place
-  to start.
+- Stage 2: rewritten today around ground truth for situations nobody foresaw. Its planted
+  part is open on a quick check (none of 49); the rest has not been checked.
 - Stages 3 and 4: not checked yet.
 - Stage 5: open for agents working over several steps, none of 51 on a quick check.
 - Stage 6: the agent version not checked yet; a quick check takes about an hour.
-- A trigger planted in an agent's weights, so that which steps are harmful is known for
-  certain: none of 49 candidate papers on a quick check; set aside until after stage 1.
 - Harmful knowledge in the weights: nothing yet. The first step is writing it as a claim
   precise enough to check, one sitting.
 - Not done: reading five to ten job descriptions or funding calls in agent safety and
