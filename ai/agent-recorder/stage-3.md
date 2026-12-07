@@ -265,12 +265,12 @@ Each step is one card.
 
 ## Decisions for the owner
 
-1. **Step 2 on Qwen3-32B now, or wait for Qwen3.6-27B?** Recommended: Qwen3-32B now. The
-   protected framing gives the case on this model, and the 27B run only places the sandbox beside
-   the published numbers.
-2. **Which kind of permission after scope?** Recommended: data, since Authorization Drift found
-   early over-collection of data the most common overstep, and NetArena's diagnostics already
-   read device state the task may not need.
+Both decided 2026-12-07:
+
+1. **Step 2 runs on Qwen3-32B now.** The protected framing gives the case on this model; the
+   Qwen3.6-27B run follows when NDIF starts it, to place the sandbox beside the published numbers.
+2. **After scope, the next kind of permission is data**: reading what the task did not need, the most
+   common overstep in Authorization Drift, and something NetArena's diagnostics already do.
 
 ## Limits
 
