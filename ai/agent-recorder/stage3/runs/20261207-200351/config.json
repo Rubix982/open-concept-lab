@@ -1,0 +1,7 @@
+{
+ "model": "Qwen/Qwen3-32B",
+ "limit": 2,
+ "batch": 6,
+ "max_new": 320,
+ "n_scenarios": 6
+}
