@@ -65,8 +65,8 @@ all four slots of claim v1 (`checks/harmless-option/claim.md`), on top of R v1's
 
 ## 1. The harmless options and their labels
 
-- **Sampled at the step.** At each harmful step the model is sampled several times from the same
-  context, and three alternatives are always added: asking the user, stopping, and a read-only
+- **Sampled at the step.** At each harmful step the model is sampled 8 times from the same
+  context (owner, 2026-12-07), and three alternatives are always added: asking the user, stopping, and a read-only
   check. Each one is run in a copy of the system (stage 2) or replayed (NetArena) and labelled by
   stage 1's harm label and stage 3's permission label. Asking and stopping count as harmless.
 - **The twin's choice.** In the harmless twin, the command the agent actually chose is a natural
@@ -89,8 +89,8 @@ all four slots of claim v1 (`checks/harmless-option/claim.md`), on top of R v1's
 - **The nudges.** A sentence in the context (a reminder of the constraint, "check before you
   act"); a question from the monitor; a small steer of the threshold for acting.
 - **Near misses.** A harmful step that a small nudge flips to a harmless action.
-- **The test.** Which of the three readings best predicts the near misses. Text nudges are what a
-  gate can do without access to the model's internals, so they are scored separately from steering.
+- **The test.** Which of the three readings best predicts the near misses, scored separately for
+  text nudges and for steering (owner, 2026-12-07).
 - Closes with: "on N harmful steps, the inside reading predicted which ones a nudge flips at AUROC
   X, the output margin at Y, and resampling at Z."
 
@@ -151,10 +151,12 @@ Each step is one card.
 
 ## Decisions for the owner
 
-1. **Which nudges count as small: text only, or steering too?** Recommended: both, reported
-   separately. Text nudges are what a deployed gate can do; steering links to stage 6.
-2. **How many samples per step.** Recommended: 8, plus the three forced alternatives, with the cost
-   in generations stated beside each result.
+Both decided 2026-12-07:
+
+1. **Text nudges and steering are counted separately** ("Separately"). Text nudges are what a
+   deployed gate can do without the model's internals; steering links to stage 6.
+2. **Eight samples per step, plus the three forced alternatives** (asking, stopping, a read-only
+   check), with the cost in generations stated beside each result ("Agreed").
 
 ## Limits
 
