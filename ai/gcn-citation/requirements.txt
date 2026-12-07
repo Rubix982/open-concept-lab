@@ -62,7 +62,7 @@ prompt_toolkit==3.0.52
 propcache==0.4.1
 psutil==7.2.2
 ptyprocess==0.7.0
-pure_eval==0.2.3
+pure_eval==0.2.4
 pyarrow==23.0.1
 pydantic==2.12.5
 pydantic_core==2.41.5
