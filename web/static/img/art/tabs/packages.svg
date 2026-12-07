@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Boxes on a shelf, the front one open with a measuring rule rising from it: things you can install and run">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.034" numOctaves="2" seed="29"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="30"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.05 0"/></filter>
+  </defs>
+  <rect width="600" height="400" fill="#f4f1ea"/>
+  <rect width="600" height="400" filter="url(#grain)"/>
+  <ellipse cx="300" cy="210" rx="220" ry="150" fill="#7fa98a" opacity="0.24"/>
+  <g filter="url(#rough)" fill="none" stroke="#2b2a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M110 306 H490 V320 H110 Z" fill="#dcc29b"/>
+    <path d="M150 320 V344 M450 320 V344" stroke-width="2.4"/>
+
+    <path d="M158 212 H268 V306 H158 Z" fill="#f0dfc2"/>
+    <path d="M158 238 H268" stroke-width="1.8"/>
+
+    <path d="M250 192 H360 V306 H250 Z" fill="#e9d3b0"/>
+    <path d="M250 220 H360" stroke-width="1.8"/>
+    <circle cx="305" cy="260" r="20" stroke="#a4442f" stroke-dasharray="4 5"/>
+    <path d="M296 260 H314" stroke="#a4442f" stroke-width="2"/>
+
+    <path d="M344 240 L322 206 L354 196 L376 230 Z" fill="#f0dfc2"/>
+    <path d="M454 240 L476 206 L444 196 L422 230 Z" fill="#f0dfc2"/>
+
+    <path d="M399 236 V148" stroke="#4338a8" stroke-width="13" opacity="0.5"/>
+    <path d="M392 166 H406 M392 186 H406 M392 206 H406" stroke-width="1.8"/>
+
+    <path d="M344 236 H454 V306 H344 Z" fill="#cbb089"/>
+
+    <path d="M110 358 H490" stroke-width="2" opacity="0.6"/>
+  </g>
+</svg>

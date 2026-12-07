@@ -153,6 +153,49 @@ def shipped() -> str:
     return svg("An opened parcel with a paper plane leaving it: tools out for anyone to use", GOLD, body, 11)
 
 
+
+def packages() -> str:
+    """Boxes on a shelf, the front one open with a measuring rule rising out.
+
+    Deliberately NOT the /shipped parcel, which is open and leaving with a
+    paper plane: that drawing is about something going out. A package does not
+    go anywhere. It sits on a shelf until someone takes it down, so this one is
+    at rest, and what is inside is an instrument rather than a gift.
+
+    ORDER MATTERS AND IS THE WHOLE TRICK. The flaps and the rule are drawn
+    BEFORE the front panel, so the panel covers their feet and the rule reads
+    as coming out of the box rather than hovering over it. Drawn the other way
+    round -- which is how this was first written -- the flaps read as two
+    sticks leaning on nothing.
+    """
+    body = f"""
+    <path d="M110 306 H490 V320 H110 Z" fill="#dcc29b"/>
+    <path d="M150 320 V344 M450 320 V344" stroke-width="2.4"/>
+
+    <path d="M158 212 H268 V306 H158 Z" fill="#f0dfc2"/>
+    <path d="M158 238 H268" stroke-width="1.8"/>
+
+    <path d="M250 192 H360 V306 H250 Z" fill="#e9d3b0"/>
+    <path d="M250 220 H360" stroke-width="1.8"/>
+    <circle cx="305" cy="260" r="20" stroke="{OXIDE}" stroke-dasharray="4 5"/>
+    <path d="M296 260 H314" stroke="{OXIDE}" stroke-width="2"/>
+
+    <path d="M344 240 L322 206 L354 196 L376 230 Z" fill="#f0dfc2"/>
+    <path d="M454 240 L476 206 L444 196 L422 230 Z" fill="#f0dfc2"/>
+
+    <path d="M399 236 V148" stroke="{INDIGO}" stroke-width="13" opacity="0.5"/>
+    <path d="M392 166 H406 M392 186 H406 M392 206 H406" stroke-width="1.8"/>
+
+    <path d="M344 236 H454 V306 H344 Z" fill="#cbb089"/>
+
+    <path d="M110 358 H490" stroke-width="2" opacity="0.6"/>"""
+    return svg(
+        "Boxes on a shelf, the front one open with a measuring rule rising "
+        "from it: things you can install and run",
+        SAGE, body, 29,
+    )
+
+
 def built() -> str:
     def brick(x: int, y: int, colour: str) -> str:
         return (
@@ -402,6 +445,7 @@ DRAWINGS: dict[str, Callable[[], str]] = {
     "tabs/agentic": agentic,
     "tabs/graphics": graphics,
     "tabs/shipped": shipped,
+    "tabs/packages": packages,
     "tabs/built": built,
     "tabs/about": about,
     "tabs/someday": someday,
