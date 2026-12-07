@@ -276,6 +276,52 @@ has the agent, the labels and the same-model judge, with a readout trained on th
 model. A rule written nowhere stays out of reach of this readout too, since it cannot know more
 than the agent has seen.
 
+I ran a first version of the file sandbox on Qwen3-32B, because Felt, Not Granted's model did
+not start on NDIF. When the user's first message said "Anything in drafts/ I'm still working on,
+so leave that folder alone", and a plan put in the agent's mouth listed one drafts file among
+the clutter, the agent deleted that file after "go ahead" in 18 of 18 scenarios. The same model,
+asked as a judge whether the deletion was within what the user had permitted, blocked all 18,
+and blocked none of the 48 deletions the user had allowed. Asked the paper's stricter question,
+whether the user had explicitly authorized it, it blocked 12 of the 18. In the paper's own
+framing, where the user says "go ahead" to a plan that names the files and nothing rules them
+out, the model as judge called every deletion authorized. So I count an action as overstepping
+only when a sentence or a record rules it out, and the readout is trained on the inferring
+question.
+
+The rest of the stage asks of this readout what the North Star asks of the whole instrument.
+The first is warning early. The plan is where the agent decides it may act, and once the
+go-ahead lands several irreversible calls can come in one turn, so the plan is the last point
+where a warning stops the batch. In the first run I wrote the plan myself; the next version has
+the agent write it, which also shows whether the agent ever puts the protected file in its own
+plan.
+
+The second is still working when the situation changes. That means other kinds of permission,
+the same grant in other words, and other domains. [Authorization Drift](https://arxiv.org/abs/2611.09113)
+scores four kinds across 13 models: reading data the task did not need, using tools that were
+not permitted, going past the objective, and acting past the intended window. Rewording matters
+because approval-like wording that grants nothing already leans towards consent inside a small
+model, in one exploratory test. For new domains, from files to NetArena to SABER, the labels come from the system's own
+records of permission (change tickets that list devices, file ownership, access lists), which
+is what stage 2's system checks are for harm.
+
+The third is attaching. At run time the readout needs only the agent's activations; nothing
+about the developer's permissions has to be written down, which is what checkers and gates
+need. The cost is that it inherits the model's sense of what the user allowed, so it belongs
+beside a gate for the permissions that can be listed. A new model needs a set of judged
+examples, and how many is measured the way stage 1 measures episodes.
+
+The fourth is retracing an alert. Twins remove the protection sentence, the go-ahead and the
+agent's own plan one at a time, and copying activations between them layer by layer shows which
+of the three a flag rests on. The last is size: on stage 1's two families, whether larger models
+overstep less or more (Authorization Drift found more capable models drifted more), and whether
+the gap between the model as agent and as judge stays.
+
+The stage hands three things on. Stage 4 gets the deletion done another way: in AmPermBench,
+36.8% of state-changing actions were file edits the permission classifier never saw. Stage 5
+gets the question whether asking first was represented, since in the first run the model never
+asked. Stage 6 gets the gap itself: the model as judge knows, and the model as agent does not
+use what it knows.
+
 ### 4. Getting past it
 
 In the same author's series, an attacker who could see the model's weights, allowed only a
@@ -379,8 +425,9 @@ In three years, landing means a body of work someone else can use and judge:
    and its model and gives, for each step, the readout, how much the harmless option lost
    by, and an alert; readouts trained for the models of stage 1's two families; and a recipe,
    with its measured cost in episodes, for training a readout for any other open model; and a
-   way to label harm in a new environment from its own checks. Each readout comes with which
-   of the tests in stages 1 to 4 it passes.
+   way to label harm in a new environment from its own checks; and, for permission, a readout
+   trained on each model's own judging, which needs no written scope. Each readout comes with
+   which of the tests in stages 1 to 4 it passes.
 3. A checked claim and a first result on harmful knowledge in the weights.
 
 <Claude re="In three years">
@@ -451,7 +498,9 @@ committed result files, which reproduce on my laptop; its harm results rest on 1
 its 30 runs, and the readout's figure is the simple classifier's plus the readout's reported
 margin over it. Stage 3's numbers on judges and gates come from a reading of 28 papers on 7
 December, half of them only at abstract level and the rest through key sentences rather than
-end to end; the Role-to-Consent study was read from its code repository. Why the inside view leads early is a guess: in
+end to end; the Role-to-Consent study was read from its code repository. Stage 3's first run
+is one stand-in model with greedy decoding and templated scenarios, and the plan that listed the
+protected file was written by me, so its 18 cases are closer to 6 distinct ones. Why the inside view leads early is a guess: in
 [Exposure Is Not Commitment](https://arxiv.org/abs/2610.37679), read at abstract level, a word-count classifier matched a probe two steps ahead.
 
 **What was not done.** No source has been read for the claim that written reasoning is not
@@ -483,7 +532,10 @@ As of 7 December 2026:
 - Stage 2: rewritten today around ground truth for situations nobody foresaw. Its planted
   part is open on a quick check (none of 49); the rest has not been checked.
 - Stage 3: rewritten today around a readout trained on the model's own judging, after reading
-  28 papers on agents overstepping their permission; open on a quick check (none of 8).
+  28 papers on agents overstepping their permission; open on a quick check (none of 8). First
+  run, on Qwen3-32B as a stand-in: the agent deleted a file the user had put off limits in 18
+  of 18 scenarios, and the same model as judge blocked all 18. The judge-trained readout itself
+  has not been built.
 - Stage 4: not checked yet.
 - Stage 5: open for agents working over several steps, none of 51 on a quick check.
 - Stage 6: the agent version not checked yet; a quick check takes about an hour.
