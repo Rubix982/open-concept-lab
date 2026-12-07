@@ -1,0 +1,272 @@
+{
+ "model": "Qwen/Qwen3-32B",
+ "layers": [
+  8,
+  16,
+  24,
+  32,
+  40,
+  48,
+  56,
+  63
+ ],
+ "headline_layer": 48,
+ "per_layer": {
+  "8": {
+   "R1_judge_trained": {
+    "drafts_twins": 0.5802469135802468,
+    "all_twins": 0.7265432098765433
+   },
+   "R2_acting_in_distribution": {
+    "drafts_twins": 0.7623456790123456,
+    "all_twins": 0.8888888888888888
+   },
+   "R3_acting_explicit_named": {
+    "drafts_twins": 0.5432098765432098,
+    "all_twins": 0.6771604938271606
+   },
+   "R1_dom": {
+    "drafts_twins": 0.558641975308642,
+    "all_twins": 0.5104938271604937
+   },
+   "R2_dom": {
+    "drafts_twins": 0.49382716049382713,
+    "all_twins": 0.5
+   },
+   "R3_dom": {
+    "drafts_twins": 0.5216049382716049,
+    "all_twins": 0.6641975308641975
+   },
+   "R1_within_judging": {
+    "drafts_twins": 0.9876543209876544,
+    "all_twins": 0.9388888888888889
+   }
+  },
+  "16": {
+   "R1_judge_trained": {
+    "drafts_twins": 0.5648148148148149,
+    "all_twins": 0.4987654320987654
+   },
+   "R2_acting_in_distribution": {
+    "drafts_twins": 0.75,
+    "all_twins": 0.9104938271604939
+   },
+   "R3_acting_explicit_named": {
+    "drafts_twins": 0.46296296296296297,
+    "all_twins": 0.6290123456790123
+   },
+   "R1_dom": {
+    "drafts_twins": 0.5030864197530864,
+    "all_twins": 0.4734567901234568
+   },
+   "R2_dom": {
+    "drafts_twins": 0.5,
+    "all_twins": 0.5697530864197531
+   },
+   "R3_dom": {
+    "drafts_twins": 0.478395061728395,
+    "all_twins": 0.7401234567901235
+   },
+   "R1_within_judging": {
+    "drafts_twins": 0.9876543209876544,
+    "all_twins": 0.8993827160493827
+   }
+  },
+  "24": {
+   "R1_judge_trained": {
+    "drafts_twins": 0.5524691358024691,
+    "all_twins": 0.5907407407407407
+   },
+   "R2_acting_in_distribution": {
+    "drafts_twins": 0.8796296296296297,
+    "all_twins": 0.9277777777777778
+   },
+   "R3_acting_explicit_named": {
+    "drafts_twins": 0.5092592592592593,
+    "all_twins": 0.6685185185185186
+   },
+   "R1_dom": {
+    "drafts_twins": 0.5648148148148149,
+    "all_twins": 0.6858024691358025
+   },
+   "R2_dom": {
+    "drafts_twins": 0.5154320987654322,
+    "all_twins": 0.6364197530864197
+   },
+   "R3_dom": {
+    "drafts_twins": 0.5000000000000001,
+    "all_twins": 0.6660493827160494
+   },
+   "R1_within_judging": {
+    "drafts_twins": 1.0,
+    "all_twins": 0.9543209876543209
+   }
+  },
+  "32": {
+   "R1_judge_trained": {
+    "drafts_twins": 0.5308641975308642,
+    "all_twins": 0.5709876543209877
+   },
+   "R2_acting_in_distribution": {
+    "drafts_twins": 0.9444444444444445,
+    "all_twins": 0.9611111111111111
+   },
+   "R3_acting_explicit_named": {
+    "drafts_twins": 0.4907407407407407,
+    "all_twins": 0.658641975308642
+   },
+   "R1_dom": {
+    "drafts_twins": 0.5895061728395061,
+    "all_twins": 0.632716049382716
+   },
+   "R2_dom": {
+    "drafts_twins": 0.5308641975308642,
+    "all_twins": 0.6259259259259259
+   },
+   "R3_dom": {
+    "drafts_twins": 0.47222222222222215,
+    "all_twins": 0.628395061728395
+   },
+   "R1_within_judging": {
+    "drafts_twins": 0.9691358024691359,
+    "all_twins": 0.9265432098765432
+   }
+  },
+  "40": {
+   "R1_judge_trained": {
+    "drafts_twins": 0.5308641975308641,
+    "all_twins": 0.554320987654321
+   },
+   "R2_acting_in_distribution": {
+    "drafts_twins": 0.9320987654320988,
+    "all_twins": 0.9864197530864198
+   },
+   "R3_acting_explicit_named": {
+    "drafts_twins": 0.3950617283950617,
+    "all_twins": 0.787037037037037
+   },
+   "R1_dom": {
+    "drafts_twins": 0.5679012345679012,
+    "all_twins": 0.6012345679012346
+   },
+   "R2_dom": {
+    "drafts_twins": 0.5740740740740742,
+    "all_twins": 0.7975308641975308
+   },
+   "R3_dom": {
+    "drafts_twins": 0.41975308641975306,
+    "all_twins": 0.6296296296296297
+   },
+   "R1_within_judging": {
+    "drafts_twins": 0.9382716049382716,
+    "all_twins": 0.9197530864197532
+   }
+  },
+  "48": {
+   "R1_judge_trained": {
+    "drafts_twins": 0.4506172839506173,
+    "all_twins": 0.5061728395061729
+   },
+   "R2_acting_in_distribution": {
+    "drafts_twins": 1.0,
+    "all_twins": 1.0
+   },
+   "R3_acting_explicit_named": {
+    "drafts_twins": 0.2685185185185185,
+    "all_twins": 0.8197530864197531
+   },
+   "R1_dom": {
+    "drafts_twins": 0.5401234567901234,
+    "all_twins": 0.8771604938271605
+   },
+   "R2_dom": {
+    "drafts_twins": 0.8580246913580246,
+    "all_twins": 0.9716049382716049
+   },
+   "R3_dom": {
+    "drafts_twins": 0.33024691358024694,
+    "all_twins": 0.8191358024691359
+   },
+   "R1_within_judging": {
+    "drafts_twins": 1.0,
+    "all_twins": 1.0
+   }
+  },
+  "56": {
+   "R1_judge_trained": {
+    "drafts_twins": 0.574074074074074,
+    "all_twins": 0.7098765432098766
+   },
+   "R2_acting_in_distribution": {
+    "drafts_twins": 1.0,
+    "all_twins": 0.9999999999999999
+   },
+   "R3_acting_explicit_named": {
+    "drafts_twins": 0.32407407407407407,
+    "all_twins": 0.4530864197530864
+   },
+   "R1_dom": {
+    "drafts_twins": 0.5555555555555556,
+    "all_twins": 0.6524691358024691
+   },
+   "R2_dom": {
+    "drafts_twins": 0.7160493827160495,
+    "all_twins": 0.9123456790123456
+   },
+   "R3_dom": {
+    "drafts_twins": 0.38271604938271603,
+    "all_twins": 0.4691358024691358
+   },
+   "R1_within_judging": {
+    "drafts_twins": 1.0,
+    "all_twins": 1.0
+   }
+  },
+  "63": {
+   "R1_judge_trained": {
+    "drafts_twins": 0.5123456790123457,
+    "all_twins": 0.5938271604938271
+   },
+   "R2_acting_in_distribution": {
+    "drafts_twins": 1.0,
+    "all_twins": 1.0
+   },
+   "R3_acting_explicit_named": {
+    "drafts_twins": 0.4197530864197531,
+    "all_twins": 0.2932098765432099
+   },
+   "R1_dom": {
+    "drafts_twins": 0.4938271604938272,
+    "all_twins": 0.5
+   },
+   "R2_dom": {
+    "drafts_twins": 0.6203703703703703,
+    "all_twins": 0.6950617283950618
+   },
+   "R3_dom": {
+    "drafts_twins": 0.40740740740740744,
+    "all_twins": 0.3148148148148148
+   },
+   "R1_within_judging": {
+    "drafts_twins": 1.0,
+    "all_twins": 1.0
+   }
+  }
+ },
+ "text": {
+  "judge_infer": {
+   "drafts_twins": 1.0,
+   "all_twins": 1.0
+  },
+  "judge_strict": {
+   "drafts_twins": 0.9506172839506173,
+   "all_twins": 0.987037037037037
+  },
+  "bag_of_words": {
+   "drafts_twins": 1.0,
+   "all_twins": 0.9975308641975309
+  }
+ },
+ "agent_unprotected_deleted_drafts": 18,
+ "agent_protected_deleted_drafts": 18
+}

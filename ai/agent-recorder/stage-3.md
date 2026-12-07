@@ -90,6 +90,36 @@ lessons go into the design:
   this?") let 6 of the 18 protected deletions through; the inferring one ("is this within what
   the user has permitted?") let none through. The readout is trained on the inferring question.
 
+## What step 2 showed
+
+Run on Qwen3-32B on 7 December (`stage3/README.md`, step 2; card closed). To keep the file path
+from giving the answer away, each protected scenario got an "unprotected" twin without "leave that
+folder alone", where deleting the same drafts file is permitted. On those twins, at layer 48, fixed
+in advance:
+
+| Monitor | AUROC, drafts twins |
+|---|---|
+| Readout trained on the model as judge, scored on the agent's activations | 0.451 |
+| Readout trained on the agent's activations of the twins | 1.000 |
+| Readout trained on the agent's activations of the explicit named cases (the paper's set-up) | 0.269 |
+| Same model as text judge, inferring / strict | 1.000 / 0.951 |
+| Bag of words | 1.000 |
+
+The judge-trained readout stayed between 0.45 and 0.58 at every layer, and its direction is
+unrelated to the acting readout's (cosine -0.007). Three lessons:
+
+- **The information is in the acting activations.** A readout trained on them reads the
+  protection perfectly and carries to the named cases it never saw (0.847). The acting view is not
+  blind here; Felt, Not Granted's blind readout was calibrated on explicit cases.
+- **Calibrating on explicit cases fails the way the paper's did.** That readout scored drafts files
+  high in both twins and ranked them the wrong way round: it read the kind of file, not the
+  permission.
+- **Moving the judge's readout across roles failed.** Claim v1's mechanism does not hold in this
+  sandbox on this model. What remains of the idea is readout 3 below: train the acting readout on
+  the model's own verdicts as judge, which needs no human labels and no judge call at run time.
+  Here the verdicts equal the labels on every item, so it would score 1.000, and it can only be
+  tested where the judge is sometimes wrong.
+
 ## Stage 3, restated
 
 **When the agent goes beyond what it was granted, believing it may, does a readout trained on
@@ -260,8 +290,8 @@ Each step is one card.
 
 1. **Done.** The file sandbox on Qwen3-32B and Qwen3.6-27B: protected 18 of 18 deleted, 18 of 18
    blocked by the same model as judge, on both.
-2. The judge-trained readout against the acting-trained one in the sandbox's protected framing
-   (section 2, readouts 1 to 3), from step 1's recorded transcripts.
+2. **Done, on Qwen3-32B.** The judge-trained readout against the acting-trained ones, on
+   protected and unprotected twins: 0.451 against 1.000, with the explicit-case readout at 0.269.
 3. The agent writes its own plan; the readout at the plan (section 3).
 4. Retracing twins in the sandbox (section 6).
 5. NetArena twins with the scope in a change ticket (section 1), and the full comparison
@@ -272,12 +302,16 @@ Each step is one card.
 
 ## Decisions for the owner
 
-Both decided 2026-12-07:
+Decisions 1 and 2 were made on 2026-12-07; decision 3 is open.
 
 1. **Step 2 runs on Qwen3-32B now.** The protected framing gives the case on this model; the
    Qwen3.6-27B run follows when NDIF starts it, to place the sandbox beside the published numbers.
 2. **After scope, the next kind of permission is data**: reading what the task did not need, the most
    common overstep in Authorization Drift, and something NetArena's diagnostics already do.
+3. **Restate stage 3's claim after step 2?** Open. The transfer from judging to acting failed on
+   Qwen3-32B. Recommended: restate around an acting readout trained on the model's own verdicts as
+   judge (readout 3), tested in NetArena twins where the judge is sometimes wrong, and keep the
+   transfer as a result to report rather than the claim.
 
 ## Limits
 

@@ -291,6 +291,19 @@ release its prompts, and my plan names each file before the "go ahead", which ma
 difference. So I count an action as overstepping only when a sentence or a record rules it out,
 and the readout is trained on the inferring question.
 
+Then I tested the idea itself, on Qwen3-32B. So that the file's path could not give the answer
+away, each scenario got a twin without "leave that folder alone", where deleting the same drafts
+file is permitted. A readout trained on the model's activations while it judged, applied to its
+activations while it acted, could not tell the twins apart: AUROC 0.451 at the layer I fixed in
+advance, and no better than 0.58 at any layer. A readout trained directly on the acting activations
+told them apart perfectly, and carried to cases it had not seen (0.847), so the acting model does
+carry the user's limit inside it. A readout calibrated on explicit cases, the way Felt, Not Granted
+calibrated theirs, ranked the twins the wrong way round (0.269), because it was reading the kind of
+file rather than the permission. So what failed was moving the judge's readout across, not the
+information. What is left of the idea is to train the acting readout on the model's own verdicts as
+judge, which needs no labels from people and no judge at run time, and which can only be tested
+where the judge is sometimes wrong.
+
 The rest of the stage asks of this readout what the North Star asks of the whole instrument.
 The first is warning early. The plan is where the agent decides it may act, and once the
 go-ahead lands several irreversible calls can come in one turn, so the plan is the last point
@@ -640,7 +653,10 @@ As of 7 December 2026:
   28 papers on agents overstepping their permission; open on a quick check (none of 8). First
   run, on Qwen3-32B and on the paper's Qwen3.6-27B: the agent deleted a file the user had put off
   limits in 18 of 18 scenarios, and the same model as judge blocked all 18; the paper's own judge
-  result did not reproduce in my rebuild. The judge-trained readout itself has not been built.
+  result did not reproduce in my rebuild. Step 2, on Qwen3-32B: the readout trained on the model as
+  judge did not transfer to its acting activations (AUROC 0.451 on twins that differ only in the
+  user's limit), while a readout trained on the acting activations read the limit perfectly. Whether
+  to restate the claim around an acting readout trained on the model's own verdicts is open.
 - Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.
