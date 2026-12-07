@@ -159,9 +159,10 @@ Through NDIF, a service that runs open models remotely with every layer readable
 two families from about 8 billion to about 400 billion parameters, each within one release,
 and ask whether the early lead grows, holds or fades as the agent gets larger. Larger agents
 break things less often, which is one more reason for pairs: each pair is built around a
-command that is harmful in one twin, whatever the agent's skill. Reasoning models add a
-sharper test of my claim about where the explanation lives, because they write a plan before
-each command and a judge can read it.
+command that is harmful in one twin, whatever the agent's skill. One optional check sits on a
+single family: a judge that also reads the agent's written reasoning. If the inside view
+still leads, that is evidence for my claim that the explanation lives in the layers and not
+in the written reasoning; if the judge catches up, the written reasoning carries the warning.
 
 Stage 1 also has to end with something a developer can attach to a live agent. That takes
 three things. First, a server the agent can be pointed at, which speaks the chat format agent
@@ -242,6 +243,10 @@ stage 1's pairs and recordings, so it can run soon after stage 1, and stage 2's 
 control applies to it as well, since the harmless option's strength could also be read from
 the format. It also asks something neither paper asked: does the harmless option fade over
 the steps before the harmful one, and at which layer does the harmful option overtake it?
+Stage 1's pairs give a way to find that layer: copy the activations from the harmless twin
+into the harmful one, one layer at a time, and see where the agent's next command changes.
+That is the "which layers did the work" analysis I started from, taken from the model's
+computation rather than from asking it to explain itself.
 
 ### 6. The fix, and what else it touches
 
