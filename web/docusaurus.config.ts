@@ -175,6 +175,7 @@ const config: Config = {
         { to: "/reading", label: "Reading", position: "left" },
         { to: "/agentic", label: "Agentic", position: "left" },
         { to: "/graphics", label: "Graphics", position: "left" },
+        { to: "/packages", label: "Packages", position: "left" },
         // The four stages of a thing I make, as one path from an idea to a
         // tool in use (src/components/MakingMenu.tsx). One menu, so the bar
         // keeps its room; on a phone it is the theme's plain list.

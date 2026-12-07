@@ -433,6 +433,7 @@ export default function Home(): ReactNode {
               <Jump to="/reading" name="reading" label="Reading" />
               <Jump to="/agentic" name="agentic" label="Agentic" />
               <Jump to="/graphics" name="graphics" label="Graphics" />
+              <Jump to="/packages" name="packages" label="Packages" />
               <Jump to="/shipped" name="shipped" label="Shipped" />
               <Jump to="/built" name="built" label="Built" />
               <Jump to="/unfinished" name="unfinished" label="Unfinished" />

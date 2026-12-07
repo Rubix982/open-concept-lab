@@ -7113,6 +7113,7 @@ a:hover > .ocl-home__featureCover {
 .ocl-home__jump .ocl-chip--reading { background: var(--ocl-cloth-6); }
 .ocl-home__jump .ocl-chip--agentic { background: var(--ocl-cloth-3); }
 .ocl-home__jump .ocl-chip--graphics { background: var(--ocl-cloth-1); }
+.ocl-home__jump .ocl-chip--packages { background: var(--ocl-cloth-2); }
 .ocl-home__jump .ocl-chip--shipped { background: var(--ocl-cloth-4); }
 .ocl-home__jump .ocl-chip--built { background: var(--ocl-cloth-5); }
 .ocl-home__jump .ocl-chip--about { background: var(--ocl-cloth-2); }
@@ -11735,4 +11736,115 @@ a:hover > .ocl-home__featureCover {
   .ocl-making__stop:nth-child(even) .ocl-making__link:hover .ocl-making__art {
     transform: none;
   }
+}
+
+/* /packages — installable things. No screenshot, because there is nothing to
+   look at; the install line is the first thing a reader wants and so it is the
+   first thing set apart from the prose. */
+
+.ocl-pkg__entry {
+  padding: 2.4rem 0 2.8rem;
+  border-top: 1px solid var(--ocl-rule);
+}
+.ocl-pkg__entry:first-of-type { border-top: 0; }
+
+.ocl-pkg__name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.ocl-pkg__name a { color: var(--ocl-ink); text-decoration: none; }
+.ocl-pkg__name a:hover { color: var(--ocl-link); }
+
+.ocl-pkg__index {
+  font-family: var(--ocl-apparatus);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ocl-ink-muted);
+}
+
+/* The question the package answers. It is the thing a reader is scanning for,
+   so it is set as a claim rather than as a subtitle. */
+.ocl-pkg__question {
+  margin: 0 0 1.1rem;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--ocl-ink);
+}
+
+/* The same terminal treatment as .ocl-agc__try, because it is the same thing:
+   a line you paste into a shell. A new wash invented here would read as a
+   second kind of code block on a site that already has one. */
+.ocl-pkg__install {
+  margin: 0 0 1.2rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--ocl-radius);
+  background: var(--ocl-term-bg);
+  color: var(--ocl-term-ink);
+  overflow-x: auto;
+}
+.ocl-pkg__install code {
+  font-family: var(--ocl-mono);
+  font-size: 0.82rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.ocl-pkg__what { margin: 0 0 1.4rem; line-height: 1.66; }
+
+.ocl-pkg__facts { margin: 0 0 1.4rem; }
+.ocl-pkg__facts dt {
+  font-family: var(--ocl-apparatus);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ocl-ink-muted);
+  margin: 0 0 0.3rem;
+}
+.ocl-pkg__facts dd { margin: 0 0 1rem; line-height: 1.62; }
+.ocl-pkg__facts dd:last-child { margin-bottom: 0; }
+
+.ocl-pkg__sub {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ocl-pkg__limits { margin: 0 0 1.5rem; padding-left: 1.1rem; }
+.ocl-pkg__limits li { margin: 0 0 0.55rem; line-height: 1.6; }
+
+.ocl-pkg__releases { margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.ocl-pkg__releases li {
+  display: grid;
+  grid-template-columns: 6.5rem 10rem 1fr;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--ocl-rule);
+  line-height: 1.55;
+}
+.ocl-pkg__releases li:first-child { border-top: 0; }
+.ocl-pkg__releases code {
+  font-family: var(--ocl-apparatus);
+  font-size: 0.84rem;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.ocl-pkg__on,
+.ocl-pkg__relWhat { font-size: 0.92rem; }
+.ocl-pkg__on { color: var(--ocl-ink-muted); font-family: var(--ocl-apparatus); font-size: 0.8rem; }
+
+.ocl-pkg__actions { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 0; }
+
+/* One column on a phone: the release grid is three columns of prose and it
+   cannot hold at that width. */
+@media (max-width: 640px) {
+  .ocl-pkg__releases li { grid-template-columns: 1fr; gap: 0.15rem; }
 }
