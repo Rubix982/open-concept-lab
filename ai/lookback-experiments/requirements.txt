@@ -71,7 +71,7 @@ pyarrow==24.0.0
 pydantic==2.13.4
 pydantic_core==2.46.4
 Pygments==2.20.0
-pyparsing==3.3.2
+pyparsing==3.3.3
 pyright==1.1.411
 python-dateutil==2.9.0.post0
 python-engineio==4.13.3
