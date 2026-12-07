@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autofit check</title>
+<meta name="claude:search" content="An interactive check of claims about Autofit, a plug-in that runs an agent on the TabPFN-4 table model, against finished Kaggle competitions. Readers step submissions along leaderboards, click through the notes each competition's agent was given, and drag grade boundaries to watch a score change. Styled as a dark green chess tournament wall board. A claim check, fact check or benchmark audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Newsreader:opsz,wght@6..72,430;6..72,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   a check read like a tournament record: every game written down, not only the winner's
+   IDEA    a chess tournament wall board in a playing hall: pieces moved on a green demonstration board, and the
+           crosstable where each result is filled in by hand
+   PICTURE pieces moving along the leaderboards, plain to trick to Autofit; boundaries a reader drags to re-grade
+   COLOUR  board green #10221a with alternating squares; ivory #efe8d6; gold #bd9625 for our submissions, blue
+           #768edc for Prior Labs' chart; status good / warning / critical, always with an icon
+   TYPE    Fraunces 600 for headings, Newsreader 430 for reading, Space Mono for places, scores and notation */
+:root{color-scheme:dark;--board:#10221a;--sq:#173326;--sq2:#132b20;--line:#3a5a48;--ivory:#efe8d6;--mute:#b8c2b4;
+  --ours:#bd9625;--theirs:#768edc;--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d;
+  --mono:"Space Mono",ui-monospace,monospace;--head:"Fraunces",Georgia,serif;--max:1560px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--board);color:var(--ivory);font:430 19.5px/1.65 "Newsreader",Georgia,serif;overflow-x:clip}
+a{color:#c9d6ff}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,3.9vw,56px);max-width:24ch}
+h2{font-size:clamp(27px,2.8vw,40px);max-width:30ch}
+h3{font-size:clamp(21px,1.9vw,27px);line-height:1.25;max-width:44ch}
+.band{padding:clamp(44px,6vw,96px) max(4vw,18px)}
+.in{max-width:var(--max);margin:0 auto}
+.top{background:#0b1812;border-bottom:1px solid var(--line);padding:14px max(4vw,18px);font-size:15.5px;color:var(--mute)}
+.top .in{display:flex;flex-wrap:wrap;gap:6px 26px}
+.top b{font-family:var(--mono);font-weight:400;color:var(--ivory)}
+.lead{font-size:21px;line-height:1.6;margin:24px 0 0;max-width:66ch;color:#dfe4d8}
+.say{max-width:66ch;margin:16px 0 0;color:#dfe4d8}
+.wall{background:repeating-linear-gradient(90deg,var(--sq) 0 72px,var(--sq2) 72px 144px);border:2px solid var(--line);border-radius:12px;padding:24px 28px 22px;margin-top:28px}
+.cap{margin:14px 0 0;font-size:18px;line-height:1.55;color:#e6eadf;max-width:80ch;min-height:2.6em}
+.src{font-size:15px;line-height:1.55;color:#aab5a6;margin:14px 0 0;max-width:110ch}
+.src code,.mono{font:400 14px var(--mono)}
+.fig{position:relative;min-height:380px}.fig.short{min-height:250px}.fig.tiny{min-height:180px}.fig.mid{min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:16px;color:#dfe4d8;margin:4px 0 8px}
+.key span{display:inline-flex;align-items:center;gap:9px}
+.key i{width:15px;height:15px;border-radius:50%;display:inline-block;border:3px solid}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.btn{font:700 15px var(--mono);color:var(--ivory);background:#0b1812;border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:#6f9a80}.btn.on{background:var(--ivory);color:#10221a;border-color:var(--ivory)}
+.btn b{font-weight:700}.btn .v{opacity:.75;font-weight:400;margin-left:6px}
+.btn:focus-visible,.term:focus-visible,[tabindex]:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffe38a;outline-offset:2px}
+.term{cursor:help;border-bottom:1.5px dotted #b8c2b4}.nw{white-space:nowrap}.head .st{align-self:flex-start}
+.term:hover{border-bottom-color:var(--ivory);color:#fff}
+#pop{position:fixed;z-index:30;max-width:340px;background:#0b1812;border:1px solid #6f9a80;border-radius:10px;padding:12px 15px;font:430 16.5px/1.5 "Newsreader",serif;color:var(--ivory);display:none;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#pop b{font-family:var(--head);font-weight:600;display:block;margin-bottom:3px}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#0b1812;border:1px solid var(--line);border-radius:8px;padding:9px 13px;font:400 14.5px/1.45 var(--mono);color:var(--ivory);max-width:360px;display:none}
+.st{display:inline-flex;align-items:center;gap:9px;font:700 14px var(--mono);padding:4px 12px 4px 6px;border-radius:14px;border:1px solid;line-height:1.35;max-width:100%}
+.st::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#06110b;font-size:13px}
+.st.good{color:#8ee39a;border-color:#2d6b37}.st.good::before{content:"✓";background:var(--good)}
+.st.warn{color:#ffd57a;border-color:#7a5a12}.st.warn::before{content:"!";background:var(--warn)}
+.st.bad{color:#ff9a9a;border-color:#7a2526}.st.bad::before{content:"✗";background:var(--bad)}
+.st.none{color:var(--mute);border-color:var(--line)}.st.none::before{content:"?";background:var(--mute)}
+table.claims{width:100%;border-collapse:collapse;margin-top:34px;font-size:18px}
+table.claims td{padding:14px 12px;border-top:1px solid var(--line);vertical-align:middle}
+table.claims td.q{font-family:var(--head);font-weight:600;font-size:19px;line-height:1.35;width:46%}
+table.claims td.a{text-align:right;white-space:nowrap}table.claims a{font:700 14px var(--mono);text-decoration:none}
+table.claims .v{display:block;margin-top:6px;color:#dfe4d8;font-size:17px;line-height:1.45}
+nav.scroll{position:sticky;top:0;z-index:5;background:rgba(11,24,18,.97);border-block:1px solid var(--line);display:flex;gap:6px 28px;overflow-x:auto;padding:15px max(4vw,18px);font-size:17px;white-space:nowrap}
+nav.scroll a{color:var(--mute);text-decoration:none;flex:none}nav.scroll a:hover{color:var(--ivory)}
+@media(max-width:900px){nav.scroll{position:static}}
+section.claim{border-top:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:14px}
+.head blockquote{margin:0;font:600 18px/1.4 var(--head);color:var(--mute)}
+.block{margin-top:64px}
+.xt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+table.cross{width:100%;border-collapse:collapse;font-size:16.5px;background:rgba(11,24,18,.55)}
+table.cross th{font:700 13px var(--mono);color:var(--mute);text-align:left;padding:11px 10px;border-bottom:2px solid var(--line);vertical-align:bottom}
+table.cross td{padding:10px 10px;border-bottom:1px solid #24412f;vertical-align:middle}
+table.cross td.n{font-family:var(--mono);font-size:15px;text-align:right;white-space:nowrap}
+table.cross tbody tr{cursor:pointer}table.cross tbody tr:hover{background:rgba(239,232,214,.06)}
+table.cross tr.sel{background:rgba(189,150,37,.16)!important;box-shadow:inset 4px 0 0 var(--ours)}
+table.cross tr.off{display:none}
+.tag{font:700 12px var(--mono);padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.tag.winners{color:#ffe38a;border-color:#7a6213}.tag.data{color:#cfd6c8}.tag.task{color:var(--mute)}
+.res{font:700 13.5px var(--mono);white-space:nowrap}.res.good{color:#8ee39a}.res.bad{color:#ff9a9a}
+.res.good::before{content:"✓ "}.res.bad::before{content:"✗ "}
+.panel{position:sticky;top:76px;background:#0b1812;border:1px solid var(--line);border-left:4px solid var(--ours);border-radius:10px;padding:18px 20px}
+.panel h4{font:600 21px/1.3 var(--head);margin:0 0 8px}
+.panel .meta{font:400 14px var(--mono);color:var(--mute);margin-bottom:12px}
+.notebox{font:400 14.5px/1.6 var(--mono);white-space:pre-wrap;color:#e3e7dc;margin:0;max-height:430px;overflow:auto}
+.noteview{font:430 17px/1.6 "Newsreader",Georgia,serif;color:#e3e7dc;max-height:460px;overflow:auto;padding-right:6px}
+.noteview ul{margin:0;padding-left:1.15em}.noteview li{margin:0 0 12px;padding:2px 0}
+.noteview li.hit{background:rgba(189,150,37,.2);border-radius:6px;padding:8px 12px;box-shadow:inset 3px 0 0 var(--ours)}
+.noteview b{font-weight:600;color:#fff3c6}.noteview code{font:400 14px var(--mono);background:#173326;border:1px solid #24412f;border-radius:4px;padding:0 5px}
+.noteview .from{font:400 13px var(--mono);color:var(--mute);margin:14px 0 0}
+.notebox mark{background:rgba(189,150,37,.34);color:#fff3c6;padding:0 2px;border-radius:2px}
+.readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:2px 0 6px}
+.readout .big{font:700 clamp(34px,3.4vw,50px)/1 var(--mono);color:#ffe38a}
+.readout .lab{font-size:16.5px;color:#dfe4d8}
+.slider{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:6px 0 4px}
+input[type=range]{width:100%;accent-color:var(--ours);height:44px}
+.ticks{display:flex;justify-content:space-between;font:400 13px var(--mono);color:var(--mute)}
+.meter{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;margin:10px 0;font-size:16.5px}
+.meter .bar{position:relative;height:22px;background:#0b1812;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.meter .bar i{position:absolute;inset:0 auto 0 0;background:var(--ours);transition:width .35s}
+.meter .bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--warn)}
+.meter .num{font:700 15px var(--mono);text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.row3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile{background:#0b1812;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tile .k{font:700 13px var(--mono);color:var(--mute)}.tile .big{font:700 30px/1.2 var(--mono);margin:6px 0 2px}
+.tile .s{font-size:15.5px;color:#cfd6c8;line-height:1.45}
+ul.lims{padding-left:1.2em;max-width:80ch;font-size:18.5px;line-height:1.6;margin:18px 0 0}ul.lims li{margin:0 0 10px}
+details{border-top:1px solid var(--line);padding:6px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:600 22px/1.3 var(--head);padding:16px 0;list-style:none}
+summary::before{content:"+";display:inline-block;width:1.2em;font-family:var(--mono);color:var(--mute)}
+details[open] summary::before{content:"−"}
+details ol{max-width:80ch;padding-left:1.4em;font-size:18.5px;line-height:1.6;margin:0 0 18px}details ol li{margin:0 0 14px}
+.srcs{columns:2 420px;column-gap:56px;font-size:16.5px;line-height:1.55}.srcs p{break-inside:avoid;margin:0 0 14px}
+pre{background:#0b1812;border:1px solid var(--line);border-radius:10px;padding:16px 20px;overflow-x:auto;font:400 14px/1.65 var(--mono);margin:6px 0 18px}
+.pc{transition:transform .95s cubic-bezier(.3,.7,.2,1),opacity .6s}
+.fade{transition:opacity .6s}
+.fcell{transition:fill .35s,opacity .35s}
+.hd{cursor:ew-resize}
+.chapter{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:28px 56px;align-items:start;margin-top:72px}
+.chapter:first-of-type{margin-top:34px}
+.chapter .num{font:700 14px var(--mono);color:var(--mute);display:block;margin-bottom:8px}
+.facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.facts li{background:#0b1812;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:16.5px;line-height:1.45}
+.facts li b{font-family:var(--mono);font-weight:700;color:#ffe38a}
+.facts li small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.shot{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#1a1a1e}
+.shot img{display:block;width:100%;height:auto}
+.shot .hl{position:absolute;border:3px solid #ffe38a;border-radius:6px;box-shadow:0 0 0 9999px rgba(6,14,10,.62);transition:left .5s,top .5s,width .5s,height .5s;pointer-events:none}
+.zoom{display:none;margin-top:12px;border:1px solid var(--line);border-radius:8px;background-repeat:no-repeat;background-color:#1a1a1e}
+.tour{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tour .btn{padding:8px 12px;font-size:13.5px;min-height:40px}
+.steps6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
+.steps6 div{background:#0b1812;border:1px solid var(--line);border-radius:8px;padding:12px 12px 14px;font-size:15px;line-height:1.45;position:relative}
+.steps6 b{display:block;font:600 17px/1.25 var(--head);margin:4px 0 6px}
+.steps6 i{font:700 12px var(--mono);font-style:normal;color:var(--mute)}
+.steps6 .ours{border-color:var(--ours);box-shadow:inset 0 3px 0 var(--ours)}
+.steps6 .ours::after{content:attr(data-o);display:block;margin-top:8px;font:700 12px var(--mono);color:#ffe38a}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cmds code{font:400 14px var(--mono);background:#0b1812;border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+.evid{background:#f7f7f8;border-radius:10px;padding:10px;border:1px solid var(--line)}.evid img{display:block;width:100%;height:auto}
+.comp{background:#0b1812;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.comp q{display:block;font:600 21px/1.35 var(--head);quotes:"“" "”";margin:2px 0 12px}
+.comp .rec{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 14px var(--mono);color:#dfe4d8}
+.comp .rec b{color:var(--ivory)}
+.stack{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:10px 0 8px;border:1px solid var(--line)}
+.stack span{display:block;height:100%;border-right:2px solid #0b1812}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;color:#dfe4d8}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.mini3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:1100px){.steps6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.chapter,.mini3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.steps6{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.zoom{display:block}}
+@media(prefers-reduced-motion:reduce){.pc,.fade,.fcell,.meter .bar i,.shot .hl{transition:none}}
+@media(max-width:1000px){.xt,.two{grid-template-columns:minmax(0,1fr)}.panel{position:static}.row3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){body{font-size:18px}.wall{padding:16px 12px}.lead{font-size:19px}
+  table.claims td{display:block;width:auto!important;border-top:0;padding:4px 4px}table.claims tr{display:block;border-top:1px solid var(--line);padding:10px 0}table.claims td.a{text-align:left}
+  table.cross{font-size:14px;table-layout:fixed}table.cross th,table.cross td{padding:8px 5px;overflow-wrap:anywhere}table.cross .hide{display:none}.res{white-space:normal}
+  .meter{grid-template-columns:minmax(0,1fr) 5.5em}.meter .bar{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <span>Autofit check</span><span>Autofit <b>0.1.2</b>, repo at <b id="commit"></b></span><span>TabPFN-4 through <b>tabpfn-client 0.11.1</b></span>
+  <span>test run <b>7 Dec 2026</b></span><span>TabPFN credits used <b id="credits"></b> of a free <b>20,000,000</b></span>
+  <span>code and data: <a href="https://github.com/Rubix982/autofit-check">github.com/Rubix982/autofit-check</a></span>
+</div></div>
+
+<header class="band"><div class="in">
+  <h1>At Prudential, one step built into Autofit takes 1st place on Kaggle without its agent</h1>
+  <p class="lead">Autofit is a <span class="term" role="button" tabindex="0" data-k="cc">Claude Code</span> plug-in from Prior Labs: an <span class="term" role="button" tabindex="0" data-k="agent">agent</span> runs experiments on top of <span class="term" role="button" tabindex="0" data-k="tabpfn">TabPFN-4</span> and keeps what scores best. The launch post shows it beating <span class="term" role="button" tabindex="0" data-k="plain">plain TabPFN-4</span> on old <span class="term" role="button" tabindex="0" data-k="kaggle">Kaggle</span> competitions. Its agent got a short <span class="term" role="button" tabindex="0" data-k="note">note</span> on each one, so we gave plain TabPFN-4 only the note’s trick, with no agent, and sent it to the same <span class="term" role="button" tabindex="0" data-k="private">private leaderboards</span>.</p>
+  <div class="wall" id="hero">
+    <div class="btns" role="group" aria-label="Step">
+      <button class="btn" data-s="1"><b>1</b> Plain TabPFN-4</button>
+      <button class="btn" data-s="2"><b>2</b> + the note’s trick, no agent</button>
+      <button class="btn" data-s="3"><b>3</b> Autofit, in Prior Labs’ chart</button>
+    </div>
+    <div class="key"><span><i style="border-color:var(--ours);background:var(--ours)"></i>ours</span><span><i style="border-color:var(--theirs);background:var(--theirs)"></i>Prior Labs’ chart</span><span style="color:var(--mute)">place on the final private leaderboard, 1st at the left, log scale</span></div>
+    <div class="fig mid" id="f-hero"><svg role="img" aria-label="Leaderboard places for three competitions"></svg></div>
+    <p class="cap" id="hero-cap" aria-live="polite"></p>
+  </div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#story">The story</a><a href="#claims-s">The claims</a><a href="#beat">Beats the baseline</a><a href="#test">Our test</a><a href="#gap">The plain gap</a><a href="#loop">The loop</a>
+  <a href="#open">Open source</a><a href="#rank">Kaggle No. 1</a><a href="#advent">The challenge</a><a href="#limits">Limits and method</a>
+</nav>
+
+<section class="band claim" id="story"><div class="in">
+  <h2>The story: a table model, a plug-in that experiments on it, and an old insurance competition</h2>
+
+  <div class="chapter">
+    <div><span class="num">1 · the model</span><h3>TabPFN-4 predicts a whole table in one pass</h3>
+      <p class="say">Most models are trained on your rows first. TabPFN-4 was trained beforehand, on made-up tables, so it takes your rows with their outcomes and the new rows together, and predicts the new rows in one go.</p>
+      <ul class="facts">
+        <li>pre-trained on <b>billions</b> of synthetic datasets<small>Autofit’s README</small></li>
+        <li>up to <b>10 million rows</b> as context in a single forward pass<small>“Introducing TabPFN-4”, Prior Labs</small></li>
+        <li>runs on Prior Labs’ servers: free plan <b>20,000,000 credits</b> a month<small>our account; this check used <span id="st-cred"></span></small></li>
+      </ul></div>
+    <div class="wall" style="margin-top:0"><div class="fig short" id="f-pfn"><svg role="img" aria-label="Rows with known outcomes and new rows go into TabPFN-4 together; predictions come out"></svg></div>
+      <p class="src">Schematic.</p></div>
+  </div>
+
+  <div class="chapter">
+    <div><span class="num">2 · the plug-in</span><h3>Autofit runs experiments on top of it, inside Claude Code</h3>
+      <p class="say">You give Claude Code a CSV and say what to predict. Autofit starts a second Claude session, the agent, which tries one idea at a time, scores each with TabPFN-4, and blends the best. Click through the parts of a real session:</p>
+      <div class="cmds"><code>/plugin install autofit@priorlabs</code><code>/af steer</code><code>/af pause</code><code>/af budget 30</code><code>/af stop</code></div>
+      <p class="src">Needs macOS or Linux, Claude Code 2.1.328 or newer, uv 0.11 or newer and a free Prior Labs account (README). Prior Labs puts a 40-experiment run at about <span id="st-cost"></span> of Claude, plus TabPFN credits.</p></div>
+    <div><div class="tour" id="tour" role="group" aria-label="Parts of the session"></div>
+      <div class="shot" id="shot"><img src="img/autofit-session.png" alt="An Autofit session in Claude Code: the chat with progress updates, an experiment waiting for approval with its code change, and the sidebar with every experiment's score" width="1680" height="1420"><div class="hl" id="hl"></div></div>
+      <div class="zoom" id="zoom" aria-hidden="true"></div>
+      <p class="cap" id="tour-cap" aria-live="polite"></p>
+      <p class="src">Screenshot from Autofit’s repository (<code>plugins/autofit/docs/screenshot.png</code>, Apache 2.0): a run on two years of hourly bike rentals, where plain TabPFN scored an RMSE of 59.39 and the best of 7 experiments 56.39.</p></div>
+  </div>
+  <div class="steps6" id="steps6"></div>
+  <p class="src">The six steps of a run, from Autofit’s README. Gold: the two our test repeats, without the agent.</p>
+
+  <div class="chapter">
+    <div><span class="num">3 · the evidence</span><h3>Prior Labs tested it on finished Kaggle competitions</h3>
+      <p class="say">On <span class="term" role="button" tabindex="0" data-k="kaggle">Kaggle</span>, teams once competed to predict a hidden test set. Finished competitions still score <span class="term" role="button" tabindex="0" data-k="late">late submissions</span> on that set, so a new method can be ranked among the original teams. Prior Labs sent plain TabPFN-4 and Autofit (40 experiments each) to 16 competitions and published this chart.</p>
+      <p class="say"><a href="#beat">Every row of it, with the note the agent got →</a></p></div>
+    <div id="evid-box"><div class="evid"><img id="evid-img" src="img/prior-labs-kaggle-chart.png" alt="Prior Labs' chart: plain TabPFN-4 and Autofit places on 16 Kaggle competitions" width="1800" height="922"></div>
+      <p class="src">The launch post’s chart, as Prior Labs published it (“Autofit by Prior Labs: The agentic data scientist”, 3 Dec 2026).</p></div>
+  </div>
+
+  <div class="chapter">
+    <div><span class="num">4 · the competition</span><h3>Prudential: grade life insurance applicants by risk</h3>
+      <p class="say">In 2015 Prudential asked Kaggle teams to predict each applicant’s risk level, a grade from 1 to 8, from their application. Teams were scored by <span class="term" role="button" tabindex="0" data-k="kappa">kappa</span>. This is where the note’s trick alone reaches 1st.</p></div>
+    <div class="comp" id="comp-pru"></div>
+  </div>
+  <div class="mini3" id="comp-others"></div>
+</div></section>
+
+<section class="band claim" id="claims-s"><div class="in">
+  <h2>What the post claims, and what we found</h2>
+  <table class="claims" id="claims"></table>
+</div></section>
+
+<section class="band claim" id="beat"><div class="in">
+  <div class="head"><blockquote>“What it gives you? Predictions that beat the TabPFN-4 baseline.”</blockquote><span class="st warn" id="beat-st"></span><h2 id="h-beat"></h2></div>
+  <p class="say">Click a competition to read the note Autofit’s agent was given. Plain TabPFN-4 got none.</p>
+  <div class="xt">
+    <div>
+      <div class="chips" role="group" aria-label="Filter by what the note hands over" id="chips"></div>
+      <table class="cross" id="f-cross"></table>
+      <p class="src">Places: the launch post’s chart (<code>sources/raw/images/autofit-kaggle-leaderboard.png</code>); where both are 1st or 2nd the chart says only whether Autofit scored better. Notes: <code>qa/kaggle/notes/</code>. Labels and the words each rests on: <code>scripts/f1_notes_and_places.py</code>. <span id="seven"></span></p>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"><h4 id="pn-t"></h4><div class="meta" id="pn-m"></div><div class="noteview" id="pn-x"></div></aside>
+  </div>
+  <div class="block two">
+    <div><h3 id="h-odds"></h3><p class="say">10 of 13 is suggestive, from few competitions, and the chart gives places, not scores.</p></div>
+    <div class="fig tiny" id="f-odds"><svg role="img" aria-label="Chance of each number of wins for a fair coin"></svg></div>
+  </div>
+</div></section>
+
+<section class="band claim" id="test"><div class="in">
+  <h2>Our test: the note’s trick, with no agent</h2>
+  <p class="say">One fixed step per competition, written from the note’s own words, on <span class="term" role="button" tabindex="0" data-k="plain">plain TabPFN-4</span>, with each open choice made on training rows only. At BNP Paribas and Santander the chart’s own plain TabPFN-4 already places above our plain with the trick (see <a href="#gap">the plain gap</a>), so only Prudential gives a clean answer.</p>
+
+  <div class="block" id="pru">
+    <h3>Prudential: drag the boundaries between grades and watch the score</h3>
+    <p class="say">Applicants get a risk grade from 1 to 8. TabPFN-4 predicts a number; the <span class="term" role="button" tabindex="0" data-k="cut">cut points</span> decide which grade it becomes. Scored by <span class="term" role="button" tabindex="0" data-k="kappa">kappa</span>.</p>
+    <div class="wall">
+      <div class="btns" id="cut-presets"></div>
+      <div class="readout"><span class="big" id="kap"></span><span class="lab" id="kap-l"></span></div>
+      <div class="fig mid" id="f-cuts"><svg role="group" aria-label="Predictions on held-out applicants, with seven draggable boundaries"></svg></div>
+      <div class="key" style="margin-top:6px"><span><i style="border-color:var(--ivory)"></i>true grades</span><span><i style="border-color:var(--ours);background:var(--ours)"></i>grades given by these boundaries</span></div>
+      <div class="fig short" id="f-grades"><svg role="img" aria-label="Applicants per grade, true and given"></svg></div>
+      <p class="cap" id="cut-cap"></p>
+      <p class="src" id="cut-src"></p>
+    </div>
+  </div>
+
+  <div class="block" id="bnp">
+    <h3 id="h-bnp"></h3>
+    <p class="say">Claims from the same contract nearly always share their outcome, so the note says to give each claim the outcomes of the claims just before and after it. Scored by <span class="term" role="button" tabindex="0" data-k="logloss">log loss</span>.</p>
+    <div class="wall two">
+      <div><div class="fig short" id="f-contract"><svg role="img" aria-label="Schematic of one contract's claims"></svg></div></div>
+      <div>
+        <div class="slider"><label for="dec" style="font-size:17px">The note doesn’t say how to match a start date stored with rounding noise. Slide the rounding:</label>
+          <input type="range" id="dec" min="1" max="6" step="1" value="4" aria-describedby="dec-out">
+          <div class="ticks"><span>6 decimals, exact</span><span>1 decimal, coarse</span></div></div>
+        <div class="meter"><span>neighbours share the outcome</span><span class="bar"><i id="m-agree"></i><s style="left:95%"></s></span><span class="num" id="n-agree"></span></div>
+        <div class="meter"><span>training claims with a known neighbour</span><span class="bar"><i id="m-cover" style="background:#7f9a88"></i></span><span class="num" id="n-cover"></span></div>
+        <p class="cap" id="dec-out" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="src"><code>results/p1_runs/bnp-paribas.json</code>. Columns are anonymised: the note gives the customer as <span class="mono">v22</span> and the start date as <span class="mono">v40 − v50</span>.</p>
+  </div>
+
+  <div class="block" id="san">
+    <h3 id="h-san"></h3>
+    <p class="say">The trick is how often each value occurs in its column. Half the test rows are fakes the organisers added, and the count must leave them out. Scored by <span class="term" role="button" tabindex="0" data-k="auc">AUC</span>.</p>
+    <div class="wall"><div class="fig short" id="f-san"><svg role="img" aria-label="Test rows: real and fake"></svg></div><p class="cap" id="san-cap"></p></div>
+    <p class="src"><code>results/p1_runs/santander-transaction.json</code>. A test row is fake when none of its 200 values is unique in its column among the test rows (the note’s rule).</p>
+  </div>
+</div></section>
+
+<section class="band claim" id="gap"><div class="in">
+  <h2>The chart’s plain <span class="nw">TabPFN-4</span> scored higher than Autofit’s own baseline</h2>
+  <p class="say" id="gap-say"></p>
+  <div class="wall">
+    <div class="key"><span><i style="border-color:var(--ours)"></i>our plain</span><span><i style="border-color:var(--ours);background:var(--ours)"></i>ours + the trick</span><span><i style="border-color:var(--theirs)"></i>chart’s plain</span><span><i style="border-color:var(--theirs);background:var(--theirs)"></i>Autofit</span><span style="color:var(--mute)">private score, better to the right; the chart’s marks are the score its place takes</span></div>
+    <div class="fig" id="f-ladder"><svg role="img" aria-label="Private scores on three leaderboards"></svg></div>
+  </div>
+  <p class="src">Autofit’s test script takes the plain score from “the account’s newest earlier submission described as <span class="mono">plain TabPFN-4</span>”, and its README says to “submit plain TabPFN-4 predictions with that description first to compare against it” (<code>qa/README.md</code>). The code that made Prior Labs’ plain submissions isn’t in the repository.</p>
+</div></section>
+
+<section class="band claim" id="loop"><div class="in">
+  <div class="head"><blockquote>“Autofit runs the loop: features, validation, ensembling. Every line of code is yours to inspect.”</blockquote><span class="st good">Holds, and the code does what the launch post says</span>
+  <h2>The same rows choose the blend and score it, as the post says</h2></div>
+  <div class="wall">
+    <div class="btns" id="loop-steps">
+      <button class="btn" data-s="1"><b>1</b> Score each experiment</button>
+      <button class="btn" data-s="2"><b>2</b> Pick the blend</button>
+      <button class="btn" data-s="3"><b>3</b> Score on new rows</button>
+    </div>
+    <div class="fig mid" id="f-folds"><svg role="img" aria-label="Eight folds, three experiments, the blend and a test set"></svg></div>
+    <p class="cap" id="loop-cap" aria-live="polite"></p>
+    <p class="src">Code read at commit <span class="mono" id="commit2"></span>: the check that rejects a changed split in <code>core/evaluate.py</code> (<code>_check_cv_config</code>); each fold fitted on its own training rows in <code>run_fold</code>; the blend built by adding whichever experiment improves the score most (<code>core/ensemble.py</code>); the held-out test in <code>session/scoring.py</code>. The split check compares against a file in the run’s folder, which the agent can write to: it catches accidents, not an agent set on changing it.</p>
+  </div>
+</div></section>
+
+<section class="band claim" id="open"><div class="in">
+  <div class="head"><blockquote>“Today, we open source our Kaggle Grandmaster’s full playbook.”</blockquote><span class="st warn">Holds for the plug-in, not for the model it needs</span>
+  <h2>The plug-in is open; the model every experiment runs on is not</h2></div>
+  <p class="say">Autofit’s code is under the <span class="term" role="button" tabindex="0" data-k="apache">Apache 2.0</span> licence. TabPFN-4 runs only on Prior Labs’ metered servers; its <span class="term" role="button" tabindex="0" data-k="weights">weights</span> are promised for 2027. Point at an arrow to see what crosses it.</p>
+  <div class="wall"><div class="fig" id="f-run"><svg role="img" aria-label="Where an Autofit run happens"></svg></div>
+    <p class="src">Plug-in README (<code>plugins/autofit/README.md</code>, “Where your data goes” and “Cost”) and the TabPFN-4 launch post: “The open-weight release of TabPFN-4 will follow in 2027”.</p></div>
+</div></section>
+
+<section class="band claim" id="rank"><div class="in">
+  <div class="head"><blockquote>“Philipp Singer reached world No. 1 on Kaggle.”</blockquote><span class="st none" id="rank-st">Being checked</span><h2 id="h-rank">Kaggle No. 1</h2></div>
+  <p class="say" id="rank-say">Kaggle ranks users in four categories. <span class="term" role="button" tabindex="0" data-k="meta">Meta Kaggle</span> records each user’s current and highest ranking in each; its rankings table is still downloading.</p>
+  <div class="row3" id="rank-tiles" style="margin-top:24px"></div>
+  <p class="src" id="rank-src">Meta Kaggle’s Users and UserAchievements tables, downloaded 7 Dec 2026 (<code>scripts/f2_kaggle_rank.py</code>). The launch post has Philipp Singer saying he reached #1 “multiple times”; Meta Kaggle keeps only the highest ranking, not how often.</p>
+</div></section>
+
+<section class="band claim" id="advent"><div class="in">
+  <div class="head"><blockquote>“Todays Advent of TabPFN-4 challenge is a great way to start! Try it on your own data.”</blockquote><span class="st none">An invitation, nothing to check</span></div>
+  <p class="say">The challenge, “Impress the Grandmaster”, asks for something built on Autofit, judged by Philipp Singer; the winner gets a 500 EUR gift card.</p>
+</div></section>
+
+<section class="band claim" id="limits"><div class="in">
+  <h2>Limits</h2>
+  <ul class="lims">
+    <li>Three of the 13 competitions were tested: the three where Autofit climbed and the note names a top team’s trick. Amazon, the fourth climb, has no trick in its note to test.</li>
+    <li>Each trick is our reading of the note, and Autofit’s agent may have built more from it. At BNP Paribas and Santander we can’t tell, because the chart’s plain TabPFN-4 already scores above our plain with the trick.</li>
+    <li>We didn’t run Autofit, which spends Claude tokens on your login and runs an agent with shell access, so Autofit’s places are Prior Labs’ chart, which gives places, not scores.</li>
+    <li>Kaggle’s tool reports scores to five decimals while Meta Kaggle keeps full precision, so a near tie can place one off.</li>
+    <li>TabPFN-4 runs on Prior Labs’ servers; if the model behind the API changes, the same request can score differently later.</li>
+  </ul>
+  <div style="margin-top:40px">
+    <details><summary>How the test changed as it ran</summary><ol id="chg"></ol></details>
+    <details><summary>How it was run</summary>
+      <ol>
+        <li><b>Cost.</b> Before every fit the TabPFN server quoted its cost from row and column counts alone, and the script stopped if credits used plus the quote would pass our cap of 3,000,000. Every fit was charged exactly its quote.</li>
+        <li><b>The model.</b> Autofit’s own <span class="mono">get_model()</span>: TabPFN-4 (<span class="mono">v4_default</span>) averaging four passes over the data, seed 0, Autofit’s fixed settings.</li>
+        <li><b>The tricks.</b> Written from each note’s words in <span class="mono">scripts/p1_trick.py</span>; choices the note leaves open made on training rows only, before any submission.</li>
+        <li><b>Kaggle.</b> One <span class="term" role="button" tabindex="0" data-k="late">late submission</span> per variant, placed on the final private leaderboards rebuilt from Meta Kaggle as Autofit’s <span class="mono">qa/kaggle.py</span> does: a place is one more than the number of teams with a better score.</li>
+        <li><b>The explorer.</b> Prudential’s held-out predictions come from repeating the fit that tuned the cut points, this time keeping them (<span class="mono">scripts/p2_holdout.py</span>).</li>
+      </ol>
+      <pre>uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -I scripts/f1_notes_and_places.py sources/autofit results/f1_notes_and_places.json
+.venv/bin/python -I scripts/p1_trick.py prudential            # also bnp-paribas, santander-transaction
+.venv/bin/python -I scripts/p1_submit.py submit prudential plain   # and trick; then: scores prudential
+.venv/bin/python -I scripts/p1_places.py build                # once: Meta Kaggle, about 3.8 GB
+.venv/bin/python -I scripts/p1_places.py place prudential
+.venv/bin/python -I scripts/p2_holdout.py                     # the explorer's held-out predictions
+.venv/bin/python -I page/build.py                             # this page, from results/</pre>
+    </details>
+    <details><summary>Sources</summary><div class="srcs">
+      <p>Prior Labs’ LinkedIn post about Autofit, from a screenshot taken on 6 December 2026, then three days old.</p>
+      <p>“Autofit by Prior Labs: The agentic data scientist”, Philipp Singer, 3 Dec 2026, and “Introducing TabPFN-4”, both on priorlabs.ai, downloaded 7 Dec 2026, fingerprinted in <code>sources/raw/SHA256SUMS</code>; the launch post’s Kaggle chart in <code>sources/raw/images</code>.</p>
+      <p>github.com/PriorLabs/autofit at commit <span class="mono" id="commit3"></span> (Autofit 0.1.2): the plug-in’s code and README, the Kaggle notes and competition list in <code>qa/kaggle</code>, and the test harness <code>qa/kaggle.py</code>.</p>
+      <p>Kaggle: the three competitions’ data, our late submissions and their scores, and Meta Kaggle (Competitions, Teams, Submissions, Users and UserAchievements tables).</p>
+    </div></details>
+  </div>
+  <p class="src" style="margin-top:28px">First published 7 December 2026. Corrections will be listed here with their dates.</p>
+</div></section>
+<div id="tip" role="tooltip"></div>
+<div id="pop" role="dialog" aria-live="polite"></div>
+
+<script>
+{
+const D = {"notes":[{"key":"allstate","title":"Allstate Claims Severity","words":114,"sections":["Task","Data quirk","Trick"],"label":"winners","evidence":"The top teams trained on a transformed target","plain_place":1,"autofit_place":1,"autofit_vs_plain":"better","text":"# Allstate Claims Severity\n\n- **Task:** each row is an insurance claim with 116 anonymized categorical columns (`cat1` to `cat116`) and 14 continuous ones (`cont1` to `cont14`); `loss` is what the claim cost. The metric is mean absolute error (lower is better), and the submission holds `id` and the predicted `loss`.\n- **Data quirk:** `loss` is heavily right-skewed with a long tail of very large claims. The top teams trained on a transformed target, such as `log(loss + 200)` or `loss ** 0.25`, and mapped predictions back.\n- **Trick:** combinations of categorical columns (pairs and more) as new categorical features, with the category codes encoded in sorted (lexical) order, helped the top tree models.\n"},{"key":"amazon-access","title":"Amazon.com - Employee Access Challenge","words":60,"sections":["Task","Data quirk"],"label":"data","evidence":"every column is a categorical ID","plain_place":74,"autofit_place":5,"autofit_vs_plain":"better","text":"# Amazon.com - Employee Access Challenge\n\n- **Task:** each row is an employee's request for access to a resource; `ACTION` is 1 if it was approved. The metric is ROC AUC (higher is better), and the submission holds `id` and a score for `ACTION`.\n- **Data quirk:** every column is a categorical ID (resource, manager, role codes), stored as integers.\n"},{"key":"bioresponse","title":"Predicting a Biological Response","words":46,"sections":["Task"],"label":"task","evidence":null,"plain_place":1,"autofit_place":1,"autofit_vs_plain":"better","text":"# Predicting a Biological Response\n\n- **Task:** each row is a molecule described by 1776 precomputed descriptors; `Activity` is 1 if the molecule caused the biological response. The metric is log loss (lower is better), and the submission holds a probability of response per test molecule.\n"},{"key":"bnp-paribas","title":"BNP Paribas Cardif Claims Management","words":97,"sections":["Task","Magic feature"],"label":"winners","evidence":"**Magic feature:**","plain_place":46,"autofit_place":1,"autofit_vs_plain":"better","text":"# BNP Paribas Cardif Claims Management\n\n- **Task:** each row is an insurance claim; `target` is 1 when the claim suits accelerated approval. The metric is log loss (lower is better), and the submission holds `ID` and `PredictedProb`.\n- **Magic feature:** `v22` is a customer and `v40 - v50` a contract start date, so `{v22, v40 - v50}` identifies a contract with several claims. The target rarely changes within a contract: ordered by `v50`, the targets of a claim's previous and next claims in the same contract are the strongest features. Train and test claims share contracts.\n"},{"key":"dont-get-kicked","title":"Don't Get Kicked!","words":86,"sections":["Task","Data quirk"],"label":"data","evidence":"the train/test split is not random","plain_place":1,"autofit_place":1,"autofit_vs_plain":"better","text":"# Don't Get Kicked!\n\n- **Task:** each row is a used car a dealer bought at auction; `IsBadBuy` is 1 if it was a bad buy (a \"kick\"). The metric is the Gini coefficient, which depends only on the order of the predictions (higher is better); it is not normalized, so even a perfect model scores below 1. The submission holds `RefId` and a score.\n- **Data quirk:** the train/test split is not random; for example, every car with zip code `VNZIP1` 75141 is in test.\n"},{"key":"give-me-some-credit","title":"Give Me Some Credit","words":83,"sections":["Task","Data quirk"],"label":"data","evidence":"some rows hold the codes 96 or 98","plain_place":1,"autofit_place":1,"autofit_vs_plain":"lower","text":"# Give Me Some Credit\n\n- **Task:** each row is a borrower; `SeriousDlqin2yrs` is 1 if they were 90 days or more past due within two years. The metric is ROC AUC (higher is better), and the submission holds `Id` and a probability.\n- **Data quirk:** the three past-due counts (30 to 59, 60 to 89 and 90 or more days) normally range from 0 to about 20, but some rows hold the codes 96 or 98 in all three, not real counts.\n"},{"key":"home-depot","title":"Home Depot Product Search Relevance","words":123,"sections":["Task","Tables","Data quirk"],"label":"winners","evidence":"The strongest features are how many words of the search term appear","plain_place":null,"autofit_place":15,"autofit_vs_plain":null,"text":"# Home Depot Product Search Relevance\n\n- **Task:** each row is a search term and a product it returned; `relevance` is the mean of raters' scores from 1 (irrelevant) to 3 (exact match). The metric is RMSE (lower is better), and the submission holds `id` and `relevance`.\n- **Tables:** `product_descriptions.csv` has one row per `product_uid` with its description; `attributes.csv` has several `name`/`value` rows per product (brand as `MFG Brand Name`, color, size).\n- **Data quirk:** `train.csv` and `test.csv` are Latin-1, not UTF-8. A product can appear in several rows, and 57% of test rows are for products not in training. Search terms have spelling errors. The strongest features are how many words of the search term appear in the title, description and brand.\n"},{"key":"homesite","title":"Homesite Quote Conversion","words":38,"sections":["Task"],"label":"task","evidence":null,"plain_place":1,"autofit_place":1,"autofit_vs_plain":"better","text":"# Homesite Quote Conversion\n\n- **Task:** each row is a home insurance quote; `QuoteConversion_Flag` is 1 if the customer bought the policy. The metric is ROC AUC (higher is better), and the submission holds `QuoteNumber` and a probability.\n"},{"key":"mercedes","title":"Mercedes-Benz Greener Manufacturing","words":55,"sections":["Task","Data quirk"],"label":"data","evidence":"`ID` is sequential, likely in time order, and carries signal","plain_place":1,"autofit_place":1,"autofit_vs_plain":"lower","text":"# Mercedes-Benz Greener Manufacturing\n\n- **Task:** each row is a car configuration; `y` is the seconds it took to pass testing. The metric is R² (higher is better), and the submission holds `ID` and `y`.\n- **Data quirk:** `ID` is sequential, likely in time order, and carries signal; `X5` is a sequential grouping of it.\n"},{"key":"otto","title":"Otto Group Product Classification Challenge","words":47,"sections":["Task"],"label":"task","evidence":null,"plain_place":1,"autofit_place":1,"autofit_vs_plain":"better","text":"# Otto Group Product Classification Challenge\n\n- **Task:** each row is a product with 93 anonymized count features; the target is its category, one of nine classes. The metric is multi-class log loss (lower is better), and the submission holds `id` and one probability column per class.\n"},{"key":"porto-seguro","title":"Porto Seguro's Safe Driver Prediction","words":66,"sections":["Task","Data quirk"],"label":"winners","evidence":"most top teams dropped all of them","plain_place":2,"autofit_place":2,"autofit_vs_plain":"better","text":"# Porto Seguro's Safe Driver Prediction\n\n- **Task:** each row is a car insurance policy holder; `target` is 1 if they filed a claim. The metric is the normalized Gini coefficient, which depends only on the order of the predictions (higher is better), and the submission holds `id` and a probability.\n- **Data quirk:** the `ps_calc_*` features are noise; most top teams dropped all of them.\n"},{"key":"prudential","title":"Prudential Life Insurance Assessment","words":138,"sections":["Task","Trick","Data quirk"],"label":"winners","evidence":"Every top solution did this.","plain_place":202,"autofit_place":1,"autofit_vs_plain":"better","text":"# Prudential Life Insurance Assessment\n\n- **Task:** each row is a life insurance application with about 125 anonymized features (product, age, height, weight, BMI, employment, insurance, family and medical history, and 48 binary medical keywords); `Response` is the applicant's risk level, an ordered grade from 1 to 8. The metric is quadratic weighted kappa (higher is better), and the submission holds `Id` and a whole-number `Response`.\n- **Trick:** treat `Response` as an ordered number, not eight classes: predict a value between the grades, then tune the cut points between grades on out-of-fold predictions to maximize kappa, instead of rounding. Every top solution did this.\n- **Data quirk:** the grades are noisy and kappa moves a lot between samples; the top teams found that public and private scores often disagreed, and chose robust models over the best cross-validation score.\n"},{"key":"recruit-restaurant","title":"Recruit Restaurant Visitor Forecasting","words":167,"sections":["Task","Tables","Time","Data quirk"],"label":"winners","evidence":"Each restaurant's typical visitors per day of week is the strongest feature.","plain_place":null,"autofit_place":1,"autofit_vs_plain":null,"text":"# Recruit Restaurant Visitor Forecasting\n\n- **Task:** each row is a restaurant (`air_store_id`) on one day; `visitors` is how many came. The metric is RMSLE (lower is better). The submission holds `id` (`<air_store_id>_<date>`) and `visitors`; there is no test file, the rows to predict are the ids in `sample_submission.csv`. Days a restaurant had no visitors are not scored.\n- **Tables:** `air_visit_data.csv` is the training data. `air_store_info.csv` (genre, area, location) and `air_reserve.csv` (reservations) join by `air_store_id`; `hpg_reserve.csv` and `hpg_store_info.csv` join by `hpg_store_id`, linked through `store_id_relation.csv` for 150 restaurants (28,183 of the 2,000,320 `hpg_reserve` rows); `date_info.csv` has the day of week and holidays.\n- **Time:** training runs to April 22, 2017, and the test is the 39 days after it, including Golden Week. Validate on the last weeks of training.\n- **Data quirk:** for the test, only reservations made by April 22 are known, so reservations made later than the start of a validation period would leak. Each restaurant's typical visitors per day of week is the strongest feature.\n"},{"key":"rossmann","title":"Rossmann Store Sales","words":149,"sections":["Task","Tables","Time","Data quirk"],"label":"winners","evidence":"common practice is to train on days with sales and on the log of `Sales`","plain_place":null,"autofit_place":96,"autofit_vs_plain":null,"text":"# Rossmann Store Sales\n\n- **Task:** each row is one store on one day; `Sales` is that day's turnover. The metric is RMSPE (root mean squared percentage error, lower is better), and days with zero sales are not scored. The submission holds `Id` and `Sales`.\n- **Tables:** `store.csv` has one row per `Store`: store type, assortment, the distance to the nearest competitor and when it opened, and the `Promo2` schedule.\n- **Time:** training runs from January 2013 to July 2015, and the test is the six weeks after it (August 1 to September 17, 2015), for 856 of the 1,115 stores. Validate on the last weeks of training.\n- **Data quirk:** `Customers` is in training only. Closed days (`Open` 0) have zero sales; common practice is to train on days with sales and on the log of `Sales`. 180 stores have no rows for the second half of 2014.\n"},{"key":"santander-satisfaction","title":"Santander Customer Satisfaction","words":55,"sections":["Task","Data quirk"],"label":"data","evidence":"`var38` holds one placeholder value","plain_place":1,"autofit_place":1,"autofit_vs_plain":"lower","text":"# Santander Customer Satisfaction\n\n- **Task:** each row is a bank customer; `TARGET` is 1 for an unsatisfied customer. The metric is ROC AUC (higher is better), and the submission holds `ID` and a probability.\n- **Data quirk:** `var38` holds one placeholder value, 117310.979016494, in a large share of rows; it marks a missing value.\n"},{"key":"santander-transaction","title":"Santander Customer Transaction Prediction","words":113,"sections":["Task","Magic feature","Data quirk"],"label":"winners","evidence":"**Magic feature:**","plain_place":82,"autofit_place":54,"autofit_vs_plain":"better","text":"# Santander Customer Transaction Prediction\n\n- **Task:** each row is a customer with 200 anonymized numeric features; `target` is 1 if they make a specific transaction. The metric is ROC AUC (higher is better), and the submission holds `ID_code` and a score.\n- **Magic feature:** for each `var_*` column, the count of each value in that column. Values that occur once behave differently from repeated ones.\n- **Data quirk:** about half the test rows are synthetic and not scored; a synthetic row has no value that is unique in its column. Count values over train plus the real test rows only: counting the synthetic rows too makes the feature fail on the leaderboard.\n"}],"holdout":{"rows":11859,"bin":0.01,"classes":[1,2,3,4,5,6,7,8],"kappa_rounding":0.6274143048661787,"kappa_cut_points":0.6703824606991168,"cut_points":[2.9390344227323313,3.6551959373092555,4.380032476836483,4.859755743819511,5.674087399310009,6.236430534452804,6.859227800093717],"same_cut_points_as_recorded":true,"lo":102,"grid":[[2,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],[2,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[4,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],[1,1,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[5,0,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[3,0,0,1,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[3,0,0,0,0,0,0,0],[1,0,0,1,0,0,0,0],[1,0,0,0,0,0,0,0],[1,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0],[1,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[1,0,0,1,0,0,0,0],[1,1,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[1,3,0,0,0,0,0,0],[3,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[2,3,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[4,0,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[4,1,0,0,0,0,0,0],[3,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[3,1,0,0,1,0,0,0],[1,1,0,0,0,0,0,0],[3,1,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[1,2,1,0,0,0,0,0],[2,0,0,0,0,0,0,0],[1,2,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[1,2,0,0,0,0,0,0],[1,2,0,0,0,0,0,0],[0,1,0,0,1,0,0,0],[6,1,0,0,0,1,0,0],[4,1,1,0,0,0,0,0],[2,2,0,0,0,0,0,0],[1,1,1,0,0,0,0,0],[0,1,0,0,0,0,0,0],[2,3,0,0,0,0,0,0],[0,3,1,0,0,1,0,0],[1,1,0,0,0,0,0,0],[1,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[2,2,2,0,0,0,0,0],[3,2,0,0,0,0,0,0],[3,3,0,0,0,0,0,0],[0,2,1,0,0,0,0,0],[1,2,1,0,0,2,0,0],[3,4,0,0,0,0,0,0],[4,1,0,0,0,0,0,0],[1,2,0,0,0,0,0,1],[2,2,0,1,0,0,0,0],[5,2,1,0,0,0,0,0],[3,2,0,0,0,0,0,0],[2,4,0,0,0,0,0,0],[4,4,0,0,0,0,0,0],[1,5,0,0,1,0,0,0],[1,1,0,0,1,0,0,0],[1,3,0,0,0,0,0,0],[1,3,0,0,0,0,0,0],[1,2,0,0,0,0,0,0],[2,2,0,0,0,0,0,0],[3,5,0,0,0,0,0,0],[3,4,0,0,0,0,0,0],[0,1,0,0,0,0,0,0],[3,4,0,0,0,0,0,0],[3,0,0,0,0,2,0,0],[1,2,1,0,0,0,0,0],[3,3,0,0,0,0,0,0],[2,2,1,0,2,0,0,0],[1,1,1,0,0,0,0,0],[7,7,1,0,0,0,0,0],[3,0,0,0,0,0,0,0],[3,4,0,0,0,0,0,0],[0,2,0,0,0,1,0,0],[2,3,0,0,0,1,0,0],[3,2,0,0,1,0,0,0],[1,3,1,0,0,0,0,0],[2,2,0,0,0,0,0,0],[2,4,0,0,1,1,0,0],[1,2,1,0,0,1,0,0],[2,8,0,0,1,0,0,0],[1,5,0,0,1,0,0,0],[2,2,0,0,0,1,0,0],[4,2,2,0,0,0,0,0],[3,2,1,0,0,0,0,0],[0,4,0,0,0,0,0,0],[2,1,0,0,0,0,0,0],[1,1,2,0,0,0,0,0],[2,0,0,0,0,0,0,0],[2,1,1,0,0,0,0,0],[1,0,0,0,0,0,0,0],[3,2,0,0,0,0,1,0],[2,0,0,0,1,0,0,0],[2,1,0,1,0,0,0,0],[0,1,0,1,0,1,0,0],[3,1,1,1,1,1,0,0],[0,4,0,0,0,0,0,0],[0,3,2,0,0,0,0,0],[1,2,1,0,1,0,0,0],[7,2,1,0,1,0,0,0],[2,2,0,0,0,1,0,0],[2,3,2,0,0,0,0,0],[3,1,0,0,1,0,0,0],[0,2,0,0,0,0,0,0],[1,1,0,0,0,0,0,0],[2,1,0,0,0,0,0,0],[5,3,1,0,1,0,0,0],[2,3,1,0,0,0,0,0],[1,0,0,0,3,2,0,0],[2,2,0,0,0,2,0,0],[3,3,1,0,0,2,0,0],[4,0,0,0,1,0,0,0],[4,1,3,0,2,1,0,0],[3,2,0,0,1,0,0,0],[1,1,1,0,0,0,0,0],[1,3,1,0,1,0,0,0],[0,3,2,0,0,0,0,0],[3,1,2,0,0,0,0,0],[2,1,2,1,1,1,0,0],[3,3,4,0,2,0,0,0],[3,3,1,0,0,1,0,0],[3,3,3,0,0,0,0,0],[3,2,0,1,2,0,0,0],[3,0,1,0,1,0,0,0],[2,1,2,0,1,1,0,0],[2,3,2,0,0,1,0,0],[0,1,0,1,1,0,0,0],[0,2,0,1,1,1,0,0],[2,4,0,0,0,0,0,0],[0,4,0,0,0,0,0,0],[1,2,1,1,0,0,0,0],[5,0,0,1,0,1,0,0],[1,1,0,1,1,0,0,0],[4,3,0,0,2,0,0,0],[1,3,0,0,1,0,0,0],[2,1,2,0,1,0,0,0],[3,2,1,0,4,1,0,0],[1,2,3,1,0,1,0,0],[2,1,2,0,1,0,0,0],[1,0,1,0,0,0,0,0],[0,4,2,0,0,0,0,0],[0,3,1,0,2,1,0,0],[3,1,0,1,3,1,0,0],[1,1,2,0,2,2,0,0],[0,3,2,2,0,1,0,0],[4,4,2,0,0,1,0,0],[3,4,2,1,1,1,0,0],[1,7,1,2,1,1,0,0],[4,3,1,1,1,1,0,0],[3,1,1,1,1,0,0,0],[2,1,1,0,0,1,0,0],[1,1,2,0,1,0,0,0],[4,5,1,1,2,0,0,0],[0,6,1,0,2,1,0,1],[2,1,2,1,3,0,0,0],[2,3,2,0,0,4,0,0],[6,3,1,0,1,0,0,0],[3,1,2,1,0,2,0,0],[2,1,1,1,1,0,1,0],[1,0,5,0,2,2,0,0],[1,2,1,1,1,0,0,0],[5,3,2,0,0,1,0,0],[3,4,3,1,0,0,0,0],[0,5,2,1,1,0,0,0],[1,2,1,4,1,1,0,0],[3,2,0,1,1,0,0,1],[2,1,1,1,1,0,0,0],[4,6,2,0,3,0,0,0],[5,2,0,2,1,0,0,0],[1,3,1,0,1,1,0,0],[0,1,4,0,0,2,1,0],[3,1,4,0,2,0,0,0],[1,3,1,0,2,0,1,0],[6,5,0,0,3,1,0,0],[3,3,0,0,2,0,1,1],[2,1,2,1,1,1,0,0],[1,6,1,2,1,0,0,0],[1,3,0,2,0,2,0,0],[4,3,3,1,2,1,1,0],[3,1,1,1,2,0,0,0],[2,0,1,0,1,2,0,0],[2,5,1,1,1,1,1,0],[2,2,1,0,1,2,0,0],[1,2,0,1,1,0,0,0],[2,0,1,2,1,0,0,0],[2,2,1,2,2,0,0,0],[2,3,0,2,1,0,0,1],[3,4,4,2,0,2,0,0],[3,2,0,0,2,1,0,0],[3,4,0,0,2,0,0,1],[4,3,0,1,0,1,0,0],[1,5,2,1,3,0,0,0],[3,3,1,0,2,3,1,1],[1,1,3,2,1,1,0,0],[4,1,1,2,0,1,1,0],[3,2,1,0,0,2,0,0],[3,2,1,2,3,2,0,0],[2,3,1,2,3,3,0,0],[2,5,0,0,1,2,0,1],[2,4,0,6,1,5,0,1],[2,2,2,1,1,0,0,0],[2,1,1,2,0,2,0,0],[2,1,2,3,0,2,0,1],[5,2,2,5,1,2,0,0],[5,2,2,2,0,3,0,0],[3,2,0,2,0,0,0,0],[3,2,0,3,1,0,0,0],[3,2,1,2,0,1,0,0],[3,1,0,0,4,3,0,1],[3,0,0,0,1,3,0,0],[2,4,0,2,2,3,0,0],[5,2,1,2,3,1,0,0],[4,2,0,1,2,3,0,0],[2,0,0,0,3,2,1,0],[2,5,2,2,3,2,0,0],[2,4,0,1,1,0,0,0],[6,2,0,3,2,0,0,0],[2,2,0,3,2,2,1,0],[2,1,0,3,0,1,0,0],[4,1,2,4,1,0,0,0],[1,2,1,2,1,0,1,0],[1,1,0,1,3,0,0,0],[2,2,0,3,3,1,0,0],[2,2,0,4,0,2,0,0],[2,5,0,0,1,1,1,0],[3,0,2,3,1,1,1,1],[3,2,1,0,1,1,0,0],[0,3,0,3,1,3,1,0],[0,2,0,3,2,1,0,0],[2,3,3,1,1,2,0,0],[5,6,1,6,0,1,2,0],[1,2,1,3,3,1,0,0],[2,3,0,3,1,1,0,0],[3,2,0,0,2,0,1,0],[6,2,1,2,0,0,1,0],[0,3,0,4,1,5,0,0],[3,2,0,2,1,0,0,0],[4,2,0,3,0,1,0,0],[2,4,0,2,2,2,1,0],[4,3,3,2,3,1,1,0],[0,4,0,3,2,1,1,0],[1,2,1,4,1,1,0,0],[1,3,0,4,1,3,0,0],[3,3,1,5,1,3,0,1],[2,4,0,3,5,1,1,1],[1,3,2,4,3,1,1,0],[2,3,2,4,1,2,2,0],[3,2,1,1,3,2,1,0],[2,0,0,2,3,1,0,0],[4,2,0,3,1,1,0,0],[3,4,0,2,2,3,0,1],[1,1,0,2,2,1,2,0],[2,0,0,3,1,2,0,2],[3,0,1,4,2,1,0,0],[1,2,0,2,1,0,0,0],[2,6,0,2,2,2,0,1],[2,4,0,4,4,0,1,0],[1,4,0,1,2,3,1,0],[2,1,1,3,3,3,1,0],[2,3,0,3,2,2,0,1],[3,2,0,2,1,2,0,1],[4,6,0,1,0,2,0,0],[3,8,0,2,2,3,1,0],[0,4,2,4,3,1,0,0],[1,2,0,5,2,0,0,0],[2,2,1,0,0,1,0,0],[2,3,0,3,2,1,0,0],[1,2,0,1,0,3,1,1],[2,4,0,3,2,4,0,0],[2,3,0,2,4,4,0,1],[1,4,1,0,6,5,1,0],[2,6,0,1,6,2,0,1],[3,2,0,2,4,3,1,0],[2,1,1,0,3,1,0,0],[1,1,0,0,3,1,2,1],[1,3,2,0,4,4,0,0],[2,2,0,1,4,2,0,2],[2,3,0,0,3,3,0,1],[4,0,0,0,3,0,1,0],[2,3,0,0,1,2,1,0],[4,4,0,0,1,3,0,0],[2,5,0,0,6,1,0,0],[1,1,0,0,4,5,0,0],[2,1,0,0,2,3,0,1],[4,3,0,0,2,2,1,3],[3,2,0,0,2,2,0,0],[3,2,0,0,4,3,1,0],[2,1,0,0,5,4,2,1],[4,1,0,0,6,2,0,0],[1,3,0,0,1,6,1,1],[3,4,0,0,3,4,1,0],[1,2,0,1,6,3,2,1],[3,5,1,0,2,7,0,0],[3,4,0,0,6,4,1,1],[3,1,0,1,4,6,1,0],[5,3,0,0,1,4,2,0],[0,2,0,0,2,2,2,1],[5,2,0,0,4,2,1,0],[1,3,0,0,2,1,0,0],[2,2,0,0,5,3,2,0],[1,1,0,0,1,5,0,0],[2,4,0,0,3,4,0,0],[1,2,1,0,3,5,0,0],[3,5,0,0,4,2,0,2],[3,2,0,0,3,3,3,1],[4,6,0,0,3,3,0,1],[0,3,0,0,3,3,1,0],[1,3,0,0,3,6,1,1],[3,3,0,0,4,3,1,0],[4,5,0,0,7,3,1,1],[4,3,0,0,3,6,1,0],[4,2,0,0,10,3,1,0],[4,2,0,1,2,1,1,1],[2,2,0,0,5,2,4,0],[0,1,0,0,4,5,0,1],[1,2,0,0,6,2,1,1],[2,5,0,0,6,4,0,0],[6,1,0,0,6,2,2,1],[3,3,1,0,7,0,0,0],[3,0,0,0,6,6,1,1],[2,0,0,0,7,5,3,0],[4,4,0,0,5,2,0,1],[1,9,0,0,1,2,0,0],[0,3,1,0,8,5,0,1],[1,0,0,0,10,1,1,0],[1,1,0,0,9,3,2,0],[0,3,0,0,9,3,1,0],[3,1,0,0,7,2,0,0],[6,1,0,0,4,3,1,2],[4,0,1,0,10,2,1,1],[2,2,0,0,4,4,1,3],[4,4,0,0,9,9,0,2],[1,2,0,0,6,6,2,1],[1,3,0,0,9,5,2,0],[1,3,0,0,5,8,1,1],[2,3,0,0,14,5,2,1],[4,0,0,1,6,2,2,2],[1,2,0,0,8,5,0,2],[1,5,0,0,8,4,1,0],[1,1,0,0,3,5,1,0],[2,1,0,0,8,4,3,0],[0,2,0,0,9,5,2,1],[1,2,2,0,7,6,3,0],[2,3,1,0,7,6,2,1],[0,0,0,0,10,7,1,0],[2,3,0,1,4,3,3,0],[1,2,0,0,6,6,0,1],[4,1,0,0,6,7,3,0],[3,4,1,0,2,9,0,0],[3,2,0,0,7,7,3,2],[4,2,0,0,2,5,0,1],[1,2,0,0,5,8,2,0],[3,1,0,0,3,4,2,1],[2,3,0,0,8,3,1,1],[0,4,0,0,5,2,0,0],[2,2,0,0,6,7,2,1],[3,0,0,0,4,4,0,1],[0,1,0,0,9,5,2,1],[5,3,0,0,5,5,0,0],[2,0,0,0,5,6,0,1],[3,3,0,0,5,3,1,1],[2,3,0,0,7,6,4,0],[0,3,0,0,4,11,1,3],[2,2,0,0,2,3,1,0],[1,1,0,1,3,3,4,0],[2,0,0,0,4,3,2,4],[2,2,0,0,8,5,3,0],[0,1,0,0,6,7,1,3],[3,1,0,0,3,9,4,1],[1,2,1,0,4,3,0,1],[1,1,0,0,4,8,2,0],[2,1,0,0,1,5,2,1],[4,1,1,0,7,3,1,1],[2,3,1,0,5,9,1,1],[2,0,0,0,3,8,3,2],[1,0,0,0,2,7,3,1],[4,3,0,0,5,7,2,1],[2,2,0,0,3,6,4,4],[2,2,0,1,4,6,1,2],[4,2,0,0,0,9,1,2],[1,1,0,0,1,12,3,1],[1,0,0,0,3,5,2,2],[1,2,0,0,2,9,4,1],[0,5,0,0,2,8,4,0],[2,1,0,0,2,12,4,0],[2,1,0,0,0,4,3,1],[1,4,0,1,3,5,4,3],[2,1,0,0,3,12,1,1],[3,4,0,0,3,6,0,1],[3,0,0,0,1,4,1,1],[1,4,0,0,5,9,3,1],[0,3,0,1,3,5,2,3],[3,5,0,0,2,5,6,1],[3,5,0,0,3,9,3,2],[5,2,1,0,4,8,3,2],[0,4,0,1,1,10,1,1],[5,2,1,0,2,11,4,2],[1,1,0,0,2,8,2,1],[0,2,0,0,3,9,1,4],[3,4,0,0,0,8,4,6],[2,2,0,1,2,4,5,0],[0,2,0,0,3,7,0,1],[0,1,0,0,1,9,2,3],[3,1,0,0,5,10,3,3],[2,4,0,0,1,12,4,3],[2,2,0,1,1,9,4,4],[1,2,0,0,3,8,1,3],[1,3,0,0,1,8,7,2],[3,0,0,0,3,4,3,3],[1,2,1,1,3,7,5,1],[1,4,0,0,3,13,3,2],[0,3,0,0,2,7,2,4],[0,3,0,0,2,5,4,2],[1,4,0,0,0,16,6,1],[3,5,0,0,3,7,7,0],[2,3,0,0,2,7,2,2],[0,1,0,0,4,10,2,1],[1,4,0,0,2,7,2,3],[1,0,0,0,2,10,3,1],[2,3,0,0,3,11,3,1],[2,0,0,0,1,7,11,3],[2,2,1,0,1,11,3,1],[1,3,0,0,3,12,6,3],[1,2,0,0,2,23,3,2],[3,5,0,1,2,10,5,5],[1,2,0,0,1,12,5,3],[3,0,0,0,2,9,7,1],[2,3,0,1,0,8,5,4],[1,2,0,0,2,7,4,2],[0,2,0,0,2,12,2,2],[3,0,1,1,0,9,6,3],[2,2,1,0,1,14,3,3],[3,3,0,0,1,13,6,2],[4,1,0,0,1,11,1,3],[1,1,0,0,0,16,5,3],[1,4,0,1,2,5,1,3],[2,5,0,0,4,13,2,2],[2,5,0,0,2,5,3,3],[2,3,0,0,2,13,3,1],[4,5,0,1,0,13,7,2],[5,2,0,0,2,19,4,2],[6,1,0,0,1,11,2,1],[2,3,0,0,3,19,7,3],[1,1,0,1,1,9,4,2],[0,2,0,0,0,11,4,1],[4,1,0,0,2,14,3,2],[1,1,0,0,3,6,3,4],[3,5,0,1,0,14,8,3],[1,0,0,0,0,9,2,3],[1,0,0,0,3,9,4,1],[1,3,0,0,0,15,9,2],[1,0,1,1,2,11,3,4],[2,2,1,0,2,11,8,4],[2,2,0,1,0,11,14,6],[1,2,0,0,1,13,10,10],[1,1,0,0,0,11,2,4],[0,1,0,1,2,15,11,3],[2,2,0,0,2,8,4,3],[3,1,0,0,2,10,10,3],[1,3,0,0,1,9,7,6],[1,1,0,0,1,10,6,0],[3,2,0,0,0,12,8,2],[4,3,0,0,1,4,3,0],[3,2,0,0,1,6,11,2],[1,1,0,0,1,8,8,3],[4,1,0,0,0,9,6,6],[2,6,0,0,0,10,8,9],[1,1,1,0,0,10,3,6],[0,3,0,0,0,13,13,3],[1,1,0,0,1,6,8,3],[2,1,0,0,3,15,6,0],[1,2,1,0,1,12,9,7],[1,2,0,0,0,9,5,3],[2,1,0,0,3,9,5,9],[0,2,0,0,1,10,8,3],[2,1,0,0,0,7,4,2],[3,1,0,0,0,6,6,6],[1,1,0,0,0,9,4,2],[2,1,0,0,1,8,6,5],[1,3,0,0,1,8,9,5],[2,2,1,0,3,7,8,5],[1,2,0,0,2,7,9,6],[7,0,0,0,2,8,7,4],[1,3,0,0,0,5,8,7],[2,0,0,0,2,7,6,6],[1,2,0,0,1,3,10,8],[2,1,0,0,2,3,3,4],[3,3,0,0,1,4,7,4],[2,2,1,0,2,5,10,6],[2,0,0,0,3,5,6,8],[2,0,0,0,0,7,11,5],[1,0,1,0,0,7,8,3],[3,4,0,0,1,6,10,8],[1,1,0,0,2,6,7,4],[1,2,0,0,1,10,5,2],[0,0,0,0,2,8,22,3],[2,2,0,2,1,6,5,8],[3,3,0,0,1,7,12,2],[1,2,0,0,1,7,5,7],[1,0,0,0,1,5,8,9],[0,1,0,1,1,6,7,10],[2,3,0,0,0,6,3,3],[0,1,0,0,1,1,7,10],[3,1,0,0,1,3,6,12],[2,0,0,0,0,7,10,6],[1,0,0,0,0,5,5,6],[0,1,0,0,1,3,3,6],[0,1,0,0,1,6,5,8],[0,0,0,0,0,3,10,8],[1,0,0,0,2,4,7,6],[1,3,0,0,1,7,10,6],[2,6,0,0,1,7,12,6],[0,0,0,0,0,7,14,2],[1,1,0,0,1,2,2,10],[2,1,0,0,1,5,8,8],[0,4,0,0,1,9,8,8],[1,2,0,0,2,4,6,7],[3,1,0,0,0,5,7,7],[1,1,1,0,0,7,6,7],[1,1,0,1,1,1,5,6],[2,2,0,0,0,7,7,9],[0,2,0,0,0,11,9,6],[0,1,0,0,0,5,7,7],[0,0,0,0,0,4,8,8],[0,0,0,0,0,5,6,10],[0,0,0,0,2,7,15,8],[2,0,0,1,1,11,9,10],[0,2,0,0,0,4,4,12],[0,2,0,0,0,5,7,6],[0,2,0,0,0,5,4,8],[1,2,0,0,2,2,4,8],[0,1,0,0,0,2,8,8],[0,1,0,0,1,3,4,12],[2,1,0,1,1,6,6,7],[0,1,0,1,1,6,4,8],[8,2,0,0,3,8,10,16],[1,0,0,0,0,7,4,13],[2,1,0,0,1,4,3,11],[1,0,0,0,0,6,5,15],[1,4,0,0,2,7,9,11],[2,0,0,0,0,2,10,12],[2,2,0,1,0,7,10,9],[1,1,0,0,2,3,6,17],[1,1,0,0,0,4,3,9],[0,1,0,1,2,4,7,6],[2,2,0,0,1,2,2,9],[1,1,0,1,1,2,7,11],[1,1,0,0,0,2,7,14],[2,0,0,0,0,0,5,12],[1,1,0,0,1,4,9,12],[0,1,0,0,1,6,8,9],[1,0,0,1,0,3,5,6],[3,3,0,0,0,4,2,13],[2,3,0,0,1,2,5,18],[3,0,0,0,1,4,7,13],[3,0,1,1,0,2,7,9],[3,1,0,0,1,4,4,15],[2,1,0,0,3,2,7,13],[2,2,0,0,0,4,10,20],[0,0,0,0,2,4,9,16],[1,2,0,1,2,10,9,8],[0,1,0,0,0,1,6,18],[1,0,0,0,1,4,7,13],[0,2,0,0,1,1,3,13],[1,2,0,0,1,5,1,18],[2,1,0,0,0,2,7,11],[0,2,0,0,0,5,4,19],[2,1,0,0,0,3,4,19],[1,0,0,0,1,5,11,18],[2,1,0,0,1,3,3,13],[2,0,0,0,0,1,3,19],[0,2,0,0,0,4,7,17],[0,1,0,0,2,1,5,16],[4,2,0,0,1,2,7,13],[2,1,0,1,0,0,6,17],[0,0,1,0,1,3,11,14],[2,0,0,0,2,4,9,15],[0,3,0,1,0,2,6,13],[0,0,0,0,0,1,5,12],[1,1,0,0,0,1,6,15],[2,0,0,0,0,3,8,19],[2,2,0,0,0,4,3,14],[2,1,0,0,0,2,3,25],[0,1,0,0,1,2,10,14],[3,0,0,0,3,2,3,16],[1,0,0,0,1,4,6,22],[0,1,0,0,0,3,4,25],[0,0,0,0,0,2,6,18],[1,2,1,0,2,2,6,19],[2,0,0,0,0,2,3,23],[3,1,0,0,2,5,8,22],[1,1,0,0,0,4,3,14],[2,1,1,1,0,6,1,22],[1,0,0,0,0,6,7,26],[0,1,0,0,0,4,7,23],[0,2,0,0,1,5,3,19],[0,2,0,0,3,2,4,15],[0,0,0,0,0,4,8,19],[0,3,0,0,0,1,4,25],[1,3,0,1,0,4,10,26],[1,0,0,0,0,2,6,28],[2,2,0,0,0,2,4,21],[1,3,0,0,1,4,10,28],[3,1,0,0,1,2,5,31],[3,0,0,0,0,2,5,27],[4,0,0,1,2,0,3,24],[1,1,0,0,2,3,7,21],[0,1,0,0,1,3,3,26],[1,1,0,0,1,1,6,20],[2,3,0,0,0,2,4,30],[4,1,0,0,0,1,4,38],[1,0,0,0,0,4,2,17],[0,1,0,0,0,4,2,23],[0,0,0,0,1,1,6,31],[0,1,0,0,2,2,8,30],[0,0,1,1,0,1,5,20],[0,1,0,0,0,3,3,28],[0,2,0,0,0,3,3,31],[0,1,0,2,1,1,4,29],[1,2,0,0,0,2,6,29],[1,0,0,0,0,2,5,32],[4,1,0,0,0,1,4,26],[1,1,0,0,0,4,3,27],[1,1,0,0,1,2,1,35],[0,1,0,0,0,3,5,27],[0,0,0,0,0,1,2,33],[1,1,0,0,0,0,4,23],[0,0,0,0,1,2,1,36],[0,3,0,0,1,0,0,34],[1,2,0,0,0,1,2,32],[0,0,0,0,1,2,6,33],[1,1,0,0,0,0,6,33],[0,0,0,2,0,1,2,23],[0,1,0,0,0,2,4,31],[0,0,0,0,0,1,2,31],[1,0,0,1,0,2,4,28],[0,1,0,0,0,1,4,35],[1,0,0,0,0,2,4,26],[0,0,0,0,0,2,4,27],[0,2,0,0,0,1,1,31],[1,0,0,0,0,1,1,32],[0,1,0,0,0,1,0,31],[1,0,0,0,0,0,0,38],[1,0,0,0,1,1,3,31],[0,1,0,1,0,1,4,43],[2,0,0,0,0,0,1,34],[0,0,0,0,0,2,1,36],[1,0,0,0,0,0,0,28],[2,0,0,0,0,1,3,28],[0,0,0,0,0,2,1,36],[0,2,0,0,0,0,0,35],[1,1,0,0,0,0,1,19],[0,1,0,0,0,0,3,23],[1,1,0,0,0,0,1,30],[3,0,0,0,0,1,0,32],[0,0,0,0,0,1,1,30],[1,1,0,0,0,2,1,26],[1,0,0,0,0,1,0,27],[0,1,0,0,0,0,1,29],[1,1,0,0,0,0,1,30],[0,0,0,0,0,1,1,34],[0,0,0,0,0,1,1,22],[0,1,0,0,0,1,0,23],[0,0,0,0,0,0,0,31],[0,0,0,0,0,1,0,23],[0,0,0,0,0,0,1,35],[0,0,0,0,1,0,0,37],[0,0,0,0,0,0,0,24],[0,0,0,0,0,2,0,17],[1,1,0,1,0,2,0,29],[1,1,0,0,0,2,0,37],[0,0,0,0,0,3,1,35],[1,0,0,0,0,0,0,39],[1,1,0,0,0,0,0,29],[0,0,0,0,0,0,0,6]],"credits":21970},"by_note":{"winners":{"competitions":["allstate","bnp-paribas","porto-seguro","prudential","santander-transaction"],"better":5,"climbed":["bnp-paribas #46 -> #1","prudential #202 -> #1","santander-transaction #82 -> #54"]},"data":{"competitions":["amazon-access","dont-get-kicked","give-me-some-credit","mercedes","santander-satisfaction"],"better":2,"climbed":["amazon-access #74 -> #5"]},"task":{"competitions":["bioresponse","homesite","otto"],"better":3,"climbed":[]}},"single_table":13,"autofit_better":10,"p_coin":0.0461,"binom":[0.0001220703125,0.0015869140625,0.009521484375,0.034912109375,0.0872802734375,0.1571044921875,0.20947265625,0.20947265625,0.1571044921875,0.0872802734375,0.034912109375,0.009521484375,0.0015869140625,0.0001220703125],"plain_first":8,"tests":{"prudential":{"title":"Prudential Life Insurance Assessment","metric":"qwk","higher_is_better":true,"teams":2610,"first_place_score":0.6793895036454162,"ours":{"default":{"private":0.64623,"place":1360},"trick":{"private":0.68075,"place":1},"plain":{"private":0.64623,"place":1360}},"chart":{"plain":202,"autofit":1},"chart_scores":{"plain":0.6713334319776452,"autofit":0.6793895036454162},"note":"# Prudential Life Insurance Assessment\n\n- **Task:** each row is a life insurance application with about 125 anonymized features (product, age, height, weight, BMI, employment, insurance, family and medical history, and 48 binary medical keywords); `Response` is the applicant's risk level, an ordered grade from 1 to 8. The metric is quadratic weighted kappa (higher is better), and the submission holds `Id` and a whole-number `Response`.\n- **Trick:** treat `Response` as an ordered number, not eight classes: predict a value between the grades, then tune the cut points between grades on out-of-fold predictions to maximize kappa, instead of rounding. Every top solution did this.\n- **Data quirk:** the grades are noisy and kappa moves a lot between samples; the top teams found that public and private scores often disagreed, and chose robust models over the best cross-validation score.\n","credits":52490,"run":{"quoted_total":52490,"charged_total":52490,"cut_points":[2.9390344227323313,3.6551959373092555,4.380032476836483,4.859755743819511,5.674087399310009,6.236430534452804,6.859227800093717],"halfway_points":[1.5,2.5,3.5,4.5,5.5,6.5,7.5],"test_grades_changed_by_cut_points":10682},"fits":[{"what":"held-out fold (cut points)","fit_rows":47522,"pred_rows":11859,"columns":126,"quoted":21970,"used_before":0,"seconds":12.4,"used_after":21970,"charged":21970},{"what":"full training set","fit_rows":59381,"pred_rows":19765,"columns":126,"quoted":30520,"used_before":21970,"seconds":13.4,"used_after":52490,"charged":30520}]},"bnp-paribas":{"title":"BNP Paribas Cardif Claims Management","metric":"log_loss","higher_is_better":false,"teams":2920,"first_place_score":0.42037407875439253,"ours":{"trick":{"private":0.444,"place":94},"plain":{"private":0.44995,"place":598}},"chart":{"plain":46,"autofit":1},"chart_scores":{"plain":0.4399011043960291,"autofit":0.42037407875439253},"note":"# BNP Paribas Cardif Claims Management\n\n- **Task:** each row is an insurance claim; `target` is 1 when the claim suits accelerated approval. The metric is log loss (lower is better), and the submission holds `ID` and `PredictedProb`.\n- **Magic feature:** `v22` is a customer and `v40 - v50` a contract start date, so `{v22, v40 - v50}` identifies a contract with several claims. The target rarely changes within a contract: ordered by `v50`, the targets of a claim's previous and next claims in the same contract are the strongest features. Train and test claims share contracts.\n","credits":292765,"run":{"quoted_total":292765,"charged_total":292765,"rounding_decimals":4,"agreement_by_rounding":{"6":{"train_rows_with_a_known_previous_target":812,"agreement":0.9889},"5":{"train_rows_with_a_known_previous_target":2197,"agreement":0.9868},"4":{"train_rows_with_a_known_previous_target":2463,"agreement":0.9712},"3":{"train_rows_with_a_known_previous_target":2993,"agreement":0.9235},"2":{"train_rows_with_a_known_previous_target":6127,"agreement":0.7816},"1":{"train_rows_with_a_known_previous_target":16530,"agreement":0.7104}},"rows_in_a_contract":227557,"test_rows_with_a_neighbour_target":4812},"fits":[{"what":"plain","fit_rows":114321,"pred_rows":114393,"columns":131,"quoted":145938,"used_before":52490,"seconds":95.5,"used_after":198428,"charged":145938},{"what":"with the contract features","fit_rows":114321,"pred_rows":114393,"columns":134,"quoted":146827,"used_before":198428,"seconds":92.9,"used_after":345255,"charged":146827}]},"santander-transaction":{"title":"Santander Customer Transaction Prediction","metric":"roc_auc","higher_is_better":true,"teams":8751,"first_place_score":0.9257333909741262,"ours":{"trick":{"private":0.89866,"place":3926},"plain":{"private":0.89708,"place":4623}},"chart":{"plain":82,"autofit":54},"chart_scores":{"plain":0.919266804531306,"autofit":0.9212727959689321},"note":"# Santander Customer Transaction Prediction\n\n- **Task:** each row is a customer with 200 anonymized numeric features; `target` is 1 if they make a specific transaction. The metric is ROC AUC (higher is better), and the submission holds `ID_code` and a score.\n- **Magic feature:** for each `var_*` column, the count of each value in that column. Values that occur once behave differently from repeated ones.\n- **Data quirk:** about half the test rows are synthetic and not scored; a synthetic row has no value that is unique in its column. Count values over train plus the real test rows only: counting the synthetic rows too makes the feature fail on the leaderboard.\n","credits":943949,"run":{"quoted_total":943949,"charged_total":943949,"real_test_rows":100000,"synthetic_test_rows":100000},"fits":[{"what":"plain","fit_rows":200000,"pred_rows":200000,"columns":200,"quoted":420135,"used_before":345255,"seconds":169.1,"used_after":765390,"charged":420135},{"what":"with value counts","fit_rows":200000,"pred_rows":200000,"columns":400,"quoted":523814,"used_before":765390,"seconds":195.1,"used_after":1289204,"charged":523814}]}},"default_prudential":{"key":"prudential","settings":"TabPFN client defaults, random_state 0","quoted":30520,"charged":30520,"seconds":12.3},"credits_used":1341694,"credits_free":20000000,"credits_cap":3000000,"quoted":{"claude_cost_per_run_usd":{"mean":2.9,"median":2.64,"low":1.89,"high":4.28,"experiments":40,"words":"Agent usage averaged roughly $2.90 of Claude tokens per 40-experiment run (median $2.64, range $1.89 to $4.28), plus TabPFN API calls"},"notes_words":"a brief note summarizing basic facts from the competition description and forum, similar to the context a practitioner brings to a dataset","selection_words":"All scores are cross-validation scores on your training data, and the ensemble is chosen on those same rows.","seven_of_thirteen_words":"a single forward pass with TabPFN-4 would have taken first place in 7 out of 13 of these tabular Kaggle competitions","sources_words":"its description, evaluation, data description and winners pages, and its most voted forum topics (solution write-ups first)"},"repo":{"commit":"d1b77c5","date":"2026-12-07","version":"0.1.2"},"kaggle_rank":{"display_name":"Philipp Singer","username":"philippsinger","outside_source":{"what":"H2O.ai Data Scientist #1 In Kaggle Rankings","date":"2021-02-26","url":"https://salestechstar.com/?p=119439","words":"H2O.ai is proud to announce that employee Philipp Singer has won his place as the #1 Kaggle Grandmaster in the world."},"users":[{"Id":"37166","UserName":"philippsinger","DisplayName":"Psi","RegisterDate":"03/29/2012","PerformanceTier":"4","matched_by":["username"]}],"achievements":[{"UserId":"37166","AchievementType":"Competitions","Tier":"4","TierAchievementDate":"06/17/2020","CurrentRanking":"73","HighestRanking":"1","TotalGold":"38","TotalSilver":"13","TotalBronze":"0"},{"UserId":"37166","AchievementType":"Scripts","Tier":"3","TierAchievementDate":"10/29/2024","CurrentRanking":"346","HighestRanking":"254","TotalGold":"4","TotalSilver":"9","TotalBronze":"19"},{"UserId":"37166","AchievementType":"Discussion","Tier":"4","TierAchievementDate":"01/23/2020","CurrentRanking":"34","HighestRanking":"4","TotalGold":"181","TotalSilver":"260","TotalBronze":"1272"},{"UserId":"37166","AchievementType":"Datasets","Tier":"1","TierAchievementDate":"07/07/2025","CurrentRanking":"1858","HighestRanking":"928","TotalGold":"0","TotalSilver":"1","TotalBronze":"1"}]},"submissions":[{"key":"prudential","variant":"plain","slug":"prudential-life-insurance-assessment","file":"data/subs/prudential-plain.csv","description":"plain TabPFN-4 (autofit-check: Autofit's baseline model, no agent)","sent_utc":"2026-12-07T15:32:48Z","cli":"Submission ref: 59499322\n99 submissions remaining today.\nSuccessfully submitted to Prudential Life Insurance Assessment","ok":true},{"key":"prudential","variant":"trick","slug":"prudential-life-insurance-assessment","file":"data/subs/prudential-trick.csv","description":"TabPFN-4 + the note's trick (autofit-check: no agent)","sent_utc":"2026-12-07T15:32:53Z","cli":"Submission ref: 59499325\n98 submissions remaining today.\nSuccessfully submitted to Prudential Life Insurance Assessment","ok":true},{"key":"bnp-paribas","variant":"plain","slug":"bnp-paribas-cardif-claims-management","file":"data/subs/bnp-paribas-plain.csv","description":"plain TabPFN-4 (autofit-check: Autofit's baseline model, no agent)","sent_utc":"2026-12-07T15:41:45Z","cli":"Submission ref: 59499628\n99 submissions remaining today.\nSuccessfully submitted to BNP Paribas Cardif Claims Management","ok":true},{"key":"bnp-paribas","variant":"trick","slug":"bnp-paribas-cardif-claims-management","file":"data/subs/bnp-paribas-trick.csv","description":"TabPFN-4 + the note's trick (autofit-check: no agent)","sent_utc":"2026-12-07T15:41:53Z","cli":"Submission ref: 59499632\n98 submissions remaining today.\nSuccessfully submitted to BNP Paribas Cardif Claims Management","ok":true},{"key":"santander-transaction","variant":"plain","slug":"santander-customer-transaction-prediction","file":"data/subs/santander-transaction-plain.csv","description":"plain TabPFN-4 (autofit-check: Autofit's baseline model, no agent)","sent_utc":"2026-12-07T15:44:43Z","cli":"Submission ref: 59499730\n99 submissions remaining today.\nSuccessfully submitted to Santander Customer Transaction Prediction","ok":true},{"key":"santander-transaction","variant":"trick","slug":"santander-customer-transaction-prediction","file":"data/subs/santander-transaction-trick.csv","description":"TabPFN-4 + the note's trick (autofit-check: no agent)","sent_utc":"2026-12-07T15:44:49Z","cli":"Submission ref: 59499736\n98 submissions remaining today.\nSuccessfully submitted to Santander Customer Transaction Prediction","ok":true},{"key":"prudential","variant":"default","slug":"prudential-life-insurance-assessment","file":"data/subs/prudential-default.csv","description":"plain TabPFN-4, the client's default settings (autofit-check: no agent)","sent_utc":"2026-12-07T15:53:10Z","cli":"Submission ref: 59500085\n97 submissions remaining today.\nSuccessfully submitted to Prudential Life Insurance Assessment","ok":true}],"competitions":{"mercedes":{"Title":"Mercedes-Benz Greener Manufacturing","Subtitle":"Can you cut the time a Mercedes-Benz spends on the test bench?","HostSegmentTitle":"Featured","EnabledDate":"2017-05-30","DeadlineDate":"2017-07-10","RewardType":"USD","RewardQuantity":"25000.0000","TotalTeams":"3823","TotalCompetitors":"4032","TotalSubmissions":"75157","EvaluationAlgorithmName":"R^2 score (coefficient of determination)","slug":"mercedes-benz-greener-manufacturing"},"amazon-access":{"Title":"Amazon.com - Employee Access Challenge","Subtitle":"Predict an employee's access needs, given his/her job role","HostSegmentTitle":"Featured","EnabledDate":"2013-05-29","DeadlineDate":"2013-07-31","RewardType":"USD","RewardQuantity":"5000.0000","TotalTeams":"1686","TotalCompetitors":"1839","TotalSubmissions":"16870","EvaluationAlgorithmName":"Area Under Receiver Operating Characteristic Curve","slug":"amazon-employee-access-challenge"},"bioresponse":{"Title":"Predicting a Biological Response","Subtitle":"Predict a biological response of molecules from their chemical properties","HostSegmentTitle":"Featured","EnabledDate":"2012-03-16","DeadlineDate":"2012-06-15","RewardType":"USD","RewardQuantity":"20000.0000","TotalTeams":"698","TotalCompetitors":"791","TotalSubmissions":"8819","EvaluationAlgorithmName":"Log Loss","slug":"bioresponse"},"otto":{"Title":"Otto Group Product Classification Challenge","Subtitle":"Classify products into the correct category","HostSegmentTitle":"Featured","EnabledDate":"2015-03-17","DeadlineDate":"2015-05-18","RewardType":"USD","RewardQuantity":"10000.0000","TotalTeams":"3507","TotalCompetitors":"3841","TotalSubmissions":"43398","EvaluationAlgorithmName":"Multiclass Loss","slug":"otto-group-product-classification-challenge"},"dont-get-kicked":{"Title":"Don't Get Kicked!","Subtitle":"Predict if a car purchased at auction is a lemon","HostSegmentTitle":"Featured","EnabledDate":"2011-09-30","DeadlineDate":"2012-01-05","RewardType":"USD","RewardQuantity":"10000.0000","TotalTeams":"570","TotalCompetitors":"604","TotalSubmissions":"7261","EvaluationAlgorithmName":"Gini Index","slug":"DontGetKicked"},"give-me-some-credit":{"Title":"Give Me Some Credit","Subtitle":"Improve on the state of the art in credit scoring by predicting the probability that somebody will experience financial distress in the next two years.","HostSegmentTitle":"Featured","EnabledDate":"2011-09-19","DeadlineDate":"2011-12-15","RewardType":"USD","RewardQuantity":"5000.0000","TotalTeams":"924","TotalCompetitors":"996","TotalSubmissions":"7722","EvaluationAlgorithmName":"Area Under Receiver Operating Characteristic Curve","slug":"GiveMeSomeCredit"},"prudential":{"Title":"Prudential Life Insurance Assessment","Subtitle":"Can you make buying life insurance easier?","HostSegmentTitle":"Featured","EnabledDate":"2015-11-23","DeadlineDate":"2016-02-15","RewardType":"USD","RewardQuantity":"30000.0000","TotalTeams":"2610","TotalCompetitors":"2610","TotalSubmissions":"45348","EvaluationAlgorithmName":"QuadraticWeightedKappa","slug":"prudential-life-insurance-assessment","train_rows":59381,"test_rows":19765,"columns":126,"grades":{"1":6207,"2":6552,"3":1013,"4":1428,"5":5432,"6":11233,"7":8027,"8":19489},"column_groups":{"Product_Info":7,"Ins_Age":1,"Ht":1,"Wt":1,"BMI":1,"Employment_Info":6,"InsuredInfo":7,"Insurance_History":8,"Family_Hist":5,"Medical_History":41,"Medical_Keyword":48}},"santander-satisfaction":{"Title":"Santander Customer Satisfaction","Subtitle":"Which customers are happy customers?","HostSegmentTitle":"Featured","EnabledDate":"2016-03-02","DeadlineDate":"2016-05-02","RewardType":"USD","RewardQuantity":"60000.0000","TotalTeams":"5115","TotalCompetitors":"5688","TotalSubmissions":"93333","EvaluationAlgorithmName":"Area Under Receiver Operating Characteristic Curve","slug":"santander-customer-satisfaction"},"bnp-paribas":{"Title":"BNP Paribas Cardif Claims Management","Subtitle":"Can you accelerate BNP Paribas Cardif's claims management process?","HostSegmentTitle":"Featured","EnabledDate":"2016-02-03","DeadlineDate":"2016-04-18","RewardType":"USD","RewardQuantity":"30000.0000","TotalTeams":"2920","TotalCompetitors":"3283","TotalSubmissions":"54337","EvaluationAlgorithmName":"Log Loss","slug":"bnp-paribas-cardif-claims-management","train_rows":114321,"test_rows":114393,"columns":131,"share_of_ones":0.7612},"santander-transaction":{"Title":"Santander Customer Transaction Prediction","Subtitle":"Can you identify who will make a transaction?","HostSegmentTitle":"Featured","EnabledDate":"2019-02-13","DeadlineDate":"2019-04-10","RewardType":"USD","RewardQuantity":"65000.0000","TotalTeams":"8751","TotalCompetitors":"9787","TotalSubmissions":"104129","EvaluationAlgorithmName":"Area Under Receiver Operating Characteristic Curve","slug":"santander-customer-transaction-prediction","train_rows":200000,"test_rows":200000,"columns":200,"share_of_ones":0.1005},"allstate":{"Title":"Allstate Claims Severity","Subtitle":"How severe is an insurance claim?","HostSegmentTitle":"Recruitment","EnabledDate":"2016-10-10","DeadlineDate":"2016-12-12","RewardType":"Jobs","RewardQuantity":"1.0000","TotalTeams":"3045","TotalCompetitors":"3045","TotalSubmissions":"52353","EvaluationAlgorithmName":"Mean Absolute Error","slug":"allstate-claims-severity"},"home-depot":{"Title":"Home Depot Product Search Relevance","Subtitle":"Predict the relevance of search results on homedepot.com","HostSegmentTitle":"Featured","EnabledDate":"2016-01-18","DeadlineDate":"2016-04-25","RewardType":"USD","RewardQuantity":"40000.0000","TotalTeams":"2123","TotalCompetitors":"2551","TotalSubmissions":"35492","EvaluationAlgorithmName":"Root Mean Squared Error","slug":"home-depot-product-search-relevance"},"recruit-restaurant":{"Title":"Recruit Restaurant Visitor Forecasting","Subtitle":"Predict how many future visitors a restaurant will receive","HostSegmentTitle":"Featured","EnabledDate":"2017-11-28","DeadlineDate":"2018-02-06","RewardType":"USD","RewardQuantity":"25000.0000","TotalTeams":"2148","TotalCompetitors":"2426","TotalSubmissions":"39869","EvaluationAlgorithmName":"Root Mean Squared Logarithmic Error","slug":"recruit-restaurant-visitor-forecasting"},"rossmann":{"Title":"Rossmann Store Sales","Subtitle":"Forecast sales using store, promotion, and competitor data","HostSegmentTitle":"Featured","EnabledDate":"2015-09-30","DeadlineDate":"2015-12-14","RewardType":"USD","RewardQuantity":"35000.0000","TotalTeams":"3298","TotalCompetitors":"3735","TotalSubmissions":"70114","EvaluationAlgorithmName":"Root Mean Square Percentage Error","slug":"rossmann-store-sales"},"homesite":{"Title":"Homesite Quote Conversion","Subtitle":"Which customers will purchase a quoted insurance plan?","HostSegmentTitle":"Featured","EnabledDate":"2015-11-09","DeadlineDate":"2016-02-08","RewardType":"USD","RewardQuantity":"20000.0000","TotalTeams":"1755","TotalCompetitors":"1916","TotalSubmissions":"36264","EvaluationAlgorithmName":"Area Under Receiver Operating Characteristic Curve","slug":"homesite-quote-conversion"},"porto-seguro":{"Title":"Porto Seguro’s Safe Driver Prediction","Subtitle":"Predict if a driver will file an insurance claim next year.","HostSegmentTitle":"Featured","EnabledDate":"2017-09-29","DeadlineDate":"2017-11-29","RewardType":"USD","RewardQuantity":"25000.0000","TotalTeams":"5156","TotalCompetitors":"5784","TotalSubmissions":"93568","EvaluationAlgorithmName":"Normalized Gini Index","slug":"porto-seguro-safe-driver-prediction"}}};
+const C = {ours: "#bd9625", theirs: "#768edc", ivory: "#efe8d6", mute: "#b8c2b4", line: "#3a5a48", bg: "#132b20", grid: "rgba(239,232,214,.14)", good: "#0aac23", warn: "#fbb315", dim: "#4c6b58"};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const int = n => Math.round(n).toLocaleString("en");
+const and = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a.join("");
+const f5 = v => Number(v).toFixed(5);
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = x => { const m = String(x).match(/^(\d{2})\/(\d{2})\/(\d{4})/) || String(x).match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return String(x); const [y, mo, d] = m[1].length === 4 ? [m[1], m[2], m[3]] : [m[3], m[1], m[2]]; return `${+d} ${MON[+mo - 1]} ${y}`; };
+const pl = p => p === 1 ? "1st" : p === 2 ? "2nd" : "#" + int(p);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const T = (x, y, s, o = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${o.c || C.mute}" font-family="Space Mono" font-size="${o.fs || 14}" font-weight="${o.w || 400}" text-anchor="${o.a || "start"}" paint-order="stroke" stroke="${o.bg || C.bg}" stroke-width="6" stroke-linejoin="round"${o.cls ? ` class="${o.cls}"` : ""}${o.id ? ` id="${o.id}"` : ""}>${esc(s)}</text>`;
+const fig = (id, draw) => { const svg = document.querySelector(`#${id} svg`); const go = () => { const W = svg.clientWidth, H = svg.clientHeight; if (W && H) { svg.innerHTML = draw(W, H, W < 560, svg); svg.dispatchEvent(new Event("drawn")); } }; const ro = new ResizeObserver(go); ro.observe(svg); return {svg, go}; };
+const KEYS = ["prudential", "bnp-paribas", "santander-transaction"];
+const NAME = {prudential: "Prudential", "bnp-paribas": "BNP Paribas", "santander-transaction": "Santander Transaction"};
+const t = k => D.tests[k], ours = (k, v) => t(k).ours[v];
+const q = D.quoted.claude_cost_per_run_usd;
+const nb = x => esc(x).replace(/TabPFN-4/g, '<span class="nw">TabPFN-4</span>');
+
+$("#commit").textContent = D.repo.commit; $("#commit2").textContent = D.repo.commit; $("#commit3").textContent = D.repo.commit;
+$("#credits").textContent = int(D.credits_used);
+
+// ---- terms: a tap or hover shows the definition
+const DEF = {
+  cc: ["Claude Code", "Anthropic’s coding assistant. It works in a terminal and can run commands."],
+  agent: ["Agent", "Claude given tools and a goal, running one experiment after another without asking."],
+  tabpfn: ["TabPFN-4", "Prior Labs’ model for tables. Give it past rows with their outcomes and it predicts new rows in one pass, without training on your data."],
+  plain: ["Plain TabPFN-4", "TabPFN-4 on its own: no agent, no extra columns, with Autofit’s own baseline settings."],
+  kaggle: ["Kaggle", "A site where data scientists compete to predict a hidden test set. Finished competitions still score new entries."],
+  private: ["Private leaderboard", "A competition’s final ranking, scored on a hidden part of the test set that nobody could tune on."],
+  note: ["The note", "A short brief on each competition that Autofit’s agent got as competition-notes.md, written from the competition’s pages and its most voted forum posts, solution write-ups first."],
+  cut: ["Cut points", "The boundaries that turn a predicted number into a grade. Rounding puts them halfway between grades."],
+  kappa: ["Quadratic weighted kappa", "1 means every grade right, 0 no better than chance, and a near miss costs less than a far one."],
+  logloss: ["Log loss", "How far the predicted chances were from what happened. Lower is better."],
+  auc: ["AUC", "The chance that a random customer who made the transaction is ranked above one who didn’t. 1 is perfect, 0.5 is chance."],
+  apache: ["Apache 2.0", "A licence that lets anyone use, change and share the code."],
+  weights: ["Weights", "The trained model itself, as files anyone could download and run on their own machine."],
+  meta: ["Meta Kaggle", "A dataset Kaggle publishes about itself: every team’s final scores and every user’s rankings."],
+  late: ["Late submission", "An entry sent after a competition closed. Kaggle still scores it on the private leaderboard, and we place it among the original teams."],
+  cv: ["Cross-validation", "Split the table into folds; each fold in turn is scored by a model fitted on the others."],
+};
+const pop = $("#pop"); let popFor = null;
+const showPop = el => { const d = DEF[el.dataset.k]; if (!d) return; pop.innerHTML = `<b>${esc(d[0])}</b>${esc(d[1])}`; pop.style.display = "block";
+  const r = el.getBoundingClientRect(), w = pop.offsetWidth; pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + "px";
+  pop.style.top = (r.bottom + 8 + pop.offsetHeight > innerHeight ? r.top - pop.offsetHeight - 8 : r.bottom + 8) + "px"; popFor = el; };
+const hidePop = () => { pop.style.display = "none"; popFor = null; };
+document.addEventListener("click", e => { const el = e.target.closest(".term"); if (el) { popFor === el && !matchMedia("(hover: hover)").matches ? hidePop() : showPop(el); } else if (!e.target.closest("#pop")) hidePop(); });
+document.addEventListener("mouseover", e => { const el = e.target.closest(".term"); if (el && matchMedia("(hover: hover)").matches) showPop(el); });
+document.addEventListener("mouseout", e => { const el = e.target.closest(".term"); if (el && popFor === el && matchMedia("(hover: hover)").matches) hidePop(); });
+document.addEventListener("focusin", e => { const el = e.target.closest(".term"); if (el) showPop(el); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") hidePop(); const el = e.target.closest && e.target.closest(".term"); if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); popFor === el ? hidePop() : showPop(el); } });
+addEventListener("scroll", hidePop, {passive: true});
+
+// ---- hover tips on chart marks
+const tip = $("#tip");
+document.addEventListener("pointermove", e => { const el = e.target.closest && e.target.closest("[data-tip]");
+  if (!el) { tip.style.display = "none"; return; } tip.textContent = el.dataset.tip; tip.style.display = "block";
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 10, e.clientX + 14) + "px"; tip.style.top = (e.clientY + 16) + "px"; });
+
+const steps = (group, set) => $$(`${group} [data-s]`).forEach(b => b.addEventListener("click", () => set(+b.dataset.s)));
+const mark = (group, s) => $$(`${group} [data-s]`).forEach(b => { b.classList.toggle("on", +b.dataset.s === s); b.setAttribute("aria-pressed", +b.dataset.s === s); });
+const piece = (filled, c, r = 10) => filled ? `<circle r="${r}" fill="${c}"/><circle r="${r * .35}" fill="${C.bg}"/>` : `<circle r="${r}" fill="${C.bg}" stroke="${c}" stroke-width="3"/>`;
+
+// ---- hero: pieces stepped along the three leaderboards
+let heroStep = 1, heroX = null;
+const heroCap = {
+  1: () => `Plain TabPFN-4, built exactly as Autofit’s own baseline: ${and(KEYS.map(k => `${pl(ours(k, "plain").place)} at ${NAME[k]}`))}.`,
+  2: () => `Add only the note’s trick, no agent: Prudential reaches 1st (${f5(ours("prudential", "trick").private)}, above the winning team’s ${f5(t("prudential").first_place_score)}). BNP Paribas rises to ${pl(ours("bnp-paribas", "trick").place)}, Santander to ${pl(ours("santander-transaction", "trick").place)}.`,
+  3: () => `Prior Labs’ chart: Autofit reached ${and(KEYS.map(k => pl(t(k).chart.autofit)))}, from plain places of ${and(KEYS.map(k => pl(t(k).chart.plain)))}, far above our plain. At BNP Paribas and Santander the chart’s plain alone already beats our plain with the trick, so those two can’t say how much of Autofit’s climb the trick explains. Prudential can.`,
+};
+const hero = fig("f-hero", (W, H, narrow) => {
+  const m = {l: narrow ? 12 : 230, r: 40, t: 14, b: 36}, X = p => m.l + Math.log10(p) / 4 * (W - m.l - m.r), band = (H - m.t - m.b) / 3;
+  heroX = {X, band, m};
+  let s = "";
+  [1, 10, 100, 1000, 10000].forEach(p => { s += `<line x1="${X(p)}" x2="${X(p)}" y1="${m.t}" y2="${H - m.b + 4}" stroke="${C.grid}"/>` + T(X(p), H - 10, pl(p), {a: "middle", fs: 13}); });
+  KEYS.forEach((k, i) => {
+    const y0 = m.t + band * (i + .5), r = t(k);
+    s += narrow ? T(m.l, y0 - 26, `${NAME[k]} · ${int(r.teams)} teams`, {c: C.ivory, fs: 14}) : T(m.l - 20, y0 - 2, NAME[k], {a: "end", c: C.ivory, fs: 16}) + T(m.l - 20, y0 + 17, `${int(r.teams)} teams`, {a: "end", fs: 12.5});
+    const yo = y0 + 10, yt = y0 - 12;
+    s += `<line class="fade" id="tr-${i}" x1="${X(ours(k, "plain").place)}" x2="${X(ours(k, "trick").place)}" y1="${yo}" y2="${yo}" stroke="${C.ours}" stroke-width="2.5" stroke-dasharray="4 5" opacity="0"/>`;
+    s += `<g class="pc" id="op-${i}" data-tip="${esc(`${NAME[k]}, ours: plain ${pl(ours(k, "plain").place)} (${f5(ours(k, "plain").private)}), with the trick ${pl(ours(k, "trick").place)} (${f5(ours(k, "trick").private)})`)}" style="transform:translate(${X(ours(k, "plain").place)}px,${yo}px)">${piece(false, C.ours)}<circle r="17" fill="transparent"/></g>`;
+    s += `<g class="pc" id="of-${i}" style="transform:translate(${X(ours(k, "plain").place)}px,${yo}px);opacity:0">${piece(true, C.ours)}</g>`;
+    s += T(0, 0, "", {id: `ol-${i}`, c: C.ivory, fs: 13.5, w: 700, cls: "fade"});
+    s += `<g class="fade" id="ch-${i}" opacity="0"><line x1="${X(r.chart.plain)}" x2="${X(r.chart.autofit)}" y1="${yt}" y2="${yt}" stroke="${C.theirs}" stroke-width="2.5"/>`
+      + `<g transform="translate(${X(r.chart.plain)},${yt})" data-tip="${esc(`${NAME[k]}, Prior Labs’ chart: plain TabPFN-4 ${pl(r.chart.plain)}`)}">${piece(false, C.theirs, 8)}</g>`
+      + `<g transform="translate(${X(r.chart.autofit)},${yt})" data-tip="${esc(`${NAME[k]}, Prior Labs’ chart: Autofit ${pl(r.chart.autofit)}`)}">${piece(true, C.theirs, 8)}</g>`
+      + T(X(r.chart.plain) + 13, yt + 5, pl(r.chart.plain), {fs: 12.5}) + T(X(r.chart.autofit) + 13, yt + 5, pl(r.chart.autofit), {fs: 12.5, c: "#c9d3ff", w: 700}) + `</g>`;
+  });
+  return s;
+});
+const heroSet = (s, instant) => {
+  heroStep = s; mark("#hero", s); $("#hero-cap").textContent = heroCap[s]();
+  if (!heroX) return;
+  const {X} = heroX;
+  KEYS.forEach((k, i) => {
+    const p = s >= 2 ? ours(k, "trick").place : ours(k, "plain").place, x = X(p), yo = heroX.m.t + heroX.band * (i + .5) + 10;
+    const op = $(`#op-${i}`), of = $(`#of-${i}`), ol = $(`#ol-${i}`), tr = $(`#tr-${i}`), ch = $(`#ch-${i}`);
+    if (!op) return;
+    if (instant) [op, of, ol, tr, ch].forEach(el => { el.style.transition = "none"; });
+    op.style.transform = `translate(${x}px,${yo}px)`; of.style.transform = `translate(${x}px,${yo}px)`;
+    of.style.opacity = s >= 2 ? 1 : 0; tr.setAttribute("opacity", s >= 2 ? .8 : 0); ch.setAttribute("opacity", s >= 3 ? 1 : 0);
+    ol.textContent = pl(p); ol.setAttribute("x", (x + 15).toFixed(1)); ol.setAttribute("y", (yo + 5).toFixed(1));
+  });
+};
+hero.svg.addEventListener("drawn", () => heroSet(heroStep, true));
+steps("#hero", heroSet);
+heroSet(still ? 2 : 1);
+if (!still) { let played = false; new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !played) { played = true; setTimeout(() => { if (heroStep === 1) heroSet(2); }, 900); ob.disconnect(); } }, {threshold: .5}).observe($("#hero")); }
+
+// ---- the post's claims, each with its verdict
+const kr = D.kaggle_rank;
+const rankVerdict = () => {
+  if (!kr || !kr.achievements || !kr.achievements.length) return ["none", "Being checked", "Kaggle’s rankings table is still downloading."];
+  const comp = kr.achievements.filter(a => a.AchievementType === "Competitions");
+  const best = Math.min(...comp.map(a => +a.HighestRanking || Infinity));
+  const acct = kr.users.find(u => comp.some(a => a.UserId === u.Id)) || kr.users[0] || {};
+  return best === 1 ? ["good", "Holds", `Kaggle’s own data: the account ${acct.UserName} reached 1st in the competitions ranking.`] : ["warn", "Not as stated", `Kaggle’s own data: highest competitions ranking, ${isFinite(best) ? best : "none recorded"}.`];
+};
+const rv = rankVerdict();
+const CLAIMS = [
+  ["“Today, we open source our Kaggle Grandmaster’s full playbook.”", "warn", "Holds for the plug-in, not for the model it needs", "TabPFN-4 itself runs only on Prior Labs’ metered servers.", "open"],
+  ["“Philipp Singer reached world No. 1 on Kaggle.”", rv[0], rv[1], rv[2], "rank"],
+  ["“Autofit runs the loop: features, validation, ensembling.”", "good", "Holds", "The code does what the post says; the blend is scored on the rows that chose it, as the post admits.", "loop"],
+  ["“Predictions that beat the TabPFN-4 baseline.”", "warn", "Holds on Kaggle, with catches", `${D.autofit_better} of ${D.single_table} competitions; the notes named a top team’s trick on 3 of Autofit’s 4 climbs, and at Prudential the trick alone is 1st.`, "beat"],
+  ["“Todays Advent of TabPFN-4 challenge…”", "none", "An invitation, nothing to check", "", "advent"],
+];
+$("#claims").innerHTML = `<tbody>${CLAIMS.map(([qt, st, v, why, id]) => `<tr><td class="q">${esc(qt)}</td><td><span class="st ${st}">${esc(v)}</span>${why ? `<span class="v">${esc(why)}</span>` : ""}</td><td class="a"><a href="#${id}">see it →</a></td></tr>`).join("")}</tbody>`;
+
+// ---- the 13 competitions, each note a click away
+const single = D.notes.filter(n => n.plain_place != null);
+const order = {winners: 0, data: 1, task: 2};
+single.sort((a, b) => order[a.label] - order[b.label] || b.plain_place - a.plain_place);
+const LAB = {winners: "a top team’s trick", data: "a fact about the data", task: "the task only"};
+const climbed = single.filter(n => n.plain_place > 2), climbedTrick = climbed.filter(n => n.label === "winners");
+$("#beat-st").textContent = "Holds on Kaggle, with two catches";
+$("#h-beat").innerHTML = nb(`Autofit beat plain TabPFN-4 on ${D.autofit_better} of ${D.single_table}, but the notes named a top team’s trick on ${climbedTrick.length} of its ${climbed.length} climbs`);
+$("#f-cross").innerHTML = `<thead><tr><th>Competition</th><th class="hide">The note hands over</th><th style="text-align:right">Plain</th><th style="text-align:right">Autofit</th><th>Autofit’s score</th></tr></thead><tbody>`
+  + single.map(n => `<tr class="${n.label}" data-key="${esc(n.key)}" tabindex="0"><td>${esc(n.title)}</td><td class="hide"><span class="tag ${n.label}">${esc(LAB[n.label])}</span></td><td class="n">${pl(n.plain_place)}</td><td class="n">${pl(n.autofit_place)}</td><td><span class="res ${n.autofit_vs_plain === "better" ? "good" : "bad"}">${n.autofit_vs_plain === "better" ? "better" : "slightly lower"}</span></td></tr>`).join("") + `</tbody>`;
+const showNote = key => {
+  const n = D.notes.find(x => x.key === key); if (!n) return;
+  $$("#f-cross tbody tr").forEach(r => r.classList.toggle("sel", r.dataset.key === key));
+  $("#pn-t").textContent = n.title;
+  $("#pn-m").innerHTML = `<span class="tag ${n.label}">${esc(LAB[n.label])}</span> · plain ${pl(n.plain_place)} → Autofit ${pl(n.autofit_place)} · ${int(n.words)} words`;
+  // the note is Markdown: a "#" title (the panel already shows it), then one-line bullets with **bold** labels and `code`
+  const inline = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  let html = "", open = false;
+  n.text.split("\n").forEach(l => { if (!l.trim() || /^#\s/.test(l)) return;
+    const li = /^\s*[-*]\s+/.test(l), hit = n.evidence && l.includes(n.evidence);
+    if (li && !open) { html += "<ul>"; open = true; } if (!li && open) { html += "</ul>"; open = false; }
+    html += li ? `<li${hit ? ' class="hit"' : ""}>${inline(l.replace(/^\s*[-*]\s+/, ""))}</li>` : `<p${hit ? ' class="hit"' : ""}>${inline(l)}</p>`; });
+  if (open) html += "</ul>";
+  $("#pn-x").innerHTML = html + `<p class="from">qa/kaggle/notes/${esc(n.key)}.md, given to the agent as competition-notes.md${n.evidence ? " · highlighted: the line the label rests on" : ""}</p>`; $("#pn-x").scrollTop = 0;
+};
+$$("#f-cross tbody tr").forEach(r => { const go = () => { showNote(r.dataset.key); if (innerWidth < 1000) $("#panel").scrollIntoView({behavior: still ? "auto" : "smooth", block: "nearest"}); };
+  r.addEventListener("click", go); r.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+showNote("prudential");
+const CH = [["all", `All ${single.length}`], ["winners", `a top team’s trick · ${single.filter(n => n.label === "winners").length}`], ["data", `a fact about the data · ${single.filter(n => n.label === "data").length}`], ["task", `the task only · ${single.filter(n => n.label === "task").length}`]];
+$("#chips").innerHTML = CH.map(([k, l]) => `<button class="btn${k === "all" ? " on" : ""}" data-f="${k}" aria-pressed="${k === "all"}">${esc(l)}</button>`).join("");
+$$("#chips .btn").forEach(b => b.addEventListener("click", () => { const f = b.dataset.f;
+  $$("#chips .btn").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+  $$("#f-cross tbody tr").forEach(r => r.classList.toggle("off", f !== "all" && !r.classList.contains(f))); }));
+
+$("#seven").textContent = `The launch post says a single forward pass “${D.quoted.seven_of_thirteen_words.replace(/^a single forward pass with TabPFN-4 /, "")}”; its chart shows plain TabPFN-4 1st on ${D.plain_first} of the 13.`;
+
+// ---- the coin
+$("#h-odds").textContent = `A fair coin wins ${D.autofit_better} or more of ${D.single_table} about one time in ${Math.round(1 / D.p_coin)} (p = ${D.p_coin.toFixed(3)})`;
+fig("f-odds", (W, H, narrow) => {
+  const m = {l: 8, r: 8, t: 26, b: 28}, n = D.binom.length, bw = (W - m.l - m.r) / n, mx = Math.max(...D.binom);
+  let s = "";
+  D.binom.forEach((p, i) => { const h = Math.max(1, (H - m.t - m.b) * p / mx), x = m.l + i * bw;
+    s += `<rect x="${(x + 2).toFixed(1)}" y="${(H - m.b - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i >= D.autofit_better ? C.ours : C.dim}" data-tip="${esc(`${i} wins of 13: ${(p * 100).toFixed(2)}%`)}"/>` + T(x + bw / 2, H - 8, String(i), {a: "middle", fs: narrow ? 10 : 12}); });
+  return s + T(m.l + D.autofit_better * bw, m.t - 10, `${D.autofit_better} or more: ${(D.p_coin * 100).toFixed(1)}%`, {c: "#ffe38a", fs: 13.5});
+});
+
+// ---- Prudential: draggable cut points over the held-out predictions
+const HO = D.holdout, pr = t("prudential");
+if (HO) {
+  const K = HO.classes.length, BIN = HO.bin, NB = HO.grid.length, lo = HO.lo;
+  const center = b => (lo + b + .5) * BIN;
+  const trueN = Array(K).fill(0); HO.grid.forEach(r => r.forEach((c, g) => trueN[g] += c));
+  const ROUND = HO.classes.slice(1).map((c, i) => (HO.classes[i] + c) / 2), AUTO = HO.cut_points.slice();
+  let cuts = ROUND.slice(), active = null, focusH = null;
+  const graded = cs => { const given = Array(K).fill(0), obs = Array.from({length: K}, () => Array(K).fill(0));
+    let j = 0; for (let b = 0; b < NB; b++) { const v = center(b); while (j < cs.length && cs[j] <= v) j++; HO.grid[b].forEach((c, g) => { obs[g][j] += c; given[j] += c; }); }
+    return {given, obs}; };
+  const kappaOf = cs => { const {obs} = graded(cs), N = HO.rows, row = obs.map(r => r.reduce((a, b) => a + b, 0)), col = Array(K).fill(0);
+    obs.forEach(r => r.forEach((c, j) => col[j] += c)); let num = 0, den = 0;
+    for (let i = 0; i < K; i++) for (let j = 0; j < K; j++) { const w = (i - j) ** 2 / (K - 1) ** 2; num += w * obs[i][j]; den += w * row[i] * col[j] / N; }
+    return 1 - num / den; };
+  const changed = cs => { let n = 0; for (let b = 0; b < NB; b++) { const v = center(b), a = ROUND.filter(c => c <= v).length, z = cs.filter(c => c <= v).length; if (a !== z) n += HO.grid[b].reduce((x, y) => x + y, 0); } return n; };
+  const kR = kappaOf(ROUND), kA = kappaOf(AUTO);
+  $("#cut-presets").innerHTML = `<button class="btn on" data-p="round">Round to the nearest grade<span class="v">${kR.toFixed(3)}</span></button><button class="btn" data-p="auto">Autofit’s cut points, the note’s trick<span class="v">${kA.toFixed(3)}</span></button>`;
+  const disp = 5; // display bins of 0.05
+  let geo = null;
+  const cutsFig = fig("f-cuts", (W, H, narrow) => {
+    const m = {l: narrow ? 8 : 20, r: narrow ? 8 : 20, t: 34, b: 34}, X = v => m.l + (v - 1) / 7 * (W - m.l - m.r), Xi = x => 1 + (x - m.l) / (W - m.l - m.r) * 7;
+    const tot = []; for (let b = 0; b < NB; b += disp) { let c = 0; for (let k = b; k < Math.min(NB, b + disp); k++) c += HO.grid[k].reduce((x, y) => x + y, 0); tot.push([center(b) - BIN / 2, c]); }
+    const mx = Math.max(...tot.map(d => d[1])), Y = c => H - m.b - c / mx * (H - m.t - m.b);
+    geo = {X, Xi, m, H, W};
+    let s = `<g id="cut-regions"></g>`;
+    tot.forEach(([v, c]) => { s += `<rect x="${X(v).toFixed(1)}" y="${Y(c).toFixed(1)}" width="${Math.max(1, X(v + disp * BIN) - X(v) - 1).toFixed(1)}" height="${(H - m.b - Y(c)).toFixed(1)}" fill="#6f8f7b" opacity=".85"/>`; });
+    s += `<line x1="${X(1)}" x2="${X(8)}" y1="${H - m.b}" y2="${H - m.b}" stroke="${C.line}" stroke-width="2"/>`;
+    for (let k = 1; k <= 8; k++) s += T(X(k), H - 10, String(k), {a: "middle", fs: 13});
+    s += T(X(1), m.t - 18, narrow ? "prediction per applicant" : "TabPFN-4’s prediction for each held-out applicant", {fs: 12.5});
+    return s + `<g id="cut-handles"></g>`;
+  });
+  const drawDyn = () => {
+    if (!geo) return; const {X, m, H} = geo, svg = cutsFig.svg, edges = [1, ...cuts, 8];
+    let r = ""; edges.slice(0, -1).forEach((a, i) => { const b = edges[i + 1]; r += `<rect x="${X(a).toFixed(1)}" y="${m.t}" width="${Math.max(0, X(b) - X(a)).toFixed(1)}" height="${H - m.t - m.b}" fill="${i % 2 ? "rgba(239,232,214,.07)" : "rgba(239,232,214,.0)"}"/>`
+      ; });
+    let gl = ""; edges.slice(0, -1).forEach((a, i) => { const b = edges[i + 1]; if (X(b) - X(a) > 22) gl += T((X(a) + X(b)) / 2, m.t + 16, String(i + 1), {a: "middle", c: "#ffe38a", fs: 14, w: 700}); });
+    const rg = svg.querySelector("#cut-regions"); if (rg) rg.innerHTML = r;
+    let h = ""; ROUND.forEach(v => { h += `<line x1="${X(v)}" x2="${X(v)}" y1="${H - m.b}" y2="${H - m.b + 7}" stroke="${C.mute}" stroke-width="2"/>`; });
+    cuts.forEach((v, i) => { h += `<g class="hd" data-h="${i}" tabindex="0" role="slider" aria-label="Boundary between grade ${i + 1} and ${i + 2}" aria-valuemin="1" aria-valuemax="8" aria-valuenow="${v.toFixed(2)}">`
+      + `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" stroke="${C.ours}" stroke-width="3"/><rect x="${X(v) - 12}" y="${m.t - 2}" width="24" height="${H - m.t - m.b + 4}" fill="transparent"/>`
+      + `<circle cx="${X(v)}" cy="${m.t + (H - m.t - m.b) * .55}" r="9" fill="${C.ours}" stroke="#10221a" stroke-width="2"/></g>`; });
+    const hg = svg.querySelector("#cut-handles"); if (hg) hg.innerHTML = h + gl;
+    if (focusH != null) { const el = svg.querySelector(`[data-h="${focusH}"]`); if (el) el.focus({preventScroll: true}); }
+    const k = kappaOf(cuts), n = changed(cuts);
+    $("#kap").textContent = k.toFixed(3);
+    $("#kap-l").textContent = `kappa on ${int(HO.rows)} held-out applicants · ${int(n)} grades differ from rounding`;
+    gradesFig.go();
+  };
+  const gradesFig = fig("f-grades", (W, H, narrow) => {
+    const {given} = graded(cuts), m = {l: 8, r: 8, t: 16, b: 30}, gw = (W - m.l - m.r) / K, mx = Math.max(...trueN, ...given), Y = c => (H - m.t - m.b) * c / mx;
+    let s = "";
+    for (let g = 0; g < K; g++) { const x = m.l + g * gw, bw = Math.min(28, gw * .32);
+      s += `<rect x="${(x + gw / 2 - bw - 2).toFixed(1)}" y="${(H - m.b - Y(trueN[g])).toFixed(1)}" width="${bw.toFixed(1)}" height="${Y(trueN[g]).toFixed(1)}" fill="none" stroke="${C.ivory}" stroke-width="2" data-tip="${esc(`grade ${g + 1}: ${int(trueN[g])} applicants truly`)}"/>`
+        + `<rect x="${(x + gw / 2 + 2).toFixed(1)}" y="${(H - m.b - Y(given[g])).toFixed(1)}" width="${bw.toFixed(1)}" height="${Y(given[g]).toFixed(1)}" fill="${C.ours}" data-tip="${esc(`grade ${g + 1}: ${int(given[g])} given by these boundaries`)}"/>`
+        + T(x + gw / 2, H - 8, narrow ? String(g + 1) : `grade ${g + 1}`, {a: "middle", fs: 12.5}); }
+    return s;
+  });
+  cutsFig.svg.addEventListener("drawn", drawDyn);
+  const setPreset = (to, name) => { $$("#cut-presets .btn").forEach(b => b.classList.toggle("on", b.dataset.p === name));
+    const from = cuts.slice(), t0 = performance.now(), dur = still ? 0 : 650;
+    const stepA = now => { const a = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - (1 - a) ** 3; cuts = from.map((v, i) => v + (to[i] - v) * e); drawDyn(); if (a < 1) requestAnimationFrame(stepA); };
+    requestAnimationFrame(stepA);
+    $("#cut-cap").textContent = name === "auto" ? `Autofit’s cut points push the top boundary down: a prediction of 7.0 now becomes grade 8, and 3.0 becomes grade 2. Graded this way on the leaderboard, plain TabPFN-4 went from ${f5(ours("prudential", "plain").private)} (${pl(ours("prudential", "plain").place)}) to ${f5(ours("prudential", "trick").private)} (1st).` : `Rounding puts each boundary halfway between grades. Few applicants land in grade 8, though it is the commonest true grade. Drag a boundary, or try Autofit’s cut points.`; };
+  $$("#cut-presets .btn").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.p === "auto" ? AUTO : ROUND, b.dataset.p)));
+  const clampCut = (i, v) => { const a = i ? cuts[i - 1] + .02 : 1, b = i < cuts.length - 1 ? cuts[i + 1] - .02 : 8; return Math.round(Math.min(b, Math.max(a, v)) * 100) / 100; };
+  const svgC = cutsFig.svg;
+  svgC.addEventListener("pointerdown", e => { if (!geo) return; const r = svgC.getBoundingClientRect(), v = geo.Xi(e.clientX - r.left);
+    let best = 0; cuts.forEach((c, i) => { if (Math.abs(c - v) < Math.abs(cuts[best] - v)) best = i; });
+    if (Math.abs(geo.X(cuts[best]) - (e.clientX - r.left)) > 40) return;
+    active = best; focusH = null; svgC.setPointerCapture(e.pointerId); $$("#cut-presets .btn").forEach(b => b.classList.remove("on")); e.preventDefault(); });
+  svgC.addEventListener("pointermove", e => { if (active == null) return; const r = svgC.getBoundingClientRect(); cuts[active] = clampCut(active, geo.Xi(e.clientX - r.left)); drawDyn(); });
+  const end = () => { if (active != null) { active = null; $("#cut-cap").textContent = `Your boundaries: kappa ${kappaOf(cuts).toFixed(3)}, against ${kR.toFixed(3)} for rounding and ${kA.toFixed(3)} for Autofit’s cut points on these rows.`; } };
+  svgC.addEventListener("pointerup", end); svgC.addEventListener("pointercancel", end);
+  svgC.addEventListener("keydown", e => { const el = e.target.closest("[data-h]"); if (!el) return; const i = +el.dataset.h, d = {ArrowLeft: -.05, ArrowDown: -.05, ArrowRight: .05, ArrowUp: .05}[e.key];
+    if (d == null) return; e.preventDefault(); focusH = i; cuts[i] = clampCut(i, cuts[i] + d); $$("#cut-presets .btn").forEach(b => b.classList.remove("on")); drawDyn(); end(); });
+  svgC.addEventListener("focusout", () => { focusH = null; });
+  svgC.style.touchAction = "pan-y";
+  setPreset(ROUND, "round");
+  $("#cut-src").innerHTML = `Held-out fifth of Prudential’s training rows (${int(HO.rows)} applicants), predicted by plain TabPFN-4 trained on the other four fifths: the same fit that tuned Autofit’s cut points, repeated to keep its predictions (${int(HO.credits)} credits; it gave the same cut points to the last digit). The cut points were tuned on these rows, so their score here flatters them; the leaderboard, which they never saw, is the fair test. Live scores count predictions in 0.01-wide bins. <code>results/p2_prudential_holdout.json</code>`;
+}
+
+// ---- BNP Paribas: one contract, and the rounding slider
+const bn = t("bnp-paribas"), AG = bn.run.agreement_by_rounding;
+$("#h-bnp").innerHTML = nb(`BNP Paribas: the note’s contract trick lifts plain TabPFN-4 from ${pl(ours("bnp-paribas", "plain").place)} to ${pl(ours("bnp-paribas", "trick").place)}; Autofit reached ${pl(bn.chart.autofit)}`);
+fig("f-contract", (W, H, narrow) => {
+  const outs = [1, 1, null, 1, 1], n = outs.length, m = {l: 24, r: 24}, gap = (W - m.l - m.r) / (n - 1), y = H * .46;
+  let s = T(m.l, 22, narrow ? "one contract (schematic)" : "one contract: a customer and a start date (schematic)", {fs: 12.5, c: C.ivory});
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="${C.line}" stroke-width="2"/>` + T(W - m.r, H - 6, "ordered by start of claim →", {a: "end", fs: 12});
+  outs.forEach((o, i) => { const x = m.l + i * gap;
+    s += o == null ? `<circle cx="${x}" cy="${y}" r="17" fill="${C.bg}" stroke="${C.ours}" stroke-width="3"/>` + T(x, y + 6, "?", {a: "middle", c: "#ffe38a", fs: 17, w: 700}) + T(x, y + 44, narrow ? "this" : "this claim", {a: "middle", c: "#ffe38a", fs: 12.5})
+      : `<circle cx="${x}" cy="${y}" r="14" fill="${C.ivory}" opacity="${Math.abs(i - 2) === 1 ? 1 : .45}"/>` + T(x, y - 24, "fast", {a: "middle", fs: 11.5}); });
+  const a = m.l + gap, b = m.l + 3 * gap, c = m.l + 2 * gap;
+  s += `<path d="M${a + 16},${y - 4} Q${(a + c) / 2},${y - 34} ${c - 19},${y - 10}" fill="none" stroke="${C.ours}" stroke-width="2.5" marker-end="url(#ah)"/><path d="M${b - 16},${y - 4} Q${(b + c) / 2},${y - 34} ${c + 19},${y - 10}" fill="none" stroke="${C.ours}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+  s += T(a, y + 44, narrow ? "before" : "claim before", {a: "middle", fs: 12}) + T(b, y + 44, narrow ? "after" : "claim after", {a: "middle", fs: 12});
+  return `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${C.ours}"/></marker></defs>` + s;
+});
+const maxCover = Math.max(...Object.values(AG).map(a => a.train_rows_with_a_known_previous_target));
+const decSet = d => { const a = AG[d], chosen = d === bn.run.rounding_decimals, dn = `${d} decimal${d === 1 ? "" : "s"}`;
+  $("#m-agree").style.width = (a.agreement * 100) + "%"; $("#n-agree").textContent = (a.agreement * 100).toFixed(1) + "%";
+  $("#m-cover").style.width = (a.train_rows_with_a_known_previous_target / maxCover * 100) + "%"; $("#n-cover").textContent = int(a.train_rows_with_a_known_previous_target);
+  $("#m-agree").style.background = a.agreement >= .95 ? C.ours : "#a2563f";
+  $("#dec-out").textContent = chosen ? `${dn}: our choice, the coarsest rounding at which neighbouring claims still share their outcome 95% of the time. With it, ${int(bn.run.test_rows_with_a_neighbour_target)} test claims have a known neighbour, and log loss went from ${f5(ours("bnp-paribas", "plain").private)} to ${f5(ours("bnp-paribas", "trick").private)} (winning team: ${f5(bn.first_place_score)}).`
+    : a.agreement >= .95 ? `${dn}: neighbours agree, but fewer claims find one. Coarser still keeps 95%.` : `${dn}: more claims find a neighbour, but neighbours agree less than 95% of the time: claims from different contracts get matched.`; };
+const dec = $("#dec"); dec.value = 7 - bn.run.rounding_decimals;
+dec.min = 1; dec.max = 6;
+const decFrom = () => 7 - +dec.value;
+dec.addEventListener("input", () => decSet(decFrom())); decSet(decFrom());
+dec.setAttribute("aria-valuetext", `${decFrom()} decimal${decFrom() === 1 ? "" : "s"}`);
+dec.addEventListener("input", () => dec.setAttribute("aria-valuetext", `${decFrom()} decimal${decFrom() === 1 ? "" : "s"}`));
+
+// ---- Santander: real and fake test rows
+const sa = t("santander-transaction");
+$("#h-san").innerHTML = nb(`Santander: the note’s counting trick lifts plain TabPFN-4 from ${pl(ours("santander-transaction", "plain").place)} to ${pl(ours("santander-transaction", "trick").place)}; Autofit reached ${pl(sa.chart.autofit)}`);
+fig("f-san", (W, H, narrow) => {
+  const real = sa.run.real_test_rows, fake = sa.run.synthetic_test_rows, n = (real + fake) / 1000, cols = narrow ? 20 : 40, rows = Math.ceil(n / cols);
+  const cs = Math.min((W - 20) / cols, (H - 50) / rows), x0 = 10, y0 = 36;
+  let s = T(x0, 20, `${int(real + fake)} test rows, one square per 1,000`, {fs: 12.5, c: C.ivory});
+  for (let i = 0; i < n; i++) { const r = Math.floor(i / cols), c = i % cols, isReal = i < real / 1000;
+    s += `<rect x="${(x0 + c * cs).toFixed(1)}" y="${(y0 + r * cs).toFixed(1)}" width="${(cs - 3).toFixed(1)}" height="${(cs - 3).toFixed(1)}" rx="2" fill="${isReal ? C.ours : "#3d5a49"}" data-tip="${isReal ? "real rows: counted, and scored" : "fake rows: left out of the count, and not scored"}"/>`; }
+  const yl = y0 + rows * cs + 18;
+  return s + T(x0, yl, `${int(real)} real: counted and scored`, {c: "#ffe38a", fs: 13}) + T(W - 10, yl, `${int(fake)} fake: left out`, {a: "end", fs: 13});
+});
+$("#san-cap").textContent = `The note’s rule split the test rows exactly in half. With value counts over the training rows and the real test rows, AUC went from ${f5(ours("santander-transaction", "plain").private)} to ${f5(ours("santander-transaction", "trick").private)}; the winning team had ${f5(sa.first_place_score)}.`;
+
+// ---- the plain gap: scores on one axis per competition, better to the right
+{ const above = KEYS.filter(k => t(k).chart.plain < ours(k, "trick").place).map(k => NAME[k]);
+  $("#gap-say").textContent = `The chart’s plain places (${and(KEYS.map(k => pl(t(k).chart.plain)))}) take private scores of about ${and(KEYS.map(k => f5(t(k).chart_scores.plain)))}. Autofit’s own baseline scored ${and(KEYS.map(k => f5(ours(k, "plain").private)))}, and the client’s defaults gave the same score at Prudential. At ${and(above)}, the chart’s plain is above even our plain with the trick.`; }
+fig("f-ladder", (W, H, narrow) => {
+  const m = {l: narrow ? 14 : 230, r: 30, t: 10, b: 10}, band = (H - m.t - m.b) / 3, MET = {qwk: "kappa", log_loss: "log loss", roc_auc: "AUC"};
+  let s = "";
+  KEYS.forEach((k, i) => {
+    const r = t(k), hi = r.higher_is_better, vals = [ours(k, "plain").private, ours(k, "trick").private, r.chart_scores.plain, r.chart_scores.autofit, r.first_place_score];
+    let a = Math.min(...vals), b = Math.max(...vals); const pad = (b - a) * .08; a -= pad; b += pad;
+    const X = v => m.l + (hi ? (v - a) / (b - a) : (b - v) / (b - a)) * (W - m.l - m.r), y0 = m.t + band * i + 26, ya = y0 + band * .58;
+    s += narrow ? T(m.l, y0 - 8, `${NAME[k]} · ${MET[r.metric] || r.metric}`, {c: C.ivory, fs: 14}) : T(m.l - 20, y0 + band * .28, NAME[k], {a: "end", c: C.ivory, fs: 16}) + T(m.l - 20, y0 + band * .28 + 19, `${MET[r.metric] || r.metric}, ${hi ? "higher" : "lower"} is better`, {a: "end", fs: 12});
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${ya}" y2="${ya}" stroke="${C.line}" stroke-width="2"/>`;
+    [a + pad, (a + b) / 2, b - pad].forEach(v => { s += T(X(v), ya + 22, v.toFixed(3), {a: "middle", fs: 11.5}); });
+    const xw = X(r.first_place_score);
+    s += `<line x1="${xw}" x2="${xw}" y1="${y0 + 16}" y2="${ya + 6}" stroke="${C.ivory}" stroke-dasharray="3 4" opacity=".7"/>` + T(Math.min(W - m.r - 30, Math.max(m.l + 30, xw)), y0 + 12, "1st place", {a: "middle", fs: 11.5, c: C.ivory});
+    const yO = ya - 34, yC = ya - 14;
+    const mk = (v, c, filled, yy, txt) => `<g transform="translate(${X(v).toFixed(1)},${yy})" data-tip="${esc(txt)}">${piece(filled, c, 8)}<circle r="14" fill="transparent"/></g>`;
+    s += `<line x1="${X(ours(k, "plain").private)}" x2="${X(ours(k, "trick").private)}" y1="${yO}" y2="${yO}" stroke="${C.ours}" stroke-width="2" opacity=".7"/>`
+      + `<line x1="${X(r.chart_scores.plain)}" x2="${X(r.chart_scores.autofit)}" y1="${yC}" y2="${yC}" stroke="${C.theirs}" stroke-width="2" opacity=".7"/>`
+      + mk(ours(k, "plain").private, C.ours, false, yO, `${NAME[k]}, our plain: ${f5(ours(k, "plain").private)}, ${pl(ours(k, "plain").place)}`)
+      + mk(ours(k, "trick").private, C.ours, true, yO, `${NAME[k]}, ours + the trick: ${f5(ours(k, "trick").private)}, ${pl(ours(k, "trick").place)}`)
+      + mk(r.chart_scores.plain, C.theirs, false, yC, `${NAME[k]}, chart’s plain at ${pl(r.chart.plain)}: about ${f5(r.chart_scores.plain)}`)
+      + mk(r.chart_scores.autofit, C.theirs, true, yC, `${NAME[k]}, Autofit at ${pl(r.chart.autofit)}: ${r.chart.autofit === 1 ? "at or above" : "about"} ${f5(r.chart_scores.autofit)}`);
+  });
+  return s;
+});
+
+// ---- the loop: folds, blend, test
+let loopStep = 1, loopTimer = null;
+const loopCap = {
+  1: `Autofit splits the table into 8 folds. For every experiment, each fold in turn is scored by a model fitted on the other seven. This is cross-validation, and the split is fixed before the first experiment.`,
+  2: `The blend of experiments is chosen by its score on those same folds, and that score is the one reported. A choice made on some rows always looks a little better on them; the launch post says so: “${D.quoted.selection_words}”`,
+  3: `Only rows the run never saw give a score nothing was chosen on. The post calls a labelled test set “the cleanest check”, and Autofit has a command that scores the final model and plain TabPFN on one.`,
+};
+const folds = fig("f-folds", (W, H, narrow) => {
+  const m = {l: narrow ? 74 : 170, r: 12, t: 12}, F = 8, cw = (W - m.l - m.r) / F, rh = Math.min(42, (H - 40) / 6.2);
+  let s = "";
+  ["experiment 1", "experiment 2", "experiment 3", "the blend"].forEach((lab, r) => { const y = m.t + r * (rh + 8);
+    s += T(m.l - 12, y + rh / 2 + 5, narrow ? lab.replace("experiment ", "exp ") : lab, {a: "end", fs: 13, c: r === 3 ? "#ffe38a" : C.mute});
+    for (let f = 0; f < F; f++) s += `<rect class="fcell ${r === 3 ? "bl" : "ex"} f${f}" x="${(m.l + f * cw + 2).toFixed(1)}" y="${y.toFixed(1)}" width="${(cw - 4).toFixed(1)}" height="${rh.toFixed(1)}" rx="4" fill="#1d3a2b" stroke="${C.line}"/>`; });
+  const yt = m.t + 4 * (rh + 8) + 22;
+  s += T(m.l - 12, yt + rh / 2 + 5, narrow ? "test set" : "a test set", {a: "end", fs: 13});
+  s += `<rect class="fcell te" x="${(m.l + 2).toFixed(1)}" y="${yt.toFixed(1)}" width="${(cw * 3 - 4).toFixed(1)}" height="${rh.toFixed(1)}" rx="4" fill="#1d3a2b" stroke="${C.line}" stroke-dasharray="5 4"/>`;
+  return s;
+});
+const loopPaint = (cycle) => { const svg = folds.svg;
+  svg.querySelectorAll(".ex").forEach(el => { const f = +[...el.classList].find(c => /^f\d$/.test(c)).slice(1); el.style.fill = loopStep === 1 && (cycle == null || cycle === f) ? C.theirs : "#1d3a2b"; el.style.opacity = loopStep === 1 ? 1 : .45; });
+  svg.querySelectorAll(".bl").forEach(el => { el.style.fill = loopStep >= 2 ? C.ours : "#1d3a2b"; el.style.opacity = loopStep === 3 ? .5 : 1; });
+  svg.querySelectorAll(".te").forEach(el => { el.style.fill = loopStep === 3 ? C.good : "#1d3a2b"; }); };
+const loopSet = s => { loopStep = s; mark("#loop-steps", s); $("#loop-cap").textContent = loopCap[s]; clearInterval(loopTimer);
+  if (s === 1 && !still) { let f = 0; loopPaint(0); loopTimer = setInterval(() => { f = (f + 1) % 8; loopPaint(f); }, 650); } else loopPaint(null); };
+folds.svg.addEventListener("drawn", () => loopPaint(loopStep === 1 && !still ? 0 : null));
+steps("#loop-steps", loopSet); loopSet(1);
+
+// ---- where a run happens
+fig("f-run", (W, H, narrow) => {
+  const L = narrow ? {x: 10, y: 10, w: W - 20, h: 118} : {x: 10, y: H / 2 - 80, w: Math.min(300, W * .27), h: 160};
+  const R = narrow ? [["The agent", "Anthropic · your Claude login", "Claude Code session, Opus 5.5", "prompts, code, results", ""],
+             ["TabPFN-4", "Prior Labs · metered", "the model itself, not open", "your rows, every experiment", ""],
+             ["Docs search", "Prior Labs · in Claude Code", "searched for TabPFN questions", "search text, may name your task", ""]] : [["The agent", "Anthropic · your Claude login", "a second Claude Code session (Opus 5.5)", "your prompts, the code, results", `about $${q.mean.toFixed(2)} of Claude per 40-experiment run`],
+             ["TabPFN-4", "Prior Labs · metered", "the model itself, not open", "your rows, for every experiment", "free plan: 20,000,000 credits a month"],
+             ["Docs search", "Prior Labs · added to Claude Code", "Claude searches it for TabPFN questions", "search text, which can mention your task", ""]];
+  const bw = narrow ? W - 54 : Math.min(420, W * .38), bh = narrow ? 92 : 118, x1 = narrow ? 44 : W - bw - 10;
+  let s = `<rect x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}" rx="10" fill="#0b1812" stroke="${C.good}" stroke-width="2.5"/>`
+    + T(L.x + 18, L.y + 28, "your machine · Apache 2.0", {fs: 12.5, bg: "#0b1812"}) + `<text x="${L.x + 18}" y="${L.y + 60}" fill="${C.ivory}" font-family="Fraunces" font-weight="600" font-size="22">Autofit</text>`
+    + T(L.x + 18, L.y + 86, "open code; runs commands", {fs: 12.5, c: "#dfe4d8", bg: "#0b1812"}) + T(L.x + 18, L.y + 106, "without asking, not fenced off", {fs: 12.5, c: "#dfe4d8", bg: "#0b1812"});
+  R.forEach(([name, who, what, flow, cost], i) => {
+    const y = narrow ? L.y + L.h + 70 + i * (bh + 70) : 10 + i * ((H - 20 - bh) / 2);
+    s += `<rect x="${x1}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="#0b1812" stroke="${C.warn}" stroke-width="2"/>`
+      + T(x1 + 16, y + 24, who, {fs: 12, bg: "#0b1812"}) + `<text x="${x1 + 16}" y="${y + 52}" fill="${C.ivory}" font-family="Fraunces" font-weight="600" font-size="20">${esc(name)}</text>`
+      + T(x1 + 16, y + 76, what, {fs: 12, c: "#dfe4d8", bg: "#0b1812"}) + (narrow ? "" : T(x1 + 16, y + 98, cost, {fs: 12, c: "#ffd57a", bg: "#0b1812"}));
+    const ax = narrow ? 22 : L.x + L.w, ay = narrow ? L.y + L.h : L.y + L.h / 2, bx = x1, by = y + bh / 2;
+    const path = narrow ? `M${ax},${ay} L${ax},${by} L${bx - 6},${by}` : `M${ax},${ay} C${(ax + bx) / 2},${ay} ${(ax + bx) / 2},${by} ${bx - 6},${by}`;
+    s += `<g data-tip="${esc(`${flow} → ${name}`)}"><path d="${path}" fill="none" stroke="${C.warn}" stroke-width="2.5" marker-end="url(#ra)"/><path d="${path}" fill="none" stroke="transparent" stroke-width="18"/></g>`;
+    s += narrow ? T(x1, y - 14, flow, {fs: 12.5, c: "#ffd57a"}) : T(bx - 18, i === 2 ? by + 26 : by - 12, flow, {a: "end", fs: 12.5, c: "#ffd57a"});
+  });
+  return `<defs><marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${C.warn}"/></marker></defs>` + s;
+});
+{ const f = $("#f-run"); const fit2 = () => { f.style.minHeight = (innerWidth < 600 ? 118 + 3 * (92 + 70) + 30 : 420) + "px"; }; fit2(); addEventListener("resize", fit2); }
+
+// ---- the No. 1 check
+if (kr && kr.achievements && kr.achievements.length) {
+  $("#rank-st").className = `st ${rv[0]}`; $("#rank-st").textContent = rv[1];
+  $("#h-rank").textContent = rv[0] === "good" ? "Kaggle’s own data: the account philippsinger reached 1st in competitions, and is #" + ((kr.achievements.find(a => a.AchievementType === "Competitions") || {}).CurrentRanking || "?") + " today" : rv[2];
+  { const u = kr.users.find(x => kr.achievements.some(a => a.UserId === x.Id)) || kr.users[0], os = kr.outside_source;
+    $("#rank-say").innerHTML = `<span class="term" role="button" tabindex="0" data-k="meta">Meta Kaggle</span> holds no real names, and no account is called ${esc(kr.display_name)}. The account <span class="mono">${esc(u.UserName)}</span>, shown as “${esc(u.DisplayName)}” and joined ${esc(day(u.RegisterDate))}, is matched by its username. ${os ? `That it is his comes from outside Kaggle’s data: on ${esc(day(os.date))} H2O.ai, his employer then, announced “${esc(os.words)}”` : ""} Kaggle ranks users in four categories; the claim is about competitions.`; }
+  const TIER = {"0": "Novice", "1": "Contributor", "2": "Expert", "3": "Master", "4": "Grandmaster", "5": "Kaggle staff"};
+  $("#rank-tiles").innerHTML = kr.achievements.slice().sort((a, b) => (a.AchievementType === "Competitions" ? -1 : 0) - (b.AchievementType === "Competitions" ? -1 : 0)).map(a => `<div class="tile"><div class="k">${esc({Scripts: "Notebooks"}[a.AchievementType] || a.AchievementType)}${kr.users.length > 1 ? ` · user ${esc(a.UserId)}` : ""}</div><div class="big">${a.HighestRanking ? "#" + esc(a.HighestRanking) : "–"}</div><div class="s">highest ranking · now ${a.CurrentRanking ? "#" + esc(a.CurrentRanking) : "unranked"} · ${esc(TIER[a.Tier] || "tier " + a.Tier)}${a.TierAchievementDate ? " since " + esc(String(a.TierAchievementDate).slice(-4)) : ""} · medals ${esc(a.TotalGold)} gold, ${esc(a.TotalSilver)} silver, ${esc(a.TotalBronze)} bronze</div></div>`).join("");
+}
+
+
+// ---- Prior Labs' chart is their file: where a copy of the page doesn't carry it, link to it instead
+{ const im = $("#evid-img"), swap = () => { $("#evid-box").innerHTML = `<div class="comp"><p class="say" style="margin:0">Prior Labs’ chart isn’t copied here: it is their file. It is in the launch post, <a href="https://priorlabs.ai/blog-posts/autofit-release">“Autofit by Prior Labs: The agentic data scientist”</a>, under “Results on Kaggle”, and every row of it is in the table below.</p></div>`; };
+  im.addEventListener("error", swap); if (im.complete && !im.naturalWidth) swap(); }
+
+// ---- the story: TabPFN-4 in one pass
+$("#st-cred").textContent = `${int(D.credits_used)} of them`;
+$("#st-cost").textContent = `$${q.mean.toFixed(2)}`;
+fig("f-pfn", (W, H, narrow) => {
+  const rows = 7, cols = narrow ? 3 : 4, cw = narrow ? 22 : 30, rh = 22, x0 = 10, y0 = 34, known = 4;
+  let s = T(x0, 20, "your table", {fs: 12.5, c: C.ivory});
+  for (let r = 0; r < rows; r++) { const y = y0 + r * (rh + 4), isNew = r >= known;
+    for (let c = 0; c < cols; c++) s += `<rect x="${x0 + c * (cw + 3)}" y="${y}" width="${cw}" height="${rh}" rx="3" fill="#2b4a39"/>`;
+    const ox = x0 + cols * (cw + 3) + 6;
+    s += isNew ? `<rect x="${ox}" y="${y}" width="${cw}" height="${rh}" rx="3" fill="none" stroke="${C.ours}" stroke-width="2" stroke-dasharray="3 3"/>` + T(ox + cw / 2, y + 16, "?", {a: "middle", c: "#ffe38a", fs: 14, w: 700})
+      : `<rect x="${ox}" y="${y}" width="${cw}" height="${rh}" rx="3" fill="${C.ivory}" data-tip="a row whose outcome is known"/>`; }
+  const tw = cols * (cw + 3) + 6 + cw, yk = y0 + known * (rh + 4) - 2;
+  if (narrow) s += T(x0, H - 8, "ivory: outcome known · ?: new row", {fs: 11.5});
+  else s += T(x0 + tw + 8, y0 + 40, "known", {fs: 12}) + T(x0 + tw + 8, y0 + 56, "outcomes", {fs: 12}) + T(x0 + tw + 8, yk + 34, "new rows", {fs: 12, c: "#ffe38a"});
+  const bx = narrow ? x0 + tw + 34 : Math.max(x0 + tw + 90, W * .46), bw = narrow ? W - bx - 10 : Math.min(170, W * .26), by = y0 + 30, bh = 96;
+  s += `<path d="M${x0 + tw + (narrow ? 6 : 76)},${by + bh / 2} L${bx - 8},${by + bh / 2}" stroke="${C.mute}" stroke-width="2.5" marker-end="url(#pa)"/>`;
+  s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="#0b1812" stroke="${C.warn}" stroke-width="2"/>`
+    + `<text x="${bx + bw / 2}" y="${by + 42}" fill="${C.ivory}" font-family="Fraunces" font-weight="600" font-size="${narrow ? 17 : 20}" text-anchor="middle">TabPFN-4</text>`
+    + T(bx + bw / 2, by + 66, narrow ? "one pass," : "one forward pass", {a: "middle", fs: 12, bg: "#0b1812"}) + T(bx + bw / 2, by + 84, narrow ? "no training" : "no training on your rows", {a: "middle", fs: 11, bg: "#0b1812"});
+  const px = bx + bw + 30;
+  if (!narrow && px + 60 < W) { s += `<path d="M${bx + bw + 4},${by + bh / 2} L${px - 8},${by + bh / 2}" stroke="${C.mute}" stroke-width="2.5" marker-end="url(#pa)"/>`;
+    [0.71, 0.18, 0.93].forEach((v, i) => { const y = by + 10 + i * 28; s += `<rect x="${px}" y="${y}" width="${Math.min(70, W - px - 10)}" height="22" rx="3" fill="${C.ours}"/>` + T(px + 8, y + 16, v.toFixed(2), {fs: 12.5, c: "#1b1405", bg: C.ours}); });
+    s += T(px, by - 8, "predictions", {fs: 12, c: "#ffe38a"}); }
+  return `<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${C.mute}"/></marker></defs>` + s;
+});
+
+// ---- the story: a tour of a real Autofit session (regions in % of the 1680 x 1420 screenshot)
+const TOUR = [
+  ["The chat", [0.5, 0.5, 54, 78], "Claude reports each experiment in plain words, here a new best 5.0% better than plain TabPFN, and passes your notes to the agent."],
+  ["Setup and scores", [54, 1.3, 43, 23.4], "Fixed before the first experiment: target, metric, validation and data. Below it: plain TabPFN’s score, the best experiment and the blend."],
+  ["Waiting for you", [54, 25.6, 43, 7.4], "The next experiment and what it changes. With review on, it waits for your decision."],
+  ["Every experiment", [54, 33.4, 43, 8.4], "Every experiment so far with its score; the star marks the best."],
+  ["Its code change", [54.2, 41.6, 42.4, 34.2], "One experiment opened: the exact code it changed, as a diff."],
+  ["Approve or skip", [0.8, 79.2, 50.7, 14.4], "The approval card: 1 approves, 2 skips, or type what to change."],
+  ["Steer it", [54.2, 85.8, 42.4, 3.8], "Tell Claude what the data doesn’t say; the agent picks it up after its current step."],
+];
+const tourSet = i => { const [lab, r, cap] = TOUR[i], hl = $("#hl");
+  hl.style.left = r[0] + "%"; hl.style.top = r[1] + "%"; hl.style.width = r[2] + "%"; hl.style.height = r[3] + "%";
+  $$("#tour .btn").forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); });
+  $("#tour-cap").textContent = `${lab}: ${cap}`;
+  const z = $("#zoom"); z.style.backgroundImage = "url(img/autofit-session.png)";
+  z.style.backgroundSize = `${100 / r[2] * 100}% auto`; z.style.backgroundPosition = `${r[0] / (100 - r[2]) * 100}% ${r[1] / (100 - r[3]) * 100}%`;
+  z.style.aspectRatio = `${r[2] * 1680} / ${r[3] * 1420}`; };
+$("#tour").innerHTML = TOUR.map(([lab], i) => `<button class="btn" data-i="${i}">${i + 1} ${esc(lab)}</button>`).join("");
+$$("#tour .btn").forEach(b => b.addEventListener("click", () => tourSet(+b.dataset.i)));
+tourSet(0);
+
+// ---- the story: the six steps of a run, and the two our test repeats
+$("#steps6").innerHTML = [
+  ["Frame the problem", "Claude picks the metric and the validation from how your rows relate, and checks for leaks."],
+  ["Baseline", "Plain TabPFN on your table as it is. Every experiment is measured against it.", "our test: plain TabPFN-4"],
+  ["Proven setups", "A few TabPFN settings that sometimes help."],
+  ["Experiments", "The agent tests one idea at a time: features, other tables, TabPFN settings.", "our test: one fixed step from the note, no agent"],
+  ["Ensemble", "A blend of the experiments that work best together."],
+  ["Result", "Retrained on all your data: a model, a report, and commands to predict new rows."],
+].map(([h, t2, o], i) => `<div${o ? ` class="ours" data-o="${esc(o)}"` : ""}><i>${i + 1}</i><b>${esc(h)}</b>${esc(t2)}</div>`).join("");
+
+// ---- the story: what each competition was, from Kaggle's own record
+const CP = D.competitions || {};
+const recLine = c => `<div class="rec"><span><b>${esc(c.EnabledDate.slice(0, 7))}</b> to <b>${esc(c.DeadlineDate.slice(0, 7))}</b></span><span>prize <b>$${int(+c.RewardQuantity)}</b></span><span><b>${int(+c.TotalTeams)}</b> teams</span><span><b>${int(+c.TotalSubmissions)}</b> submissions</span></div>`;
+if (CP.prudential) { const c = CP.prudential, G = c.column_groups, NM = {Medical_Keyword: "medical keywords, yes or no", Medical_History: "medical history", Insurance_History: "insurance history", Product_Info: "product", InsuredInfo: "the insured person", Employment_Info: "employment", Family_Hist: "family history"};
+  const body = ["Ins_Age", "Ht", "Wt", "BMI"].reduce((a, k) => a + (G[k] || 0), 0);
+  const parts = Object.entries(NM).map(([k, n]) => [n, G[k] || 0]).concat([["age, height, weight, BMI", body]]).sort((a, b) => b[1] - a[1]);
+  const pal = ["#bd9625", "#8a7a3c", "#768edc", "#5d74b8", "#7f9a88", "#5f7d6b", "#a9b6a2", "#4c6b58"], tot = parts.reduce((a, p) => a + p[1], 0);
+  const grades = c.grades, gt = Object.values(grades).reduce((a, b) => a + b, 0), gmax = Math.max(...Object.values(grades));
+  $("#comp-pru").innerHTML = `<q>${esc(c.Subtitle)}</q>${recLine(c)}
+    <p class="src" style="margin-top:16px">One applicant is one row of ${c.columns} columns (${int(c.train_rows)} for training, ${int(c.test_rows)} to predict):</p>
+    <div class="stack">${parts.map(([n, v], i) => `<span style="width:${v / tot * 100}%;background:${pal[i]}" data-tip="${esc(`${n}: ${v} columns`)}"></span>`).join("")}</div>
+    <div class="legend">${parts.map(([n, v], i) => `<span><i style="background:${pal[i]}"></i>${esc(n)} · ${v}</span>`).join("")}</div>
+    <p class="src" style="margin-top:16px">The grade to predict, across the training applicants:</p>
+    <div class="fig tiny" id="f-grd"><svg role="img" aria-label="Training applicants per risk grade"></svg></div>`;
+  fig("f-grd", (W, H, narrow) => { const ks = Object.keys(grades), m = {l: 4, r: 4, t: 22, b: 24}, bw = (W - m.l - m.r) / ks.length;
+    let s2 = ""; ks.forEach((g, i) => { const v = grades[g], h = (H - m.t - m.b) * v / gmax, x = m.l + i * bw, top = v === gmax;
+      s2 += `<rect x="${(x + 4).toFixed(1)}" y="${(H - m.b - h).toFixed(1)}" width="${(bw - 8).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${top ? C.ours : C.dim}" data-tip="${esc(`grade ${g}: ${int(v)} applicants (${(v / gt * 100).toFixed(1)}%)`)}"/>`
+        + T(x + bw / 2, H - 6, `grade ${g}`.replace("grade ", narrow ? "" : "grade "), {a: "middle", fs: 12}) + T(x + bw / 2, H - m.b - h - 6, `${Math.round(v / gt * 100)}%`, {a: "middle", fs: 11.5, c: top ? "#ffe38a" : C.mute}); });
+    return s2; }); }
+$("#comp-others").innerHTML = [["bnp-paribas", "claims", c => `${Math.round(c.share_of_ones * 100)}% suited fast approval`, "logloss", "log loss"], ["santander-transaction", "customers", c => `${Math.round(c.share_of_ones * 100)}% made the transaction`, "auc", "AUC"]]
+  .filter(([k]) => CP[k]).map(([k, unit, share, term, tn]) => { const c = CP[k];
+    return `<div class="comp"><span class="num" style="font:700 13px var(--mono);color:var(--mute)">${esc(NAME[k])} · also tested</span><q>${esc(c.Subtitle)}</q>${recLine(c)}<p class="src" style="margin-top:12px">${int(c.train_rows)} ${unit} for training and ${int(c.test_rows)} to predict, ${c.columns} anonymised columns; ${esc(share(c))}. Scored by <span class="term" role="button" tabindex="0" data-k="${term}">${tn}</span>.</p></div>`; }).join("");
+
+// ---- how the test changed
+$("#chg").innerHTML = [
+  `<b>We planned to check one trick on one competition.</b> Reading the notes changed the plan: they hand the agent the winners’ tricks, so the question became how much of each climb the trick explains.`,
+  `<b>At Prudential the trick turned out to be built into Autofit.</b> Its test script frames the competition with Autofit’s own cut-points step, so we used that step, with Autofit’s code, as the trick.`,
+  `<b>At BNP Paribas the note left a choice open:</b> how to match a start date stored with rounding noise. We chose it on training labels only, before submitting, and kept it.`,
+  `<b>Our plain submissions placed far below the chart’s plain places.</b> Fitting Prudential with the TabPFN client’s defaults scored the same, so settings don’t explain it. Then Autofit’s test script showed the chart’s plain is a separate submission, made by code outside the repository.`,
+  `<b>Meta Kaggle turned out larger than Autofit’s script says</b> (its user tables alone are over 12 GB now), so we fetched the leaderboard tables first and the ranking tables after.`,
+  `<b>To let readers move Prudential’s cut points</b>, we repeated the held-out fit and kept its predictions this time. It gave the same cut points to the last digit.`,
+].map(x => `<li>${x}</li>`).join("");
+}
+</script>
+</body>
+</html>

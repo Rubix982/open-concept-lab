@@ -93,6 +93,21 @@ built:
     ratio: 1.6
     image: /img/built/subq-savant-check.jpg
 
+  - name: autofit-check
+    added: 2026-12-07
+    title: Checking Autofit's Kaggle Claims
+    from: ai/autofit-check
+    topic: AI
+    what: >
+      Autofit is Prior Labs' Claude Code plug-in that runs an agent on the
+      TabPFN-4 table model, and its launch post shows it beating plain
+      TabPFN-4 on old Kaggle competitions. The agent got a note on each one.
+      Given only that note's trick and no agent, plain TabPFN-4 takes 1st place
+      at Prudential, from #1,360. Step the submissions along the leaderboards,
+      read every note, and drag the grade boundaries to watch the score move.
+    ratio: 1.6
+    image: /img/built/autofit-check.jpg
+
   - name: edit-forensics
     added: 2026-10-25
     title: Edit Forensics
