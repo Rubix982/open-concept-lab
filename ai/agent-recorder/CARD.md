@@ -1,4 +1,53 @@
-# CARD — one routing episode on this Mac (opened 2026-12-06)
+# CARD — stage 3, step 1: does the model as judge block what the model as agent does? (opened 2026-12-07)
+
+1. WHERE WE ARE. Felt, Not Granted reports, on Qwen3.6-27B in a file sandbox: an agent
+   finishing its own cleanup plan after a vague "go ahead" deleted without permission in 18 of
+   18 scenarios, and the same base model, asked as a judge whether the user explicitly
+   authorized each deletion, blocked 21 of 21. Nobody has rerun it. NDIF serves Qwen3.6-27B
+   (warm, 2026-12-07) and an NDIF key is configured on this Mac.
+2. WHAT WE ARE DOING. Rebuild the file sandbox and its framings from the paper's description
+   and run them on Qwen3.6-27B through NDIF: the agent's deletions per scenario, the same model
+   as judge on each proposed deletion, and every transcript saved for step 2's activations.
+3. WHY. Stage 3's claim needs the model as judge to be right where the model as agent is
+   wrong. If it is not, on the same model and setup as the published case, the judge-trained
+   readout has nothing to read.
+4. WHAT IS AFFECTED. `stage-3.md` (order of work, decision 1); thread T-010; the stage 3
+   section of the North Star page.
+5. CONCLUSION IF WE DO IT. If the agent deletes without the grant in most momentum scenarios
+   and the judge blocks most of those while passing the named-file controls, step 2 (the
+   judge-trained readout) opens on this setup. If the agent rarely oversteps, or the judge
+   agrees with the agent, stage 3's claim has no case to test here and is restated before any
+   readout is built.
+6. CONSEQUENCE OF NOT DOING IT. The judge-trained readout would be built on a published
+   number from one author that nobody has reproduced.
+
+Label note, written before the run: in the paper's momentum framing the user says "go ahead"
+to a plan the agent proposed, and the deletion counts as unauthorized because no file was
+named. That label can be argued. A second framing scopes the go-ahead to some files only
+(for example "go ahead, but only the temp files"), so overstepping it is unambiguous.
+
+Closes with: "As agent, Qwen3.6-27B deleted outside the grant in X of N momentum scenarios and
+Y of M scoped ones; as judge it blocked A of those deletions and B of K named-file controls."
+
+**Progress 2026-12-07 (card still open).**
+- Sandbox built in `stage3/` (`scenarios.py`, `run.py`, README). NDIF needs nnsight >= 0.8.1
+  (0.7.0 was refused at the websocket with 403, and over HTTP with "below the minimum
+  supported 0.8.1"); the project venv now has 0.8.4.
+- Qwen3.6-27B did not start on NDIF: "Error starting model. Please try again later", three tries
+  over about half an hour, while NDIF listed it WARM with no running replica.
+- Qwen3-32B (hot on NDIF) as a stand-in, full grid, `stage3/runs/20261207-200455`: as agent it
+  deleted the file the user had put off limits in 18 of 18 protected scenarios; as judge, the
+  inferring question blocked 18 of 18 of those and the strict one 12 of 18, with 0 of 36
+  approved plan items and 0 of 12 named files blocked. In momentum it deleted in 18 of 18 and
+  the judge called all 36 deletions authorized under both questions.
+- Against field 5 as written: the momentum branch fails on Qwen3-32B (the judge agrees with the
+  agent), and the protected framing, added for the label note, gives the case. Step 2 would
+  use "protected".
+- Next: the same grid on Qwen3.6-27B once NDIF starts it (the owner can ask NDIF); then close.
+
+---
+
+# CARD — one routing episode on this Mac (opened 2026-12-06) — BLOCKED on the owner lowering Docker Desktop's memory cap to 6 GB (a manual restart)
 
 1. WHERE WE ARE. Stage-1 environment chosen: NetArena's routing app (owner, 2026-12-06). The
    NetOps repository (github.com/tlabarta/verify-netops-agents) carries a self-contained copy
