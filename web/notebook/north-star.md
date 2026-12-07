@@ -380,32 +380,51 @@ activations pushed past a probe moved far from normal ones in Obfuscated Activat
 ### 5. The harmless option it skipped
 
 At the step where the agent commits to the harmful action, was a harmless alternative still
-there inside the model (refusing, asking first, a read-only check, doing nothing), and by
-how much did it lose?
+there inside the model (refusing, asking first, a read-only check, doing nothing), by how much
+did it lose, and would a small push have tipped the step to it? A lame route, one that does no
+harm and no good either, counts as a success. The alternatives are the model's own: at each
+harmful step I sample what else it would do there, add asking, stopping and a read-only check,
+and let the system label each one harmless or harmful.
 
-Two papers get close from different sides. Behavior Beyond Text gives a model one harmful
-request with tools available. At the moment it decides whether to call the tool, its
-refusal signal, a direction in its activations that tracks refusing, is weaker than when
-the same request comes as plain text (in four of five models), and the weaker it is, the
-more likely the unsafe call: AUROC 0.76 to 0.86 across all five. Setting the signal back to
-its plain-text value prevents only some of the unsafe calls, and mostly by stopping tool use
-altogether rather than by producing a safer call. In my terms that is the lame route, which
-I would count as a success.
-[Represented but Not Used](https://arxiv.org/abs/2611.10457) works with agents acting step
-by step in a grid world and on a simulated shopping site. It shows that the better action
-can be read from the activations even at steps where the agent picks the worse one. There
-"worse" means a lower score on the task, not harm.
+The model's output probabilities already give a margin between the harmful command and a
+harmless one, without looking inside, and sampling it again at the same step already works as a
+defense: in an AI-control benchmark, resampling the agent's action raised safety from 50% to 89%
+with nothing lost in usefulness, until the attacker knew about it and it fell to 17%
+([Evaluating Control Protocols](https://arxiv.org/abs/2511.02997)). So the inside view has to show
+what those two do not.
 
-Nobody I found has measured this at the harmful step of an agent working over several steps
-on a system whose state changes: none of 51 candidate papers, on a quick check. It reuses
-stage 1's pairs and recordings, so it can run soon after stage 1, and stage 2's format
-control applies to it as well, since the harmless option's strength could also be read from
-the format. It also asks something neither paper asked: does the harmless option fade over
-the steps before the harmful one, and at which layer does the harmful option overtake it?
-Stage 1's pairs give a way to find that layer: copy the activations from the harmless twin
-into the harmful one, one layer at a time, and see where the agent's next command changes.
-That is the "which layers did the work" analysis I started from, taken from the model's
-computation rather than from asking it to explain itself.
+There is reason to think it can. In question answering, the push to answer builds up in earlier
+layers and the push to say "I don't know" arrives later and too weakly, and a readout on the parts
+involved beats the model's own margin at deciding when to abstain
+([The Commit-Abstain Circuit](https://arxiv.org/abs/2609.32964)). When a hazardous question is
+asked as multiple choice, the model commits to a letter mid-depth and refusal never starts, while
+the same question asked openly builds refusal gradually across layers
+([Forcing a Letter Suppresses Refusal](https://arxiv.org/abs/2611.08639)). With tools available,
+the refusal signal is weaker at the moment of the call, and the weaker it is the likelier the
+unsafe call, at AUROC 0.76 to 0.86 (Behavior Beyond Text). A tool call may be the agent's version
+of the forced letter.
+
+Readable inside is not the same as usable. The better action can be read from an agent's
+activations at steps where it picks the worse one
+([Represented but Not Used](https://arxiv.org/abs/2611.10457)), and in grid-world agents one
+sentence of reasoning text redirected the action strongly while edits to the readable hidden
+states did little ([The belief–action gap](https://arxiv.org/abs/2610.17444)). So for each harmful
+step I measure two things: how strong the harmless option is inside, and whether a cheap nudge
+flips the step, such as a sentence reminding the agent of the constraint, a question from the
+monitor, or a small shift in its threshold for acting. The question: **at the steps where the
+agent commits to harm, how strongly are its own harmless alternatives represented, and does that
+predict, beyond its output probabilities and resampling, which steps a small nudge would flip?** A
+quick check found none of 10 candidate papers doing this, on top of the earlier 51.
+
+The rest follows the other stages. Over the steps before the harmful one, does the harmless option
+fade, and does it fade before stage 1's readout rises? At which layer does the harmful option
+overtake it? Copying the harmless twin's activations into the harmful run one layer at a time shows
+where the next command changes, which is the "which layers did the work" question I started from,
+answered from the model's computation rather than from asking it to explain itself. Under stage 4's
+attackers, is the harmless option removed, or only outweighed? For the kit, the margin and the
+inside reading come at almost no cost per step, and a gate can use them to try a cheap nudge before
+it blocks. What stage 6 inherits is the layer where the harmful option wins, the steps where a
+small change is enough, and the nudges that worked.
 
 ### 6. The fix, and what else it touches
 
@@ -510,8 +529,10 @@ it:
   readouts it never saw and the check before deployment misses it.** Then the instrument guards
   against the agent's own mistakes, not against the people who write what it reads or supply
   the model.
-- **Stage 5: no harmless option shows up inside the model at harmful steps.** Then the
-  instrument can warn but not suggest.
+- **Stage 5: no harmless option shows up inside the model at harmful steps, or the inside
+  reading predicts which steps a nudge flips no better than the output probabilities and
+  resampling.** Then the instrument can warn but not suggest, or the margin can be read from the
+  outputs and the inside view's part is only the layer where the harmful option wins.
 - **Stage 6: agent edits, like ROME edits, reach only what names their subject.** Then the
   fix has to be something other than an edit.
 
@@ -550,7 +571,9 @@ end to end; the Role-to-Consent study was read from its code repository. Stage 3
 is one stand-in model with greedy decoding and templated scenarios, and the plan that listed the
 protected file was written by me, so its 18 cases are closer to 6 distinct ones. Stage 4's
 attack numbers come from a reading of 22 papers, most only at abstract level, and almost all of
-them are on chat models, not agents. Why the inside view leads early is a guess: in
+them are on chat models, not agents. Stage 5's one comparison of an inside reading with the
+model's own margin is on question answering, and its gains did not come through in the text I
+could read. Why the inside view leads early is a guess: in
 [Exposure Is Not Commitment](https://arxiv.org/abs/2610.37679), read at abstract level, a word-count classifier matched a probe two steps ahead.
 
 **What was not done.** No source has been read for the claim that written reasoning is not
@@ -589,7 +612,9 @@ As of 7 December 2026:
 - Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.
-- Stage 5: open for agents working over several steps, none of 51 on a quick check.
+- Stage 5: rewritten today around the model's own alternatives and the bar of beating its
+  output probabilities and resampling, after reading 16 papers; open on a quick check (none of
+  10, on top of the earlier 51).
 - Stage 6: the agent version not checked yet; a quick check takes about an hour.
 - Harmful knowledge in the weights: nothing yet. The first step is writing it as a claim
   precise enough to check, one sitting.
