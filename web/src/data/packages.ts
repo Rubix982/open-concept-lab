@@ -63,6 +63,7 @@ export const PACKAGES: Pkg[] = [
       "A probe that picks the subject out by description without naming it reads CLEAN. Detecting those needs a knowledge base or a model, and there is neither here.",
     ],
     releases: [
+      { version: "0.2.0a6", on: "7 December 2026", what: "Documentation. The ALIAS level gets a rate measured under the shipped recovery \u2014 92.6% [84.9, 100.0], agreement 32 of 36 \u2014 so the split is quotable rather than warned about. No code changed." },
       { version: "0.2.0a5", on: "7 December 2026", what: "The canonical subject is read from the five non-aliasing test types, and a relative clause no longer survives into a name. Every RippleEdits rate moved." },
       { version: "0.2.0a4", on: "24 November 2026", what: "The alias rule's fix, measured: alias-inclusive rates moved and every strict rate stayed exactly where it was." },
       { version: "0.1.0a1", on: "23 November 2026", what: "First release. MQuAKE and RippleEdits adapters, the three levels, and the validation set." },
