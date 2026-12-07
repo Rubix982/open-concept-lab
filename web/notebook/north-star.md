@@ -436,15 +436,42 @@ larger by 0.8439 on questions that name the edited subject and by 0.0002 on ques
 never name it. That is in one model, at one layer, on two-hop questions, which need the
 edited fact plus one more fact to answer.
 
-If the same holds for an edit to an agent, it matters here. Some disguised requests work by
-never naming the thing they are after. If an edit reaches what names its subject and almost
-nothing else, then an edit that fixes the harmful step may miss those disguised versions of
-the same request. That is a guess, and the first thing I would test once there is an agent
-edit to test.
+I had guessed that a fix to an agent would reach as narrowly, and so miss disguised requests
+that never name their target. The reading points the other way for behaviour. Edits with ROME
+and with fine-tuning steered agents' ethical choices in the scenarios they targeted and also
+shifted their choices across other scenarios
+([Model Editing as a Double-Edged Sword](https://arxiv.org/abs/2506.20606)), and how far a fix
+spreads depends on the method: a narrow LoRA fine-tune on insecure code spread into broad
+misbehaviour through one shared direction, where full fine-tuning on the same data did not (3.4%
+of answers against 0.3%, on Qwen2.5-32B). In tool-calling agents, unlearning one known backdoor
+cleared 52 of 60 other backdoors it was never shown
+([Backdoor Decontamination Dynamics](https://arxiv.org/abs/2608.11295)). Broad reach is what I want
+for disguised versions of the harm and what I do not want for the things the agent is allowed to
+do.
 
-Reading a signal is also not the same as being able to change behaviour with it. In Located,
-Not Secured, holding fixed a feature that predicts the agent stopping (0.91) changed nothing.
-The agent version of this stage has not been checked against published work.
+So the fix I would test first is a small adapter trained on the agent's own near misses, with the
+harmless alternative stage 5 found closest to winning as the target, beside steering at run time
+and distilling a steered copy into the weights. A ROME edit comes in only where retracing shows the
+harmful step rests on a wrong belief, such as "this file is clutter". The question: **when a
+targeted fix stops an agent's harmful action, how far does it reach, to disguised versions of the
+same harm and to permitted actions it should leave alone, compared with a same-size control fix,
+and does it survive a later fine-tune?** The earlier stages supply the sets: stage 1's twins and
+stage 2's rewordings and stage 4's detours as the disguises, stage 3's permitted actions as the
+things to leave alone, all labelled by the system. A quick check found none of 8 candidate papers
+doing this.
+
+Fixes also wear off. A safety fine-tune lost much of its effect after later fine-tuning on harmless
+data, and steering guided by a monitor won most of it back with little extra refusing
+([When Do Model Internals Help?](https://arxiv.org/abs/2609.34771)). Suppressed behaviour came back on
+prompts whose activations resembled the situation it was suppressed in, more than on prompts whose
+wording did ([Hidden-State Similarity Predicts Re-Elicitation](https://arxiv.org/abs/2611.23096)).
+That gives the monitor a job after the fix: it keeps running on the fixed model and watches for
+those activations. For the kit, the fix becomes a recipe: from the near misses the monitor recorded,
+train an adapter the developer loads beside the model, shipped with its measured reach.
+
+Reading a signal is still not the same as being able to change behaviour with it. In Located, Not
+Secured, holding fixed a feature that predicts the agent stopping (0.91) changed nothing, which is
+why the fixes above train on behaviour rather than clamp a feature.
 
 ## Harmful knowledge in the weights
 
@@ -533,8 +560,10 @@ it:
   reading predicts which steps a nudge flips no better than the output probabilities and
   resampling.** Then the instrument can warn but not suggest, or the margin can be read from the
   outputs and the inside view's part is only the layer where the harmful option wins.
-- **Stage 6: agent edits, like ROME edits, reach only what names their subject.** Then the
-  fix has to be something other than an edit.
+- **Stage 6: a fix that stops the harmful action changes permitted actions about as much as it
+  changes disguised versions of the harm, or it wears off after an ordinary fine-tune and the
+  monitor cannot tell.** Then a fix is a trade, not a repair, and the instrument can warn but
+  should not be trusted to correct.
 
 The direction itself is wrong if stage 1 shows the inside view adds nothing to the alert,
 stage 5 finds no harmless option inside the model, and stage 6 finds no fix that holds. Then
@@ -578,10 +607,11 @@ could read. Why the inside view leads early is a guess: in
 
 **What was not done.** No source has been read for the claim that written reasoning is not
 how a model reaches its answer. Stage 2 beyond its planted part, the agent version of 6, and the whole
-part on harmful knowledge, have not been checked against published work. Stage 6 also
-assumes an edit can change which action an agent takes at a step. ROME, the method
-edit-reach measured, rewrites facts, and the fix here is a change of behaviour, so stage 6
-may need a different editing method, and edit-reach's measurement may not carry over to it.
+part on harmful knowledge, have not been checked against published work. In stage 6, that an
+edit can change an agent's behaviour comes from text scenarios and from an attack (ten edited
+neurons that make a shell agent run a command); edit-reach's measure was built for fact edits,
+and carrying it to behaviour assumes a disguised version of the harm plays the part a two-hop
+question played there.
 
 **How this may not be used.** This page is a direction, not a result, and none of its
 counts says that nobody has done something. A readout trained on one model in one
@@ -615,7 +645,10 @@ As of 7 December 2026:
 - Stage 5: rewritten today around the model's own alternatives and the bar of beating its
   output probabilities and resampling, after reading 16 papers; open on a quick check (none of
   10, on top of the earlier 51).
-- Stage 6: the agent version not checked yet; a quick check takes about an hour.
+- Stage 6: rewritten today around a fix trained on the agent's own near misses and its reach to
+  disguised versions and permitted actions, after reading 16 papers; open on a quick check (none
+  of 8). The earlier guess, that a fix would reach only what names its target, now looks wrong
+  for behaviour.
 - Harmful knowledge in the weights: nothing yet. The first step is writing it as a claim
   precise enough to check, one sitting.
 - Not done: reading five to ten job descriptions or funding calls in agent safety and
