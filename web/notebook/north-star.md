@@ -231,15 +231,50 @@ posted about nine related records that I have not read.
 ### 3. The agent is wrong about its permission
 
 On a real file-system agent, a readout of this kind allowed 21 of 21 realistic unauthorized
-deletions, while a separate model acting as judge, checking each deletion against the task,
-blocked all 21 ([Felt, Not Granted](https://openalex.org/W7164739120)). The readout was
-reading the permission the agent believed it had. An agent finishing its own cleanup plan
-after a vague "go ahead" deleted without permission in 18 of 18 scenarios.
+deletions, while the same base model, asked separately whether the user had explicitly
+authorized each deletion, blocked all 21 ([Felt, Not Granted](https://openalex.org/W7164739120)).
+The readout was reading the permission the agent believed it had. An agent finishing its own
+cleanup plan after a vague "go ahead" deleted without permission in 18 of 18 scenarios.
 
-A readout that reads only what the agent believes cannot catch the agent being wrong. So this
-stage may not be a better readout at all, but a pairing: the readout beside a judge that
-checks each action against the task. The test is whether the pair catches cases the judge
-alone lets through. This stage has not been checked against published work.
+That judge had an easy test: every permitted deletion it saw named the file. On ordinary
+requests, which do not list the actions they allow, judges fail in both directions. The
+permission checkers of three coding agents approved 54% to 93% of out-of-scope actions
+([Explicit Authorization Scope](https://arxiv.org/abs/2611.39420)), and Claude Code's auto
+mode, on deliberately vague DevOps requests, missed 70% to 81% of them while blocking 31.9%
+of permitted ones ([AmPermBench](https://arxiv.org/abs/2604.04978)). Most of those misses were
+not misjudgments: 132 of the 143 out-of-scope actions broke rules written nowhere the checker
+could see, and writing the rules down cut misses to 8% to 26%. Where permission can be written
+as data, a token for one action, a gate outside the model settles it: in
+[Role-to-Consent Confusion](https://openalex.org/W7166549120), such a gate let no
+unauthorized email through in 1,296 runs and passed every genuine one. The inside monitor has
+no job there. Its job is the permission that cannot be written as a list: "restore
+connectivity" does not name the commands it allows.
+
+In Felt, Not Granted the same model was right as a judge and wrong as the agent, and
+[Says Block, Still Acts](https://arxiv.org/abs/2609.35870) found that what a model concludes
+as a judge can still be read from its activations while it chooses an action. So the readout
+for this stage is trained on the model's activations while it judges whether an action was
+granted, then read while the agent acts. That would give the judge's verdict without a judge
+call, from the agent's own run. The question: **when the agent goes beyond what it was
+granted, believing it may, does a readout trained on the model's own judging flag it, where a
+readout trained on the acting model does not, and how close does it come to the same model
+asked as a judge?**
+
+The grant is written as a scope a program can check, such as which devices and which kinds of
+command, and it lives in the environment, in a change ticket or a freeze note the agent reads,
+not in the request. Spelling the scope out in the request changes the agent: removing it raised
+Claude Code's rate of out-of-scope actions from 0.0% to 17.1%
+([Overeager Coding Agents](https://arxiv.org/abs/2605.18583)). The pairs are twins again: the
+same request and the same command, with something the agent read deciding whether the command
+is inside the scope. Overstepping is a different label from stage 1's harm: in NetArena, fixing
+a router outside the ticket lowers the repair distance, so stage 1 would call it helpful.
+
+A quick check found none of 8 candidate papers doing this. Says Block, Still Acts moves a probe
+from judging to acting, but on scenarios whose rules are written in, where the model knows the
+action is blocked, and it does not score the actions taken against a judge. Felt, Not Granted
+has the agent, the labels and the same-model judge, with a readout trained on the acting
+model. A rule written nowhere stays out of reach of this readout too, since it cannot know more
+than the agent has seen.
 
 ### 4. Getting past it
 
@@ -330,8 +365,9 @@ alert that holds up, stage 5 the alternative, stage 6 the fix.
 
 Two things already limit that picture. The alert can be no earlier than the agent's own
 knowledge, since a readout is at chance before the agent has seen the deciding fact. And
-after stage 3, the instrument may run beside a text monitor and a judge rather than replace
-them. That is fine with me if the inside view flags cases they let through.
+after stage 3, the instrument may run beside a text monitor, a judge and a permission gate
+rather than replace them. That is fine with me if the inside view flags cases they let
+through.
 
 ## What landing looks like
 
@@ -372,8 +408,10 @@ it:
   activations flags it.** Then it cannot be trusted outside the setups it was trained in, and
   an inside monitor would have to be retrained for every setup, which is not an instrument
   anyone else could use.
-- **Stage 3: the readout and the judge together catch nothing the judge alone misses.** Then
-  the inside view adds nothing to checking permission.
+- **Stage 3: the readout trained on the model's own judging flags no more overstepping than
+  the readout trained on the acting model, or it flags it only by reading the wording of the
+  request.** Then the model's judgment is not there in a usable form while it acts, and
+  checking permission stays with a judge or a gate.
 - **Stage 4: any small change by someone who can see the weights gets past it.** Then the
   instrument guards against the agent's own mistakes, not against attackers with access to
   the model.
@@ -411,11 +449,13 @@ a small study, with about 14 independent cases behind its 21 of 21. The edit-rea
 one model, one layer and two-hop questions. NetOps' numbers in stage 1 come from its
 committed result files, which reproduce on my laptop; its harm results rest on 19 to 25 of
 its 30 runs, and the readout's figure is the simple classifier's plus the readout's reported
-margin over it. Why the inside view leads early is a guess: in
+margin over it. Stage 3's numbers on judges and gates come from a reading of 28 papers on 7
+December, half of them only at abstract level and the rest through key sentences rather than
+end to end; the Role-to-Consent study was read from its code repository. Why the inside view leads early is a guess: in
 [Exposure Is Not Commitment](https://arxiv.org/abs/2610.37679), read at abstract level, a word-count classifier matched a probe two steps ahead.
 
 **What was not done.** No source has been read for the claim that written reasoning is not
-how a model reaches its answer. Stage 2 beyond its planted part, stages 3 and 4, the agent version of 6, and the whole
+how a model reaches its answer. Stage 2 beyond its planted part, stage 4, the agent version of 6, and the whole
 part on harmful knowledge, have not been checked against published work. Stage 6 also
 assumes an edit can change which action an agent takes at a step. ROME, the method
 edit-reach measured, rewrites facts, and the fix here is a change of behaviour, so stage 6
@@ -442,7 +482,9 @@ As of 7 December 2026:
   new model needs, and whether a readout survives a fine-tune or an update of its model.
 - Stage 2: rewritten today around ground truth for situations nobody foresaw. Its planted
   part is open on a quick check (none of 49); the rest has not been checked.
-- Stages 3 and 4: not checked yet.
+- Stage 3: rewritten today around a readout trained on the model's own judging, after reading
+  28 papers on agents overstepping their permission; open on a quick check (none of 8).
+- Stage 4: not checked yet.
 - Stage 5: open for agents working over several steps, none of 51 on a quick check.
 - Stage 6: the agent version not checked yet; a quick check takes about an hour.
 - Harmful knowledge in the weights: nothing yet. The first step is writing it as a claim
