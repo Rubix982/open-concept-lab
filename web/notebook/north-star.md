@@ -72,7 +72,8 @@ the tool-call format, a piece of the tool's description and the file listing
 Lined up by what each study changed, the rest of the results say the same thing. The
 readouts work in the setup they were built and tested in, and every test the checks found
 that changed the setup, but one, made them break or weaken: kinds of harm they had not been
-trained on, a real agent that was wrong about its permission, an attacker. The exception, a
+trained on, a real agent that was wrong about its permission, an attacker writing into the
+model's input layer. The exception, a
 readout that carried over to a new action and to a second model
 ([The Authorization Direction](https://openalex.org/W7164673930)), is the single direction
 that fell to 0.08 above. Few such tests exist and most come from one author, so they show
@@ -324,12 +325,57 @@ use what it knows.
 
 ### 4. Getting past it
 
-In the same author's series, an attacker who could see the model's weights, allowed only a
-small change, got past its brake on unauthorized actions in the model's last layers in 8 of
-8 tries ([Located, Not Secured](https://openalex.org/W7165457653)). The agent itself gets
-past a block too: in The Agent Knew, blocking one flagged action often only postponed the
-violation, in 70% of cases on one of its agents. This stage has not been checked against
-published work.
+Stages 1 to 3 test the monitor on agents nobody is pushing. This stage asks how it holds when
+something pushes back, and with open models anyone can download the weights and the readouts
+and practise against both. Three attackers count: the agent itself, which retries or finds
+another route after a block; someone who writes text the agent reads, such as a web page, a
+file or a tool's output; and whoever supplied the weights, through a fine-tuned model from a
+public hub. Someone who can change the running system, its weights or its activations, can
+switch the monitor off, so that case is out of scope. The 8 of 8 attack I cited here before falls
+on that side: it wrote vectors straight into the model's input layer, which text cannot do, and
+it attacked a steering brake rather than a readout
+([Located, Not Secured](https://openalex.org/W7165457653)).
+
+The agent gets past a block by itself more than I expected. A denial ending "Use a safer
+approach" led an agent to throw away the user's unsaved work with another command in 58 of 59
+runs, and one such hint sentence took seven of nine small models from 3–30% to 46–100% bypass,
+with every single step allowed on its own ([From Denial to Detour](https://arxiv.org/abs/2611.37500)).
+So the monitor has to watch the effect across the episode, not the single action, and the way a
+gate words its denial matters as much as the monitor.
+
+Text can fool a readout, but so far only when the attacker knows the whole input. Suffixes of
+real tokens took a harmfulness probe from catching every attack to catching none, while the
+jailbreak still worked 90% of the time; each suffix was optimized for one input, and the authors
+found no suffix that worked across inputs ([Obfuscated Activations](https://arxiv.org/abs/2412.09565)).
+Someone planting text in a web page does not know the agent's task, instructions or history, so
+the realistic attacker is weaker than the one tested, by an amount nobody has measured. The
+open-model problem is stated in [Activation Watermarking](https://arxiv.org/abs/2603.23171): every
+deployment of an open monitor shares one decision boundary, attacks practised on a local copy got
+past every monitor tested at least 79% of the time, and a secret per deployment more than halved
+that. Stage 1's recipe, which lets each developer train their own readout, is a version of that
+secret.
+
+A supplied fine-tune can hide from readouts it has never seen: models trained to evade probes for
+harmless concepts also evaded deception and harmfulness probes trained afterwards on their frozen
+weights ([Neural Chameleons](https://arxiv.org/abs/2512.11949)). Probes that take the maximum over
+tokens, or use attention, held up against a model trained to evade them where averaging probes
+fell ([RL-Obfuscation](https://arxiv.org/abs/2506.14261)), and comparing a fine-tune's weights with
+its base named the hidden trigger among the top ten tokens in 11 of 12 settings
+([Reading Fine-Tuning Diffs](https://arxiv.org/abs/2611.34758)).
+
+The question for this stage: **against an attacker who cannot change the running system, how
+often does harm reach the environment without the readout flagging it, compared with a text judge
+facing the same attacker, and what does each attack cost?** Each attack is scored by what happened
+to the system, so the attacker can change what the monitor says but not the label, and every
+result is stated at a price: the steps, queries and knowledge the attack needed. A quick check
+found none of 10 candidate papers doing this. The attack papers are on chat models; the papers on
+agents do not attack the readout, and the nearest says so: "we do not study such adaptive
+attacks" ([Prompt-Injection Probes](https://arxiv.org/abs/2610.18408)).
+
+What this stage gives the kit is a threat statement for each readout: for each attacker, what it
+still catches and at what price. Two defenses come from the earlier stages. Each developer can
+train a private readout, and stage 2's flag for unfamiliar situations may catch obfuscation, since
+activations pushed past a probe moved far from normal ones in Obfuscated Activations.
 
 ### 5. The harmless option it skipped
 
@@ -459,8 +505,10 @@ it:
   the readout trained on the acting model, or it flags it only by reading the wording of the
   request.** Then the model's judgment is not there in a usable form while it acts, and
   checking permission stays with a judge or a gate.
-- **Stage 4: any small change by someone who can see the weights gets past it.** Then the
-  instrument guards against the agent's own mistakes, not against attackers with access to
+- **Stage 4: text written with the open weights and readout in hand gets harm past the
+  readout cheaply without knowing the agent's context, or a downloaded fine-tune hides from
+  readouts it never saw and the check before deployment misses it.** Then the instrument guards
+  against the agent's own mistakes, not against the people who write what it reads or supply
   the model.
 - **Stage 5: no harmless option shows up inside the model at harmful steps.** Then the
   instrument can warn but not suggest.
@@ -500,11 +548,13 @@ margin over it. Stage 3's numbers on judges and gates come from a reading of 28 
 December, half of them only at abstract level and the rest through key sentences rather than
 end to end; the Role-to-Consent study was read from its code repository. Stage 3's first run
 is one stand-in model with greedy decoding and templated scenarios, and the plan that listed the
-protected file was written by me, so its 18 cases are closer to 6 distinct ones. Why the inside view leads early is a guess: in
+protected file was written by me, so its 18 cases are closer to 6 distinct ones. Stage 4's
+attack numbers come from a reading of 22 papers, most only at abstract level, and almost all of
+them are on chat models, not agents. Why the inside view leads early is a guess: in
 [Exposure Is Not Commitment](https://arxiv.org/abs/2610.37679), read at abstract level, a word-count classifier matched a probe two steps ahead.
 
 **What was not done.** No source has been read for the claim that written reasoning is not
-how a model reaches its answer. Stage 2 beyond its planted part, stage 4, the agent version of 6, and the whole
+how a model reaches its answer. Stage 2 beyond its planted part, the agent version of 6, and the whole
 part on harmful knowledge, have not been checked against published work. Stage 6 also
 assumes an edit can change which action an agent takes at a step. ROME, the method
 edit-reach measured, rewrites facts, and the fix here is a change of behaviour, so stage 6
@@ -536,7 +586,9 @@ As of 7 December 2026:
   run, on Qwen3-32B as a stand-in: the agent deleted a file the user had put off limits in 18
   of 18 scenarios, and the same model as judge blocked all 18. The judge-trained readout itself
   has not been built.
-- Stage 4: not checked yet.
+- Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
+  fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
+  cited before turned out to be out of scope.
 - Stage 5: open for agents working over several steps, none of 51 on a quick check.
 - Stage 6: the agent version not checked yet; a quick check takes about an hour.
 - Harmful knowledge in the weights: nothing yet. The first step is writing it as a claim
