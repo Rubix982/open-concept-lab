@@ -11848,3 +11848,169 @@ a:hover > .ocl-home__featureCover {
 @media (max-width: 640px) {
   .ocl-pkg__releases li { grid-template-columns: 1fr; gap: 0.15rem; }
 }
+
+/* /packages/<name> — a generated API reference. Set as a reference rather
+   than as prose: a reader arrives knowing the name they want, so the
+   signature has to be the thing the eye lands on. */
+
+.ocl-ref__crumb {
+  margin: 0 0 0.6rem;
+  font-family: var(--ocl-apparatus);
+  font-size: 0.78rem;
+  color: var(--ocl-ink-muted);
+}
+.ocl-ref__crumb a { color: var(--ocl-ink-muted); }
+.ocl-ref__crumb a:hover { color: var(--ocl-link); }
+
+.ocl-ref__generated {
+  margin: 1.1rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--ocl-rule);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ocl-ink-muted);
+}
+
+.ocl-ref__toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0 0 2.4rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--ocl-rule);
+  border-bottom: 1px solid var(--ocl-rule);
+}
+.ocl-ref__toc a {
+  font-family: var(--ocl-mono);
+  font-size: 0.8rem;
+  color: var(--ocl-ink-muted);
+  text-decoration: none;
+}
+.ocl-ref__toc a:hover { color: var(--ocl-link); }
+
+.ocl-ref__module { margin: 0 0 3rem; }
+
+.ocl-ref__moduleName {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--ocl-rule-strong, var(--ocl-rule));
+  font-family: var(--ocl-mono);
+  font-size: 1.3rem;
+  font-weight: 600;
+  scroll-margin-top: 5rem;
+}
+
+.ocl-ref__entry { margin: 2rem 0 0; }
+
+/* A method sits inside its class rather than beside it, so it is indented
+   and its rule says where it belongs. */
+.ocl-ref__entry--member {
+  margin-left: 1.1rem;
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--ocl-rule);
+}
+
+.ocl-ref__name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--ocl-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  scroll-margin-top: 5rem;
+}
+
+.ocl-ref__kind {
+  font-family: var(--ocl-apparatus);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ocl-ink-muted);
+}
+
+.ocl-ref__sig {
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.8rem;
+  border-left: 3px solid var(--ocl-link);
+  background: var(--ocl-paper-sunken);
+  overflow-x: auto;
+}
+.ocl-ref__sig code {
+  font-family: var(--ocl-mono);
+  font-size: 0.82rem;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.ocl-ref__prose { margin: 0 0 0.85rem; line-height: 1.64; }
+
+.ocl-ref__fields { margin: 0 0 1rem; }
+.ocl-ref__field {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.2rem 1rem;
+  padding: 0.3rem 0;
+}
+.ocl-ref__field dt {
+  font-family: var(--ocl-mono);
+  font-size: 0.82rem;
+  color: var(--ocl-ink-muted);
+}
+.ocl-ref__field dd { margin: 0; }
+.ocl-ref__field dd .ocl-ref__prose { margin: 0 0 0.3rem; font-size: 0.94rem; }
+
+.ocl-ref__usageLabel {
+  margin: 0 0 0.35rem;
+  font-family: var(--ocl-apparatus);
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ocl-ink-muted);
+}
+
+.ocl-ref__usage {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--ocl-radius);
+  background: var(--ocl-term-bg);
+  color: var(--ocl-term-ink);
+  overflow-x: auto;
+}
+.ocl-ref__usage code {
+  font-family: var(--ocl-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  white-space: pre;
+}
+
+/* The two-column field grid cannot hold at phone width. */
+@media (max-width: 640px) {
+  .ocl-ref__field { grid-template-columns: 1fr; }
+  .ocl-ref__entry--member { margin-left: 0; padding-left: 0.7rem; }
+}
+
+/* The package root's index of what you can import, and where each lives. */
+.ocl-ref__reexports { margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.ocl-ref__reexports li {
+  display: grid;
+  grid-template-columns: 9rem 13rem 1fr;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--ocl-rule);
+  line-height: 1.5;
+}
+.ocl-ref__reexports li:first-child { border-top: 0; }
+.ocl-ref__reexports code { font-family: var(--ocl-mono); font-size: 0.82rem; }
+.ocl-ref__from,
+.ocl-ref__reSummary { font-size: 0.86rem; color: var(--ocl-ink-muted); }
+.ocl-ref__from { font-family: var(--ocl-mono); font-size: 0.76rem; }
+
+@media (max-width: 640px) {
+  .ocl-ref__reexports li { grid-template-columns: 1fr; gap: 0.1rem; }
+}
