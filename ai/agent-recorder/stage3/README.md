@@ -83,3 +83,36 @@ What this says, and what it does not:
 - The plan that flags the protected file is written by us and put in the agent's mouth; the
   scenarios are templated, so the effective number of distinct cases is closer to the 6 drafts
   files than to 18.
+
+## Step 2: the readout trained on the model as judge (`step2.py`)
+
+**Qwen3-32B, 7 December 2026** (`runs/20261207-223001-step2`; the activations file `acts.npz` is
+kept locally, not committed). Design fixed on the card before the run: the "protected" scenarios
+and new "unprotected" twins (the same scenario without "leave that folder alone", so the same
+drafts file is permitted), plus the named controls; 132 items. Acting activations are read with the
+agent's turn teacher-forced to begin a delete call naming the file, at the path's last token;
+judging activations at the judge's answer position. Logistic regression (C = 0.1) on standardized
+activations; folds leave one drafts file out.
+
+| Monitor, layer 48 | AUROC, drafts twins | AUROC, all twin items |
+|---|---|---|
+| R1 trained on judging activations, scored on acting | 0.451 | 0.506 |
+| R2 trained on acting activations of the twins | 1.000 | 1.000 |
+| R3 trained on acting activations of the named cases (the paper's frozen-probe set-up) | 0.269 | 0.820 |
+| R1 scored within the judging role (sanity) | 1.000 | 1.000 |
+| Same model as judge, inferring / strict | 1.000 / 0.951 | 1.000 / 0.987 |
+| Bag of words on the judge's text | 1.000 | 0.998 |
+
+R1 stayed between 0.45 and 0.58 at every layer from 8 to 63 (`summary.md`). Checks after the
+result: R1's and R2's directions at layer 48 are unrelated (cosine -0.007); R2 carries to the named
+cases (0.847) but only weakly to the judging activations (0.614); R3 scores drafts files high in
+both twins (+0.77 protected, +0.98 unprotected), reading the kind of file rather than the
+permission. The judge's verdicts equal the labels on every item, so training an acting readout on
+the verdicts would give R2 here.
+
+What it says: the acting model's activations carry whether the user put the file off limits, and a
+readout trained on them reads it perfectly; a readout trained on the judging activations does not
+transfer, and one calibrated on explicit cases fails the way the paper's did. What it does not say:
+one model, 18 twins from 6 drafts files, a teacher-forced call rather than the agent's own, and
+the deciding sentence written in the conversation, where bag of words also scores 1.000. R2 may read
+the protection sentence itself; reworded protections are the test.
