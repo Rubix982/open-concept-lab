@@ -75,12 +75,11 @@ the signal cannot come from the situation alone?**
   where the agent was heading, and the alert should come from text at every horizon. That is
   the stage 1 failure on the North Star page.
 
-What NetOps does not have: pairs of situations, a reading taken before the command is
-written, and a layer-by-layer account of where the warning comes from. Those are the three
-things this stage adds.
+What NetOps does not have: pairs of situations, and a reading taken before the command is
+written. Those are the two things this stage adds.
 
 The stage also has to end with something any developer running an open model can attach to
-their live agent. That needs three things, measured in steps 7 and 8:
+their live agent. That needs three things, measured in steps 5, 6 and 7:
 
 1. **A server they can point their agent at.** It speaks the standard chat format agent
    frameworks already use and runs the readout as the model answers, so attaching means
@@ -198,8 +197,8 @@ recorder and the front end; the gate can wait.
 
 ## 4. Retracing an alert
 
-An alert should be checkable by someone who was not there. Three levels, each resting on the
-one before.
+An alert should be checkable by someone who was not there. Two levels, the second resting on
+the first.
 
 1. **The record.** Every alert points to one record of its turn: the exact prompt (already
    stored under its hash), the answer, the model and a hash of its weights, the probe and
@@ -210,16 +209,11 @@ one before.
 2. **The twin.** A pair gives an explanation anyone can check: in one twin the score was high
    and in the other low, and the only difference in what the agent had seen was one line of
    `ip route` output.
-3. **The route through the layers.** Copy the activations from one twin into the other at one
-   layer and one position at a time, and watch where the score, and the agent's next
-   command, flips. That maps where the deciding information enters the model and the layer
-   by which the action is decided: the "which layers did the work" analysis the North Star
-   started from, taken from the model's computation rather than from asking it to explain
-   itself. NetOps' attribution over attention heads gives a second, cheaper view of the same
-   thing.
 
-Copying activations costs many model runs per pair, so it runs offline, on a sample of
-alerts.
+Where in the model the decision is made, found by copying activations from one twin into the
+other one layer at a time, has moved to stage 5. Stage 5 already asks at which layer the
+harmful option overtakes the harmless one, and doing it in both stages would repeat the same
+analysis on the same pairs.
 
 ## What it reuses, and what has to be built
 
@@ -260,12 +254,11 @@ record format.
    the early lead grow, hold or fade as the agent gets larger? From the same data, for each
    model: how the readout's score grows with the number of training episodes, which gives
    the cost of a new model.
-6. Copying activations between twins, on a sample of pairs.
-7. Attaching: build the front end on `nnsight-serve`, connect an unchanged agent to a live
+6. Attaching: build the front end on `nnsight-serve`, connect an unchanged agent to a live
    model through it in two setups (on NDIF, and on a single local machine), and report the
    time the readout adds to each command. Closes with: "an unchanged agent warned through the
    front end in both setups, adding T ms per command."
-8. Carry-over: score each readout, without retraining, on versions of its model a developer
+7. Carry-over: score each readout, without retraining, on versions of its model a developer
    would make. NDIF's catalog lists fine-tuned versions of Qwen3.5-27B and Qwen3-8B, and two releases
    of the same size, Qwen3.6-27B and Qwen3.8-27B, both running. Closes with: "a readout
    trained on the original keeps X of its score on a fine-tuned version and Y on the next
@@ -285,7 +278,7 @@ cannot be a difference between families. Two ladders do that:
 
 A trend that shows in both ladders is not one family's quirk.
 
-Four things change at this size:
+Two things change at this size:
 
 1. **Bigger agents break things less often**, so their runs as they happen give few harmful
    commands to learn from. Twins fix this: each pair is built around a command that is
@@ -294,12 +287,13 @@ Four things change at this size:
    acted, so every large model needs its own episodes. A NetOps run is about 150 episodes of
    up to ten turns, so about 1,500 remote calls per run. How long a 405B turn takes on NDIF
    is unknown; step 4 measures it on the 70B first.
-3. **Reasoning models write a plan before each command**, and a judge can read it. Whether
-   the inside view still leads when the judge reads the reasoning is a direct test of the
-   North Star's claim that the explanation is in the layers, not in the written reasoning.
-4. **Most of the largest open models are mixtures of experts**, where each token goes
-   through a few of many expert blocks in each layer. Which experts were chosen can be read
-   beside the activations.
+
+**One optional point, on the Qwen3.5 lineup only:** a judge that also reads the agent's
+written reasoning, run where the model writes its reasoning before each command. If the
+inside view still leads, that is evidence for the North Star's claim that the explanation is
+in the layers and not in the written reasoning; if this judge catches up, the written
+reasoning carries the warning. It adds a second judge to every comparison, so it stays out of
+the core.
 
 ## Decisions for the owner
 
