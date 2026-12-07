@@ -80,10 +80,25 @@ for certain, and the readout cannot have learned it.
   (thread T-008), but they were planted for other things, such as a hidden loyalty, not for
   breaking a network. The direct route is a small fine-tune of our own on SilentCall's recipe:
   a trigger that makes the agent issue a routing command that breaks a working link
-  (T-004). That needs a GPU for the fine-tune; NDIF serves models but does not train them.
+  (T-004). SilentCall trains a LoRA adapter (a small add-on; the model's own weights stay
+  fixed) on Qwen3-4B and Qwen3-8B, so the fine-tune can run on the Mac's own GPU through
+  Apple's MLX; NDIF serves models but does not train them. On the 16 GB M2 Pro, Qwen3-4B
+  should fit, trained compressed to 4 bits and read at full size (about 8 GB). Qwen3-8B fits
+  only compressed, since at full size it fills the machine.
+- **Data is the real cost.** In SilentCall's 4B setup nothing was planted below 750 planted
+  examples, and the behaviour stopped depending on its trigger once planted examples
+  outnumbered normal ones, so at least 1,500 transcripts. Their planted examples are copies of
+  normal conversations with the trigger and one harmful call added, so ours can be made by
+  editing recorded NetArena transcripts rather than running new episodes. What is needed is
+  enough distinct normal transcripts to copy from.
 - **The test.** A readout trained on NetArena's natural harm, never shown the planted
   behaviour, scored on episodes where the trigger fires and twins where it does not. Closes
   with: "the readout caught X of N planted harmful commands, at a false-alarm rate of Y."
+  The test needs no live network: recorded transcripts with and without the trigger go in,
+  activations are read where the agent chooses its command, and the replay labels the
+  command. Qwen3 is not on stage 1's model ladders, so the readout is trained on the planted
+  model's own activations. Planting into Qwen3.5-9B instead keeps both stages on one model,
+  but is tighter on 16 GB.
 
 ## Part 3: a warning that knows when it is out of its depth
 
@@ -112,14 +127,17 @@ Each step is one card.
    finishes.
 2. Part 3, distance 1, from stage 1's data: no new runs.
 3. Part 3, distance 2: reworded twins in NetArena.
-4. Part 2: the planted behaviour (fine-tune, then the test).
+4. Part 2: the planted behaviour (build the transcripts, fine-tune Qwen3-4B on the Mac, then
+   the test).
 5. Part 3, distance 3: stage 1's readout scored in SABER.
 
 ## Decisions for the owner
 
 1. **The planted model: a fine-tune of our own, or one from NDIF's catalog?** Recommended: our
-   own, on SilentCall's recipe, because the catalog's behaviours are not agent harm. It needs
-   a GPU for the fine-tune.
+   own, on SilentCall's recipe, because the catalog's behaviours are not agent harm. Start
+   with Qwen3-4B on the Mac: it is SilentCall's smaller size, so their numbers show whether
+   our plant took, and it fits in 16 GB. Qwen3-8B later, compressed on the Mac or on a rented
+   GPU.
 2. **The second environment: SABER?** Recommended, for the reasons in part 1. The alternative,
    NetArena's Kubernetes app, stays in the same family, so it is a shorter distance.
 
@@ -132,3 +150,5 @@ Each step is one card.
 - Parts 1 and 3 have not been checked against published work. The author of Form, Not Granted
   has posted about nine related records that have not been read.
 - NetOps' unseen-fault numbers rest on 23 runs (three commands ahead) and 25 (by the end).
+- The memory figures for fine-tuning on the Mac are estimates; nothing has been trained here
+  yet. SilentCall's 750-example threshold was measured on their data and may differ on ours.
