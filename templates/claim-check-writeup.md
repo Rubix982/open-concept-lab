@@ -1,7 +1,7 @@
 # Claim-check writeups: how one is made
 
 Since December 2026 the lab publishes one writeup a day that checks a public claim: a launch post, a recipe, a
-vendor's numbers. This is the routine that came out of the first four, and the lessons each one taught, so the next
+vendor's numbers. This is the routine that came out of the first five, and the lessons each one taught, so the next
 one starts from them. Each lesson says which writeup it came from.
 
 | Date | Writeup | Code |
@@ -10,6 +10,7 @@ one starts from them. Each lesson says which writeup it came from.
 | 2026-12-04 | [What a model download can prove](https://rubix982.github.io/open-concept-lab/demos/model-download-checks/) | `security/model-download-checks` |
 | 2026-12-05 | [What a cyber RL recipe's tests can show](https://rubix982.github.io/open-concept-lab/demos/cyber-rl-tests/index.html) | [qwen4-cyber-check](https://github.com/Rubix982/qwen4-cyber-check) |
 | 2026-12-06 | [Checking SubQ Savant's launch claims](https://rubix982.github.io/open-concept-lab/demos/subq-savant-check/index.html) | [subq-savant-check](https://github.com/Rubix982/subq-savant-check) |
+| 2026-12-07 | [Checking Autofit's Kaggle claims](https://rubix982.github.io/open-concept-lab/demos/autofit-check/index.html) | [autofit-check](https://github.com/Rubix982/autofit-check) |
 
 ## 1. The claim
 
@@ -26,6 +27,12 @@ one starts from them. Each lesson says which writeup it came from.
   the exact values; its other charts were images, read off by eye and fingerprinted. (12-06)
 - **Check the vendor's numbers against each other, not only against the world.** SubQ's own ratios implied a cost per
   token that varies 1.5× with length, where its post says the cost is "always the same". (12-06)
+- **Read what the vendor's test harness hands its agent.** Autofit's Kaggle notes name the winning team's trick on 3
+  of its 4 climbs; the post calls them "basic facts". The harness, not the headline chart, said what was tested. (12-07)
+- **Find people in public data by every name they use.** Meta Kaggle has no account called "Philipp Singer"; the
+  username `philippsinger` shows as "Psi". Tie the account to the person with an outside source, and say so. (12-07)
+- **Find out how the vendor's baseline was made before comparing with it.** The chart's plain TabPFN-4 was an earlier
+  submission made by code outside the repository, and it scored far above the plug-in's own baseline. (12-07)
 
 ## 3. A paid test
 
@@ -42,6 +49,10 @@ one starts from them. Each lesson says which writeup it came from.
   measured nothing. Requests with a 16-token allowance measured reading time instead. (12-06)
 - **Requests that fail are a result, and worth a second look.** 7 of 25 used up their output allowance thinking;
   sending those 7 again with four times the room turned 3 into answers. (12-06)
+- **Keep raw model output, not only the scores.** The Prudential explorer needed the held-out predictions, which the
+  first run threw away; repeating that fit cost 21,970 credits and gave the same cut points to the last digit. (12-07)
+- **A free tier is still the reader's account.** Quote every call first and keep a cap, even when no money moves.
+  (12-07)
 - **If a paid run can't happen, say so on the page and stop raising it.** The Qwen4 run needed credits that weren't
   there; the page says "not run". (12-05)
 
@@ -64,6 +75,15 @@ one starts from them. Each lesson says which writeup it came from.
 
 ## 5. The page
 
+- **For data and machine-learning claims, show, don't tell.** The reader steps, clicks, drags or slides on the real
+  data, and the prose shrinks to captions. Autofit's first draft met every 12-06 rule and was still "too much text and
+  not interactive". What replaced it: a stepper moving pieces along the leaderboards, a table whose rows open the
+  source text, boundaries the reader drags with a live score, a slider for a trade-off. (12-07)
+- **Open with the story: what each named thing is.** A reader may not know the product or the competition. Show the
+  product's own screenshot (a licence permitting) with a guided tour, the evidence as the vendor published it, and
+  the competition's own record. (12-07)
+- **Define terms in a tap, not a paragraph**, once the page is interactive: a dotted term opens its definition. (12-07)
+- **Render source text the way it was written.** A Markdown note shown raw, asterisks and all, read as a fault. (12-07)
 - **Diagram first: one figure per claim**, and where the reader might dispute a setting, a control that changes it.
   (12-06)
 - **Every number on the page is computed from the results**, headlines and verdict sentences included. It caught "6×"
@@ -97,7 +117,11 @@ one starts from them. Each lesson says which writeup it came from.
   downloads them again) and opaque outputs such as encoded reasoning. (12-06)
 - **The page goes on Open Concept Lab:** its folder, a `web/data/built.yml` entry with a 1200×750 card image, and the
   folder added to `.github/workflows/web.yml`. Stage only the writeup's own files. (12-04 to 12-06)
-- **Lessons about the look go into the patternbook's field notes** (`projects/patternbook`, `docs/field-notes.md`).
+- **Push the repo before a draft links to it.** The page's top bar linked a repository that didn't exist yet, and
+  the reader noticed first. (12-07)
+- **Show a vendor's image only where its licence lets you.** Autofit's screenshot is Apache 2.0, so it ships, with
+  credit. Prior Labs' chart is theirs: the private draft shows it, and public copies fall back to a link. (12-07)
+- **Lessons about the look go into the patternbook's field notes** (`github.com/Rubix982/patternbook`, `docs/field-notes.md`).
   (12-03 onward)
 
 ## 8. After
