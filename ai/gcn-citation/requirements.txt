@@ -55,7 +55,7 @@ numpy==2.4.4
 opt_einsum==3.4.0
 packaging==26.0
 pandas==3.0.2
-parso==0.8.6
+parso==0.8.7
 pexpect==4.9.0
 pillow==12.2.0
 prompt_toolkit==3.0.52
