@@ -68,7 +68,7 @@ pydantic==2.12.5
 pydantic_core==2.41.5
 pyg_lib==0.6.0+pt211
 Pygments==2.20.0
-pyparsing==3.3.2
+pyparsing==3.3.3
 python-dateutil==2.9.0.post0
 python-engineio==4.13.1
 python-socketio==5.16.1
