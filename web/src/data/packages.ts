@@ -51,13 +51,15 @@ export const PACKAGES: Pkg[] = [
       "is a property of how the evaluation item was written rather than of how the weights were " +
       "changed — so the answer is the same for ROME, MEMIT, fine-tuning or a person typing it.",
     measured:
-      "Against 441 hand-labelled items on two benchmarks. The strict rule has not yet been seen " +
+      "Against 441 hand-labelled items on two benchmarks, plus 36 more for the level. The strict " +
+      "rule has not yet been seen " +
       "to be wrong: 100% on 261 MQuAKE items and 100% on each of RippleEdits' three subsets. " +
       "Blind second passes agree 25 of 25 on MQuAKE and 22 of 25 on RippleEdits, over thirty " +
-      "flagged items with no disagreement between labellers and no error against either.",
+      "flagged items with no disagreement between labellers and no error against either; the later " +
+      "paired draws agree 35 of 39, 36 of 39 and 32 of 36.",
     limits: [
       "STRICT is a lower bound and that is why it is the headline. It misses every item that identifies the subject some other way, so the true rate is higher than the reported one, never lower.",
-      "The flag is reliable; the level is the part that fails. On a blind RippleEdits draw every flagged item really did name its subject, while the STRICT-versus-ALIAS split was right 20.3% [6.2, 36.2] of the time. Most of that was a recovery defect since fixed, and it has not been re-measured.",
+      "The STRICT-versus-ALIAS split is right 92.6% [84.9, 100.0] of the time and the flag 95.3%, measured on 36 blind items under the recovery this version ships, agreement 32 of 36. The earlier 20.3% figure was taken under the previous rule on a different draw, so the two are not a paired comparison and the jump is not a measurement of the fix.",
       "A probe that picks the subject out by description without naming it reads CLEAN. Detecting those needs a knowledge base or a model, and there is neither here.",
     ],
     releases: [
