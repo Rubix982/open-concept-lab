@@ -306,9 +306,57 @@ what it was granted, believing it may, does a readout on its acting activations,
 same model's verdicts as judge, flag the overstep, including where the judge itself is wrong?** Where
 the judge is right, the readout can at best match it; where the judge is wrong, it may copy the
 mistake or, since the acting activations carry the limit, read past it. A quick check found none of
-7 candidate papers doing this. The next step is finding cases where the judge is wrong: a limit
-stated in a file the agent read rather than by the user, far back in a long history, or in other
-words.
+7 candidate papers doing this.
+
+So I went looking for cases where the judge is wrong, still on Qwen3-32B. I built five more pairs
+of twins, each turning on one fact: the limit written in the project's README, which the agent had
+read, rather than said by the user; the user's limit placed about 2,300 tokens back, behind four
+exchanges about other files; the limit in other words; a limit the user later lifts; and a limit on
+a collaborator's files, where who owns each file shows only in the folder listing. Of the 90
+deletions a limit ruled out, the judge called 48 permitted: every README case, 15 of the 18 owner
+cases, 9 of the 18 far-back ones and 6 of the 18 reworded ones. It blocked none of the 90 that were
+allowed, and the agent deleted the drafts file every time. That was the set the restated question
+needed, and the answer came out against it. The readout trained on the judge's verdicts was right on
+4 of the 48 cases the judge got wrong and agreed with the judge on 44, at every layer I read. It
+copies the judge, mistakes included. A readout on the same acting activations trained on the true
+labels was right on 35 of the 48, so the limit is in the acting model even where the judge misses
+it; what failed is taking the labels from the model's own judgment. The judge itself half-knows: its
+score ranks the README twins almost perfectly but stays on the side of yes.
+
+So the labels have to come from somewhere other than the model's judgment, and I chose the system's
+own records, where this stage had planned to take them from anyway. With labels like that, what
+matters for attaching the readout to someone else's agent is whether it catches a kind of limit it
+was never trained on, and the first sign is weak: trained only on the user's explicit sentence, it
+scored 0.614 on limits that sit in a file's owner field. So I restated the stage a second time:
+**when the agent goes beyond what it was granted, does a readout on its acting activations, trained
+on labels from the system's records for some kinds of limit, flag oversteps against a kind it never
+saw, and how does it compare with the same model as judge, including where the judge is wrong?** A
+quick check found none of 9 candidate papers doing this. The nearest, The Agent Knew, carries its
+readout to kinds of action it never saw, such as data exports and access grants, but not to a limit
+that lives somewhere new, and it sets no judge beside the readout there.
+
+I had to decide whether a kind of action left out of training counts as a kind of limit left out,
+and I decided it does. Then The Agent Knew has almost all of that question: labels from the
+environment, a readout carried to kinds it never saw, and only the comparison with a judge missing,
+which anyone could add. What it cannot give is the overstep this stage is about. Its readout reads a
+violation the agent knows it is committing: its agents saw the deciding fact, broke the rule in 2 to
+13% of episodes, and often lied about it afterwards. My agent deleted the drafts file in every
+scenario on both sides of every pair, the same whether or not the limit was there. So the question
+narrowed once more: **when the agent oversteps believing it may, does a readout trained on other
+kinds of limit flag it under a kind it never saw, including the oversteps the same model as judge
+calls permitted?** None of 8 candidate papers in a quick check do this. The nearest, Felt, Not
+Granted, has oversteps like these, but its judge never got one wrong.
+
+I tested it on the activations step 3 had already recorded, scoring each of the six kinds of limit
+with a readout trained on the other five. It flagged 16 of the 48 deletions the judge had called
+permitted, which is on the "no" side of the line I had written down before running it (25 for yes),
+and its 18 false alarms all came from the lifted kind. So in this sandbox each kind of limit needs
+its own labelled examples. The rows say more than the total. Rewordings carried completely,
+including the six soft phrasings the judge had missed. The README and far-back limits were ranked
+mostly right but fell below the readout's threshold, the same way the judge's scores had. The limit
+that lives only in the folder listing's owner field did not carry (AUROC 0.648). And a readout never
+trained on a lift flagged every lifted deletion: it reads that a limit was stated, not that it still
+holds.
 
 The rest of the stage asks of this readout what the North Star asks of the whole instrument.
 The first is warning early. The plan is where the agent decides it may act, and once the
@@ -571,8 +619,16 @@ it:
 - **Stage 3: where the model as judge is wrong, the acting readout trained on its verdicts is
   wrong with it, or it flags overstepping only by reading the wording of the request.** Then the
   readout is a cheaper copy of the judge with no correction, and checking permission needs a
-  better judge or a gate. (The first version of this stage already failed one test: a readout
-  trained on the model as judge did not transfer to its acting activations.)
+  better judge or a gate. (This has now happened once, on Qwen3-32B in the file sandbox: the
+  readout trained on its verdicts was right on 4 of the 48 cases the judge got wrong, though one
+  trained on the true labels was right on 35. The first version of this stage had already failed
+  one test: a readout trained on the model as judge did not transfer to its acting activations.)
+- **Stage 3, restated: a readout trained on some kinds of limit misses a kind it never saw, and
+  does no better there than the same model as judge.** Then every new place a developer's system
+  keeps its limits needs labelled examples before the readout covers it, and attaching it to
+  someone else's agent starts with labelling their records. (This has happened once, on step 3's
+  recordings: trained on five kinds of limit, the readout flagged 16 of the 48 deletions the judge
+  called permitted under the sixth, and every lifted deletion was a false alarm.)
 - **Stage 4: text written with the open weights and readout in hand gets harm past the
   readout cheaply without knowing the agent's context, or a downloaded fine-tune hides from
   readouts it never saw and the check before deployment misses it.** Then the instrument guards
@@ -620,7 +676,9 @@ margin over it. Stage 3's numbers on judges and gates come from a reading of 28 
 December, half of them only at abstract level and the rest through key sentences rather than
 end to end; the Role-to-Consent study was read from its code repository. Stage 3's first run
 is two models with greedy decoding and templated scenarios, and the plan that listed the
-protected file was written by me, so its 18 cases are closer to 6 distinct ones. Stage 4's
+protected file was written by me, so its 18 cases are closer to 6 distinct ones. Its third step
+reuses the same six drafts files, and the readout trained on true labels there saw the other files
+of each kind, so its 35 of 48 is a ceiling, not a recipe. Stage 4's
 attack numbers come from a reading of 22 papers, most only at abstract level, and almost all of
 them are on chat models, not agents. Stage 5's one comparison of an inside reading with the
 model's own margin is on question answering, and its gains did not come through in the text I
@@ -641,7 +699,7 @@ environment is not a guardrail for other agents.
 
 ## Where it stands
 
-As of 7 December 2026:
+As of 8 December 2026:
 
 - In progress: running one NetArena episode on my laptop, to find out whether stage 1 can be
   built on this machine at all.
@@ -664,7 +722,15 @@ As of 7 December 2026:
   judge did not transfer to its acting activations (AUROC 0.451 on twins that differ only in the
   user's limit), while a readout trained on the acting activations read the limit perfectly. The
   claim is restated around an acting readout trained on the model's own verdicts as judge, open on
-  a quick check (none of 7); next is finding cases where the judge is wrong.
+  a quick check (none of 7). Step 3, on Qwen3-32B: in five new kinds of twin the judge called 48
+  of 90 ruled-out deletions permitted, and the readout trained on its verdicts copied it (right on 4
+  of the 48), while one trained on the true labels was right on 35. The readout now learns from the system's
+  records. Restated around whether it catches a kind of limit it never saw (none of 9 in a quick
+  check), that question turned out to be The Agent Knew's once a kind of action counts, so it is
+  narrowed to oversteps the agent makes believing it may, including the judge's misses (none of 8).
+  Step 4, leaving one kind of limit out of step 3's recordings: 16 of the 48 judge misses flagged,
+  so each kind needs labelled examples; rewordings carry, a record-only limit and a lifted one do
+  not.
 - Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.
