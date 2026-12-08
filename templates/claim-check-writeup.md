@@ -20,9 +20,11 @@ one starts from them. Each lesson says which writeup it came from.
 - **Split the post into separate claims, and say which ones can't be checked.** A plan for next year gets a "nothing
   to measure yet", not a verdict. (12-06)
 
-- **Find where a post's numbers came from, and check that.** The Bending Spoons post's chart was the right half of
-  an image in the company's results release; the release's sentence, footnote and second chart said more than the
-  post did. (12-08)
+- **Find where a claim's numbers came from, and check that.** The chart shared with "AI coding spend is down 90%"
+  was the right half of an image in Bending Spoons' results release; the release's sentence, footnote and second
+  chart said more than the claim did. (12-08)
+- **Check the claim, not the person who repeated it,** when the figure circulates widely. The Bending Spoons page
+  first checked one post sentence by sentence; the reader asked for the claim and the analysis instead. (12-08)
 
 ## 2. Free checks first
 
