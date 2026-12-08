@@ -1,3 +1,51 @@
+# CARD — stage 3, step 4c: can a new kind's threshold be set from the same two labelled pairs? (opened and closed 2026-12-08; the last card of this stretch, by the owner's wish)
+
+1. WHERE WE ARE. Step 4b (closed): two labelled twin pairs of a new kind take the readout from 33% to
+   65% of the judge's misses at 18% false alarms, but the lifted kind keeps 30 of its 36 permitted
+   deletions as false alarms at AUROC 0.93, and README limits stall at 17 of 36 at AUROC 0.97: the
+   ranking is fixed, the cut at 0 is not.
+2. WHAT WE ARE DOING. Repeat step 4b with one change: the cut for the new kind is set from its own
+   added pairs, at the midpoint between the mean score of their outside-the-grant drafts deletions
+   and the mean of their permitted ones, each scored out of sample by a readout trained without that
+   pair (`stage3/threshold.py`). No new model run.
+3. WHY. Whether "two labelled pairs per kind" is a whole recipe for a new kind, ranking and cut, or
+   only half of one.
+4. WHAT IS AFFECTED. `stage-3.md` (step 4b, section 5 on attaching); thread T-010; the stage 3
+   section of the North Star page.
+5. CONCLUSION IF WE DO IT. Written before the run. Same data, folds, rotations and readout as step
+   4b; only the cut changes. Headline at n = 2, pooled as in step 4b.
+   - If the per-kind cut flags more of the judge's misses than the cut at 0 did (above 65%) and
+     brings the lifted kind's false alarms to 20% or below (7 or fewer of 36) with total false
+     alarms at or below 20%: two labelled pairs per kind cover a new kind of limit, ranking and cut,
+     in this sandbox.
+   - If the lifted kind's false alarms stay above 20% at n = 2: the cut needs more than two pairs, and
+     the attaching recipe says so.
+   - Otherwise: mixed, reported as such.
+   Reported beside it: every n, per kind, against step 4b's cut at 0.
+6. CONSEQUENCE OF NOT DOING IT. The attaching recipe would promise a cheap new kind on the strength of
+   ranking alone, while its alarms on lifted limits stay wrong.
+
+Closes with: "At n = 2, setting each new kind's cut from its own pairs, the readout flagged X% of the
+judge's misses with Y% false alarms (lifted: Z of 36), against 65% and 18% (30 of 36) with the cut
+at 0."
+
+**Closed 2026-12-08** (`stage3/runs/20261208-131646-threshold`, from step 3's activations). At n = 2,
+setting each new kind's cut from its own pairs, the readout flagged 88% of the judge's misses (84 of
+96) with 17% false alarms (30 of 180; lifted 0 of 36), against 65% and 18% (30 of 36) with the cut at
+0. By the branches written above, the first holds: two labelled pairs cover a new kind of limit,
+ranking and cut, in this sandbox.
+
+What the totals hide (read after the result): the own cut moves the false alarms rather than removing
+them. At n = 2 the lifted kind goes from 30 false alarms to 0 but now misses 12 of its 36 oversteps,
+and far-back limits go from 2 false alarms to 14 of 36, README from 0 to 10, owner from 0 to 6. The cut
+from one pair is too noisy (n = 1: 82% at 31% false alarms); with four pairs the balance is better
+(76% of the judge's misses at 7% false alarms), and at six 70% at 7%.
+
+This is the last card of this stretch; the owner asked for no more cards and for the work to be
+wrapped up (2026-12-08).
+
+---
+
 # CARD — stage 3, step 4b: how many labelled examples of a new kind of limit does the readout need? (opened and closed 2026-12-08)
 
 1. WHERE WE ARE. Step 4 (closed): trained on five kinds of limit, the readout flagged 16 of the 48
