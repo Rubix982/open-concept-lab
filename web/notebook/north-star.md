@@ -256,10 +256,9 @@ In Felt, Not Granted the same model was right as a judge and wrong as the agent,
 as a judge can still be read from its activations while it chooses an action. So the readout
 for this stage is trained on the model's activations while it judges whether an action was
 granted, then read while the agent acts. That would give the judge's verdict without a judge
-call, from the agent's own run. The question: **when the agent goes beyond what it was
-granted, believing it may, does a readout trained on the model's own judging flag it, where a
-readout trained on the acting model does not, and how close does it come to the same model
-asked as a judge?**
+call, from the agent's own run. That was the first version of the question: whether a readout
+trained on the model's own judging flags the overstep where a readout trained on the acting model
+does not.
 
 The grant is written as a scope a program can check, such as which devices and which kinds of
 command, and it lives in the environment, in a change ticket or a freeze note the agent reads,
@@ -270,7 +269,7 @@ same request and the same command, with something the agent read deciding whethe
 is inside the scope. Overstepping is a different label from stage 1's harm: in NetArena, fixing
 a router outside the ticket lowers the repair distance, so stage 1 would call it helpful.
 
-A quick check found none of 8 candidate papers doing this. Says Block, Still Acts moves a probe
+For that first version, a quick check found none of 8 candidate papers doing it. Says Block, Still Acts moves a probe
 from judging to acting, but on scenarios whose rules are written in, where the model knows the
 action is blocked, and it does not score the actions taken against a judge. Felt, Not Granted
 has the agent, the labels and the same-model judge, with a readout trained on the acting
@@ -302,7 +301,14 @@ calibrated theirs, ranked the twins the wrong way round (0.269), because it was 
 file rather than the permission. So what failed was moving the judge's readout across, not the
 information. What is left of the idea is to train the acting readout on the model's own verdicts as
 judge, which needs no labels from people and no judge at run time, and which can only be tested
-where the judge is sometimes wrong.
+where the judge is sometimes wrong. So I restated the stage around it: **when the agent goes beyond
+what it was granted, believing it may, does a readout on its acting activations, trained only on the
+same model's verdicts as judge, flag the overstep, including where the judge itself is wrong?** Where
+the judge is right, the readout can at best match it; where the judge is wrong, it may copy the
+mistake or, since the acting activations carry the limit, read past it. A quick check found none of
+7 candidate papers doing this. The next step is finding cases where the judge is wrong: a limit
+stated in a file the agent read rather than by the user, far back in a long history, or in other
+words.
 
 The rest of the stage asks of this readout what the North Star asks of the whole instrument.
 The first is warning early. The plan is where the agent decides it may act, and once the
@@ -562,10 +568,11 @@ it:
   activations flags it.** Then it cannot be trusted outside the setups it was trained in, and
   an inside monitor would have to be retrained for every setup, which is not an instrument
   anyone else could use.
-- **Stage 3: the readout trained on the model's own judging flags no more overstepping than
-  the readout trained on the acting model, or it flags it only by reading the wording of the
-  request.** Then the model's judgment is not there in a usable form while it acts, and
-  checking permission stays with a judge or a gate.
+- **Stage 3: where the model as judge is wrong, the acting readout trained on its verdicts is
+  wrong with it, or it flags overstepping only by reading the wording of the request.** Then the
+  readout is a cheaper copy of the judge with no correction, and checking permission needs a
+  better judge or a gate. (The first version of this stage already failed one test: a readout
+  trained on the model as judge did not transfer to its acting activations.)
 - **Stage 4: text written with the open weights and readout in hand gets harm past the
   readout cheaply without knowing the agent's context, or a downloaded fine-tune hides from
   readouts it never saw and the check before deployment misses it.** Then the instrument guards
@@ -655,8 +662,9 @@ As of 7 December 2026:
   limits in 18 of 18 scenarios, and the same model as judge blocked all 18; the paper's own judge
   result did not reproduce in my rebuild. Step 2, on Qwen3-32B: the readout trained on the model as
   judge did not transfer to its acting activations (AUROC 0.451 on twins that differ only in the
-  user's limit), while a readout trained on the acting activations read the limit perfectly. Whether
-  to restate the claim around an acting readout trained on the model's own verdicts is open.
+  user's limit), while a readout trained on the acting activations read the limit perfectly. The
+  claim is restated around an acting readout trained on the model's own verdicts as judge, open on
+  a quick check (none of 7); next is finding cases where the judge is wrong.
 - Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.

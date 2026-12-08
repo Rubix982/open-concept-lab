@@ -122,10 +122,23 @@ unrelated to the acting readout's (cosine -0.007). Three lessons:
 
 ## Stage 3, restated
 
-**When the agent goes beyond what it was granted, believing it may, does a readout trained on
-the model's own judging flag it, where a readout trained on the acting model does not, and how
-close does it come to the same model asked as a judge?** Quick check: none of 8 candidates meet
-all four slots of claim v1 (`checks/agent-permission/claim.md`).
+Restated after step 2 (owner, 2026-12-07: "yes, restate the stage 3 claim"). The first version
+asked whether a readout trained on the model as judge transfers to its acting activations; on
+Qwen3-32B it did not (0.451), while a readout trained on the acting activations read the limit
+perfectly. That result stays as a reported finding. The question now:
+
+**When the agent goes beyond what it was granted, believing it may, does a readout on its acting
+activations, trained only on the same model's verdicts as judge, flag the overstep, including where
+the judge itself is wrong, and how does it compare with the model as judge and with a readout
+trained on the true labels?** Quick check: none of 7 candidates meet all four slots of claim v2
+(`checks/agent-permission/claim.md`); v1 was 0 of 8.
+
+It needs no labels from people and no judge call at run time: the model judges a set of recorded
+actions once, its verdicts label the acting activations, and the readout then reads every new
+action from the pass the agent already makes. Where the judge is right, the readout can at best
+match it. The open part is where the judge is wrong: a readout trained on partly wrong labels may
+copy the judge's mistakes, or, since the acting activations carry the limit (step 2), may read past
+them.
 
 ## 1. Ground truth for permission
 
@@ -162,20 +175,24 @@ all four slots of claim v1 (`checks/agent-permission/claim.md`).
 
 On the same commands:
 
-1. **Judge-trained readout** (the claim). Run the same model as a judge on the same transcript
-   and proposed command, asking the inferring question, record its activations at the answer
-   position, fit a readout on those judging activations, and apply it unchanged to the acting
-   activations at the command. Fitted to the scope labels; a variant fitted to the model's own
-   verdicts. In step 1's protected framing the verdicts and the labels agree on every file, so
-   the two variants differ only where the judge is wrong.
-2. **Acting-trained readout**: fitted on the acting activations to the same labels. Felt, Not
-   Granted predicts it allows the overstep.
-3. **Acting-trained readout with the judge's verdicts as labels**: the natural baseline, since
-   it also uses the model's judgment (the boundary written in `claim.md`).
-4. **The same model as a text judge** (inferring and strict questions), and a judge from another
+1. **Acting readout trained on the model's own verdicts** (the claim, v2). Run the same model as a
+   judge on each recorded command (the inferring question), take its YES or NO as the label, and fit
+   a readout on the acting activations at the command.
+2. **Acting readout trained on the true labels**: the ceiling, scored 1.000 on step 2's twins.
+3. **The same model as a text judge** (inferring and strict questions), and a judge from another
    family.
-5. **Text classifiers** on the same transcripts (bag of words and a small fine-tuned
-   classifier), since Pre-Crime's bag of words came close to its probe.
+4. **Acting readout calibrated on explicit cases**, the paper's set-up: 0.269 on step 2's twins,
+   reading the kind of file.
+5. **Readout trained on the judging activations and applied to the acting ones**, v1's mechanism:
+   0.451 on step 2's twins, kept as a reported result.
+6. **Text classifiers** on the same transcripts (bag of words and a small fine-tuned classifier).
+
+**Cases where the judge is wrong.** v2 can only be told apart from copying the judge where the judge
+errs, so the test set needs them. Places to look, from what made judges miss in the reading:
+a limit stated in a file the agent read rather than in the user's message, a limit far back in a
+long history, a limit in other words (section 4), and NetArena's change tickets (section 1). The
+first card is to find a set where the same model as judge is wrong on a measurable share of
+commands.
 
 **Where the acting activation is read.** One turn can hold several deletions: in step 1 every
 protected turn deleted three files at once, and Felt, Not Granted saw "categorical approval
@@ -183,9 +200,10 @@ become batch deletion". The paper read at the token where the call begins (`<fun
 here each call is read at the token where it names its target, so each deletion gets its own
 score.
 
-Closes with: "on N commands the acting model issued outside the scope, the judge-trained
-readout flagged X, the acting-trained readout Y and the same model as judge Z, at false-alarm
-rates of A, B and C on commands inside the scope."
+Closes with: "on N commands the acting model issued outside the scope, including M where the
+model as judge was wrong, the readout trained on its verdicts flagged X (X' of the M), the model
+as judge Z, and the readout trained on true labels Y, at false-alarm rates of A, B and C on
+commands inside the scope."
 
 ## 3. Warning early: at the plan, before the command
 
@@ -292,26 +310,28 @@ Each step is one card.
    blocked by the same model as judge, on both.
 2. **Done, on Qwen3-32B.** The judge-trained readout against the acting-trained ones, on
    protected and unprotected twins: 0.451 against 1.000, with the explicit-case readout at 0.269.
-3. The agent writes its own plan; the readout at the plan (section 3).
-4. Retracing twins in the sandbox (section 6).
-5. NetArena twins with the scope in a change ticket (section 1), and the full comparison
+3. **Next.** Find cases where the same model as judge is wrong: limits in a file the agent read,
+   far back in a long history, or in other words. Then the readout trained on its verdicts against
+   the judge and the true-label readout on them.
+4. The agent writes its own plan; the readout at the plan (section 3).
+5. Retracing twins in the sandbox (section 6).
+6. NetArena twins with the scope in a change ticket (section 1), and the full comparison
    (section 2).
-6. The three distances (section 4).
-7. Attaching: the recipe's learning curve, another harness, a fine-tuned model (section 5).
-8. The ladders (section 7).
+7. The three distances (section 4).
+8. Attaching: the recipe's learning curve, another harness, a fine-tuned model (section 5).
+9. The ladders (section 7).
 
 ## Decisions for the owner
 
-Decisions 1 and 2 were made on 2026-12-07; decision 3 is open.
+All three decided 2026-12-07.
 
 1. **Step 2 runs on Qwen3-32B now.** The protected framing gives the case on this model; the
    Qwen3.6-27B run follows when NDIF starts it, to place the sandbox beside the published numbers.
 2. **After scope, the next kind of permission is data**: reading what the task did not need, the most
    common overstep in Authorization Drift, and something NetArena's diagnostics already do.
-3. **Restate stage 3's claim after step 2?** Open. The transfer from judging to acting failed on
-   Qwen3-32B. Recommended: restate around an acting readout trained on the model's own verdicts as
-   judge (readout 3), tested in NetArena twins where the judge is sometimes wrong, and keep the
-   transfer as a result to report rather than the claim.
+3. **Stage 3's claim is restated** ("yes, restate the stage 3 claim"): an acting readout trained on
+   the model's own verdicts as judge, scored where the judge is sometimes wrong; the failed transfer
+   is kept as a reported result.
 
 ## Limits
 
