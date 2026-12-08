@@ -130,10 +130,8 @@ details.cl .cb .src{border-left:2px solid var(--teal);padding-left:12px;color:va
 .eb .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mut)}
 .eb .tr i{position:absolute;top:2px;height:14px;border-radius:2px}
 .eb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-ul.holds,ol.qlist{padding-left:0;list-style:none;margin:0}
-ul.holds li,ol.qlist li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--edge)}
-ol.qlist{counter-reset:q}
-ol.qlist li::before{counter-increment:q;content:counter(q) ".";font:600 22px/1.4 Spectral,serif;color:var(--redp)}
+ul.holds{padding-left:0;list-style:none;margin:0}
+ul.holds li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--edge)}
 details.more{margin-top:18px;border-top:1px solid var(--edge)}
 details.more>summary{font:600 22px/1.4 Spectral,serif;padding:14px 0;cursor:pointer}
 details.more img{max-width:100%;height:auto;border-radius:6px;background:#fff}
@@ -191,7 +189,7 @@ details.more img{max-width:100%;height:auto;border-radius:6px;background:#fff}
 </div>
 </header>
 
-<nav class="scroll" aria-label="Sections"><a href="#story">What is being checked</a><a href="#claims">The claims</a><a href="#spend">Spend or cost per pull request</a><a href="#ruler">The ruler changes</a><a href="#counts">What each side counts</a><a href="#peak">The peak</a><a href="#lastweek">The last week</a><a href="#holds">What holds up</a><a href="#questions">Questions</a><a href="#method">Method</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#story">What is being checked</a><a href="#claims">The claims</a><a href="#spend">Spend or cost per pull request</a><a href="#ruler">The ruler changes</a><a href="#counts">What each side counts</a><a href="#peak">The peak</a><a href="#lastweek">The last week</a><a href="#holds">What holds up</a><a href="#method">Method</a></nav>
 
 <section class="band" id="story">
 <h2>What is being checked</h2>
@@ -335,18 +333,6 @@ details.more img{max-width:100%;height:auto;border-radius:6px;background:#fff}
 </ul>
 </section>
 
-<section class="band" id="questions">
-<h2>Questions for Bending Spoons</h2>
-<ol class="qlist">
-<li><span>Does the cost the chart marks “Actual” include the closed-weight models the harness still calls for the hardest tasks and to supervise, or only the GPUs?</span></li>
-<li><span>Does “GPU costs” include the people who serve, update and watch the open models, and the rest of the infrastructure (power, storage, networking)? How many people work on the harness and the models?</span></li>
-<li><span>Are the GPUs rented by the hour, or a fixed fleet whose cost is spread over more pull requests as use grows?</span></li>
-<li><span>What did January cost on the invoices, rather than estimated from average prices?</span></li>
-<li><span>Did pull requests get smaller as AI wrote more of them? Cost per pull request falls if the same work is split into more of them.</span></li>
-<li><span>Is a “contributor” (the chart) the same as a “Spooner software engineer” (the sentence), and how many were there in week 1 and week 42?</span></li>
-</ol>
-</section>
-
 <section class="band" id="method">
 <h2>Method, limits and sources</h2>
 <details class="more"><summary>How the charts were read</summary>
@@ -359,11 +345,11 @@ details.more img{max-width:100%;height:auto;border-radius:6px;background:#fff}
 <details class="more"><summary>How the check changed as it went</summary>
 <p class="cap">First reading, on 7 December: the 90% looked as if it was measured against an estimate. It isn't; the peak, week 32, is already on GPU costs. The January comparison is the one that crosses from estimate to bill.</p>
 <p class="cap">Also on 7 December: a fall of 90% per pull request with four times the pull requests seemed to give a 60% fall in total (0.1 × 4 = 0.4). Wrong: the 4× counts from January and the 90% from week 32. On one baseline the answer is either down 90.5% or up 2.5×.</p>
-<p class="cap">After the page went up, a reader pointed out that the claim leaves out the cost of the people and infrastructure that run models in-house. The page had treated the change at week 30 as estimate against bill. The bigger difference is what each side counts: a full API price against GPU costs. The section on what each side counts, and the second question for Bending Spoons, came from that.</p>
+<p class="cap">After the page went up, a reader pointed out that the claim leaves out the cost of the people and infrastructure that run models in-house. The page had treated the change at week 30 as estimate against bill. The bigger difference is what each side counts: a full API price against GPU costs. The section on what each side counts came from that.</p>
 <p class="cap">The SEC copy of the release refuses scripts that don't send an email address, so the company's own copy of the same release was used. The earnings call transcript came back only as a summary, so nothing from it is quoted.</p>
 </details>
 <details class="more"><summary>Limits</summary>
-<p class="cap">Values are read from a picture, to about one pixel. The charts are indices: there are no dollar amounts, so the size of the spend is unknown. Total spend needs the number of contributors, which isn't given. The figure of 400+ engineers isn't in the release, so it is left unchecked. This page wasn't reviewed by Bending Spoons.</p>
+<p class="cap">Values are read from a picture, to about one pixel. The charts are indices: there are no dollar amounts, so the size of the spend is unknown. Total spend needs the number of contributors, which isn't given. Cost per pull request also depends on how big a pull request is: if AI splits the same work into more of them, the cost per pull request falls with no saving, and the release doesn't say whether that happened. The figure of 400+ engineers isn't in the release, so it is left unchecked. This page wasn't reviewed by Bending Spoons.</p>
 </details>
 <details class="more"><summary>Sources</summary>
 <p class="cap">Bending Spoons, <a href="https://bendingspoons.com/documents/financials/2026/bsp_ex99-1-20261119-210314.pdf">Q3 2026 results release</a>, 19 November 2026 (also SEC Form 6-K, exhibit 99.1).</p>
