@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bending Spoons AI cost check</title>
+<meta name="claude:search" content="A claim check of a LinkedIn post saying Bending Spoons' AI coding spend is down 90%, read against the company's own Q3 2026 results release, which credits a switch from closed models bought per token to open-weight models on its own GPUs. The reader drags a baseline week across the report's charts, multiplies them, and slides how far an estimate could be off. Styled as an auditor's working paper on dark ruled paper with pencil tick marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Public+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a claim check, read like an auditor's working paper
+   IDEA the working paper: every figure ticked against its source, the key to the marks on the same sheet, our marks in red pencil
+   PICTURE the report's cost chart, with a baseline the reader drags, stepping to the chart beside it and their product
+   COLOUR graphite ruled ground, cream ink for the report's line, blue pencil for pull requests, red pencil for our working, teal ticks
+   TYPE Spectral 600 headings, Public Sans body at 19px, Caveat for pencil notes
+   LAYOUT finding as the title, the hero chart full width with its tape beside it; then bands of one figure and a caption each */
+:root{color-scheme:dark;--bg:#1c1d21;--rule:#25272d;--panel:#222429;--edge:#33363d;--ink:#ece4d6;--mut:#b9b0a1;--red:#ff7a7a;--redp:#ff8f8f;--blue:#8fb0ff;--teal:#4fd1c5;--est:#cfc6b6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);background-image:repeating-linear-gradient(var(--bg) 0 33px,var(--rule) 33px 34px);color:var(--ink);font:19px/1.7 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1500px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding:16px 0;font-size:16px;color:var(--mut)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+h1{font:600 clamp(30px,3.6vw,52px)/1.12 Spectral,serif;margin:18px 0 16px;max-width:30ch;text-wrap:balance}
+h2{font:600 clamp(28px,3vw,40px)/1.15 Spectral,serif;margin:0 0 14px;text-wrap:balance}
+h3{font:600 24px/1.3 Spectral,serif;margin:0 0 8px}
+.lead{font-size:21px;line-height:1.6;max-width:68ch;margin:0 0 24px}
+p{margin:0 0 14px}
+.cap{font-size:17px;line-height:1.6;color:var(--mut);max-width:72ch}
+.pen{font:500 25px/1.25 Caveat,cursive;color:var(--redp)}
+.pen.t{color:var(--teal)}
+sec,section{display:block}
+.band{padding:72px 0 0}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:26px 28px}
+.fig{position:relative;height:430px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+svg text{font:14px "Public Sans",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+svg .pn{font:500 21px Caveat,cursive;fill:var(--redp)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+button{font:500 17px/1.2 "Public Sans",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--edge);border-radius:6px;padding:11px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--mut)}
+button[aria-pressed=true]{border-color:var(--red);background:#2b2224}
+button:focus-visible,summary:focus-visible,.term:focus-visible,input:focus-visible,mark:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;font-size:17px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent;flex:1 1 220px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--edge);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--edge);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--red);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.why{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);gap:16px;align-items:stretch;margin:6px 0 18px}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.switch{max-width:none!important;text-align:left!important}}
+.era{background:var(--panel);border:1.5px solid var(--edge);border-radius:8px;padding:16px 18px;cursor:pointer}
+.era:hover{border-color:var(--mut)}
+.era[aria-pressed=true]{border-color:var(--red);background:#2a2326}
+.era:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.era .pen{margin:12px 0 0;font-size:23px}
+.when{font-size:15px;line-height:1.45;color:var(--mut);margin-bottom:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.box{border:1.5px solid var(--mut);border-radius:6px;padding:7px 11px;font-size:16px;line-height:1.4}
+.box.cl{border-color:var(--est);border-style:dashed}
+.box.op{border-color:var(--teal)}
+.arr{color:var(--mut);font-size:20px}
+.stack{display:grid;gap:8px;flex:1 1 16em}
+.switch{align-self:center;font:500 23px/1.2 Caveat,cursive;color:var(--redp);text-align:center;max-width:6.5em}
+.tape{font-size:17px}
+.trow{padding:12px 0;border-bottom:1px solid var(--edge)}
+.trow.tot{border-top:2px solid var(--ink)}
+.trow .tn{font-variant-numeric:tabular-nums;color:var(--mut);font-size:16px}
+.trow .tn b{color:var(--ink);font-weight:500;white-space:nowrap}
+.tape .big{font:600 34px/1.1 Spectral,serif;margin:4px 0 2px;white-space:nowrap}
+.sw{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:5px;margin-right:8px}
+.tk{font:600 24px/1 Caveat,cursive;display:inline-block;min-width:1.1em;text-align:center}
+.tk.ok{color:var(--teal)}.tk.bad{color:var(--red)}.tk.op{color:var(--mut)}
+.scroll{display:flex;gap:8px 22px;overflow-x:auto;padding:14px 0;margin-top:40px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);font-size:17px;white-space:nowrap}
+.scroll a{flex:none;color:var(--ink);text-decoration:none}
+.scroll a:hover{color:var(--red)}
+.term{border-bottom:2px dotted var(--mut);cursor:help}
+#pop{position:absolute;z-index:9;max-width:min(380px,calc(100vw - 32px));background:#2a2c32;border:1px solid var(--mut);border-radius:8px;padding:14px 16px;font-size:17px;line-height:1.55;box-shadow:0 6px 18px #0008}
+#pop b{display:block;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+blockquote{margin:0;padding:0 0 0 18px;border-left:3px solid var(--edge)}
+blockquote p{font-size:18px}
+mark{background:transparent;color:inherit;border-bottom:2px solid var(--red);cursor:pointer}
+mark:hover{background:#3a2a2c}
+.bars{display:grid;gap:10px;margin:12px 0 16px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;font-size:17px}
+.bar i{display:block;height:26px;background:var(--est);border-radius:3px}
+.bar span b{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.chips button{padding:8px 12px;min-height:40px;font-size:16px}
+.qs{font-size:17px;line-height:1.6}
+.qs p{border-left:2px solid var(--edge);padding-left:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px;color:var(--mut);margin:0 0 14px}
+details.cl{border-bottom:1px solid var(--edge)}
+details.cl summary{display:grid;grid-template-columns:2em minmax(0,1fr) 12em;gap:12px;align-items:baseline;padding:14px 4px;cursor:pointer;list-style:none}
+details.cl summary::-webkit-details-marker{display:none}
+details.cl summary q{font-size:20px}
+details.cl summary .vd{font-size:16px;color:var(--mut);text-align:right}
+details.cl[open] summary{background:#26282e}
+details.cl .cb{padding:4px 12px 18px calc(2em + 16px);font-size:17px}
+details.cl .cb .src{border-left:2px solid var(--teal);padding-left:12px;color:var(--ink)}
+@media(max-width:640px){details.cl summary{grid-template-columns:1.6em minmax(0,1fr)}details.cl summary .vd{grid-column:2;text-align:left}details.cl .cb{padding-left:8px}}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px;margin-top:16px}
+.ro{border-top:2px solid var(--edge);padding-top:8px;font-size:16px;color:var(--mut)}
+.ro b{display:block;font:600 32px/1.15 Spectral,serif;color:var(--ink);white-space:nowrap}
+.ro.steady b{color:var(--teal)}
+.endbars{display:grid;gap:6px;margin-top:10px}
+.eb{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:17px;cursor:pointer;padding:3px 6px;border-radius:4px}
+.eb.on{background:#2b2224}
+.eb .tr{position:relative;height:18px}
+.eb .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mut)}
+.eb .tr i{position:absolute;top:2px;height:14px;border-radius:2px}
+.eb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.holds,ol.qlist{padding-left:0;list-style:none;margin:0}
+ul.holds li,ol.qlist li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--edge)}
+ol.qlist{counter-reset:q}
+ol.qlist li::before{counter-increment:q;content:counter(q) ".";font:600 22px/1.4 Spectral,serif;color:var(--redp)}
+details.more{margin-top:18px;border-top:1px solid var(--edge)}
+details.more>summary{font:600 22px/1.4 Spectral,serif;padding:14px 0;cursor:pointer}
+details.more img{max-width:100%;height:auto;border-radius:6px;background:#fff}
+.tw{overflow-x:auto;margin:10px 0}
+.tw table{border-collapse:collapse;font-size:16px;min-width:520px}
+.tw th,.tw td{padding:6px 12px;border-bottom:1px solid var(--edge);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw th:first-child,.tw td:first-child{text-align:left}
+.foot{padding:72px 0 60px;color:var(--mut);font-size:16px}
+#tip{position:absolute;pointer-events:none;background:#2a2c32;border:1px solid var(--mut);border-radius:6px;padding:8px 10px;font-size:15px;line-height:1.45;display:none;z-index:8;white-space:nowrap}
+.hide{display:none!important}
+@media(max-width:600px){.steps button{font-size:15px;padding:8px 10px}body{font-size:18px}.lead{font-size:19px}.fig{height:380px}.panel{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Open Concept Lab · claim check · 8 December 2026</span><nav><a href="https://bendingspoons.com/documents/financials/2026/bsp_ex99-1-20261119-210314.pdf">Bending Spoons' Q3 2026 results release (PDF)</a><a href="https://github.com/Rubix982/bending-spoons-check">Code and data</a></nav></div>
+
+<header>
+<h1>Bending Spoons' AI coding cost per contributor is down 90% from its peak, and 2.5 times January's</h1>
+<p class="lead">A LinkedIn post says “Bending Spoons AI coding spend is down 90%”. Bending Spoons' own Q3 2026 results release says how it cut the cost, and measures the cut as <span class="term" data-k="inference" tabindex="0" role="button">inference</span> cost per <span class="term" data-k="pr" tabindex="0" role="button">pull request</span>, not spend. Tap a side to light up its weeks on the chart.</p>
+<div class="why" id="why">
+<div class="era" role="button" tabindex="0" aria-pressed="false" data-z="before">
+<div class="when">Weeks 1 to 29: “Extensive use of closed-weights models via API”</div>
+<div class="flow"><span class="box">a coding task</span><span class="arr">→</span><span class="box cl">a <span class="term" data-k="closedw" tabindex="0" role="button">closed-weight</span> model, run by its maker</span><span class="arr">→</span><span class="box">paid per token, at the maker's price</span></div>
+<p class="pen">on the chart: tokens × average API price, an estimate</p>
+</div>
+<div class="switch">weeks 30 and 31: the switch, and no data</div>
+<div class="era" role="button" tabindex="0" aria-pressed="false" data-z="after">
+<div class="when">Weeks 32 to 42: “Heavier reliance on open-weights, self-hosted models”</div>
+<div class="flow"><span class="box">a coding task</span><span class="arr">→</span><span class="box">Bending Spoons' own <span class="term" data-k="harness" tabindex="0" role="button">harness</span> picks a model</span><span class="arr">→</span><span class="stack"><span class="box op">most tasks: an <span class="term" data-k="openw" tabindex="0" role="button">open-weight</span> model on its own GPUs, paid for by chip time</span><span class="box cl">the hardest tasks, and supervising the rest: “more expensive, closed-weight models”</span></span></div>
+<p class="pen t">on the chart: GPU costs</p>
+</div>
+</div>
+<p class="cap" style="margin:-6px 0 22px">The release pairs the fall with this switch. The switch also changed what the chart measures, so the January comparison crosses two rulers. Multiply the two charts the release prints, and both numbers in the title come out of them.</p>
+<div class="panel">
+<div class="steps" id="hs" role="group" aria-label="Steps">
+<button data-s="1" aria-pressed="true">1 · The post's chart</button>
+<button data-s="2" aria-pressed="false">2 · The chart beside it</button>
+<button data-s="3" aria-pressed="false">3 · Multiply them</button>
+</div>
+<div class="hero">
+<div>
+<div class="fig" id="g-hero"><svg id="f-hero" role="img" aria-label="Indexed weekly chart; drag to choose the baseline week"></svg></div>
+<div class="ctl"><label for="base">Compare week 42 with week <b id="base-v">32</b></label><input id="base" type="range" min="1" max="41" step="1" value="32"><span><button data-b="1">Week 1</button> <button data-b="32">Week 32, the peak</button></span></div>
+</div>
+<div class="tape" aria-live="polite">
+<p class="cap hero-cap" data-s="1">The post's chart, redrawn from the release. Week 1 = 1, so 7.75 means 7.75 times week 1's cost. Drag the red line, or the slider, to choose the week to compare with.</p>
+<p class="cap hero-cap hide" data-s="2">The release prints this chart beside it: pull requests per <span class="term" data-k="contributor" tabindex="0" role="button">contributor</span>, on the same week-1 scale. The post leaves it out.</p>
+<p class="cap hero-cap hide" data-s="3">Pull requests per contributor times cost per pull request is cost per contributor. It peaks at 26.3 times week 1.</p>
+<div id="tape"></div>
+<p class="cap" style="margin-top:10px"><span class="tk bad">Ⓔ</span> estimated from API prices · <span class="tk ok">✓</span> GPU costs, or counted</p>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections"><a href="#story">What is being checked</a><a href="#claims">The claims</a><a href="#spend">Spend or cost per pull request</a><a href="#ruler">The ruler changes</a><a href="#peak">The peak</a><a href="#lastweek">The last week</a><a href="#author">Who wrote the post</a><a href="#holds">What holds up</a><a href="#questions">Questions</a><a href="#method">Method</a></nav>
+
+<section class="band" id="story">
+<h2>What is being checked</h2>
+<div class="panel">
+<h3>Bending Spoons</h3>
+<div class="two">
+<div>
+<p class="cap">A Milan company, listed on Nasdaq as BSP, that buys software businesses and runs them on its own technology. Its revenue for Q3 (July to September), from the release:</p>
+<div class="bars"><div class="bar"><span>Q3 2025</span><span><i style="width:44.4%"></i><b>$347 million</b></span></div><div class="bar"><span>Q3 2026</span><span><i style="width:100%"></i><b>$780 million</b></span></div></div>
+<p class="qs">“Revenue grew by $434 million, or 125%, from Q3 2025 to Q3 2026, primarily driven by acquisitions.” <span class="term" data-k="organic" tabindex="0" role="button">Organic</span> growth was 3%.</p>
+<p class="qs">The costs of buying: “The increase in operating expenses primarily reflects personnel costs associated with the ongoing operation of newly acquired businesses, and separation packages offered to team members in connection with the reorganizations of Airtable, AOL, Tractive, and Vimeo.” “At the end of Q3 2026, net debt totaled $4.00 billion, and leverage ratio was 2.1×.”</p>
+<p class="cap">Separation packages are severance pay. Net debt is borrowing minus cash; the leverage ratio divides it by a year of adjusted earnings before interest, taxes, depreciation and amortisation, as the release defines them.</p>
+</div>
+<div>
+<p class="cap">Businesses the release names. Tap one for what it says:</p>
+<div class="chips" id="chips"></div>
+<div class="qs" id="chip-q" aria-live="polite"></div>
+<p class="cap">Enterprise value, where the release gives one: the price of the whole business, its debt included.</p>
+</div>
+</div>
+</div>
+<div class="two" style="margin-top:24px">
+<div class="panel">
+<h3>The post</h3>
+<p class="cap">Magnus Grünewald, CEO of Lyceum, on LinkedIn, about 7 December 2026. Underlined: the claims checked below; tap one to jump to it. PR is short for pull request.</p>
+<blockquote id="post"></blockquote>
+<p class="cap" style="margin-top:12px">Lyceum's homepage: “Run open models on serverless and dedicated GPUs”. It sells the move the post describes.</p>
+</div>
+<div class="panel">
+<h3>The source</h3>
+<p class="cap">Bending Spoons' Q3 2026 results release, 19 November 2026, page 4:</p>
+<p class="qs">“During Q3 2026, we continued improving our proprietary AI harness. It is built on open-source components and automatically selects the appropriate AI model for each task, balancing effectiveness and cost. Available models include a range of self-hosted, open-weight models, which we use for most tasks. For the most complex or highest-stakes tasks—and to supervise less advanced models—we use more expensive, closed-weight models. Our model-agnostic harness keeps us independent of any single third-party vendor.”</p>
+<p class="qs">“Since the beginning of 2026, we have increased the number of pull requests⁵ per Spooner software engineer more than fourfold while reducing inference cost per pull request by roughly half, and by over 90% from mid-year peak levels.”</p>
+<p class="cap">The terms: a <span class="term" data-k="harness" tabindex="0" role="button">harness</span>, <span class="term" data-k="openw" tabindex="0" role="button">open-weight</span> and <span class="term" data-k="closedw" tabindex="0" role="button">closed-weight</span> models, <span class="term" data-k="selfhost" tabindex="0" role="button">self-hosted</span>, <span class="term" data-k="spooner" tabindex="0" role="button">Spooner</span>, <span class="term" data-k="api" tabindex="0" role="button">API pricing</span>, <span class="term" data-k="gpu" tabindex="0" role="button">GPU</span>. Under it, two charts, both <span class="term" data-k="indexed" tabindex="0" role="button">indexed to week 1</span>, redrawn on the opening chart; the post shows the right-hand one. Their footnote:</p>
+<p class="pen">“Estimated cost based on average API per token pricing from third-party vendors. Actual cost based on GPU costs. Data for week 30 and week 31 unavailable as we updated our tracking capabilities”</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="claims">
+<h2>The post's claims, ticked against the release</h2>
+<div class="legend"><span><span class="tk ok">✓</span> agreed to the release</span><span><span class="tk bad">≈</span> narrower in the release</span><span><span class="tk bad">⊘</span> not in the release</span><span><span class="tk op">✎</span> the author's view</span></div>
+<p class="cap" id="tally"></p>
+<div class="panel" id="board" style="padding-top:8px"></div>
+</section>
+
+<section class="band" id="spend">
+<div class="two">
+<div>
+<h2>The 4× and the 90% start 31 weeks apart</h2>
+<p>The post's sentence, “inference cost per PR dropped 90% from their mid-year peak, while PRs went up 4x”, takes the 90% from week 32 and the 4× from week 1. Put both on one starting week, and the answer is down from one and up from the other:</p>
+<div class="readouts">
+<div class="ro">From week 32<b>down 90.5%</b>cost per contributor: pull requests 1.3×, cost per pull request down 92.7%</div>
+<div class="ro">From week 1<b>up 2.5×</b>cost per contributor: pull requests 4.4×, cost per pull request down 43%</div>
+</div>
+<p class="cap" style="margin-top:16px">Total spend also depends on how many people contribute, which the release doesn't give. Bending Spoons completed its purchase of Airtable on 4 September, in week 36; Miro closed on 26 October, after the charts end. Hover or tap the chart for any week.</p>
+</div>
+<div class="panel"><div class="fig" id="g-base"><svg id="f-base" role="img" aria-label="The two baselines on a week axis"></svg></div></div>
+</div>
+</section>
+
+<section class="band" id="ruler">
+<div class="two">
+<div class="panel"><div class="fig" id="g-ruler"><svg id="f-ruler" role="img" aria-label="Cost per pull request with the estimated weeks rescaled"></svg></div>
+<div class="ctl"><label for="fx">Week 1's real cost, as a share of the estimate: <b id="fx-v">1.00</b></label><input id="fx" type="range" min="0.4" max="1.6" step="0.01" value="1"><button data-f="1">Reset</button></div></div>
+<div>
+<h2>The ruler changes at week 30</h2>
+<p>Up to week 29 the line is an estimate: tokens (pieces of words) used, times the average <span class="term" data-k="api" tabindex="0" role="button">API price</span> of outside vendors. From week 32 it is Bending Spoons' <span class="term" data-k="gpu" tabindex="0" role="button">GPU</span> costs. Weeks 30 and 31 are missing. So the release's “roughly half” since the beginning of 2026 compares a GPU bill with a January estimate.</p>
+<p class="cap">Slide how far the estimate might be off. Below 0.57 (if January's real cost was 43% under the estimate), cost per pull request hasn't fallen since January at all. The fall from week 32 doesn't move until the estimated weeks rise above it. We can't say which way the estimate is off: discounts would make the real cost lower; using dearer models than the average would make it higher.</p>
+<div class="readouts">
+<div class="ro">Cost per pull request, week 1 to 42<b id="r-w1">−43%</b></div>
+<div class="ro">Cost per contributor, week 1 to 42<b id="r-pc">2.5×</b></div>
+<div class="ro steady" id="r-pk-box">From the peak to week 42<b id="r-pk">−92.7%</b><span id="r-pk-w"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="peak">
+<div class="two">
+<div>
+<h2>The peak is the first week on GPU costs, and the fall holds either way</h2>
+<p>The highest point, 7.75 in week 32, is the first week measured from GPU costs. The last estimate, week 29, is 7.55. From either, the fall to week 42 is over 90%: 92.7% from week 32, 92.5% from week 29. It has stayed 90% below the peak since week 40.</p>
+<p class="cap">The fall took 10 weeks. A rented GPU costs the same whether it is busy or idle, so more work through the same machines lowers the cost per pull request; the release doesn't say how its GPUs are paid for. Tap a week for its value and how it was measured.</p>
+</div>
+<div class="panel"><div class="fig" id="g-peak"><svg id="f-peak" role="img" aria-label="Weeks 22 to 42 of cost per pull request"></svg></div></div>
+</div>
+</section>
+
+<section class="band" id="lastweek">
+<div class="two">
+<div class="panel">
+<div class="ctl" style="margin-top:0"><label for="endw">If the release had stopped at week <b id="endw-v">42</b></label><input id="endw" type="range" min="36" max="42" step="1" value="42"></div>
+<div class="ro" style="border:0"><b id="endw-r" style="font-size:44px">−43%</b>cost per pull request since week 1</div>
+<div class="endbars" id="endbars"></div>
+</div>
+<div>
+<h2>“Roughly half” rests on the last week</h2>
+<p>Cost per pull request is 0.57 in week 42, 43% below week 1. Measured the same way, week 41 is −30.1% on week 1 and week 38 is −6%. Only the last week is near half.</p>
+<p class="cap">Weekly values move: from week 41 to week 42 alone, cost per pull request changed −19%. A smoothed line, like the one the release draws for pull requests, would give a steadier answer.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="author">
+<div class="two">
+<div>
+<h2>Who wrote the post</h2>
+<p>Lyceum's homepage: “Run open models on serverless and dedicated GPUs”, and “Sovereign European AI inference for open-source models. Pay per token through one API, then move to dedicated GPUs as you grow.” The post ends: “we're here to help many more make the same transition”.</p>
+<p>The post's second paragraph opens “The result reminds us of what we've seen with our customers:”. The numbers after the colon are Bending Spoons', from its release. The post doesn't say Bending Spoons is a Lyceum customer, and Lyceum's homepage didn't mention it on 8 December.</p>
+</div>
+<div class="panel">
+<p class="pen">The headline wording isn't the post's own. A post on X by Federico Simionato of Bending Spoons opens “Bending Spoons: AI coding spend is down 90%.” and adds “Our SWE team is 400+ people.” (SWE: software engineering.)</p>
+<p class="cap">X wouldn't load the post for us (it asked for payment), so these words are as a search engine indexed them on 8 December.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="holds">
+<h2>What holds up</h2>
+<ul class="holds">
+<li><span class="tk ok">✓</span><span>Cost per pull request fell over 90% from its mid-year peak, measured on GPU costs at both ends: −92.7% from week 32 to week 42.</span></li>
+<li><span class="tk ok">✓</span><span>Pull requests per contributor rose more than fourfold since January: 4.4× in week 42, 4.1× on the release's smoothed line.</span></li>
+<li><span class="tk ok">✓</span><span>“On pace for over $3B”: the release forecasts “Revenue of $3.07 billion to $3.09 billion, implying year-over-year organic growth of 4% at the midpoint”. Most of it was bought; Q3's organic growth was 3%.</span></li>
+<li><span class="tk ok">✓</span><span>An in-house harness, open-weight models for most tasks, closed-weight models for the hardest and to supervise: the release says all three.</span></li>
+<li><span class="tk ok">✓</span><span>Read the AI coding cost per contributor from the peak, and the headline is close: down 90.5% from week 32.</span></li>
+</ul>
+</section>
+
+<section class="band" id="questions">
+<h2>Questions for Bending Spoons</h2>
+<ol class="qlist">
+<li><span>Does the cost the chart marks “Actual” include the closed-weight models the harness still calls for the hardest tasks and to supervise, or only the GPUs?</span></li>
+<li><span>Are the GPUs rented by the hour, or a fixed fleet whose cost is spread over more pull requests as use grows?</span></li>
+<li><span>What did January cost on the invoices, rather than estimated from average prices?</span></li>
+<li><span>Did pull requests get smaller as AI wrote more of them? Cost per pull request falls if the same work is split into more of them.</span></li>
+<li><span>Is a “contributor” (the chart) the same as a “Spooner software engineer” (the sentence), and how many were there in week 1 and week 42?</span></li>
+</ol>
+</section>
+
+<section class="band" id="method">
+<h2>Method, limits and sources</h2>
+<details class="more"><summary>How the charts were read</summary>
+<p class="cap">The release prints both charts as one image (2000 × 1092 pixels). A script found the gridlines by colour, fitted the value scale to them, and found every marker: green dots by colour, hollow circles by shape, black dots as discs wider than the line. Each marker sits within 1.2 pixels of a whole week. Week 1 reads as 1.00 on both charts, as an index must, and both value axes start at zero. One pixel is 0.008 on the left chart and 0.012 on the right. The charts' titles, legend and footnote are part of the image, with no text behind them, so they were transcribed by eye at full size. Every marker the script read, crossed in red (trend line in blue):</p>
+<p>The release's image isn't copied here; it is on page 4 of the <a href="https://bendingspoons.com/documents/financials/2026/bsp_ex99-1-20261119-210314.pdf">release</a>, and <code>scripts/f1_read_charts.py</code> draws the same check from a fresh download.</p>
+</details>
+<details class="more"><summary>All 42 weeks, as read</summary>
+<div class="tw"><table id="weeks"></table></div>
+</details>
+<details class="more"><summary>How the check changed as it went</summary>
+<p class="cap">First reading of the post, on 7 December: the 90% looked as if it was measured against an estimate. It isn't; the peak, week 32, is already on GPU costs. The January comparison is the one that crosses from estimate to bill.</p>
+<p class="cap">Also on 7 December: “90% per pull request, 4× the pull requests” seemed to give a 60% fall in total (0.1 × 4 = 0.4). Wrong: the 4× counts from January and the 90% from week 32. On one baseline the answer is either down 90.5% or up 2.5×.</p>
+<p class="cap">The sentence after “what we've seen with our customers:” first read as Lyceum's customers' numbers. They are Bending Spoons' figures from its release.</p>
+<p class="cap">The SEC copy of the release refuses scripts that don't send an email address, so the company's own copy of the same release was used. The earnings call transcript came back only as a summary, so nothing from it is quoted.</p>
+</details>
+<details class="more"><summary>Limits</summary>
+<p class="cap">Values are read from a picture, to about one pixel. The charts are indices: there are no dollar amounts, so the size of the spend is unknown. Total spend needs the number of contributors, which isn't given. “400+” is checked only against the release and an indexed copy of the X post. This page wasn't reviewed by Bending Spoons or Lyceum.</p>
+</details>
+<details class="more"><summary>Sources</summary>
+<p class="cap">Bending Spoons, <a href="https://bendingspoons.com/documents/financials/2026/bsp_ex99-1-20261119-210314.pdf">Q3 2026 results release</a>, 19 November 2026 (also SEC Form 6-K, exhibit 99.1). The LinkedIn post by Magnus Grünewald, about 7 December 2026, from a screenshot. Lyceum's homepage, lyceum.technology, read 8 December 2026. Federico Simionato's post on X, x.com/fedesimio/status/2128535157896622356, as indexed.</p>
+</details>
+</section>
+
+<div class="foot">Open Concept Lab · one claim check a day · 8 December 2026</div>
+</div>
+
+<dl id="defs" class="hide">
+<dt data-k="pr">Pull request</dt><dd>A proposed change to a codebase, sent for review before it is merged. The release: “A “pull request” is a formal proposal to add, modify, or remove code in a shared software repository.”</dd>
+<dt data-k="inference">Inference</dt><dd>Running a trained model to get an answer. Here: the computing cost of the AI models that write and check code.</dd>
+<dt data-k="harness">Harness</dt><dd>The software around the models: it hands each task to a model, collects the result and checks it. Bending Spoons' own chooses the model for each task; “model-agnostic” means it can work with any model.</dd>
+<dt data-k="openw">Open-weight model</dt><dd>A model whose trained numbers (weights) are published, so anyone can run it on their own computers.</dd>
+<dt data-k="closedw">Closed-weight model</dt><dd>A model used only through its maker's service, paid per use; its weights aren't published.</dd>
+<dt data-k="selfhost">Self-hosted</dt><dd>Run on computers the company rents or owns, instead of through another company's service.</dd>
+<dt data-k="spooner">Spooner</dt><dd>Bending Spoons' word for its own staff.</dd>
+<dt data-k="indexed">Indexed to week 1</dt><dd>Each week divided by week 1, so week 1 = 1 and 2 means twice week 1. The release gives no dollar amounts.</dd>
+<dt data-k="api">API price</dt><dd>What a model maker charges per token (a piece of a word) sent and received through its service.</dd>
+<dt data-k="gpu">GPU</dt><dd>The chips that run AI models. Self-hosted models are paid for by chip time, not per token.</dd>
+<dt data-k="organic">Organic growth</dt><dd>Growth of the same businesses as a year earlier, counting their revenue from before Bending Spoons bought them. It leaves out growth that came from buying more.</dd>
+<dt data-k="contributor">Contributor</dt><dd>Someone who opened a pull request. The chart counts per contributor; the release's sentence says per software engineer.</dd>
+</dl>
+<div id="pop" class="hide" role="dialog"></div>
+<div id="tip"></div>
+
+<script>
+{
+const D = {"prs": {"1": 1.0, "2": 1.048, "3": 1.569, "4": 1.731, "5": 1.77, "6": 1.88, "7": 2.231, "8": 2.349, "9": 2.481, "10": 2.06, "11": 2.069, "12": 2.9, "13": 3.32, "14": 2.877, "15": 2.451, "16": 2.679, "17": 3.45, "18": 2.41, "19": 2.84, "20": 3.329, "21": 2.86, "22": 2.821, "23": 2.181, "24": 2.518, "25": 2.899, "26": 2.98, "27": 1.829, "28": 3.279, "29": 3.089, "30": 3.07, "31": 3.487, "32": 3.39, "33": 3.41, "34": 3.949, "35": 3.669, "36": 3.511, "37": 3.4, "38": 3.781, "39": 3.828, "40": 4.14, "41": 3.879, "42": 4.4}, "trend": {"2": 1.234, "3": 1.427, "4": 1.601, "6": 1.93, "7": 2.054, "8": 2.175, "9": 2.289, "10": 2.395, "11": 2.508, "12": 2.614, "13": 2.708, "14": 2.769, "15": 2.81, "16": 2.833, "17": 2.852, "18": 2.863, "20": 2.837, "21": 2.795, "22": 2.75, "23": 2.704, "24": 2.686, "25": 2.697, "26": 2.738, "27": 2.818, "28": 2.916, "29": 3.033, "30": 3.173, "31": 3.294, "33": 3.487, "34": 3.555, "35": 3.608, "36": 3.653, "37": 3.71, "39": 3.868, "40": 3.944, "41": 4.042, "42": 4.133}, "cost": {"1": 1.002, "2": 1.178, "3": 1.268, "4": 1.081, "5": 1.021, "6": 1.311, "7": 1.414, "8": 1.876, "9": 1.601, "10": 1.903, "11": 2.217, "12": 3.677, "13": 2.459, "14": 2.32, "15": 2.991, "16": 3.632, "17": 3.979, "18": 5.228, "19": 5.258, "20": 5.62, "21": 6.418, "22": 6.999, "23": 7.364, "24": 6.944, "25": 6.43, "26": 6.808, "27": 7.304, "28": 6.712, "29": 7.546, "32": 7.754, "33": 5.415, "34": 2.381, "35": 2.042, "36": 1.142, "37": 1.432, "38": 0.942, "39": 0.803, "40": 0.755, "41": 0.7, "42": 0.567}, "measure": {"1": "estimated", "2": "estimated", "3": "estimated", "4": "estimated", "5": "estimated", "6": "estimated", "7": "estimated", "8": "estimated", "9": "estimated", "10": "estimated", "11": "estimated", "12": "estimated", "13": "estimated", "14": "estimated", "15": "estimated", "16": "estimated", "17": "estimated", "18": "estimated", "19": "estimated", "20": "estimated", "21": "estimated", "22": "estimated", "23": "estimated", "24": "estimated", "25": "estimated", "26": "estimated", "27": "estimated", "28": "estimated", "29": "estimated", "32": "actual", "33": "actual", "34": "actual", "35": "actual", "36": "actual", "37": "actual", "38": "actual", "39": "actual", "40": "actual", "41": "actual", "42": "actual"}, "pc": {"1": 1.002, "2": 1.235, "3": 1.989, "4": 1.871, "5": 1.807, "6": 2.465, "7": 3.155, "8": 4.407, "9": 3.972, "10": 3.92, "11": 4.587, "12": 10.663, "13": 8.164, "14": 6.675, "15": 7.331, "16": 9.73, "17": 13.728, "18": 12.599, "19": 14.933, "20": 18.709, "21": 18.355, "22": 19.744, "23": 16.061, "24": 17.485, "25": 18.641, "26": 20.288, "27": 13.359, "28": 22.009, "29": 23.31, "32": 26.286, "33": 18.465, "34": 9.403, "35": 7.492, "36": 4.01, "37": 4.869, "38": 3.562, "39": 3.074, "40": 3.126, "41": 2.715, "42": 2.495}, "last": 42, "peak": 32, "claims": [{"id": "spend", "post": "Bending Spoons AI coding spend is down 90%", "verdict": "narrower", "source": "Since the beginning of 2026, we have increased the number of pull requests⁵ per Spooner software engineer more than fourfold while reducing inference cost per pull request by roughly half, and by over 90% from mid-year peak levels.", "note": "The release reports cost per pull request, never spend. Multiplying its two charts gives inference cost per contributor: down 90.5% from its week-32 peak, and 2.49× its week-1 level.", "numbers": {}}, {"id": "revenue", "post": "They're on pace for over $3B in revenue this year", "verdict": "matches", "source": "Revenue of $3.07 billion to $3.09 billion, implying year-over-year organic growth of 4% at the midpoint", "note": "The full-year forecast. Most of the growth is bought: Q3 revenue rose 125%, organic growth was 3%.", "numbers": {}}, {"id": "engineers", "post": "have 400+ engineers", "verdict": "not_in_source", "source": null, "note": "The release gives no engineer count. The figure appears in a post on X by Federico Simionato (\"Our SWE team is 400+ people\"), seen only as a search engine indexes it; X would not load it for us.", "numbers": {}}, {"id": "harness", "post": "they built their own AI harness", "verdict": "matches", "source": "we continued improving our proprietary AI harness. It is built on open-source components", "note": "Proprietary, built on open-source parts.", "numbers": {}}, {"id": "open", "post": "moved most of their daily coding tasks to open-weight models", "verdict": "matches", "source": "Available models include a range of self-hosted, open-weight models, which we use for most tasks.", "note": "The release says most tasks, and that the open-weight models are self-hosted.", "numbers": {}}, {"id": "fraction", "post": "saving closed models for only a fraction of the workloads", "verdict": "narrower", "source": "For the most complex or highest-stakes tasks—and to supervise less advanced models—we use more expensive, closed-weight models.", "note": "Closed models also supervise the open ones. The release gives no share, so \"only a fraction\" is the post's.", "numbers": {}}, {"id": "per_pr", "post": "inference cost per PR dropped 90% from their mid-year peak", "verdict": "matches", "source": "Since the beginning of 2026, we have increased the number of pull requests⁵ per Spooner software engineer more than fourfold while reducing inference cost per pull request by roughly half, and by over 90% from mid-year peak levels.", "note": "Week 32 (7.754) to week 42 (0.567): -92.7%. The peak is the first week measured from GPU costs.", "numbers": {}}, {"id": "prs", "post": "while PRs went up 4x", "verdict": "matches", "source": "Since the beginning of 2026, we have increased the number of pull requests⁵ per Spooner software engineer more than fourfold while reducing inference cost per pull request by roughly half, and by over 90% from mid-year peak levels.", "note": "Per engineer, since January: 4.4× in week 42 (4.133× on the smoothed trend). From the peak week it is 1.3×; the post pairs the 4× with a 90% that starts 31 weeks later.", "numbers": {}}, {"id": "swap", "post": "They keep the same harness and just swap the models underneath whenever something better comes out.", "verdict": "not_in_source", "source": "Our model-agnostic harness keeps us independent of any single third-party vendor.", "note": "Consistent with a model-agnostic harness, but the release doesn't say models are swapped as better ones appear.", "numbers": {}}, {"id": "ready", "post": "open models are ready for production at scale", "verdict": "opinion", "source": null, "note": "The author's view. Lyceum sells open-model inference: \"Run open models on serverless and dedicated GPUs\".", "numbers": {}}], "mentions": {"Airtable": ["We completed the acquisition of Airtable for an enterprise value of $1.29 billion.", "Airtable is a collaborative platform where organizations build and run workflows and applications.", "The businesses acquired from the start of Q3 2025 until the end of Q3 2026 are Airtable, AOL, Eventbrite, Harvest, MileIQ, Tractive, and Vimeo.", "Airtable contributed $38 million to Q3 revenue.", "Other highlights On September 4, 2026, we completed the acquisition of Airtable for an enterprise value of $1.29 billion.", "Both increases reflect a stronger outlook for businesses included in our prior guidance and contributions from Airtable and Miro.", "Specifically, it includes a full quarter contribution from Airtable and Miro's contribution from October 26, but no contribution from the pending Mailchimp acquisition. ⁶ We have not provided forecasts of operating income or reconciliations of forecasted operating income to forecasted Adjusted Operating Income because, without unreasonable effort, we are unable to predict operating income and the amounts of the reconciling items with sufficient confidence."], "AOL": ["AOL. We substantially completed subscription pricing and packaging adjustments, migrated AOL's desktop properties to a new instance of the advertising technology stack, rolled out the new desktop email client to all users, and undertook extensive testing across advertising and user experience, with several experiments showing measurable increases in engagement and advertising yield.", "The businesses acquired from the start of Q3 2025 until the end of Q3 2026 are Airtable, AOL, Eventbrite, Harvest, MileIQ, Tractive, and Vimeo."], "Eventbrite": ["Eventbrite. We shipped approximately 30 product improvements during Q3, enhanced event discoverability by integrating with ChatGPT, introduced post-checkout advertising while further improving first-party advertising revenue, started piloting new subscription offerings for consumers and organizers, and reduced cloud infrastructure spend while simultaneously investing in capabilities that will improve technical robustness.", "The businesses acquired from the start of Q3 2025 until the end of Q3 2026 are Airtable, AOL, Eventbrite, Harvest, MileIQ, Tractive, and Vimeo."], "Harvest": ["The businesses acquired from the start of Q3 2025 until the end of Q3 2026 are Airtable, AOL, Eventbrite, Harvest, MileIQ, Tractive, and Vimeo."], "MileIQ": ["The businesses acquired from the start of Q3 2025 until the end of Q3 2026 are Airtable, AOL, Eventbrite, Harvest, MileIQ, Tractive, and Vimeo."], "Tractive": ["Tractive. We completed the reorganization, migrated the business onto our proprietary technologies, reduced customer service backlog by 80% by leveraging automated workflows, introduced automatic walk detection, scratching alerts, and better health insights, launched Dog 6 XL Adventure for larger dogs, expanded distribution by signing five new insurance partners and a leading European supermarket chain, and reduced annualized marketing spend by over $10 million through the elimination of unprofitable campaigns.", "The businesses acquired from the start of Q3 2025 until the end of Q3 2026 are Airtable, AOL, Eventbrite, Harvest, MileIQ, Tractive, and Vimeo.", "Organic revenue growth⁴ was 3% in Q3 2026, with Tractive and WeTransfer making the largest contributions."], "Vimeo": ["Vimeo. We continued to modernize the Vimeo experience and expand personalization options. We redesigned the OTT checkout flow, delivering an 11% increase in conversion to subscriptions in early testing, and embedded AI analytics in the enterprise offering. Median video transcoding time fell by 40% from the start to the end of Q3. Together with actions taken earlier in the year, the changes implemented in Q3 are expected to avoid more than $7 million of annual hosting costs.", "The businesses acquired from the start of Q3 2025 until the end of Q3 2026 are Airtable, AOL, Eventbrite, Harvest, MileIQ, Tractive, and Vimeo."], "WeTransfer": ["Organic revenue growth⁴ was 3% in Q3 2026, with Tractive and WeTransfer making the largest contributions.", "At WeTransfer, we introduced end-to-end encrypted transfers for business customers, further strengthening the product as an enterprise-grade solution."], "Remini": ["Growth in these businesses was partly offset by a decline in Remini revenue."], "Brightcove": ["For example, we launched Brightcove Gen 2, which brings together a redesigned web video player, AI-generated live captions and universal translation, and AI-enabled agentic capabilities."], "komoot": ["At komoot, we introduced live tracking, which better positions the service to be used by running and cycling event organizers."], "Miro": ["We completed the acquisition of Miro for an enterprise value of $1.36 billion.", "Miro supports teams as they brainstorm, plan, and execute projects together.", "On September 10, 2026, we announced we had entered into an agreement to acquire Miro for an enterprise value of $1.36 billion.", "Both increases reflect a stronger outlook for businesses included in our prior guidance and contributions from Airtable and Miro.", "Specifically, it includes a full quarter contribution from Airtable and Miro's contribution from October 26, but no contribution from the pending Mailchimp acquisition. ⁶ We have not provided forecasts of operating income or reconciliations of forecasted operating income to forecasted Adjusted Operating Income because, without unreasonable effort, we are unable to predict operating income and the amounts of the reconciling items with sufficient confidence."], "Mailchimp": ["Key events that occurred subsequent to the end of Q3 2026: We entered into an agreement to acquire Mailchimp from Intuit for an enterprise value of $3.68 billion.", "Mailchimp helps millions of businesses plan, execute, and optimize their email marketing campaigns.", "Specifically, it includes a full quarter contribution from Airtable and Miro's contribution from October 26, but no contribution from the pending Mailchimp acquisition. ⁶ We have not provided forecasts of operating income or reconciliations of forecasted operating income to forecasted Adjusted Operating Income because, without unreasonable effort, we are unable to predict operating income and the amounts of the reconciling items with sufficient confidence."]}, "post": ["Bending Spoons AI coding spend is down 90%", "They're on pace for over $3B in revenue this year and have 400+ engineers working across a portfolio of legacy codebases. Instead of locking into a single closed vendor, they built their own AI harness and moved most of their daily coding tasks to open-weight models, saving closed models for only a fraction of the workloads.", "The result reminds us of what we've seen with our customers: inference cost per PR dropped 90% from their mid-year peak, while PRs went up 4x. They keep the same harness and just swap the models underneath whenever something better comes out.", "We believe this is what frontier enterprise AI adoption looks like: open models are ready for production at scale, and the best teams aren't paying a closed-API tax when they don't have to.", "Love seeing a European company lead the way on this, and we're here to help many more make the same transition 🇪🇺\n"], "f0": 0.566};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LAST = D.last, PEAK = D.peak;
+const weeks = Object.keys(D.cost).map(Number).sort((a, b) => a - b);
+const isEst = w => D.measure[w] === "estimated";
+const est = weeks.filter(isEst), act = weeks.filter(w => !isEst(w));
+const C = {ink:"#ece4d6", mut:"#b9b0a1", edge:"#33363d", grid:"#2d3036", red:"#ff7a7a", blue:"#8fb0ff", teal:"#4fd1c5", est:"#cfc6b6", seam:"#282a30"};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const minus = s => s.replace(/^-/, "−");
+const chg = r => r >= 1 ? "up " + r.toFixed(1).replace(/\.0$/, "") + "×" : "down " + (100 * (1 - r)).toFixed(1).replace(/\.0$/, "") + "%";
+const pctS = r => minus(((r - 1) * 100 >= 0 ? "+" : "") + ((r - 1) * 100).toFixed(0) + "%");
+const tick = w => isEst(w) ? '<span class="tk bad" title="an estimate">Ⓔ</span>' : '<span class="tk ok" title="from GPU costs">✓</span>';
+
+function frame(s, o) {
+  const W = s.clientWidth, H = s.clientHeight, n = W < 560;
+  const L = o.l ?? (n ? 38 : 52), R = W - (o.r ?? (n ? 14 : 24)), T = o.t ?? 22, B = H - (o.b ?? 46);
+  const x0 = o.x0 ?? 1, x1 = o.x1 ?? LAST;
+  return {W, H, n, L, R, T, B, x: w => L + (w - x0) / (x1 - x0) * (R - L), y: v => B - v / o.ymax * (B - T), x0, x1, ymax: o.ymax};
+}
+function axes(f, step, wstep) {
+  let g = "";
+  for (let v = 0; v <= f.ymax + 1e-9; v += step) g += `<line x1="${f.L}" x2="${f.R}" y1="${f.y(v)}" y2="${f.y(v)}" stroke="${C.grid}"/><text x="${f.L - 8}" y="${f.y(v) + 5}" text-anchor="end">${v}</text>`;
+  const ws = wstep ?? (f.n ? 8 : 4);
+  for (let w = Math.ceil(f.x0 / ws) * ws; w <= f.x1; w += ws) g += `<text x="${f.x(w)}" y="${f.B + 22}" text-anchor="middle">W${w}</text>`;
+  g += `<line x1="${f.L}" x2="${f.R}" y1="${f.B}" y2="${f.B}" stroke="${C.mut}"/>`;
+  return g;
+}
+function seam(f, label) {
+  const a = f.x(29.5), b = f.x(31.5);
+  return `<rect x="${a}" y="${f.T}" width="${b - a}" height="${f.B - f.T}" fill="${C.seam}"/>` + (label ? `<text x="${(a + b) / 2}" y="${f.B - 10}" text-anchor="middle">${f.n ? "gap" : "no data"}</text>` : "");
+}
+function line(f, ws, val, attrs) {
+  let d = "", prev = null;
+  for (const w of ws) { if (val(w) == null) { prev = null; continue; } d += (prev != null && w - prev === 1 ? "L" : "M") + f.x(w).toFixed(1) + " " + f.y(val(w)).toFixed(1); prev = w; }
+  return `<path d="${d}" fill="none" ${attrs}/>`;
+}
+function ring(cx, cy, r) { // a pencil circle: slightly open and uneven
+  const p = []; for (let i = 0; i <= 26; i++) { const a = -0.6 + i / 24 * 2 * Math.PI, rr = r * (1 + 0.07 * Math.sin(i * 1.7)); p.push((i ? "L" : "M") + (cx + rr * Math.cos(a)).toFixed(1) + " " + (cy + rr * Math.sin(a)).toFixed(1)); }
+  return `<path d="${p.join("")}" fill="none" stroke="${C.red}" stroke-width="2"/>`;
+}
+const valid = w => D.cost[w] != null;
+const snap = (w, dir) => { w = Math.max(1, Math.min(LAST - 1, Math.round(w))); if (valid(w)) return w; return dir < 0 ? 29 : 32; };
+
+/* ---------- hero ---------- */
+const hs = {step: 1, base: PEAK, ymax: 8, zone: null};
+const hero = $("#f-hero");
+function drawHero() {
+  const s = hero, f = frame(s, {ymax: hs.ymax, r: hero.clientWidth < 560 ? 22 : 228, b: hero.clientWidth < 560 ? 64 : 70});
+  let g = "";
+  if (hs.zone) { const a = hs.zone === "before" ? f.x(1) : f.x(31.5), z = hs.zone === "before" ? f.x(29.5) : f.x(LAST); g += `<rect x="${a}" y="${f.T}" width="${z - a}" height="${f.B - f.T}" fill="#3a2a2d" opacity=".55"/>`; }
+  g += seam(f, true) + axes(f, hs.ymax > 10 ? 5 : 2);
+  const pw = f.R - f.L, lb = f.n ? ["API price estimate", "GPU costs"] : pw < 860 ? ["closed-weight models via API", "open-weight, self-hosted"] : ["Extensive use of closed-weights models via API", "Heavier reliance on open-weights, self-hosted models"];
+  g += `<text x="${f.x(15)}" y="${f.B + 46}" text-anchor="middle" style="fill:${C.ink}">${esc(lb[0])}</text><text x="${f.x(37)}" y="${f.B + 46}" text-anchor="middle" style="fill:${C.ink}">${esc(lb[1])}</text>`;
+  const dim = hs.step === 3 ? 0.3 : 1;
+  g += `<g opacity="${dim}">` + line(f, est, w => D.cost[w], `stroke="${C.est}" stroke-width="2.4" stroke-dasharray="7 6"`) + line(f, act, w => D.cost[w], `stroke="${C.ink}" stroke-width="3.4"`) + `</g>`;
+  if (hs.step >= 2) {
+    g += `<g opacity="${dim}">` + line(f, Object.keys(D.trend).map(Number), w => D.trend[w], `stroke="${C.blue}" stroke-width="2.4"`);
+    for (const w in D.prs) g += `<circle cx="${f.x(+w)}" cy="${f.y(D.prs[w])}" r="3.6" fill="${C.blue}"/>`;
+    g += `</g>`;
+  }
+  if (hs.step === 3) g += line(f, weeks, w => D.pc[w], `stroke="${C.red}" stroke-width="3.4"`);
+  // end labels, pushed apart
+  if (!f.n) {
+    const lab = [{t: "cost per pull request", v: D.cost[LAST], c: C.ink, s: 1}];
+    if (hs.step >= 2) lab.push({t: "pull requests per contributor", v: D.prs[LAST], c: C.blue, s: 2});
+    if (hs.step === 3) lab.push({t: "cost per contributor", v: D.pc[LAST], c: C.red, s: 3});
+    lab.forEach(l => l.y = f.y(l.v)); lab.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < lab.length; i++) if (lab[i].y - lab[i - 1].y < 20) lab[i].y = lab[i - 1].y + 20;
+    for (const l of lab) g += `<text x="${f.R + 20}" y="${l.y + 5}" style="fill:${l.c}">${l.t}</text>`;
+  }
+  // baseline
+  const b = hs.base, bv = hs.step === 3 ? D.pc[b] : D.cost[b], lv = hs.step === 3 ? D.pc[LAST] : D.cost[LAST];
+  const bx = f.x(b);
+  g += `<line x1="${bx}" x2="${bx}" y1="${f.T}" y2="${f.B}" stroke="${C.red}" stroke-width="2" stroke-dasharray="3 4"/>`;
+  g += ring(bx, f.y(bv), 13) + ring(f.x(LAST), f.y(lv), 13);
+  const nx = b > 30 ? bx - 14 : bx + 14, anc = b > 30 ? "end" : "start";
+  g += `<text class="pn" x="${nx}" y="${Math.max(f.T + 18, Math.min(f.B - 30, f.y(bv) - 20))}" text-anchor="${anc}">week ${b}${isEst(b) ? " (Ⓔ estimate)" : ""}</text>`;
+  g += `<rect x="${f.L}" y="${f.T}" width="${f.R - f.L}" height="${f.B - f.T}" fill="transparent" style="cursor:ew-resize" id="hero-hit"/>`;
+  s.innerHTML = g; s._f = f;
+  drawTape();
+}
+function drawTape() {
+  const b = hs.base, L = LAST, rows = [
+    {s: 1, sw: C.ink, t: "Cost per pull request", a: D.cost[b], z: D.cost[L], tk: tick(b)},
+    {s: 2, sw: C.blue, t: "Pull requests per contributor", a: D.prs[b], z: D.prs[L], tk: '<span class="tk ok">✓</span>'},
+    {s: 3, sw: C.red, t: "Cost per contributor", a: D.pc[b], z: D.pc[L], tk: tick(b), tot: 1}];
+  let h = "";
+  for (const r of rows) { if (r.s > hs.step) continue;
+    h += `<div class="trow${r.tot ? " tot" : ""}"><div><span class="sw" style="background:${r.sw}"></span>${r.t}</div><div class="big" style="color:${r.sw}">${chg(r.z / r.a)}</div><div class="tn">week ${b}: <b>${r.a.toFixed(2)}</b> ${r.tk} → week ${L}: <b>${r.z.toFixed(2)}</b> <span class="tk ok">✓</span></div></div>`; }
+  $("#tape").innerHTML = h;
+  $("#base-v").textContent = b; $("#base").value = b;
+  $$("[data-b]").forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.b === b)));
+}
+function animateTo(ymax) {
+  if (reduce) { hs.ymax = ymax; drawHero(); return; }
+  const y0 = hs.ymax, t0 = performance.now();
+  const stepf = t => { const k = Math.min(1, (t - t0) / 550), e = 1 - (1 - k) ** 3; hs.ymax = y0 + (ymax - y0) * e; drawHero(); if (k < 1) requestAnimationFrame(stepf); };
+  requestAnimationFrame(stepf);
+}
+$$("#hs button").forEach(bt => bt.addEventListener("click", () => {
+  hs.step = +bt.dataset.s;
+  $$("#hs button").forEach(x => x.setAttribute("aria-pressed", String(x === bt)));
+  $$(".hero-cap").forEach(p => p.classList.toggle("hide", +p.dataset.s !== hs.step));
+  animateTo(hs.step === 3 ? 28 : 8);
+}));
+let dragging = false, lastX = null;
+function fromPointer(e) { const f = hero._f, r = hero.getBoundingClientRect(), x = e.clientX - r.left;
+  const w = f.x0 + (x - f.L) / (f.R - f.L) * (f.x1 - f.x0); const dir = lastX == null ? 0 : x - lastX; lastX = x;
+  const nb = snap(w, dir); if (nb !== hs.base) { hs.base = nb; drawHero(); } }
+hero.addEventListener("pointerdown", e => { dragging = true; lastX = null; hero.setPointerCapture(e.pointerId); fromPointer(e); });
+hero.addEventListener("pointermove", e => { if (dragging) fromPointer(e); });
+hero.addEventListener("pointerup", () => { dragging = false; });
+hero.addEventListener("pointercancel", () => { dragging = false; });
+$("#base").addEventListener("input", e => { const v = +e.target.value; hs.base = valid(v) ? v : (v > hs.base ? 32 : 29); drawHero(); });
+$$("[data-b]").forEach(x => x.addEventListener("click", () => { hs.base = +x.dataset.b; drawHero(); }));
+const ro1 = new ResizeObserver(() => drawHero()); ro1.observe(hero);
+function setZone(z) { hs.zone = hs.zone === z ? null : z; $$(".era").forEach(e => e.setAttribute("aria-pressed", String(e.dataset.z === hs.zone))); drawHero(); }
+$$(".era").forEach(e => { e.addEventListener("click", ev => { if (ev.target.closest(".term")) return; setZone(e.dataset.z); });
+  e.addEventListener("keydown", ev => { if (ev.target !== e) return; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setZone(e.dataset.z); } }); });
+
+/* ---------- story: chips, post ---------- */
+const names = Object.keys(D.mentions).filter(n => D.mentions[n].length);
+let chip = "AOL";
+function drawChips() {
+  $("#chips").innerHTML = names.map(n => `<button aria-pressed="${n === chip}" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+  $("#chip-q").innerHTML = D.mentions[chip].map(s => `<p>“${esc(s)}”</p>`).join("");
+}
+$("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; chip = b.dataset.n; drawChips(); });
+drawChips();
+let post = D.post.map(p => esc(p.trim()));
+D.claims.forEach(c => { const t = esc(c.post); post = post.map(p => p.includes(t) ? p.replace(t, `<mark tabindex="0" data-c="${esc(c.id)}">${t}</mark>`) : p); });
+$("#post").innerHTML = post.map(p => `<p>${p}</p>`).join("");
+function openClaim(id) { const d = document.getElementById("c-" + id); if (!d) return; d.open = true; d.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"}); }
+$("#post").addEventListener("click", e => { const m = e.target.closest("mark"); if (m) openClaim(m.dataset.c); });
+$("#post").addEventListener("keydown", e => { const m = e.target.closest("mark"); if (m && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openClaim(m.dataset.c); } });
+
+/* ---------- claims board ---------- */
+const V = {matches: ["✓", "ok", "agreed to the release"], narrower: ["≈", "bad", "narrower in the release"], not_in_source: ["⊘", "bad", "not in the release"], opinion: ["✎", "op", "the author's view"]};
+$("#board").innerHTML = D.claims.map(c => { const v = V[c.verdict];
+  return `<details class="cl" id="c-${esc(c.id)}"><summary><span class="tk ${v[1]}">${v[0]}</span><q>${esc(c.post)}</q><span class="vd">${v[2]}</span></summary><div class="cb">${c.source ? `<p class="src">The release: “${esc(c.source)}”</p>` : `<p class="src">The release says nothing on this.</p>`}<p>${esc(c.note)}</p></div></details>`; }).join("");
+const cnt = k => D.claims.filter(c => c.verdict === k).length;
+$("#tally").textContent = `${D.claims.length} claims: ${cnt("matches")} agreed to the release, ${cnt("narrower")} narrower in it, ${cnt("not_in_source")} not in it, ${cnt("opinion")} the author's view. Tap a row for the release's own words.`;
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(html, x, y) { tip.innerHTML = html; tip.style.display = "block"; const r = tip.getBoundingClientRect(); let left = x + 14; if (left + r.width > innerWidth - 8) left = x - r.width - 14; tip.style.left = (left + scrollX) + "px"; tip.style.top = (y + scrollY - r.height - 10) + "px"; }
+const hideTip = () => { tip.style.display = "none"; };
+function hover(svg, fn) {
+  const go = e => { const f = svg._f; if (!f) return; const r = svg.getBoundingClientRect(); const w = Math.round(f.x0 + (e.clientX - r.left - f.L) / (f.R - f.L) * (f.x1 - f.x0)); if (w < f.x0 || w > f.x1) { hideTip(); return; } const h = fn(w); if (h) showTip(h, e.clientX, e.clientY); else hideTip(); };
+  svg.addEventListener("pointermove", go); svg.addEventListener("pointerdown", go); svg.addEventListener("pointerleave", hideTip);
+}
+
+/* ---------- the two baselines ---------- */
+function drawBase() {
+  const s = $("#f-base"), f = frame(s, {ymax: 28, t: 70});
+  let g = seam(f, false) + axes(f, 5);
+  g += line(f, weeks, w => D.pc[w], `stroke="${C.red}" stroke-width="3"`);
+  g += line(f, Object.keys(D.prs).map(Number), w => D.prs[w], `stroke="${C.blue}" stroke-width="2.2"`);
+  const br = (a, b, y, c, t) => `<path d="M${f.x(a)} ${y + 8}V${y}H${f.x(b)}V${y + 8}" fill="none" stroke="${c}" stroke-width="2"/><text x="${(f.x(a) + f.x(b)) / 2}" y="${y - 7}" text-anchor="middle" style="fill:${c}">${t}</text>`;
+  g += br(1, LAST, 22, C.blue, f.n ? "4× from week 1" : "“PRs went up 4x”: from week 1");
+  g += `<path d="M${f.x(PEAK)} ${62}V${54}H${f.x(LAST)}V${62}" fill="none" stroke="${C.red}" stroke-width="2"/><text x="${f.x(LAST)}" y="${47}" text-anchor="end" style="fill:${C.red}">${f.n ? "90% from week " + PEAK : "“dropped 90%”: from week " + PEAK}</text>`;
+  if (!f.n) g += `<text x="${f.x(15)}" y="${f.y(23)}" style="fill:${C.red}">cost per contributor</text><text x="${f.x(16)}" y="${f.y(D.prs[16] + 2.2)}" style="fill:${C.blue}">pull requests per contributor</text>`;
+  s.innerHTML = g; s._f = f;
+}
+hover($("#f-base"), w => D.prs[w] == null ? null : `Week ${w}<br>pull requests per contributor ${D.prs[w].toFixed(2)}` + (D.pc[w] != null ? `<br>cost per pull request ${D.cost[w].toFixed(2)} ${isEst(w) ? "(estimate)" : "(GPU costs)"}<br>cost per contributor ${D.pc[w].toFixed(2)}` : "<br>no cost data"));
+const ro2 = new ResizeObserver(drawBase); ro2.observe($("#f-base"));
+
+/* ---------- the ruler ---------- */
+let fx = 1;
+function drawRuler() {
+  const s = $("#f-ruler"), f = frame(s, {ymax: 13});
+  let g = seam(f, true) + axes(f, 2);
+  g += line(f, est, w => D.cost[w], `stroke="${C.edge}" stroke-width="2" stroke-dasharray="4 5"`);
+  g += line(f, est, w => D.cost[w] * fx, `stroke="${C.est}" stroke-width="2.6" stroke-dasharray="7 6"`) + line(f, act, w => D.cost[w], `stroke="${C.ink}" stroke-width="3.4"`);
+  g += ring(f.x(1), f.y(fx), 12) + ring(f.x(LAST), f.y(D.cost[LAST]), 12);
+  g += `<text class="pn" x="${f.x(3)}" y="${f.y(Math.max(...est.slice(0, 9).map(w => D.cost[w] * fx)) + 1.1)}">week 1 at ${fx.toFixed(2)}</text>`;
+  if (fx !== 1 && !f.n) g += `<text x="${f.x(18)}" y="${f.y(D.cost[18]) + 28}" style="fill:${C.mut}">as printed</text>`;
+  s.innerHTML = g; s._f = f;
+  const pk = Math.max(...est.map(w => D.cost[w] * fx), ...act.map(w => D.cost[w]));
+  const pkw = [...est, ...act].find(w => (isEst(w) ? D.cost[w] * fx : D.cost[w]) === pk);
+  $("#fx-v").textContent = fx.toFixed(2);
+  $("#r-w1").textContent = pctS(D.cost[LAST] / fx);
+  $("#r-pc").textContent = (D.pc[LAST] / fx).toFixed(1) + "×";
+  $("#r-pk").textContent = minus(((D.cost[LAST] / pk - 1) * 100).toFixed(1) + "%");
+  $("#r-pk-w").textContent = "peak: week " + pkw + (isEst(pkw) ? ", an estimate" : "");
+  $("#r-pk-box").classList.toggle("steady", !isEst(pkw));
+}
+$("#fx").addEventListener("input", e => { fx = +e.target.value; drawRuler(); });
+$$("[data-f]").forEach(b => b.addEventListener("click", () => { fx = 1; $("#fx").value = 1; drawRuler(); }));
+const ro3 = new ResizeObserver(drawRuler); ro3.observe($("#f-ruler"));
+
+/* ---------- the peak ---------- */
+function drawPeak() {
+  const s = $("#f-peak"), f = frame(s, {ymax: 8, x0: 22, x1: LAST});
+  let g = seam(f, true) + axes(f, 2, f.n ? 4 : 2);
+  g += line(f, est.filter(w => w >= 22), w => D.cost[w], `stroke="${C.est}" stroke-width="2.4" stroke-dasharray="7 6"`) + line(f, act, w => D.cost[w], `stroke="${C.ink}" stroke-width="3.4"`);
+  for (const w of weeks.filter(w => w >= 22)) g += isEst(w) ? `<circle cx="${f.x(w)}" cy="${f.y(D.cost[w])}" r="4.5" fill="${C.seam}" stroke="${C.est}" stroke-width="2"/>` : `<circle cx="${f.x(w)}" cy="${f.y(D.cost[w])}" r="5" fill="${C.ink}"/>`;
+  g += ring(f.x(PEAK), f.y(D.cost[PEAK]), 14) + ring(f.x(29), f.y(D.cost[29]), 14);
+  g += `<line x1="${f.x(22)}" x2="${f.R}" y1="${f.y(0.1 * D.cost[PEAK])}" y2="${f.y(0.1 * D.cost[PEAK])}" stroke="${C.teal}" stroke-dasharray="5 5"/><text x="${f.x(23)}" y="${f.y(0.1 * D.cost[PEAK]) - 8}" style="fill:${C.teal}">90% below the peak</text>`;
+  g += `<text class="pn" x="${f.x(PEAK) + 18}" y="${f.y(D.cost[PEAK]) + 6}">first GPU week</text><text class="pn" x="${f.x(29)}" y="${f.y(D.cost[29] - 1.5)}" text-anchor="middle">last estimate</text>`;
+  s.innerHTML = g; s._f = f;
+}
+hover($("#f-peak"), w => D.cost[w] == null ? `Week ${w}: no data` : `Week ${w}: ${D.cost[w].toFixed(2)}<br>${isEst(w) ? "estimate from API prices" : "from GPU costs"}`);
+const ro4 = new ResizeObserver(drawPeak); ro4.observe($("#f-peak"));
+
+/* ---------- the last week ---------- */
+function drawEnd(sel) {
+  const ws = [36, 37, 38, 39, 40, 41, 42], max = 50;
+  $("#endbars").innerHTML = ws.map(w => { const p = (D.cost[w] / D.cost[1] - 1) * 100, wd = Math.min(50, Math.abs(p) / max * 50);
+    return `<div class="eb${w === sel ? " on" : ""}" data-w="${w}"><span>week ${w}</span><span class="tr"><i style="${p < 0 ? `right:50%;width:${wd}%;background:${C.teal}` : `left:50%;width:${wd}%;background:${C.red}`}"></i></span><span class="v">${pctS(D.cost[w] / D.cost[1])}</span></div>`; }).join("");
+  $("#endw-v").textContent = sel; $("#endw").value = sel; $("#endw-r").textContent = pctS(D.cost[sel] / D.cost[1]);
+}
+$("#endw").addEventListener("input", e => drawEnd(+e.target.value));
+$("#endbars").addEventListener("click", e => { const r = e.target.closest(".eb"); if (r) drawEnd(+r.dataset.w); });
+drawEnd(LAST);
+
+/* ---------- weeks table ---------- */
+$("#weeks").innerHTML = `<tr><th>Week</th><th>Pull requests per contributor</th><th>Cost per pull request</th><th>How measured</th><th>Cost per contributor</th></tr>` +
+  Array.from({length: LAST}, (_, i) => i + 1).map(w => `<tr><td>${w}</td><td>${D.prs[w] != null ? D.prs[w].toFixed(2) : "—"}</td><td>${D.cost[w] != null ? D.cost[w].toFixed(2) : "—"}</td><td>${D.cost[w] == null ? "no data" : isEst(w) ? "Ⓔ estimate" : "✓ GPU costs"}</td><td>${D.pc[w] != null ? D.pc[w].toFixed(2) : "—"}</td></tr>`).join("");
+
+/* ---------- terms ---------- */
+const defs = {}; $$("#defs dt").forEach(dt => defs[dt.dataset.k] = [dt.textContent, dt.nextElementSibling.textContent]);
+const pop = $("#pop"); let popFor = null;
+function openPop(t) { const d = defs[t.dataset.k]; if (!d) return; pop.innerHTML = `<b>${esc(d[0])}</b>${esc(d[1])}`; pop.classList.remove("hide"); const r = t.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+  let left = Math.min(Math.max(8, r.left), innerWidth - pr.width - 8); pop.style.left = (left + scrollX) + "px"; pop.style.top = (r.bottom + scrollY + 8) + "px"; popFor = t; }
+const closePop = () => { pop.classList.add("hide"); popFor = null; };
+document.addEventListener("click", e => { const t = e.target.closest(".term"); if (t) { if (popFor === t && matchMedia("(hover: none)").matches) closePop(); else openPop(t); return; } if (!e.target.closest("#pop")) closePop(); });
+document.addEventListener("keydown", e => { const t = e.target.closest && e.target.closest(".term"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openPop(t); } if (e.key === "Escape") closePop(); });
+$$(".term").forEach(t => { t.addEventListener("mouseenter", () => { if (matchMedia("(hover: hover)").matches) openPop(t); }); });
+}
+</script>
+</body>
+</html>

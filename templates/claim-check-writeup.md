@@ -1,7 +1,7 @@
 # Claim-check writeups: how one is made
 
 Since December 2026 the lab publishes one writeup a day that checks a public claim: a launch post, a recipe, a
-vendor's numbers. This is the routine that came out of the first five, and the lessons each one taught, so the next
+vendor's numbers. This is the routine that came out of the first six, and the lessons each one taught, so the next
 one starts from them. Each lesson says which writeup it came from.
 
 | Date | Writeup | Code |
@@ -11,6 +11,7 @@ one starts from them. Each lesson says which writeup it came from.
 | 2026-12-05 | [What a cyber RL recipe's tests can show](https://rubix982.github.io/open-concept-lab/demos/cyber-rl-tests/index.html) | [qwen4-cyber-check](https://github.com/Rubix982/qwen4-cyber-check) |
 | 2026-12-06 | [Checking SubQ Savant's launch claims](https://rubix982.github.io/open-concept-lab/demos/subq-savant-check/index.html) | [subq-savant-check](https://github.com/Rubix982/subq-savant-check) |
 | 2026-12-07 | [Checking Autofit's Kaggle claims](https://rubix982.github.io/open-concept-lab/demos/autofit-check/index.html) | [autofit-check](https://github.com/Rubix982/autofit-check) |
+| 2026-12-08 | [Checking Bending Spoons' 90% AI spend cut](https://rubix982.github.io/open-concept-lab/demos/bending-spoons-check/index.html) | [bending-spoons-check](https://github.com/Rubix982/bending-spoons-check) |
 
 ## 1. The claim
 
@@ -18,6 +19,10 @@ one starts from them. Each lesson says which writeup it came from.
   post was quoted from the text as pasted, and dated from "21h" before the paste. (12-06)
 - **Split the post into separate claims, and say which ones can't be checked.** A plan for next year gets a "nothing
   to measure yet", not a verdict. (12-06)
+
+- **Find where a post's numbers came from, and check that.** The Bending Spoons post's chart was the right half of
+  an image in the company's results release; the release's sentence, footnote and second chart said more than the
+  post did. (12-08)
 
 ## 2. Free checks first
 
@@ -31,6 +36,17 @@ one starts from them. Each lesson says which writeup it came from.
   of its 4 climbs; the post calls them "basic facts". The harness, not the headline chart, said what was tested. (12-07)
 - **Find people in public data by every name they use.** Meta Kaggle has no account called "Philipp Singer"; the
   username `philippsinger` shows as "Psi". Tie the account to the person with an outside source, and say so. (12-07)
+- **Read the chart's footnote, and the chart printed beside it.** Bending Spoons' footnote said the line was an
+  estimate before week 30 and GPU costs after; the chart the post left out (pull requests per contributor) turned
+  cost per pull request into cost per contributor. (12-08)
+- **Check which starting point each number in a sentence uses.** "90% from the peak, while PRs went up 4x" paired
+  week 32 with week 1; on one baseline the answer is −90% or 2.5×. My own 0.1 × 4 shortcut made the same mistake.
+  (12-08)
+- **A chart printed as an image can be read marker by marker:** gridlines by colour, markers by colour or shape, the
+  scale fitted to the gridlines, and an overlay to check by eye. On an index, week 1 reading 1.00 is the test.
+  (12-08)
+- **Where an official copy refuses scripts, use the company's own copy and say so.** sec.gov refuses clients that
+  send no email address; the company's PDF is the same release. (12-08)
 - **Find out how the vendor's baseline was made before comparing with it.** The chart's plain TabPFN-4 was an earlier
   submission made by code outside the repository, and it scored far above the plug-in's own baseline. (12-07)
 
@@ -82,6 +98,12 @@ one starts from them. Each lesson says which writeup it came from.
 - **Open with the story: what each named thing is.** A reader may not know the product or the competition. Show the
   product's own screenshot (a licence permitting) with a guided tour, the evidence as the vendor published it, and
   the competition's own record. (12-07)
+- **Say in the header why it happened, not only what was measured.** The Bending Spoons header showed the fall and
+  its baselines but not the cause the release gives (closed models bought per token, then open-weight models on
+  its own GPUs); the reader asked for it up front. A before-and-after diagram that lights up its weeks on the chart
+  fixed it. (12-08)
+- **Where a number depends on a choice, give the reader the choice:** the baseline week, the last week, how far an
+  estimate is off. (12-08)
 - **Define terms in a tap, not a paragraph**, once the page is interactive: a dotted term opens its definition. (12-07)
 - **Render source text the way it was written.** A Markdown note shown raw, asterisks and all, read as a fault. (12-07)
 - **Diagram first: one figure per claim**, and where the reader might dispute a setting, a control that changes it.
@@ -106,6 +128,12 @@ one starts from them. Each lesson says which writeup it came from.
 - **Render it and look**, at desktop width and at 390px. Check every element wider than the screen, not just the
   first few: two unwrappable labels made the phone page 722px wide. (12-06)
 - **Check every quote word for word against its source**, including quotes a research agent brought back. (12-06)
+- **Check quotes with a script as well as by eye.** It found a paraphrase inside quote marks; text printed inside
+  a chart image has no text layer and still has to be checked by eye. (12-08)
+- **Run the legibility census by hand on HTML.** The census script looks for Markdown marks, so on rendered page
+  text it found nothing; the hand count found 15 terms used before they were explained. (12-08)
+- **Check every date against the chart's span.** "Bought Airtable and Miro during these weeks" was wrong: Miro
+  closed in week 44, after the chart ends. (12-08)
 - **Publish a private copy first, and ask before anything goes public.** Repo, site and patternbook are each a public
   push, and each waits for a yes. (every writeup)
 
