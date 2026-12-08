@@ -46,7 +46,7 @@ Pygments==2.21.0
 python-engineio==4.14.0
 python-pptx==1.0.2
 python-socketio==5.16.4
-PyYAML==6.0.3
+PyYAML==6.0.4
 regex==2026.9.10
 requests==2.34.2
 rich==15.0.0

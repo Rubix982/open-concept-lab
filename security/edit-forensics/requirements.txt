@@ -38,7 +38,7 @@ pyarrow==26.0.0
 Pygments==2.21.0
 pyparsing==3.3.3
 python-dateutil==3.0.0
-PyYAML==6.0.3
+PyYAML==6.0.4
 regex==2026.9.29
 rich==15.0.0
 safetensors==0.8.0

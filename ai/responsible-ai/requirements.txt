@@ -65,7 +65,7 @@ pyobjc-core==12.1
 pyobjc-framework-Cocoa==12.1
 python-dateutil==2.9.0.post0
 pytokens==0.4.1
-PyYAML==6.0.3
+PyYAML==6.0.4
 regex==2026.5.9
 requests==2.34.2
 rich==15.0.0
