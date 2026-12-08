@@ -76,7 +76,7 @@ pyright==1.1.411
 python-dateutil==2.9.0.post0
 python-engineio==4.13.3
 python-socketio==5.16.3
-PyYAML==6.0.3
+PyYAML==6.0.4
 regex==2026.6.28
 requests==2.34.2
 rich==15.0.0
