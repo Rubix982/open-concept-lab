@@ -42,6 +42,10 @@ one starts from them. Each lesson says which writeup it came from.
 - **Check which starting point each number in a sentence uses.** "90% from the peak, while PRs went up 4x" paired
   week 32 with week 1; on one baseline the answer is −90% or 2.5×. My own 0.1 × 4 shortcut made the same mistake.
   (12-08)
+- **When a cost changes how it is paid, list what each side counts.** Bending Spoons' chart went from an API price
+  (the maker's chips, power, staff and margin) to "GPU costs"; the page first treated that as estimate against
+  bill, and the reader saw the bigger gap: the people and infrastructure that run models in-house. A ledger of cost
+  items, ticked per side, shows it. (12-08)
 - **A chart printed as an image can be read marker by marker:** gridlines by colour, markers by colour or shape, the
   scale fitted to the gridlines, and an overlay to check by eye. On an index, week 1 reading 1.00 is the test.
   (12-08)
