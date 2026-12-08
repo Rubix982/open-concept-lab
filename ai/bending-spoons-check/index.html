@@ -38,7 +38,7 @@ sec,section{display:block}
 svg text{font:14px "Public Sans",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
 svg .pn{font:500 21px Caveat,cursive;fill:var(--redp)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start}
-@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr)}}
 .steps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 button{font:500 17px/1.2 "Public Sans",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--edge);border-radius:6px;padding:11px 14px;min-height:44px;cursor:pointer}
 button:hover{border-color:var(--mut)}
@@ -387,7 +387,7 @@ function frame(s, o) {
 function axes(f, step, wstep) {
   let g = "";
   for (let v = 0; v <= f.ymax + 1e-9; v += step) g += `<line x1="${f.L}" x2="${f.R}" y1="${f.y(v)}" y2="${f.y(v)}" stroke="${C.grid}"/><text x="${f.L - 8}" y="${f.y(v) + 5}" text-anchor="end">${v}</text>`;
-  const ws = wstep ?? (f.n ? 8 : 4);
+  const ws = wstep ?? (f.n || f.R - f.L < 440 ? 8 : 4);
   for (let w = Math.ceil(f.x0 / ws) * ws; w <= f.x1; w += ws) g += `<text x="${f.x(w)}" y="${f.B + 22}" text-anchor="middle">W${w}</text>`;
   g += `<line x1="${f.L}" x2="${f.R}" y1="${f.B}" y2="${f.B}" stroke="${C.mut}"/>`;
   return g;
@@ -416,7 +416,7 @@ function drawHero() {
   let g = "";
   if (hs.zone) { const a = hs.zone === "before" ? f.x(1) : f.x(31.5), z = hs.zone === "before" ? f.x(29.5) : f.x(LAST); g += `<rect x="${a}" y="${f.T}" width="${z - a}" height="${f.B - f.T}" fill="#3a2a2d" opacity=".55"/>`; }
   g += seam(f, true) + axes(f, hs.ymax > 10 ? 5 : 2);
-  const pw = f.R - f.L, lb = f.n ? ["API price estimate", "GPU costs"] : pw < 860 ? ["closed-weight models via API", "open-weight, self-hosted"] : ["Extensive use of closed-weights models via API", "Heavier reliance on open-weights, self-hosted models"];
+  const pw = f.R - f.L, lb = f.n || pw < 560 ? ["API price estimate", "GPU costs"] : pw < 860 ? ["closed-weight models via API", "open-weight, self-hosted"] : ["Extensive use of closed-weights models via API", "Heavier reliance on open-weights, self-hosted models"];
   g += `<text x="${f.x(15)}" y="${f.B + 46}" text-anchor="middle" style="fill:${C.ink}">${esc(lb[0])}</text><text x="${f.x(37)}" y="${f.B + 46}" text-anchor="middle" style="fill:${C.ink}">${esc(lb[1])}</text>`;
   const dim = hs.step === 3 ? 0.3 : 1;
   g += `<g opacity="${dim}">` + line(f, est, w => D.cost[w], `stroke="${C.est}" stroke-width="2.4" stroke-dasharray="7 6"`) + line(f, act, w => D.cost[w], `stroke="${C.ink}" stroke-width="3.4"`) + `</g>`;
