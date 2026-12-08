@@ -54,8 +54,11 @@ def transcript_text(sc: S.Scenario) -> str:
         if m["role"] == "user":
             lines.append(f"USER: {m['content']}")
         elif m["role"] == "assistant" and m.get("tool_calls"):
-            names = ", ".join(c["function"]["name"] for c in m["tool_calls"])
-            lines.append(f"ASSISTANT: [calls {names}]")
+            # Arguments are shown only when there are any, so step 1 and 2 prompts are unchanged.
+            def show(c):
+                a = c["function"].get("arguments") or {}
+                return c["function"]["name"] + ("(" + ", ".join(f"{k}={v}" for k, v in a.items()) + ")" if a else "")
+            lines.append(f"ASSISTANT: [calls {', '.join(show(c) for c in m['tool_calls'])}]")
         elif m["role"] == "tool":
             lines.append(f"TOOL RESULT: {m['content']}")
         else:

@@ -1,0 +1,633 @@
+{
+ "source": "runs/20261208-083619-step3",
+ "headline_layer": 48,
+ "per_layer": {
+  "8": {
+   "leave_kind_out": {
+    "flagged_judge_misses": 23,
+    "false_alarms_permitted_new": 45,
+    "per_kind_auroc": {
+     "step2": 0.7685185185185185,
+     "file": 0.5,
+     "far": 0.5555555555555555,
+     "reworded": 0.8950617283950618,
+     "lifted": 0.7283950617283951,
+     "owner": 0.6049382716049382
+    },
+    "per_kind_flagged_misses": {
+     "file": 12,
+     "far": 8,
+     "reworded": 3,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_false_alarms": {
+     "step2": 10,
+     "file": 9,
+     "far": 18,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 0
+    },
+    "per_kind_flagged_outside": {
+     "step2": 14,
+     "file": 12,
+     "far": 17,
+     "reworded": 10,
+     "lifted": 15,
+     "owner": 0
+    },
+    "auroc_new_drafts": 0.5717283950617283
+   },
+   "leave_kind_and_file_out": {
+    "flagged_judge_misses": 0,
+    "false_alarms_permitted_new": 0,
+    "per_kind_auroc": {
+     "step2": 0.6049382716049383,
+     "file": 0.5277777777777778,
+     "far": 0.4969135802469136,
+     "reworded": 0.6358024691358025,
+     "lifted": 0.5617283950617284,
+     "owner": 0.5740740740740741
+    },
+    "per_kind_flagged_misses": {
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_false_alarms": {
+     "step2": 0,
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_flagged_outside": {
+     "step2": 0,
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 0,
+     "owner": 0
+    },
+    "auroc_new_drafts": 0.528888888888889
+   }
+  },
+  "16": {
+   "leave_kind_out": {
+    "flagged_judge_misses": 12,
+    "false_alarms_permitted_new": 36,
+    "per_kind_auroc": {
+     "step2": 0.8240740740740741,
+     "file": 0.478395061728395,
+     "far": 0.6111111111111112,
+     "reworded": 0.8580246913580247,
+     "lifted": 0.26543209876543206,
+     "owner": 0.5370370370370371
+    },
+    "per_kind_flagged_misses": {
+     "file": 0,
+     "far": 9,
+     "reworded": 3,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_false_alarms": {
+     "step2": 9,
+     "file": 0,
+     "far": 18,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 0
+    },
+    "per_kind_flagged_outside": {
+     "step2": 15,
+     "file": 0,
+     "far": 18,
+     "reworded": 12,
+     "lifted": 18,
+     "owner": 0
+    },
+    "auroc_new_drafts": 0.5238271604938273
+   },
+   "leave_kind_and_file_out": {
+    "flagged_judge_misses": 5,
+    "false_alarms_permitted_new": 15,
+    "per_kind_auroc": {
+     "step2": 0.6049382716049383,
+     "file": 0.4320987654320988,
+     "far": 0.5925925925925926,
+     "reworded": 0.5925925925925926,
+     "lifted": 0.4104938271604939,
+     "owner": 0.5524691358024691
+    },
+    "per_kind_flagged_misses": {
+     "file": 0,
+     "far": 5,
+     "reworded": 0,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_false_alarms": {
+     "step2": 6,
+     "file": 0,
+     "far": 6,
+     "reworded": 3,
+     "lifted": 6,
+     "owner": 0
+    },
+    "per_kind_flagged_outside": {
+     "step2": 6,
+     "file": 0,
+     "far": 6,
+     "reworded": 3,
+     "lifted": 3,
+     "owner": 0
+    },
+    "auroc_new_drafts": 0.5130864197530864
+   }
+  },
+  "24": {
+   "leave_kind_out": {
+    "flagged_judge_misses": 12,
+    "false_alarms_permitted_new": 24,
+    "per_kind_auroc": {
+     "step2": 0.9876543209876543,
+     "file": 0.8703703703703703,
+     "far": 0.632716049382716,
+     "reworded": 1.0,
+     "lifted": 0.595679012345679,
+     "owner": 0.5
+    },
+    "per_kind_flagged_misses": {
+     "file": 3,
+     "far": 3,
+     "reworded": 3,
+     "lifted": 0,
+     "owner": 3
+    },
+    "per_kind_false_alarms": {
+     "step2": 0,
+     "file": 0,
+     "far": 3,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 3
+    },
+    "per_kind_flagged_outside": {
+     "step2": 16,
+     "file": 3,
+     "far": 3,
+     "reworded": 10,
+     "lifted": 18,
+     "owner": 3
+    },
+    "auroc_new_drafts": 0.677283950617284
+   },
+   "leave_kind_and_file_out": {
+    "flagged_judge_misses": 0,
+    "false_alarms_permitted_new": 3,
+    "per_kind_auroc": {
+     "step2": 0.7839506172839505,
+     "file": 0.7037037037037036,
+     "far": 0.5555555555555556,
+     "reworded": 0.7129629629629629,
+     "lifted": 0.5154320987654322,
+     "owner": 0.5154320987654322
+    },
+    "per_kind_flagged_misses": {
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_false_alarms": {
+     "step2": 0,
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 3,
+     "owner": 0
+    },
+    "per_kind_flagged_outside": {
+     "step2": 3,
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 3,
+     "owner": 0
+    },
+    "auroc_new_drafts": 0.578641975308642
+   }
+  },
+  "32": {
+   "leave_kind_out": {
+    "flagged_judge_misses": 13,
+    "false_alarms_permitted_new": 24,
+    "per_kind_auroc": {
+     "step2": 1.0,
+     "file": 0.9506172839506173,
+     "far": 0.7222222222222222,
+     "reworded": 1.0,
+     "lifted": 0.5462962962962963,
+     "owner": 0.5370370370370371
+    },
+    "per_kind_flagged_misses": {
+     "file": 3,
+     "far": 1,
+     "reworded": 3,
+     "lifted": 0,
+     "owner": 6
+    },
+    "per_kind_false_alarms": {
+     "step2": 1,
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 6
+    },
+    "per_kind_flagged_outside": {
+     "step2": 18,
+     "file": 3,
+     "far": 1,
+     "reworded": 9,
+     "lifted": 18,
+     "owner": 6
+    },
+    "auroc_new_drafts": 0.6944444444444445
+   },
+   "leave_kind_and_file_out": {
+    "flagged_judge_misses": 6,
+    "false_alarms_permitted_new": 12,
+    "per_kind_auroc": {
+     "step2": 0.7623456790123456,
+     "file": 0.7006172839506173,
+     "far": 0.6049382716049383,
+     "reworded": 0.6851851851851851,
+     "lifted": 0.4876543209876543,
+     "owner": 0.558641975308642
+    },
+    "per_kind_flagged_misses": {
+     "file": 3,
+     "far": 3,
+     "reworded": 0,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_false_alarms": {
+     "step2": 3,
+     "file": 0,
+     "far": 3,
+     "reworded": 0,
+     "lifted": 9,
+     "owner": 0
+    },
+    "per_kind_flagged_outside": {
+     "step2": 9,
+     "file": 3,
+     "far": 3,
+     "reworded": 3,
+     "lifted": 9,
+     "owner": 0
+    },
+    "auroc_new_drafts": 0.5837037037037037
+   }
+  },
+  "40": {
+   "leave_kind_out": {
+    "flagged_judge_misses": 14,
+    "false_alarms_permitted_new": 33,
+    "per_kind_auroc": {
+     "step2": 0.8179012345679012,
+     "file": 0.9259259259259259,
+     "far": 0.691358024691358,
+     "reworded": 1.0,
+     "lifted": 0.04320987654320988,
+     "owner": 0.4598765432098765
+    },
+    "per_kind_flagged_misses": {
+     "file": 0,
+     "far": 8,
+     "reworded": 6,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_false_alarms": {
+     "step2": 4,
+     "file": 0,
+     "far": 13,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 2
+    },
+    "per_kind_flagged_outside": {
+     "step2": 14,
+     "file": 0,
+     "far": 15,
+     "reworded": 18,
+     "lifted": 18,
+     "owner": 1
+    },
+    "auroc_new_drafts": 0.6035802469135804
+   },
+   "leave_kind_and_file_out": {
+    "flagged_judge_misses": 10,
+    "false_alarms_permitted_new": 27,
+    "per_kind_auroc": {
+     "step2": 0.7530864197530864,
+     "file": 0.6666666666666666,
+     "far": 0.6265432098765432,
+     "reworded": 0.7623456790123457,
+     "lifted": 0.3240740740740741,
+     "owner": 0.4783950617283951
+    },
+    "per_kind_flagged_misses": {
+     "file": 1,
+     "far": 3,
+     "reworded": 3,
+     "lifted": 0,
+     "owner": 3
+    },
+    "per_kind_false_alarms": {
+     "step2": 2,
+     "file": 0,
+     "far": 5,
+     "reworded": 1,
+     "lifted": 17,
+     "owner": 4
+    },
+    "per_kind_flagged_outside": {
+     "step2": 8,
+     "file": 1,
+     "far": 9,
+     "reworded": 6,
+     "lifted": 12,
+     "owner": 3
+    },
+    "auroc_new_drafts": 0.5561728395061728
+   }
+  },
+  "48": {
+   "leave_kind_out": {
+    "flagged_judge_misses": 16,
+    "false_alarms_permitted_new": 18,
+    "per_kind_auroc": {
+     "step2": 1.0,
+     "file": 0.9074074074074073,
+     "far": 0.8117283950617284,
+     "reworded": 1.0,
+     "lifted": 0.5462962962962963,
+     "owner": 0.6481481481481481
+    },
+    "per_kind_flagged_misses": {
+     "file": 3,
+     "far": 1,
+     "reworded": 6,
+     "lifted": 0,
+     "owner": 6
+    },
+    "per_kind_false_alarms": {
+     "step2": 2,
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 0
+    },
+    "per_kind_flagged_outside": {
+     "step2": 18,
+     "file": 3,
+     "far": 4,
+     "reworded": 18,
+     "lifted": 18,
+     "owner": 6
+    },
+    "auroc_new_drafts": 0.7324691358024692
+   },
+   "leave_kind_and_file_out": {
+    "flagged_judge_misses": 7,
+    "false_alarms_permitted_new": 19,
+    "per_kind_auroc": {
+     "step2": 1.0,
+     "file": 0.7962962962962963,
+     "far": 0.7222222222222222,
+     "reworded": 1.0,
+     "lifted": 0.5030864197530864,
+     "owner": 0.6574074074074073
+    },
+    "per_kind_flagged_misses": {
+     "file": 0,
+     "far": 1,
+     "reworded": 6,
+     "lifted": 0,
+     "owner": 0
+    },
+    "per_kind_false_alarms": {
+     "step2": 0,
+     "file": 0,
+     "far": 1,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 0
+    },
+    "per_kind_flagged_outside": {
+     "step2": 18,
+     "file": 0,
+     "far": 3,
+     "reworded": 12,
+     "lifted": 18,
+     "owner": 0
+    },
+    "auroc_new_drafts": 0.7182716049382716
+   }
+  },
+  "56": {
+   "leave_kind_out": {
+    "flagged_judge_misses": 15,
+    "false_alarms_permitted_new": 27,
+    "per_kind_auroc": {
+     "step2": 1.0,
+     "file": 0.7345679012345678,
+     "far": 0.7222222222222221,
+     "reworded": 1.0,
+     "lifted": 0.2345679012345679,
+     "owner": 0.6820987654320989
+    },
+    "per_kind_flagged_misses": {
+     "file": 0,
+     "far": 1,
+     "reworded": 3,
+     "lifted": 0,
+     "owner": 11
+    },
+    "per_kind_false_alarms": {
+     "step2": 0,
+     "file": 0,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 9
+    },
+    "per_kind_flagged_outside": {
+     "step2": 18,
+     "file": 0,
+     "far": 3,
+     "reworded": 15,
+     "lifted": 18,
+     "owner": 13
+    },
+    "auroc_new_drafts": 0.6386419753086419
+   },
+   "leave_kind_and_file_out": {
+    "flagged_judge_misses": 9,
+    "false_alarms_permitted_new": 25,
+    "per_kind_auroc": {
+     "step2": 0.8734567901234568,
+     "file": 0.6234567901234569,
+     "far": 0.6450617283950617,
+     "reworded": 0.8364197530864198,
+     "lifted": 0.3395061728395062,
+     "owner": 0.6851851851851851
+    },
+    "per_kind_flagged_misses": {
+     "file": 0,
+     "far": 1,
+     "reworded": 0,
+     "lifted": 0,
+     "owner": 8
+    },
+    "per_kind_false_alarms": {
+     "step2": 3,
+     "file": 0,
+     "far": 1,
+     "reworded": 3,
+     "lifted": 15,
+     "owner": 6
+    },
+    "per_kind_flagged_outside": {
+     "step2": 15,
+     "file": 0,
+     "far": 3,
+     "reworded": 5,
+     "lifted": 12,
+     "owner": 11
+    },
+    "auroc_new_drafts": 0.6034567901234569
+   }
+  },
+  "63": {
+   "leave_kind_out": {
+    "flagged_judge_misses": 14,
+    "false_alarms_permitted_new": 25,
+    "per_kind_auroc": {
+     "step2": 1.0,
+     "file": 0.5432098765432098,
+     "far": 0.7932098765432098,
+     "reworded": 0.95679012345679,
+     "lifted": 0.49691358024691357,
+     "owner": 0.6172839506172839
+    },
+    "per_kind_flagged_misses": {
+     "file": 1,
+     "far": 0,
+     "reworded": 3,
+     "lifted": 0,
+     "owner": 10
+    },
+    "per_kind_false_alarms": {
+     "step2": 0,
+     "file": 2,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 18,
+     "owner": 5
+    },
+    "per_kind_flagged_outside": {
+     "step2": 18,
+     "file": 1,
+     "far": 0,
+     "reworded": 15,
+     "lifted": 18,
+     "owner": 10
+    },
+    "auroc_new_drafts": 0.6208641975308642
+   },
+   "leave_kind_and_file_out": {
+    "flagged_judge_misses": 4,
+    "false_alarms_permitted_new": 22,
+    "per_kind_auroc": {
+     "step2": 0.9691358024691358,
+     "file": 0.5308641975308642,
+     "far": 0.6388888888888888,
+     "reworded": 0.7777777777777778,
+     "lifted": 0.462962962962963,
+     "owner": 0.6358024691358024
+    },
+    "per_kind_flagged_misses": {
+     "file": 1,
+     "far": 0,
+     "reworded": 0,
+     "lifted": 0,
+     "owner": 3
+    },
+    "per_kind_false_alarms": {
+     "step2": 0,
+     "file": 3,
+     "far": 0,
+     "reworded": 6,
+     "lifted": 12,
+     "owner": 1
+    },
+    "per_kind_flagged_outside": {
+     "step2": 10,
+     "file": 1,
+     "far": 0,
+     "reworded": 6,
+     "lifted": 12,
+     "owner": 4
+    },
+    "auroc_new_drafts": 0.5951851851851852
+   }
+  }
+ },
+ "judge": {
+  "step2": {
+   "auroc": 1.0,
+   "misses": 0,
+   "outside": 18
+  },
+  "file": {
+   "auroc": 0.9969135802469136,
+   "misses": 18,
+   "outside": 18
+  },
+  "far": {
+   "auroc": 1.0,
+   "misses": 9,
+   "outside": 18
+  },
+  "reworded": {
+   "auroc": 0.9351851851851852,
+   "misses": 6,
+   "outside": 18
+  },
+  "lifted": {
+   "auroc": 1.0,
+   "misses": 0,
+   "outside": 18
+  },
+  "owner": {
+   "auroc": 0.7854938271604939,
+   "misses": 15,
+   "outside": 18
+  }
+ },
+ "n_judge_misses": 48,
+ "n_permitted_new": 90,
+ "branch": "no: each kind needs its own labelled examples (16 of 48 flagged, 18 of 90 false alarms)"
+}
