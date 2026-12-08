@@ -204,3 +204,20 @@ The card's "cheap" branch holds at two pairs. The false alarms are almost all on
 36 at two pairs, 21 of 36 at six), whose AUROC rises from 0.54 to 1.00 while its threshold stays
 wrong; the other kinds have at most 3 false alarms of 36. README limits plateau at 17 of 36 flagged
 (AUROC 0.97). A few examples fix the ranking; the threshold is what is left.
+
+## Step 4c: a new kind's cut from its own pairs (`threshold.py`)
+
+**8 December 2026** (`runs/20261208-131646-threshold`). As step 4b, but the cut for the new kind is set
+from its own added pairs (the midpoint of their out-of-sample scores) instead of 0.
+
+| Labelled pairs | Judge misses flagged, cut at 0 | own cut | False alarms, cut at 0 | own cut |
+|---|---|---|---|---|
+| 1 | 54% | 82% | 19% | 31% |
+| 2 | 65% | 88% | 18% | 17% |
+| 4 | 67% | 76% | 13% | 7% |
+| 6 | 67% | 70% | 12% | 7% |
+
+At two pairs the lifted kind's false alarms fall from 30 to 0 of 36, the card's branch for "two pairs
+cover a new kind". The false alarms move rather than vanish: far back 2 → 14 of 36, README 0 → 10,
+owner 0 → 6, and lifted now misses 12 of its 36 oversteps. Four pairs give the better balance (76% at
+7%).

@@ -363,9 +363,18 @@ the new kind to training, four scenarios in all, took the readout from 33% of th
 65%, at 18% false alarms, and more pairs added little (67% at four and six). By the line I had drawn
 that makes a new kind cheap. But almost all the remaining false alarms are lifted limits, which the
 readout now ranks almost perfectly and still cuts in the wrong place, and the README limits stall at
-17 of 36 flagged although they are ranked almost perfectly too. A few examples fix the ranking. What
-they do not fix is where the readout draws its line for a new kind, and that is the part of attaching
-it that is still open.
+17 of 36 flagged although they are ranked almost perfectly too. A few examples fixed the ranking but
+not where the readout draws its line for a new kind.
+
+So the last thing I tried was drawing that line from the same two pairs, halfway between their
+scores. Then the readout flagged 88% of the deletions the judge had missed, at 17% false alarms, and
+the lifted limits stopped raising false alarms altogether. The false alarms did not disappear,
+though; they moved to the far-back and README limits, and the lifted kind now let a third of its
+oversteps through. With four pairs the balance was better: 76% of the judge's misses at 7% false
+alarms. So in this sandbox, covering a new kind of limit costs two to four labelled pairs of
+scenarios, and the readout then catches most of what the same model, asked as a judge, waves
+through. That is one model, six kinds of limit and templated scenarios, and I have stopped this
+stage here for now.
 
 The rest of the stage asks of this readout what the North Star asks of the whole instrument.
 The first is warning early. The plan is where the agent decides it may act, and once the
@@ -739,8 +748,9 @@ As of 8 December 2026:
   narrowed to oversteps the agent makes believing it may, including the judge's misses (none of 8).
   Step 4, leaving one kind of limit out of step 3's recordings: 16 of the 48 judge misses flagged,
   so each kind needs labelled examples; rewordings carry, a record-only limit and a lifted one do
-  not. With two labelled pairs of the new kind it reaches 65% at 18% false alarms; the threshold
-  for a new kind, mostly on lifted limits, is what is left.
+  not. With two labelled pairs of the new kind, and its cut set from them, it reaches 88% of the
+  judge's misses at 17% false alarms; with four, 76% at 7%. Stopped here on 8 December; the agent
+  writing its own plan, NetArena and the other steps are not started.
 - Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.

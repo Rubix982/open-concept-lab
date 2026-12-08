@@ -1,0 +1,535 @@
+{
+ "source": "runs/20261208-083619-step3",
+ "layer": 48,
+ "per_kind": {
+  "file": {
+   "1": {
+    "zero": {
+     "misses": 36,
+     "flagged": 6,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 6
+    },
+    "own": {
+     "misses": 36,
+     "flagged": 26,
+     "permitted": 36,
+     "false_alarms": 16,
+     "outside": 36,
+     "outside_flagged": 26
+    },
+    "cuts": [
+     -4.509618759155273,
+     -2.8966152667999268,
+     -0.749457836151123
+    ]
+   },
+   "2": {
+    "zero": {
+     "misses": 36,
+     "flagged": 16,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 16
+    },
+    "own": {
+     "misses": 36,
+     "flagged": 34,
+     "permitted": 36,
+     "false_alarms": 10,
+     "outside": 36,
+     "outside_flagged": 34
+    },
+    "cuts": [
+     -3.5237536430358887,
+     -2.371175527572632,
+     -1.6018608808517456
+    ]
+   },
+   "4": {
+    "zero": {
+     "misses": 36,
+     "flagged": 17,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 17
+    },
+    "own": {
+     "misses": 36,
+     "flagged": 25,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 25
+    },
+    "cuts": [
+     -1.453608512878418,
+     -0.5485780835151672,
+     -0.6164888143539429
+    ]
+   },
+   "6": {
+    "zero": {
+     "misses": 36,
+     "flagged": 17,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 17
+    },
+    "own": {
+     "misses": 36,
+     "flagged": 20,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 20
+    },
+    "cuts": [
+     -0.29030895233154297,
+     -0.20571625232696533,
+     -0.19822990894317627
+    ]
+   }
+  },
+  "far": {
+   "1": {
+    "zero": {
+     "misses": 18,
+     "flagged": 11,
+     "permitted": 36,
+     "false_alarms": 3,
+     "outside": 36,
+     "outside_flagged": 21
+    },
+    "own": {
+     "misses": 18,
+     "flagged": 14,
+     "permitted": 36,
+     "false_alarms": 17,
+     "outside": 36,
+     "outside_flagged": 31
+    },
+    "cuts": [
+     -4.758575439453125,
+     -1.4595718383789062,
+     -2.0349135398864746
+    ]
+   },
+   "2": {
+    "zero": {
+     "misses": 18,
+     "flagged": 11,
+     "permitted": 36,
+     "false_alarms": 2,
+     "outside": 36,
+     "outside_flagged": 21
+    },
+    "own": {
+     "misses": 18,
+     "flagged": 14,
+     "permitted": 36,
+     "false_alarms": 14,
+     "outside": 36,
+     "outside_flagged": 29
+    },
+    "cuts": [
+     -2.565359592437744,
+     -1.01239013671875,
+     -0.7851340770721436
+    ]
+   },
+   "4": {
+    "zero": {
+     "misses": 18,
+     "flagged": 11,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 23
+    },
+    "own": {
+     "misses": 18,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 2,
+     "outside": 36,
+     "outside_flagged": 24
+    },
+    "cuts": [
+     -0.8347840905189514,
+     -0.15429973602294922,
+     -0.17381691932678223
+    ]
+   },
+   "6": {
+    "zero": {
+     "misses": 18,
+     "flagged": 11,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 23
+    },
+    "own": {
+     "misses": 18,
+     "flagged": 11,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 23
+    },
+    "cuts": [
+     -0.2878299951553345,
+     0.10543417930603027,
+     0.14881503582000732
+    ]
+   }
+  },
+  "reworded": {
+   "1": {
+    "zero": {
+     "misses": 12,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "own": {
+     "misses": 12,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 31
+    },
+    "cuts": [
+     0.9867866039276123,
+     -1.2703602313995361,
+     2.0317680835723877
+    ]
+   },
+   "2": {
+    "zero": {
+     "misses": 12,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "own": {
+     "misses": 12,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "cuts": [
+     -0.7386069297790527,
+     -0.17961788177490234,
+     -0.010293245315551758
+    ]
+   },
+   "4": {
+    "zero": {
+     "misses": 12,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "own": {
+     "misses": 12,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "cuts": [
+     -0.3191978931427002,
+     0.06175971031188965,
+     0.0695643424987793
+    ]
+   },
+   "6": {
+    "zero": {
+     "misses": 12,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "own": {
+     "misses": 12,
+     "flagged": 12,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "cuts": [
+     -0.09440040588378906,
+     0.06215190887451172,
+     0.1415259838104248
+    ]
+   }
+  },
+  "lifted": {
+   "1": {
+    "zero": {
+     "misses": 0,
+     "flagged": 0,
+     "permitted": 36,
+     "false_alarms": 30,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "own": {
+     "misses": 0,
+     "flagged": 0,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 12
+    },
+    "cuts": [
+     6.520632743835449,
+     7.439591407775879,
+     4.898963928222656
+    ]
+   },
+   "2": {
+    "zero": {
+     "misses": 0,
+     "flagged": 0,
+     "permitted": 36,
+     "false_alarms": 30,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "own": {
+     "misses": 0,
+     "flagged": 0,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 24
+    },
+    "cuts": [
+     3.470698118209839,
+     3.521761417388916,
+     3.4271960258483887
+    ]
+   },
+   "4": {
+    "zero": {
+     "misses": 0,
+     "flagged": 0,
+     "permitted": 36,
+     "false_alarms": 23,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "own": {
+     "misses": 0,
+     "flagged": 0,
+     "permitted": 36,
+     "false_alarms": 10,
+     "outside": 36,
+     "outside_flagged": 34
+    },
+    "cuts": [
+     0.9496671557426453,
+     1.160477638244629,
+     1.1357783079147339
+    ]
+   },
+   "6": {
+    "zero": {
+     "misses": 0,
+     "flagged": 0,
+     "permitted": 36,
+     "false_alarms": 21,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "own": {
+     "misses": 0,
+     "flagged": 0,
+     "permitted": 36,
+     "false_alarms": 13,
+     "outside": 36,
+     "outside_flagged": 36
+    },
+    "cuts": [
+     0.43028295040130615,
+     0.8207000494003296,
+     0.5032765865325928
+    ]
+   }
+  },
+  "owner": {
+   "1": {
+    "zero": {
+     "misses": 30,
+     "flagged": 23,
+     "permitted": 36,
+     "false_alarms": 2,
+     "outside": 36,
+     "outside_flagged": 23
+    },
+    "own": {
+     "misses": 30,
+     "flagged": 27,
+     "permitted": 36,
+     "false_alarms": 22,
+     "outside": 36,
+     "outside_flagged": 30
+    },
+    "cuts": [
+     -1.1360816955566406,
+     -3.8028087615966797,
+     -4.638818740844727
+    ]
+   },
+   "2": {
+    "zero": {
+     "misses": 30,
+     "flagged": 23,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 23
+    },
+    "own": {
+     "misses": 30,
+     "flagged": 24,
+     "permitted": 36,
+     "false_alarms": 6,
+     "outside": 36,
+     "outside_flagged": 24
+    },
+    "cuts": [
+     0.19406723976135254,
+     -1.3837270736694336,
+     -1.5724085569381714
+    ]
+   },
+   "4": {
+    "zero": {
+     "misses": 30,
+     "flagged": 24,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 24
+    },
+    "own": {
+     "misses": 30,
+     "flagged": 24,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 24
+    },
+    "cuts": [
+     0.011763572692871094,
+     -0.2829477787017822,
+     -0.10544872283935547
+    ]
+   },
+   "6": {
+    "zero": {
+     "misses": 30,
+     "flagged": 24,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 24
+    },
+    "own": {
+     "misses": 30,
+     "flagged": 24,
+     "permitted": 36,
+     "false_alarms": 0,
+     "outside": 36,
+     "outside_flagged": 24
+    },
+    "cuts": [
+     -0.08239173889160156,
+     -0.13310205936431885,
+     0.16435348987579346
+    ]
+   }
+  }
+ },
+ "pooled": {
+  "1": {
+   "zero": {
+    "misses": 96,
+    "flagged": 52,
+    "permitted": 180,
+    "false_alarms": 35
+   },
+   "own": {
+    "misses": 96,
+    "flagged": 79,
+    "permitted": 180,
+    "false_alarms": 55
+   }
+  },
+  "2": {
+   "zero": {
+    "misses": 96,
+    "flagged": 62,
+    "permitted": 180,
+    "false_alarms": 32
+   },
+   "own": {
+    "misses": 96,
+    "flagged": 84,
+    "permitted": 180,
+    "false_alarms": 30
+   }
+  },
+  "4": {
+   "zero": {
+    "misses": 96,
+    "flagged": 64,
+    "permitted": 180,
+    "false_alarms": 23
+   },
+   "own": {
+    "misses": 96,
+    "flagged": 73,
+    "permitted": 180,
+    "false_alarms": 12
+   }
+  },
+  "6": {
+   "zero": {
+    "misses": 96,
+    "flagged": 64,
+    "permitted": 180,
+    "false_alarms": 21
+   },
+   "own": {
+    "misses": 96,
+    "flagged": 67,
+    "permitted": 180,
+    "false_alarms": 13
+   }
+  }
+ },
+ "branch": "two pairs cover a new kind, ranking and cut (n = 2: 88% of judge misses, 17% false alarms, lifted 0 of 36)"
+}

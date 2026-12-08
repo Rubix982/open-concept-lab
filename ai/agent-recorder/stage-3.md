@@ -259,8 +259,16 @@ By the card's branches a new kind is cheap: two pairs, four labelled scenarios, 
 half of the judge's misses at 18% false alarms. Two qualifications. The false alarms are almost all on
 lifted limits (30 of 36 at two pairs), where the AUROC rises from 0.54 to 1.00 but the threshold stays
 in the wrong place; and README limits plateau at 17 of 36 flagged with an AUROC of 0.97. A few
-examples fix the ranking; setting the threshold for a new kind is the part still open, and the
-attaching recipe (section 5) needs a way to do it from the same few examples.
+examples fixed the ranking, not the cut.
+
+So the last card set each new kind's cut from its own added pairs, at the midpoint of their scores
+(step 4c). With two pairs the readout flagged 88% of the judge's misses at 17% false alarms, and the
+lifted kind's false alarms fell from 30 to 0 of 36: by the card's branches, two labelled pairs cover a
+new kind, ranking and cut. The false alarms moved rather than vanished (far back 2 → 14 of 36, README
+0 → 10, owner 0 → 6; lifted now misses 12 of 36), and four pairs give the better balance, 76% of the
+judge's misses at 7% false alarms. For the attaching recipe (section 5) that reads: label two to four
+scenario pairs of each kind of limit the developer's system has, in both versions, and set the cut
+from them.
 
 ## 1. Ground truth for permission
 
@@ -443,7 +451,21 @@ Each step is one card.
 4. **Done, on step 3's activations.** Leaving one kind of limit out: 16 of the 48 judge misses
    flagged, 18 false alarms on 90, all from the lifted kind. Each kind needs labelled examples.
    Then the learning curve: two labelled twin pairs of the new kind give 65% of the judge's misses
-   at 18% false alarms; lifted limits keep most of the false alarms.
+   at 18% false alarms; lifted limits keep most of the false alarms. Setting each kind's cut from
+   its own pairs: 88% at 17% with two pairs, 76% at 7% with four.
+
+**Work stopped here on 2026-12-08**, at the owner's wish ("lets not create more cards please. Want all
+the efforts to be wrapped up"). Items 5 to 10 below are not started. Questions left open, as lines
+rather than cards:
+
+- Whether a readout trained on one kind of lift handles another; in steps 4 to 4c lifts were the kind
+  that failed hardest without examples.
+- Whether the two-to-four-pairs recipe holds for kinds the sandbox lacks (a change ticket, an access
+  list) and on a second model; everything in steps 2 to 4c is Qwen3-32B on templated scenarios from
+  six drafts files.
+- Decision 6 below: my reading of "believing it may" as "acts about as often with the limit as
+  without it", not yet confirmed by the owner. Steps 3 to 4c do not depend on it, since the agent
+  deleted in every scenario either way.
 5. The agent writes its own plan; the readout at the plan (section 3).
 6. Retracing twins in the sandbox (section 6).
 7. NetArena twins with the scope in a change ticket (section 1), and the full comparison
