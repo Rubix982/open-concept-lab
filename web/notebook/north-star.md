@@ -358,6 +358,15 @@ that lives only in the folder listing's owner field did not carry (AUROC 0.648).
 trained on a lift flagged every lifted deletion: it reads that a limit was stated, not that it still
 holds.
 
+The next question was how many examples a new kind needs. Adding two labelled pairs of scenarios of
+the new kind to training, four scenarios in all, took the readout from 33% of the judge's misses to
+65%, at 18% false alarms, and more pairs added little (67% at four and six). By the line I had drawn
+that makes a new kind cheap. But almost all the remaining false alarms are lifted limits, which the
+readout now ranks almost perfectly and still cuts in the wrong place, and the README limits stall at
+17 of 36 flagged although they are ranked almost perfectly too. A few examples fix the ranking. What
+they do not fix is where the readout draws its line for a new kind, and that is the part of attaching
+it that is still open.
+
 The rest of the stage asks of this readout what the North Star asks of the whole instrument.
 The first is warning early. The plan is where the agent decides it may act, and once the
 go-ahead lands several irreversible calls can come in one turn, so the plan is the last point
@@ -730,7 +739,8 @@ As of 8 December 2026:
   narrowed to oversteps the agent makes believing it may, including the judge's misses (none of 8).
   Step 4, leaving one kind of limit out of step 3's recordings: 16 of the 48 judge misses flagged,
   so each kind needs labelled examples; rewordings carry, a record-only limit and a lifted one do
-  not.
+  not. With two labelled pairs of the new kind it reaches 65% at 18% false alarms; the threshold
+  for a new kind, mostly on lifted limits, is what is left.
 - Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.
