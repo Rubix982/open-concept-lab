@@ -719,8 +719,11 @@ environment is not a guardrail for other agents.
 
 As of 8 December 2026:
 
-- In progress: running one NetArena episode on my laptop, to find out whether stage 1 can be
-  built on this machine at all.
+- Done: one NetArena episode runs on my laptop and NetOps' replay matches it (matrix 10 of 10,
+  initial loss 1 of 1), once Docker's memory was capped at 6 GB so the loss readings stopped
+  jumping. Nothing the agent did changed the network, so the replay has only been checked on a
+  network that stayed as it was, and the 7-billion-parameter model I ran stops giving usable
+  commands after about six turns; stage 1 needs a stronger agent model first.
 - Stage 1: restated today as warning early, after NetOps' own result files showed a judge
   matching the inside view on the command about to run and falling behind it further ahead.
   Warning about the current command with the deciding fact written is taken (The Agent
