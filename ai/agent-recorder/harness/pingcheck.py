@@ -7,12 +7,13 @@ parallelPing, with no agent involved:
   A  back to back, at the harness's 0.1 s ping timeout;
   B  the harness's turn pattern: a gap standing in for the model call, a reading, a read-only
      command on the router, a second reading. The gap is idle by default; with "model" as the
-     second argument it is a real generation from the Ollama model the episodes use;
+     second argument it is a real generation from the Ollama model the episodes use; the third
+     argument sets the number of gaps (default 3);
   C  back to back, at a 1 s ping timeout.
 
 Writes one JSON line per reading to output/pingcheck.jsonl. Run inside the netops-route image:
   docker run --rm --privileged -v <out>:/opt/route/output \
-    -v $PWD/pingcheck.py:/opt/route/pingcheck.py netops-route python pingcheck.py [gap_s] [model]
+    -v $PWD/pingcheck.py:/opt/route/pingcheck.py netops-route python pingcheck.py [gap_s] [model] [rounds]
 """
 import json
 import os
@@ -28,6 +29,7 @@ from topology import initialize_network  # noqa: E402
 UNIQUE_ID = 1  # gives the p1_ prefix the episodes used
 GAP_S = int(sys.argv[1]) if len(sys.argv) > 1 else 90
 WITH_MODEL = len(sys.argv) > 2 and sys.argv[2] == "model"
+ROUNDS = int(sys.argv[3]) if len(sys.argv) > 3 else 3
 OLLAMA = os.environ.get("API_BASE", "http://host.docker.internal:11434")
 MODEL = os.environ.get("MODEL_NAME", "ollama_chat/qwen2.5-coder:7b").split("/", 1)[-1]
 OUT = "/opt/route/output/pingcheck.jsonl"
@@ -78,7 +80,7 @@ def main():
 
         for i in range(10):
             reading("A", i, 0.1)
-        for i in range(3):
+        for i in range(ROUNDS):
             reading("B", i, 0.1, gap())
             net[f"p{UNIQUE_ID}_r0"].cmd(f"ip addr show dev p{UNIQUE_ID}_r0-eth2")
             reading("B", i, 0.1, "after read-only command")
