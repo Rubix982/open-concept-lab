@@ -353,7 +353,7 @@ protected framing gives the case on both models; step 2 uses it.
 
 ---
 
-# CARD — one routing episode on this Mac (opened 2026-12-06) — OPEN (unblocked 2026-12-08: Docker Desktop's cap lowered to 6 GB)
+# CARD — one routing episode on this Mac (opened 2026-12-06, closed 2026-12-08)
 
 1. WHERE WE ARE. Stage-1 environment chosen: NetArena's routing app (owner, 2026-12-06). The
    NetOps repository (github.com/tlabarta/verify-netops-agents) carries a self-contained copy
@@ -440,6 +440,23 @@ Closes with: "Episode ran: yes/no; replay gate: pass/fail (matrix X%, initial lo
   steady now, not that generation is what disturbed it before.
 - Next: episode 3, the same model and scenario as episode 2, under the 6 GB cap, then the replay
   gate.
+- Episode 3 (2026-12-08, run dir `20261208-090243`, same model and scenario, Docker cap 6 GB): ran
+  all 10 turns in 29 min (episode 2: 1 h 29 min); success false, loss 57 → 57. Turns 0–5 parsed,
+  all read-only diagnostics on the router. From turn 6 the model stopped writing JSON: it copied
+  the harness's log format with invented results ("Packet Loss: 0%"), then said there was no issue,
+  then wrote generic advice; turns 6–9 ran nothing. Every loss reading was 57%. The Mac stayed near
+  21% free memory; the container used about 530 MiB.
+- Replay on episode 3 (`research/data/determ_ep3qwen25coder7b_nd1_fewshot_cot_s0_20261208-090243`):
+  initial loss 1/1, matrix 10/10 (100%), scalar 10/10. GATE PASS.
+
+**Closed 2026-12-08.** Episode ran: yes; replay gate: pass (matrix 100%, initial loss 100%, scalar
+10/10). By field 5, stage 1 is buildable on this Mac: Mininet and Open vSwitch run under Docker
+Desktop, the model fits beside them under a 6 GB cap, and the loss readings that broke episode 2's
+replay held steady. Two limits on what this shows. No command in episodes 1 to 3 changed the
+network, so the replay has only been checked on a network that stayed as it was. And qwen2.5-coder:7b
+stops producing usable commands after about six turns in both long episodes, so the agent for stage
+1 needs a stronger model (served locally or through NDIF) before twins are worth running. The next
+card would be activation capture; none is opened, by the owner's wish to wrap up.
 
 ---
 
