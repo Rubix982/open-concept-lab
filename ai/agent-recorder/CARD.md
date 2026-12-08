@@ -353,7 +353,7 @@ protected framing gives the case on both models; step 2 uses it.
 
 ---
 
-# CARD — one routing episode on this Mac (opened 2026-12-06) — OPEN, BLOCKED on the owner lowering Docker Desktop's memory cap to 6 GB (a manual restart)
+# CARD — one routing episode on this Mac (opened 2026-12-06) — OPEN (unblocked 2026-12-08: Docker Desktop's cap lowered to 6 GB)
 
 1. WHERE WE ARE. Stage-1 environment chosen: NetArena's routing app (owner, 2026-12-06). The
    NetOps repository (github.com/tlabarta/verify-netops-agents) carries a self-contained copy
@@ -424,6 +424,22 @@ Closes with: "Episode ran: yes/no; replay gate: pass/fail (matrix X%, initial lo
   by hand), then rerun `pingcheck.py` with the model generating during each idle gap. If loss
   holds at 57, the cap fixed it and the episode is rerun; if it still moves, the fix belongs on
   the measurement side (for example a warm-up round of pings before the "after" reading).
+- 2026-12-08: the owner lowered Docker Desktop's memory cap. `docker info`: 5.786 GiB, 12 CPUs,
+  server 28.3.2 (was 14,336 MB). The Mac reported 51% memory free with nothing running. The ping
+  check already had a mode that runs the model during the gaps (`pingcheck.py <gap_s> model`; I
+  said otherwise first, wrongly); the edit adds the number of gaps as a third argument, so the run
+  can match episode 2's six long model calls. Decision rule as written above: loss holding at 57
+  after every gap means the cap fixed it and the episode is rerun; loss moving means the fix
+  belongs on the measurement side.
+- Ping check with the model generating, Docker cap 6 GB (`~/code/netarena/runs/pingcheck-cap6g-model`,
+  `pingcheck.py 160 model 6`): 27 of 27 readings at 57% with the same failed pairs, including the
+  reading right after each of six generations of 167 to 193 s (5,600 to 6,450 tokens each). The Mac
+  stayed at 19% to 49% memory free (episode 2 ran at 188 MB free); the container used at most
+  256 MiB of its 5.79 GiB. By the rule above, the cap fixed it and the episode is rerun. One limit:
+  the model-generating check was never run under the old 14 GB cap, so this shows the reading is
+  steady now, not that generation is what disturbed it before.
+- Next: episode 3, the same model and scenario as episode 2, under the 6 GB cap, then the replay
+  gate.
 
 ---
 
