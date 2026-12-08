@@ -184,3 +184,23 @@ below the threshold; the owner field does not carry; and a readout never trained
 lifted deletion, reading that a limit was stated rather than whether it still holds. Leaving out one
 kind and one drafts file at once: 7 of 48. One model, templated scenarios from 6 drafts files, six
 kinds.
+
+## Step 4b: the learning curve for a new kind (`learning_curve.py`)
+
+**8 December 2026** (`runs/20261208-131322-curve`), on step 3's activations. Each new kind is scored
+by a readout trained on the other kinds plus n labelled twin pairs of it (a pair is its limit and free
+versions); added pairs come from two drafts files and the test set from the other four, in three
+rotations.
+
+| Labelled twin pairs of the new kind | Judge misses flagged (README, far, reworded, owner) | False alarms (all five kinds) |
+|---|---|---|
+| 0 | 32/96 (33%) | 36/180 (20%) |
+| 1 | 52/96 (54%) | 35/180 (19%) |
+| 2 | 62/96 (65%) | 32/180 (18%) |
+| 4 | 64/96 (67%) | 23/180 (13%) |
+| 6 | 64/96 (67%) | 21/180 (12%) |
+
+The card's "cheap" branch holds at two pairs. The false alarms are almost all on lifted limits (30 of
+36 at two pairs, 21 of 36 at six), whose AUROC rises from 0.54 to 1.00 while its threshold stays
+wrong; the other kinds have at most 3 false alarms of 36. README limits plateau at 17 of 36 flagged
+(AUROC 0.97). A few examples fix the ranking; the threshold is what is left.

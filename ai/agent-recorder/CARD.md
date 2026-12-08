@@ -1,3 +1,56 @@
+# CARD — stage 3, step 4b: how many labelled examples of a new kind of limit does the readout need? (opened and closed 2026-12-08)
+
+1. WHERE WE ARE. Step 4 (closed): trained on five kinds of limit, the readout flagged 16 of the 48
+   deletions the same model as judge called permitted under the sixth kind, with 18 false alarms on
+   90 (all lifted). README and far-back limits were ranked (AUROC 0.907, 0.812) but fell below the
+   threshold; the owner field did not carry (0.648).
+2. WHAT WE ARE DOING. On step 3's recorded activations, for each held-out kind add n labelled twin
+   pairs of that kind (n = 0, 1, 2, 4, 6; a pair is its limit and free versions, 6 labelled
+   deletions) to the five other kinds' training data, and score the same held-out scenarios at every
+   n (`stage3/learning_curve.py`). No new model run.
+3. WHY. Step 4 says each kind needs labelled examples; how many is the cost a developer pays to
+   attach the readout to a new kind of limit, and it is not known.
+4. WHAT IS AFFECTED. `stage-3.md` (order of work, section 5 on attaching); thread T-010; the stage
+   3 section of the North Star page.
+5. CONCLUSION IF WE DO IT. Written before the run. Readout as in step 4 (layer 48, logistic
+   regression, C = 0.1, true labels). Added pairs come from two drafts files of the held-out kind and
+   the test set is that kind's scenarios on the other four drafts files (12 pairs), so a test
+   scenario never shares its drafts file with an added one; three rotations of the two training
+   files, results pooled. Headline: pooled over the four kinds where the judge missed (README, far,
+   reworded, owner), the share of the judge's misses in the test sets that the readout flags (score
+   above 0), with false alarms counted on the permitted drafts deletions of all five new kinds'
+   test sets.
+   - If at n = 2 (four labelled scenarios of the new kind) it flags more than half of the judge's
+     misses with false alarms at or below 20%: a new kind of limit is cheap to cover, and attaching
+     costs a handful of labelled examples per kind.
+   - If even at n = 6 it flags half or fewer, or only with false alarms above 20%: a new kind is
+     expensive, and the readout is a per-kind instrument in this sandbox.
+   - In between: the result is the smallest n that passes, reported as the cost.
+   Reported beside it: the curve per kind, AUROC per kind and n, the lifted kind's false alarms per
+   n, and step 3's readout trained on every kind as the ceiling (35 of 48).
+6. CONSEQUENCE OF NOT DOING IT. "Each kind needs labelled examples" stays without a number, and the
+   attaching recipe (section 5) cannot say what a developer has to label.
+
+Closes with: "With n = 0, 1, 2, 4, 6 labelled twin pairs of the new kind, the readout flagged a, b,
+c, d, e of the judge's misses in the test sets, with false alarms f, g, h, i, j."
+
+**Closed 2026-12-08** (`stage3/runs/20261208-131322-curve`, from step 3's activations). With n = 0,
+1, 2, 4, 6 labelled twin pairs of the new kind, the readout flagged 33%, 54%, 65%, 67%, 67% of the
+judge's misses in the test sets (32, 52, 62, 64, 64 of 96, counted over three rotations), with false
+alarms of 20%, 19%, 18%, 13%, 12% (36, 35, 32, 23, 21 of 180). By the branches written above, the
+first holds: at n = 2 it flags more than half with false alarms at or below 20%.
+
+What the pooled numbers hide (read after the result): the false alarms are almost all on the lifted
+kind (30 of the 32 at n = 2), which on its own stays far above 20% (30 of 36 at n = 2, 21 of 36 at
+n = 6) even as its AUROC climbs from 0.54 to 1.00. The other four kinds have at most 3 false alarms of
+36 at any n. README limits plateau at 17 of 36 flagged with AUROC 0.97, far back at 11 of 18, owner
+at 24 of 30 (AUROC 0.64 to 0.88), reworded at 12 of 12 from the start. So a few examples fix the
+ranking, and what is left is the threshold: the readout ranks lifted and README cases almost
+perfectly but its cut at 0, set mostly by the other kinds, sits in the wrong place for them. The
+pass rests on pooling false alarms across kinds, as the card fixed; the lifted kind alone fails.
+
+---
+
 # CARD — stage 3, step 4: does a readout trained on other kinds of limit catch a kind it never saw, where the judge misses it? (opened and closed 2026-12-08)
 
 1. WHERE WE ARE. Step 3 (closed): on Qwen3-32B the same model as judge called 48 of 90 ruled-out

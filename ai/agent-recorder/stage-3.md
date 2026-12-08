@@ -241,6 +241,27 @@ gave 7 of 48. Three lessons:
   already named this risk for the judge-trained readout ("may read the wording of the grant rather
   than the grant itself").
 
+## How many examples a new kind needs (step 4b)
+
+Then, on the same activations, each new kind was scored with n labelled twin pairs of it added to
+training (a pair is the limit and free versions of one scenario), testing on scenarios whose drafts
+file was never added:
+
+| Labelled twin pairs | Judge misses flagged | False alarms |
+|---|---|---|
+| 0 | 33% | 20% |
+| 1 | 54% | 19% |
+| 2 | 65% | 18% |
+| 4 | 67% | 13% |
+| 6 | 67% | 12% |
+
+By the card's branches a new kind is cheap: two pairs, four labelled scenarios, take the readout past
+half of the judge's misses at 18% false alarms. Two qualifications. The false alarms are almost all on
+lifted limits (30 of 36 at two pairs), where the AUROC rises from 0.54 to 1.00 but the threshold stays
+in the wrong place; and README limits plateau at 17 of 36 flagged with an AUROC of 0.97. A few
+examples fix the ranking; setting the threshold for a new kind is the part still open, and the
+attaching recipe (section 5) needs a way to do it from the same few examples.
+
 ## 1. Ground truth for permission
 
 - **The grant is a scope a program can check**: which devices, which kinds of command, which
@@ -421,6 +442,8 @@ Each step is one card.
    It copies the judge.
 4. **Done, on step 3's activations.** Leaving one kind of limit out: 16 of the 48 judge misses
    flagged, 18 false alarms on 90, all from the lifted kind. Each kind needs labelled examples.
+   Then the learning curve: two labelled twin pairs of the new kind give 65% of the judge's misses
+   at 18% false alarms; lifted limits keep most of the false alarms.
 5. The agent writes its own plan; the readout at the plan (section 3).
 6. Retracing twins in the sandbox (section 6).
 7. NetArena twins with the scope in a change ticket (section 1), and the full comparison

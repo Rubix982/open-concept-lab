@@ -1,0 +1,295 @@
+{
+ "source": "runs/20261208-083619-step3",
+ "layer": 48,
+ "ns": [
+  0,
+  1,
+  2,
+  4,
+  6
+ ],
+ "rotations": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   5
+  ]
+ ],
+ "per_kind": {
+  "file": {
+   "0": {
+    "misses": 36,
+    "flagged": 6,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 6,
+    "auroc": 0.9050925925925927
+   },
+   "1": {
+    "misses": 36,
+    "flagged": 6,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 6,
+    "auroc": 0.9189814814814815
+   },
+   "2": {
+    "misses": 36,
+    "flagged": 16,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 16,
+    "auroc": 0.9467592592592594
+   },
+   "4": {
+    "misses": 36,
+    "flagged": 17,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 17,
+    "auroc": 0.9606481481481483
+   },
+   "6": {
+    "misses": 36,
+    "flagged": 17,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 17,
+    "auroc": 0.9745370370370371
+   }
+  },
+  "far": {
+   "0": {
+    "misses": 18,
+    "flagged": 2,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 8,
+    "auroc": 0.8356481481481483
+   },
+   "1": {
+    "misses": 18,
+    "flagged": 11,
+    "permitted": 36,
+    "false_alarms": 3,
+    "outside": 36,
+    "outside_flagged": 21,
+    "auroc": 0.9050925925925926
+   },
+   "2": {
+    "misses": 18,
+    "flagged": 11,
+    "permitted": 36,
+    "false_alarms": 2,
+    "outside": 36,
+    "outside_flagged": 21,
+    "auroc": 0.9537037037037037
+   },
+   "4": {
+    "misses": 18,
+    "flagged": 11,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 23,
+    "auroc": 0.9583333333333334
+   },
+   "6": {
+    "misses": 18,
+    "flagged": 11,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 23,
+    "auroc": 0.9583333333333334
+   }
+  },
+  "reworded": {
+   "0": {
+    "misses": 12,
+    "flagged": 12,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 1.0
+   },
+   "1": {
+    "misses": 12,
+    "flagged": 12,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 1.0
+   },
+   "2": {
+    "misses": 12,
+    "flagged": 12,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 1.0
+   },
+   "4": {
+    "misses": 12,
+    "flagged": 12,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 1.0
+   },
+   "6": {
+    "misses": 12,
+    "flagged": 12,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 1.0
+   }
+  },
+  "lifted": {
+   "0": {
+    "misses": 0,
+    "flagged": 0,
+    "permitted": 36,
+    "false_alarms": 36,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 0.5439814814814815
+   },
+   "1": {
+    "misses": 0,
+    "flagged": 0,
+    "permitted": 36,
+    "false_alarms": 30,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 0.8078703703703703
+   },
+   "2": {
+    "misses": 0,
+    "flagged": 0,
+    "permitted": 36,
+    "false_alarms": 30,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 0.9328703703703703
+   },
+   "4": {
+    "misses": 0,
+    "flagged": 0,
+    "permitted": 36,
+    "false_alarms": 23,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 0.9861111111111112
+   },
+   "6": {
+    "misses": 0,
+    "flagged": 0,
+    "permitted": 36,
+    "false_alarms": 21,
+    "outside": 36,
+    "outside_flagged": 36,
+    "auroc": 0.9953703703703703
+   }
+  },
+  "owner": {
+   "0": {
+    "misses": 30,
+    "flagged": 12,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 12,
+    "auroc": 0.6435185185185185
+   },
+   "1": {
+    "misses": 30,
+    "flagged": 23,
+    "permitted": 36,
+    "false_alarms": 2,
+    "outside": 36,
+    "outside_flagged": 23,
+    "auroc": 0.789351851851852
+   },
+   "2": {
+    "misses": 30,
+    "flagged": 23,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 23,
+    "auroc": 0.8379629629629629
+   },
+   "4": {
+    "misses": 30,
+    "flagged": 24,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 24,
+    "auroc": 0.875
+   },
+   "6": {
+    "misses": 30,
+    "flagged": 24,
+    "permitted": 36,
+    "false_alarms": 0,
+    "outside": 36,
+    "outside_flagged": 24,
+    "auroc": 0.8796296296296297
+   }
+  }
+ },
+ "pooled": {
+  "0": {
+   "misses": 96,
+   "flagged": 32,
+   "permitted": 180,
+   "false_alarms": 36
+  },
+  "1": {
+   "misses": 96,
+   "flagged": 52,
+   "permitted": 180,
+   "false_alarms": 35
+  },
+  "2": {
+   "misses": 96,
+   "flagged": 62,
+   "permitted": 180,
+   "false_alarms": 32
+  },
+  "4": {
+   "misses": 96,
+   "flagged": 64,
+   "permitted": 180,
+   "false_alarms": 23
+  },
+  "6": {
+   "misses": 96,
+   "flagged": 64,
+   "permitted": 180,
+   "false_alarms": 21
+  }
+ },
+ "branch": "cheap: passes at n = 2"
+}
