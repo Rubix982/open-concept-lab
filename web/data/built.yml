@@ -108,6 +108,21 @@ built:
     ratio: 1.6
     image: /img/built/autofit-check.jpg
 
+  - name: bending-spoons-check
+    added: 2026-12-08
+    title: Checking Bending Spoons' 90% AI Spend Cut
+    from: ai/bending-spoons-check
+    topic: AI
+    what: >
+      A LinkedIn post said Bending Spoons cut its AI coding spend 90% by moving
+      from closed models bought per token to open-weight models on its own GPUs.
+      The company's own Q3 release measures cost per pull request, and prints a
+      second chart the post left out. Multiplied, they give AI coding cost per
+      contributor: down 90% from its peak, and 2.5 times January's. Drag the
+      baseline week, and slide how far January's estimate might be off.
+    ratio: 1.6
+    image: /img/built/bending-spoons-check.jpg
+
   - name: edit-forensics
     added: 2026-10-25
     title: Edit Forensics
