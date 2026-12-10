@@ -59,7 +59,7 @@ pycodestyle==2.14.0
 pydub==0.25.1
 pyflakes==3.4.0
 pyglet==2.1.14
-pyglm==2.8.3
+pyglm==2.8.5
 Pygments==2.20.0
 pyobjc-core==12.1
 pyobjc-framework-Cocoa==12.1
