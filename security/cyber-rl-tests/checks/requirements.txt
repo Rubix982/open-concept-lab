@@ -7,8 +7,8 @@ annotated-types==0.8.0
 anyio==4.16.0
 attrs==26.1.0
 beartype==0.23.1
-boto3==1.44.19
-botocore==1.44.19
+boto3==1.44.23
+botocore==1.44.23
 cachetools==8.0.5
 caio==0.12.10
 certifi==2026.11.20
