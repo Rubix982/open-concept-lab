@@ -916,8 +916,27 @@ export default async function labData(
   const blogDir = path.resolve(siteDir, options.blogDir ?? "blog");
   const routeBasePath = options.routeBasePath ?? "writing";
 
+  const boardFile = path.join(repoRoot, "ai/agent-recorder/board.yml");
+
   return {
     name: "ocl-lab-data",
+
+    // The North Star board's page imports its record, a YAML file outside the site, directly;
+    // `board-loader.cjs` parses it and checks the board's rules. Only the page that imports it
+    // carries it, so a draft board does not ship in every page's global data.
+    configureWebpack() {
+      return {
+        module: {
+          rules: [
+            {
+              test: (file: string) => file === boardFile,
+              type: "javascript/auto",
+              use: [{ loader: path.join(siteDir, "plugins/board-loader.cjs"), options: { repoRoot } }],
+            },
+          ],
+        },
+      };
+    },
 
     async loadContent(): Promise<LoadedContent> {
       const rawPapers =

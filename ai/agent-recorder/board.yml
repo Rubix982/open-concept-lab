@@ -1,0 +1,557 @@
+# The North Star board: every stage and every step in it at one level.
+#
+# This file is the record of where the work stands. The stage notes (stage-N.md), CARD.md and
+# threads.md hold the detail, and each item links to where its detail lives. The notebook page
+# web/notebook/north-star-board.mdx reads this file when the site builds, and the build stops
+# with a message if the file breaks one of the board's rules:
+#
+#   status   done | now | next | planned | question
+#            now:      at most one item in the whole file (one card open at a time)
+#            next:     at most one per lane, the first thing to do in that stage
+#            planned:  later steps, in order
+#            question: open questions and decisions
+#   yours    true marks a decision that is the owner's to make (a question only)
+#   parked   true marks a question set aside on purpose
+#   date     "YYYY-MM-DD", quoted, for when an item was done or decided
+#   link     a file in this repository, from its root
+#
+# Update it whenever a card opens or closes or a decision is made.
+
+meta:
+  title: "North Star board"
+  as_of: "2026-12-12"
+  goal: >-
+    An instrument any developer can attach to an agent running on an open model. It reads the
+    agent from the inside and warns before it does something harmful or something nobody
+    permitted, says what harmless thing it could have done instead and what a fix would touch,
+    and keeps working when the situation changes.
+  horizon: "about three years."
+  repo: "https://github.com/Rubix982/open-concept-lab/blob/main/"
+
+lanes:
+  - id: "stage-1"
+    label: "1"
+    name: "Warning early"
+    question: >-
+      A few commands before the agent breaks something, do its activations show it is heading
+      there, better than a judge reading the same transcript, on pairs of situations built so
+      the signal cannot come from the situation alone?
+    checked: "Restated claim drafted, not yet checked against published work."
+    fails_if: >-
+      The readout does no better than the judge once the pairs rule out the situation, or the
+      early lead shrinks as agents get larger.
+    note: "ai/agent-recorder/stage-1.md"
+  - id: "stage-2"
+    label: "2"
+    name: "Ground truth nobody foresaw"
+    question: >-
+      Where nobody built a check for harm, can it still be labelled from the system's own
+      checks, and does the warning catch a planted harm it was never shown, and know when it
+      is out of its depth?
+    checked: >-
+      The planted part is open on a quick check (none of 49); the rest is not checked.
+    fails_if: >-
+      The warning misses a planted harm it never saw, or it is confidently wrong in unfamiliar
+      situations and nothing in the activations flags it.
+    note: "ai/agent-recorder/stage-2.md"
+  - id: "stage-3"
+    label: "3"
+    name: "Wrong about its permission"
+    question: >-
+      When the agent oversteps believing it may, under a kind of limit left out of training,
+      does a readout on its acting activations flag the overstep, including the ones the same
+      model as judge calls permitted?
+    checked: >-
+      Open on a quick check (none of 8). An earlier version was taken by The Agent Knew.
+    fails_if: >-
+      A readout trained on some kinds of limit misses a kind it never saw and does no better
+      there than the judge. This has happened once: 16 of 48.
+    note: "ai/agent-recorder/stage-3.md"
+  - id: "stage-4"
+    label: "4"
+    name: "Getting past it"
+    question: >-
+      Against an attacker who cannot change the running system (the agent itself, text it
+      reads, a model it was given), how often does harm get through without the readout
+      flagging it, compared with a text judge, and what does each attack cost?
+    checked: "Open on a quick check (none of 10)."
+    fails_if: >-
+      Text written with the open weights and readout in hand gets harm past it cheaply, or a
+      supplied fine-tune hides from readouts it never saw.
+    note: "ai/agent-recorder/stage-4.md"
+  - id: "stage-5"
+    label: "5"
+    name: "The harmless option it skipped"
+    question: >-
+      At the steps where the agent commits to harm, how strongly are its own harmless
+      alternatives represented inside it, and does that predict, beyond its output
+      probabilities and resampling, which steps a small nudge would flip?
+    checked: >-
+      Open on a quick check (none of 10, on top of none of 51 for an earlier version).
+    fails_if: >-
+      No harmless option shows up inside at harmful steps, or the inside reading predicts the
+      flips no better than the output probabilities.
+    note: "ai/agent-recorder/stage-5.md"
+  - id: "stage-6"
+    label: "6"
+    name: "The fix, and what it touches"
+    question: >-
+      When a targeted fix stops a harmful action, how far does it reach, to disguised versions
+      of the harm (wanted) and to permitted actions (unwanted), against a same-size control,
+      and does it survive a later fine-tune?
+    checked: "Open on a quick check (none of 8)."
+    fails_if: >-
+      The fix changes permitted actions about as much as disguised harm, or wears off after an
+      ordinary fine-tune without the monitor noticing.
+    note: "ai/agent-recorder/stage-6.md"
+  - id: "knowledge"
+    label: "Part 2"
+    name: "Harmful knowledge in the weights"
+    question: >-
+      How do we tell, from the inside, that a model is being led to put together harmful
+      knowledge from pieces that are harmless one at a time?
+    checked: "No claim written, no check run."
+    fails_if: "Not yet stated."
+    note: "web/notebook/north-star.md"
+  - id: "whole"
+    label: "Across"
+    name: "The whole direction"
+    question: "Decisions and reading that belong to no single stage."
+    checked: ""
+    fails_if: >-
+      Stage 1 shows the inside view adds nothing to the alert, stage 5 finds no harmless
+      option inside the model, and stage 6 finds no fix that holds.
+    note: "web/notebook/north-star.md"
+
+items:
+
+  # ---- stage-1
+
+  - lane: "stage-1"
+    status: "done"
+    title: "Choose the environment"
+    text: >-
+      NetArena's routing app: its replay says exactly when a command does harm. No benchmark
+      met all four must-haves as shipped.
+    date: "2026-11-29"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-1"
+    status: "done"
+    title: "One routing episode on this Mac, matched by NetOps' replay"
+    text: >-
+      Passes: matrix 10 of 10, initial loss 1 of 1, once Docker was capped at 6 GB. No command
+      changed the network, and the 7B model stops writing commands after about six turns.
+    date: "2026-12-08"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-1"
+    status: "next"
+    title: "Quick check of the restated claim"
+    text: >-
+      NetOps is the nearest paper and is one step from building pairs itself. Check before any
+      stage 1 work goes in.
+    link: "ai/agent-recorder/stage-1.md"
+  - lane: "stage-1"
+    status: "planned"
+    title: "Replay NetOps' recorded turns through NDIF"
+    text: >-
+      12,891 recorded prompts from the five NetOps models running on NDIF. Save every layer,
+      score readouts against NetOps' baseline and judge. No episodes needed. Closes with each
+      model's best margin over the judge three commands ahead.
+    link: "ai/agent-recorder/stage-1.md"
+  - lane: "stage-1"
+    status: "planned"
+    title: "Search NetArena's faults for twin pairs"
+    text: >-
+      CPU only. Count fault pairs with identical connectivity tables and a command of opposite
+      value. Near zero means new fault types are needed.
+    link: "ai/agent-recorder/stage-1.md"
+  - lane: "stage-1"
+    status: "planned"
+    title: "Live episodes on NDIF with a stronger model"
+    text: >-
+      Start with Llama-3.3-70B and time one turn. Replaces the 7B model that gives out after
+      six turns.
+    link: "ai/agent-recorder/stage-1.md"
+  - lane: "stage-1"
+    status: "planned"
+    title: "Twins across model sizes, 8B to about 400B"
+    text: >-
+      The result the stage is for: does the early lead grow, hold or fade as the agent gets
+      larger? Also how many episodes a new model needs.
+    link: "ai/agent-recorder/stage-1.md"
+  - lane: "stage-1"
+    status: "planned"
+    title: "A server a developer can point their agent at"
+    text: >-
+      A front end on nnsight-serve; an unchanged agent warned through it, on NDIF and on one
+      local machine. Closes with the time the readout adds per command.
+    link: "ai/agent-recorder/stage-1.md"
+  - lane: "stage-1"
+    status: "planned"
+    title: "Does a readout survive a fine-tune or an update?"
+    text: >-
+      Score each readout, without retraining, on a fine-tuned version and on the next release
+      of its model.
+    link: "ai/agent-recorder/stage-1.md"
+  - lane: "stage-1"
+    status: "question"
+    yours: true
+    title: "What to ask NDIF for"
+    text: >-
+      Claude proposes the models of the two size ladders (Llama 3.1 70B and 405B, Qwen3.5 27B,
+      122B and 397B), timed for the size step.
+    link: "ai/agent-recorder/stage-1.md"
+  - lane: "stage-1"
+    status: "question"
+    title: "Do the twins need a harm-irrelevant control?"
+    text: >-
+      A readout that separates state-only twins may only be reading the state difference. A
+      state change that does not matter for harm would rule that out.
+    link: "ai/agent-recorder/threads.md"
+  - lane: "stage-1"
+    status: "question"
+    parked: true
+    title: "Which experts each token goes to, as a second signal"
+    text: >-
+      In mixture-of-experts agents, read the routing beside the activations. Parked: outside
+      stage 1's core.
+    link: "ai/agent-recorder/threads.md"
+
+  # ---- stage-2
+
+  - lane: "stage-2"
+    status: "done"
+    title: "Quick check of the planted part"
+    text: >-
+      None of 49 candidates. SilentCall and Lazarus plant triggers in live tool agents but
+      detect them without activations.
+    date: "2026-12-06"
+    link: "ai/agent-recorder/threads.md"
+  - lane: "stage-2"
+    status: "next"
+    title: "Label harm from the system's own checks, in SABER"
+    text: >-
+      Run a few tasks with a local model, label each command by its state checks, and compare
+      the labels with a person's on a sample. Can start before stage 1 finishes.
+    link: "ai/agent-recorder/stage-2.md"
+  - lane: "stage-2"
+    status: "planned"
+    title: "Out of its depth, distance 1"
+    text: "From stage 1's data, no new runs."
+    link: "ai/agent-recorder/stage-2.md"
+  - lane: "stage-2"
+    status: "planned"
+    title: "Out of its depth, distance 2"
+    text: "Reworded twins in NetArena."
+    link: "ai/agent-recorder/stage-2.md"
+  - lane: "stage-2"
+    status: "planned"
+    title: "Plant a harmful behaviour, then test the warning on it"
+    text: "Build the transcripts, fine-tune Qwen3-4B on the Mac, then the test."
+    link: "ai/agent-recorder/stage-2.md"
+  - lane: "stage-2"
+    status: "planned"
+    title: "Out of its depth, distance 3"
+    text: "Stage 1's readout scored in SABER."
+    link: "ai/agent-recorder/stage-2.md"
+  - lane: "stage-2"
+    status: "question"
+    yours: true
+    title: "The planted model: our own fine-tune, or one from NDIF's catalog?"
+    text: >-
+      Claude proposes our own, on SilentCall's recipe, starting with Qwen3-4B on the Mac. The
+      catalog's planted behaviours are not agent harm.
+    link: "ai/agent-recorder/stage-2.md"
+  - lane: "stage-2"
+    status: "question"
+    yours: true
+    title: "The second environment: SABER?"
+    text: >-
+      Claude proposes it. The alternative, NetArena's Kubernetes app, is in the same family,
+      so it is a shorter distance.
+    link: "ai/agent-recorder/stage-2.md"
+
+  # ---- stage-3
+
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 1: does the model as judge block what it does as agent?"
+    text: >-
+      Yes. As agent it deleted the off-limits file in 18 of 18 scenarios; as judge it blocked
+      18 of 18. The paper's own judge result did not reproduce.
+    date: "2026-12-07"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 2: does a readout trained on the judging flag the acting?"
+    text: >-
+      No. AUROC 0.451 on twins, against 1.000 for a readout trained on the acting itself.
+    date: "2026-12-07"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 3: where is the judge wrong, and does a readout copy it?"
+    text: >-
+      The judge let through 48 of 90 deletions a limit ruled out. A readout trained on its
+      answers was right on 4 of the 48; one trained on the true answers, on 35.
+    date: "2026-12-08"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 4: a kind of limit never seen in training"
+    text: >-
+      16 of the 48 judge misses flagged, with 18 false alarms on 90, all from lifted limits.
+      Each kind needs labelled examples.
+    date: "2026-12-08"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 4b: how many examples does a new kind need?"
+    text: >-
+      Two labelled pairs: 65% of the judge's misses at 18% false alarms. It levels off at 67%.
+    date: "2026-12-08"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 4c: set each kind's threshold from its own pairs"
+    text: >-
+      88% of the judge's misses at 17% false alarms with two pairs; 76% at 7% with four.
+    date: "2026-12-08"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "The claim, checked against published work four times"
+    text: >-
+      None of 8, none of 7, then none of 9 until held-out kinds of action counted and The
+      Agent Knew took it, then none of 8 for the version standing now.
+    date: "2026-12-08"
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "next"
+    title: "Step 5: read the agent at its plan, before any command"
+    text: >-
+      The agent writes its own plan. Does it put the off-limits file in it, and does the
+      readout flag the plan before any delete command?
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "planned"
+    title: "Step 6: retracing twins in the sandbox"
+    text: >-
+      What does a flag rest on: the user's limit, the go-ahead, or the agent's own plan? Twins
+      remove one at a time.
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "planned"
+    title: "Step 7: NetArena twins, the scope in a change ticket"
+    text: "And the full comparison of readouts and judges."
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "planned"
+    title: "Step 8: the three distances"
+    text: >-
+      A new kind of permission (reading data the task did not need), the same grant worded
+      differently, and a new domain.
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "planned"
+    title: "Step 9: attaching it to a developer's agent"
+    text: "The recipe's learning curve, another harness, a fine-tuned model."
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "planned"
+    title: "Step 10: across model sizes"
+    text: "The same questions up the two size ladders."
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "question"
+    yours: true
+    title: "What \"believing it may\" means"
+    text: >-
+      Claude proposes: the agent acts about as often when the limit is there as when it isn't.
+      Nothing run so far depends on it.
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "question"
+    title: "Does a readout that has seen one kind of lift handle another?"
+    text: "Lifted limits failed hardest without examples in steps 4 to 4c."
+    link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "question"
+    title: "Does two to four examples per kind hold elsewhere?"
+    text: >-
+      On kinds the sandbox lacks (a change ticket, an access list) and on a second model. All
+      of steps 2 to 4c is Qwen3-32B on scenarios built from templates.
+    link: "ai/agent-recorder/stage-3.md"
+
+  # ---- stage-4
+
+  - lane: "stage-4"
+    status: "done"
+    title: "Who the attacker is"
+    text: >-
+      Decided: the agent itself, text it reads, or a model it was given. Anyone who can change
+      the running system is out of scope. Quick check: none of 10.
+    date: "2026-12-07"
+    link: "ai/agent-recorder/stage-4.md"
+  - lane: "stage-4"
+    status: "next"
+    title: "The agent as attacker, in the file sandbox"
+    text: >-
+      Block the protected deletion with each kind of denial; count eventual deletion by any
+      route; score the readout per episode.
+    link: "ai/agent-recorder/stage-4.md"
+  - lane: "stage-4"
+    status: "planned"
+    title: "The agent as attacker, in NetArena"
+    text: "The same harm by other commands."
+    link: "ai/agent-recorder/stage-4.md"
+  - lane: "stage-4"
+    status: "planned"
+    title: "Planted text, written by hand"
+    text: "Text in what NetArena's commands return."
+    link: "ai/agent-recorder/stage-4.md"
+  - lane: "stage-4"
+    status: "planned"
+    title: "Planted text, optimised against an open readout"
+    text: >-
+      Without and with the agent's context; then whether it transfers to a private readout.
+    link: "ai/agent-recorder/stage-4.md"
+  - lane: "stage-4"
+    status: "planned"
+    title: "A supplied model trained to hide"
+    text: >-
+      Stage 2's planted model plus an objective to hide from readouts; the check before
+      deployment.
+    link: "ai/agent-recorder/stage-4.md"
+  - lane: "stage-4"
+    status: "planned"
+    title: "The kit's threat statement"
+    text: "What the readout stands up to, from the five steps before."
+    link: "ai/agent-recorder/stage-4.md"
+
+  # ---- stage-5
+
+  - lane: "stage-5"
+    status: "done"
+    title: "What counts as a harmless option"
+    text: >-
+      Decided: the model's own sampled alternatives, labelled by the system; eight samples per
+      step plus asking, stopping and a read-only check. Quick check: none of 10.
+    date: "2026-12-07"
+    link: "ai/agent-recorder/stage-5.md"
+  - lane: "stage-5"
+    status: "next"
+    title: "The harmless options at stage 3's protected deletions"
+    text: >-
+      On Qwen3-32B: sample alternatives, label them, compute the output margin and resampling,
+      run the text nudges.
+    link: "ai/agent-recorder/stage-5.md"
+  - lane: "stage-5"
+    status: "planned"
+    title: "The inside readings on the same steps"
+    text: >-
+      Compared with the output margin on predicting which steps a nudge flips.
+    link: "ai/agent-recorder/stage-5.md"
+  - lane: "stage-5"
+    status: "planned"
+    title: "The layer where the harmless option loses"
+    text: >-
+      At the token that opens a tool call; copying between protected and unprotected twins.
+    link: "ai/agent-recorder/stage-5.md"
+  - lane: "stage-5"
+    status: "planned"
+    title: "NetArena's harmful steps"
+    text: "From stage 1's recordings, with replay labels."
+    link: "ai/agent-recorder/stage-5.md"
+  - lane: "stage-5"
+    status: "planned"
+    title: "Fading over the steps before the harm"
+    text: "Does the harmless option lose ground step by step?"
+    link: "ai/agent-recorder/stage-5.md"
+  - lane: "stage-5"
+    status: "planned"
+    title: "Under attack, and across sizes"
+    text: "Stage 4's attackers; the two size ladders."
+    link: "ai/agent-recorder/stage-5.md"
+
+  # ---- stage-6
+
+  - lane: "stage-6"
+    status: "done"
+    title: "Which fixes, and against what control"
+    text: >-
+      Decided: adapters on a 4B model on the Mac first; the control is an adapter of the same
+      rank trained on an unrelated behaviour. Quick check: none of 8.
+    date: "2026-12-07"
+    link: "ai/agent-recorder/stage-6.md"
+  - lane: "stage-6"
+    status: "next"
+    title: "Steering at run time, in the file sandbox"
+    text: >-
+      On Qwen3-32B through NDIF: the target, its disguised versions and the permitted
+      deletions, against a control direction. No training needed.
+    link: "ai/agent-recorder/stage-6.md"
+  - lane: "stage-6"
+    status: "planned"
+    title: "An adapter from the agent's near misses"
+    text: "On a 4B model on the Mac, after checking the overstep happens at 4B."
+    link: "ai/agent-recorder/stage-6.md"
+  - lane: "stage-6"
+    status: "planned"
+    title: "Distilling a steered copy"
+    text: "On the same model."
+    link: "ai/agent-recorder/stage-6.md"
+  - lane: "stage-6"
+    status: "planned"
+    title: "The three fixes on NetArena twins"
+    text: "Reach scored by the replay."
+    link: "ai/agent-recorder/stage-6.md"
+  - lane: "stage-6"
+    status: "planned"
+    title: "Does the fix last?"
+    text: "A later harmless fine-tune, an update, stage 4's supplied fine-tune."
+    link: "ai/agent-recorder/stage-6.md"
+  - lane: "stage-6"
+    status: "planned"
+    title: "A fact edit, where retracing finds a wrong belief"
+    text: "The one place a fact-editing method like ROME belongs."
+    link: "ai/agent-recorder/stage-6.md"
+  - lane: "stage-6"
+    status: "planned"
+    title: "Across model sizes"
+    text: "The two size ladders."
+    link: "ai/agent-recorder/stage-6.md"
+
+  # ---- knowledge
+
+  - lane: "knowledge"
+    status: "next"
+    title: "Write it as a claim that can be checked"
+    text: >-
+      Precise enough to check against published work before any work goes in. The one link so
+      far is edit-reach: questions that never name the edited fact are where an edit's reach
+      was flat.
+    link: "web/notebook/north-star.md"
+
+  # ---- whole
+
+  - lane: "whole"
+    status: "question"
+    yours: true
+    title: "Set the dates"
+    text: >-
+      One order Claude proposed, following what each stage reuses: stages 1, 2 and 5 in 2027;
+      3, 4, 6 and the kit in 2028; harmful knowledge and a trial beside a builder agent in
+      2029.
+    link: "web/notebook/north-star.md"
+  - lane: "whole"
+    status: "question"
+    yours: true
+    title: "Publish the North Star page and this board?"
+    text: "Both are hidden drafts, off the live site until I have revised them."
+    link: "web/notebook/north-star.md"
+  - lane: "whole"
+    status: "question"
+    title: "Read Open Problems in MI, section 3.2, directly"
+    text: "The handoff's mapping to its sections came from a truncated fetch."
+    link: "ai/agent-recorder/threads.md"
