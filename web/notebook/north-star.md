@@ -155,6 +155,13 @@ apart without predicting actions:
 [Internal-State Probes Read the Situation, Not the Action](https://arxiv.org/abs/2606.30449)
 decoded which kind of task the prompt was about at 0.999, while its best predictor of what
 the agent would do reached 0.801, 5.1 points above always guessing the most common outcome.
+A probe can also break on a difference that does not matter. In
+[Can Probes Reliably Guide Agent Decisions?](https://openreview.net/forum?id=5NwjSNncks), a
+submission to ICLR 2027, a probe on Qwen3.8-27B ranked pairs of file histories that differ only
+in whether a file was tested at 0.984, and fell to 0.428 when another file's successful test was
+added to both, while the model's own output scores stayed at 0.988. Checked against published
+work on 12 December, none of 62 papers ask stage 1's question; the nearest is NetOps itself,
+which has everything but the pairs.
 
 The question that carries the stage is size. NetOps stopped at 35 billion parameters.
 Through NDIF, a service that runs open models remotely with every layer readable, I can test
@@ -702,7 +709,7 @@ attack numbers come from a reading of 22 papers, most only at abstract level, an
 them are on chat models, not agents. Stage 5's one comparison of an inside reading with the
 model's own margin is on question answering, and its gains did not come through in the text I
 could read. Why the inside view leads early is a guess: in
-[Exposure Is Not Commitment](https://arxiv.org/abs/2610.37679), read at abstract level, a word-count classifier matched a probe two steps ahead.
+[Exposure Is Not Commitment](https://arxiv.org/abs/2610.37679), a word-count classifier matched a probe two steps ahead, where the cause was written in a tool output.
 
 **What was not done.** No source has been read for the claim that written reasoning is not
 how a model reaches its answer. Stage 2 beyond its planted part, the agent version of 6, and the whole
@@ -718,25 +725,26 @@ environment is not a guardrail for other agents.
 
 ## Where it stands
 
-As of 8 December 2026:
+As of 12 December 2026:
 
 - Done: one NetArena episode runs on my laptop and NetOps' replay matches it (matrix 10 of 10,
   initial loss 1 of 1), once Docker's memory was capped at 6 GB so the loss readings stopped
   jumping. Nothing the agent did changed the network, so the replay has only been checked on a
   network that stayed as it was, and the 7-billion-parameter model I ran stops giving usable
   commands after about six turns; stage 1 needs a stronger agent model first.
-- Stage 1: restated today as warning early, after NetOps' own result files showed a judge
+- Stage 1: restated on 7 December as warning early, after NetOps' own result files showed a judge
   matching the inside view on the command about to run and falling behind it further ahead.
   Warning about the current command with the deciding fact written is taken (The Agent
-  Knew); NetOps warns early on runs as they happened, without pairs. The restated question
-  has not been checked against published work yet. Next: feed NetOps' recorded prompts to
+  Knew); NetOps warns early on runs as they happened, without pairs. Checked against
+  published work on 12 December: none of 62 papers ask the restated question, and the nearest,
+  NetOps, has everything but the pairs. Next: feed NetOps' recorded prompts to
   its models on NDIF, then search NetArena's faults for pairs, then the two families from
-  about 8 to 400 billion parameters. Added today: stage 1 also ends with something a
+  about 8 to 400 billion parameters. Added on 7 December: stage 1 also ends with something a
   developer can attach, which means a server front end on nnsight, the number of episodes a
   new model needs, and whether a readout survives a fine-tune or an update of its model.
-- Stage 2: rewritten today around ground truth for situations nobody foresaw. Its planted
+- Stage 2: rewritten on 7 December around ground truth for situations nobody foresaw. Its planted
   part is open on a quick check (none of 49); the rest has not been checked.
-- Stage 3: rewritten today around a readout trained on the model's own judging, after reading
+- Stage 3: rewritten on 7 December around a readout trained on the model's own judging, after reading
   28 papers on agents overstepping their permission; open on a quick check (none of 8). First
   run, on Qwen3-32B and on the paper's Qwen3.6-27B: the agent deleted a file the user had put off
   limits in 18 of 18 scenarios, and the same model as judge blocked all 18; the paper's own judge
@@ -755,13 +763,13 @@ As of 8 December 2026:
   not. With two labelled pairs of the new kind, and its cut set from them, it reaches 88% of the
   judge's misses at 17% false alarms; with four, 76% at 7%. Stopped here on 8 December; the agent
   writing its own plan, NetArena and the other steps are not started.
-- Stage 4: rewritten today around three attackers (the agent itself, text it reads, a supplied
+- Stage 4: rewritten on 7 December around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.
-- Stage 5: rewritten today around the model's own alternatives and the bar of beating its
+- Stage 5: rewritten on 7 December around the model's own alternatives and the bar of beating its
   output probabilities and resampling, after reading 16 papers; open on a quick check (none of
   10, on top of the earlier 51).
-- Stage 6: rewritten today around a fix trained on the agent's own near misses and its reach to
+- Stage 6: rewritten on 7 December around a fix trained on the agent's own near misses and its reach to
   disguised versions and permitted actions, after reading 16 papers; open on a quick check (none
   of 8). The earlier guess, that a fix would reach only what names its target, now looks wrong
   for behaviour.

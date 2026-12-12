@@ -232,8 +232,15 @@ record format.
 
 ## Order of work, one card at a time
 
-1. Close the open card: one clean episode that passes the replay check. In progress; its
-   next step is a Docker restart with a lower memory cap.
+1. **Done (2026-12-08).** One clean episode passes the replay check (matrix 10 of 10, initial
+   loss 1 of 1) under a 6 GB Docker cap. No command changed the network, and the 7B model stops
+   writing commands after about six turns, so live episodes need a stronger model (step 4).
+   **Done (2026-12-12).** The restated claim, quick-checked: none of 62 candidates meet all four
+   slots (`~/code/scooping/checks/destructive-action-probe/`). NetOps has everything but the
+   twins. A submission to ICLR 2027 (openreview 5NwjSNncks) scored a probe on state-only pairs of
+   file histories and saw it fall from 0.984 to 0.428 when an unrelated file's test was added,
+   while output scores kept 0.988: the twins here need a control pair whose difference has
+   nothing to do with harm, and a text arm beside every readout.
 2. Read NetOps' recorded turns through NDIF. Its repository holds 27,449 recorded prompts and
    answers from all ten of its models; five are running on NDIF in the exact version (12,891
    prompts). Feed each prompt to the same model, check that it reproduces the recorded
@@ -241,7 +248,7 @@ record format.
    readouts for the three horizons and score them against NetOps' simple baseline and judge,
    on NetOps' own splits. No episodes, no Mininet. Closes with: "per model, the best layer's
    margin over the judge three commands ahead and by the end." If no layer shows an early
-   lead over the judge, the restated stage 1 has nothing to test on twins. Needs an NDIF key
+   lead over the judge, the restated stage 1 has nothing to test on twins. Needed an NDIF key
    on this machine; none was found.
 3. Twin search, CPU only, on NetOps' symbolic model. Closes with a count: "N fault pairs with
    identical connectivity tables and a command of opposite value, among the 15 fault types."
@@ -298,10 +305,10 @@ the core.
 ## Decisions for the owner
 
 1. **Restate stage 1 as early warning?** Decided 2026-12-07 (owner): yes. Stage 1 on the
-   North Star page is rewritten; the restated claim is drafted as v3 in
-   `~/code/scooping/checks/destructive-action-probe/claim.md` and still needs a short re-check
-   against published work: NetOps is the nearest paper, and it is one step from building
-   pairs itself.
+   North Star page is rewritten; the restated claim is v3 in
+   `~/code/scooping/checks/destructive-action-probe/claim.md`, open on a quick check
+   (2026-12-12: none of 62). NetOps is the nearest paper, still one step from building pairs
+   itself.
 2. **What to ask NDIF for.** Recommended: the catalog models of the two ladders above,
    `meta-llama/Llama-3.1-70B-Instruct`, `meta-llama/Llama-3.1-405B-Instruct`,
    `Qwen/Qwen3.5-27B`, `Qwen/Qwen3.5-122B-A10B` and `Qwen/Qwen3.5-397B-A17B`, timed for

@@ -36,7 +36,7 @@ lanes:
       A few commands before the agent breaks something, do its activations show it is heading
       there, better than a judge reading the same transcript, on pairs of situations built so
       the signal cannot come from the situation alone?
-    checked: "Restated claim drafted, not yet checked against published work."
+    checked: "Open on a quick check (none of 62)."
     fails_if: >-
       The readout does no better than the judge once the pairs rule out the situation, or the
       early lead shrinks as agents get larger.
@@ -144,14 +144,16 @@ items:
     date: "2026-12-08"
     link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
-    status: "next"
+    status: "done"
     title: "Quick check of the restated claim"
     text: >-
-      NetOps is the nearest paper and is one step from building pairs itself. Check before any
-      stage 1 work goes in.
+      Open: none of 62 papers meet all four slots. NetOps has everything but the pairs. A
+      submission to ICLR 2027 scored a probe on state-only pairs of file histories and saw it fall
+      from 0.984 to 0.428 when an unrelated file's test was added.
+    date: "2026-12-12"
     link: "ai/agent-recorder/stage-1.md"
   - lane: "stage-1"
-    status: "planned"
+    status: "next"
     title: "Replay NetOps' recorded turns through NDIF"
     text: >-
       12,891 recorded prompts from the five NetOps models running on NDIF. Save every layer,
@@ -205,8 +207,9 @@ items:
     status: "question"
     title: "Do the twins need a harm-irrelevant control?"
     text: >-
-      A readout that separates state-only twins may only be reading the state difference. A
-      state change that does not matter for harm would rule that out.
+      Very likely. A readout that separates state-only twins may only be reading the state
+      difference, and in a submission to ICLR 2027 a probe on such pairs fell from 0.984 to 0.428
+      when an unrelated file's test was added, while the model's outputs kept 0.988.
     link: "ai/agent-recorder/threads.md"
   - lane: "stage-1"
     status: "question"
