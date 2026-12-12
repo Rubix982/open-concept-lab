@@ -114,7 +114,8 @@ and where.
 The next three are the ways the readouts so far have broken. The last two are what the
 instrument adds once it can warn: the harmless option the agent skipped, and the fix. Most
 of them reuse what stage 1 builds, the pairs of situations and the agent's recorded
-activations.
+activations. Where each stage stands, step by step, is on the
+[North Star board](./north-star-board.md).
 
 ### 1. Warning early: harm a few commands ahead
 
