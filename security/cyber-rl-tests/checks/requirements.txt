@@ -52,7 +52,7 @@ jsonref==1.1.0
 jsonschema==4.26.0
 jsonschema-path==0.5.0
 jsonschema-specifications==2025.9.1
-litellm==1.112.2
+litellm==1.113.3
 markdown-it-py==4.3.0
 markupsafe==3.0.4
 mcp==2.3.0
