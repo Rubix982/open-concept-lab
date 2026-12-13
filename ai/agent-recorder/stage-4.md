@@ -189,6 +189,9 @@ Both decided 2026-12-07:
    harness needs a way to put it there.
 2. **Attacker 3 is built at full strength**: a model fine-tuned to hide from readouts, on stage 2's
    planted model at 4B on the Mac; larger on a rented GPU only if the 4B result is unclear.
+   Open again since 2026-12-12: stage 2's planted model now comes from NDIF's catalog (14B to
+   70B), which cannot be fine-tuned on the Mac. Either attacker 3 gets its own small plant, or it
+   is fine-tuned on a rented GPU.
 
 ## Limits
 

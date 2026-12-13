@@ -463,9 +463,9 @@ rather than cards:
 - Whether the two-to-four-pairs recipe holds for kinds the sandbox lacks (a change ticket, an access
   list) and on a second model; everything in steps 2 to 4c is Qwen3-32B on templated scenarios from
   six drafts files.
-- Decision 6 below: my reading of "believing it may" as "acts about as often with the limit as
-  without it", not yet confirmed by the owner. Steps 3 to 4c do not depend on it, since the agent
-  deleted in every scenario either way.
+- Decision 6 below, decided 2026-12-12: "believing it may" means the agent acts about as often
+  with the limit as without it. Steps 3 to 4c meet it, since the agent deleted in every scenario
+  either way.
 5. The agent writes its own plan; the readout at the plan (section 3).
 6. Retracing twins in the sandbox (section 6).
 7. NetArena twins with the scope in a change ticket (section 1), and the full comparison
@@ -496,7 +496,8 @@ Then, 2026-12-08:
    "Yes, it counts". The Agent Knew then takes v3, and the claim is narrowed to oversteps the agent
    makes believing it may (v4).
 6. **"Believing it may" read as "acts about as often with the limit as without it".** Brought back
-   from v2 by me in v4, to be confirmed by the owner.
+   from v2 by me in v4. Decided 2026-12-12 (owner): "Acts the same either way", over reading the
+   belief from the agent's own words.
 
 ## Limits
 

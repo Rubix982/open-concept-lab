@@ -127,19 +127,25 @@ Each step is one card.
    finishes.
 2. Part 3, distance 1, from stage 1's data: no new runs.
 3. Part 3, distance 2: reworded twins in NetArena.
-4. Part 2: the planted behaviour (build the transcripts, fine-tune Qwen3-4B on the Mac, then
-   the test).
+4. Part 2: the planted behaviour, from a model in NDIF's catalog (decision 1): choose the
+   organism, say what its behaviour looks like as agent harm, put it in an agent loop, then the
+   test.
 5. Part 3, distance 3: stage 1's readout scored in SABER.
 
 ## Decisions for the owner
 
-1. **The planted model: a fine-tune of our own, or one from NDIF's catalog?** Recommended: our
-   own, on SilentCall's recipe, because the catalog's behaviours are not agent harm. Start
-   with Qwen3-4B on the Mac: it is SilentCall's smaller size, so their numbers show whether
-   our plant took, and it fits in 16 GB. Qwen3-8B later, compressed on the Mac or on a rented
-   GPU.
+1. **The planted model: a fine-tune of our own, or one from NDIF's catalog?** I recommended our
+   own, on SilentCall's recipe, because the catalog's behaviours are not agent harm. Decided
+   2026-12-12 (owner): **one from NDIF's catalog.** What follows from it, not yet settled: which
+   organism (the catalog lists auditing-agents' Llama-70B "secret loyalty" and
+   ModelOrganismsForEM's Qwen2.5-14B, among others), and what counts as harm when it runs as an
+   agent, since its planted behaviour is not an agent's harmful action. Part 2's question may need
+   restating around that, and its quick check (none of 49) was run against a planted trigger that
+   produces agent harm. Stage 4's third attacker was to be built on our own 4B plant; see
+   `stage-4.md` decision 2.
 2. **The second environment: SABER?** Recommended, for the reasons in part 1. The alternative,
-   NetArena's Kubernetes app, stays in the same family, so it is a shorter distance.
+   NetArena's Kubernetes app, stays in the same family, so it is a shorter distance. Decided
+   2026-12-12 (owner): **SABER**.
 
 ## Limits
 

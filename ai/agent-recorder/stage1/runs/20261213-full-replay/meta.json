@@ -1,0 +1,25 @@
+{
+ "model": "Qwen/Qwen3-32B",
+ "layers": [
+  "L3",
+  "L7",
+  "L11",
+  "L15",
+  "L19",
+  "L23",
+  "L27",
+  "L31",
+  "L35",
+  "L39",
+  "L43",
+  "L47",
+  "L51",
+  "L55",
+  "L59",
+  "L63",
+  "norm"
+ ],
+ "max_ctx": 0,
+ "netops": "/Users/saifulislam/code/netarena/verify-netops-agents",
+ "rows": 2626
+}
