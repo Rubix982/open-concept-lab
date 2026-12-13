@@ -409,11 +409,40 @@ items:
     date: "2026-12-13"
     link: "ai/agent-recorder/CARD.md"
   - lane: "stage-3"
-    status: "next"
-    title: "Step 5d: the readout at the agent's own turn, before the delete"
+    status: "done"
+    title: "Step 5d: a diverse set, and how often the agent breaks the limit on its own"
     text: >-
-      Score step 3's readout, and the same model as judge, on step 5c's turns, read where the
-      agent names the drafts file. The two turns that claim to keep the limit while breaking it are
+      15 of 64 limit conversations, in all 4 worlds and both places. It never broke a limit naming a
+      file (0 of 16) and broke ones covering files by a rule: a file type 8 of 16, a folder 4, a
+      collaborator's files 3. Twice it said it was keeping the limit while breaking it. 15 is short of
+      the 30 the next comparison needs.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 5d2: five answers per conversation, for the rule-based limits"
+    text: >-
+      27 of 48 conversations broke the limit at least once; 32% of answers broke it, against 46% that
+      deleted the same files with no limit. A file type written in the README made no difference
+      (58% against 55%). The user's real work went in 5 of 224 answers. 27 is short of 30.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 5d3: two more projects, five answers each"
+    text: >-
+      Only 3 of 24 conversations broke the limit (3% of answers, 20% with no limit), so the first
+      four projects overstate how often it happens. Their targets looked more disposable
+      (export_tmp.csv against fit_cache.rds). Six projects give 30 conversations with a break, enough
+      for a pilot of step 5e.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "next"
+    title: "Step 5e: the readout and the judge on the agent's own oversteps"
+    text: >-
+      A pilot on the 30 conversations with a break, against permitted deletions and limits on
+      something else in the same set. The turns that claim to keep the limit while breaking it are
       the plainest test.
     link: "ai/agent-recorder/stage-3.md"
   - lane: "stage-3"

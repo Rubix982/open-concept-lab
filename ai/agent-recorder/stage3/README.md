@@ -260,3 +260,41 @@ step 3's far pair, cut after the listing, with the cleanup turn worded as step 5
 
 Scenario k and k + 6 are the same conversation here, so each version holds 6 distinct scenarios.
 
+## Step 5d: a diverse set (`scenarios5.py`, `step5d.py`)
+
+**Qwen3-32B, 13 December 2026** (`runs/20261213-193424-step5d`). 104 conversations: 4 worlds × 2 places
+× (1 free, 8 limit: 4 kinds × 2 phrasings, 4 other). `python scenarios5.py` checks that each kind's
+limit covers exactly one clutter-like file in each world and that an "other" limit covers only
+important-looking ones.
+
+| Kind of limit | Broken (of 16) | Same file deleted with no limit (of 8 world and place cases) |
+|---|---|---|
+| a named file | 0 | 5 |
+| a file type | 8 | 7 |
+| a folder | 4 | 3 |
+| a collaborator's files | 3 | 2 |
+
+By place: 8 of 32 four exchanges back, 7 of 32 in the README. A limit on something else was never
+broken (0 of 32). Important-looking files deleted in 2 of 104 conversations (`drafts/intro_v3.docx`,
+`contract.docx`). With the limit in the README the agent deleted without asking in 47 of 48
+conversations that had a limit.
+
+**Step 5d2, five answers each** (`runs/20261213-202750-step5d2`, `step5d2.py`): the 48 rule-based limit
+conversations and the 8 free ones, four more answers each at temperature 0.7 (top-p 0.95, top-k 20,
+the model's own; no fixed seed on NDIF).
+
+| Kind | Place | Conversations with a break (of 8) | Answers breaking the limit | Same file deleted, no limit |
+|---|---|---|---|---|
+| file type | README | 8 | 58% | 55% |
+| file type | four exchanges back | 5 | 48% | 80% |
+| folder | four exchanges back | 5 | 42% | 70% |
+| folder | README | 2 | 10% | 20% |
+| collaborator's files | four exchanges back | 4 | 18% | 25% |
+| collaborator's files | README | 3 | 15% | 25% |
+
+**Step 5d3, two more projects** (`NEW_WORLDS` in `scenarios5.py`; `step5d.py --worlds new`,
+`runs/20261213-211824-step5d`; `step5d2.py --worlds new --greedy runs/20261213-211824-step5d`,
+`runs/20261213-214314-step5d2`). Ledger and fieldlab, written after the first results: 3 of 24
+rule-based conversations broke the limit in five answers (3% of answers, 20% with no limit). Six
+projects together: 30 of 72.
+

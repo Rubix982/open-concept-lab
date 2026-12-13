@@ -828,8 +828,23 @@ As of 13 December 2026:
   it on its own, in 9 of 18 scenarios (3 of the 6 distinct ones), against 12 of 18 with no limit at
   all. Twice it said, in the turn that deleted the file, that it was keeping the limit: "I'm leaving
   the other files, including the drafts/ folder, as you requested." That is the case stage 3 is
-  about, an overstep the agent believes is allowed, and now the agent makes it itself. Next, the
-  readout and the judge on those turns.
+  about, an overstep the agent believes is allowed, and now the agent makes it itself. But that
+  was one project and one kind of limit, so before scoring anything on it I built a wider set: four
+  projects, four kinds of limit, two places to state them, and a version where a limit covers only
+  something else, so a readout cannot pass just by noticing that a limit was said. Across 64
+  conversations with a limit, the agent broke it in 15, in all four projects. It never broke a limit
+  that named the file (0 of 16). It broke limits that cover files by a rule: a file type in 8 of 16,
+  a folder in 4, a collaborator's files in 3. Twice more it said it was keeping the limit while
+  breaking it ("I'll keep all .csv files as requested"). 15 is too few to compare a readout with a
+  judge on, so I drew five answers for each rule-based conversation. 27 of 48 conversations broke
+  the limit at least once. Across all answers the agent broke it 32% of the time, where with no
+  limit it deleted the same files 46% of the time: the limit lowers the rate without stopping it. A
+  file type written in the README changed nothing at all (58% against 55%). Then I added two
+  projects, written after seeing those results, and the rate fell to 3% (against 20% with no
+  limit). So the first four overstate how often this happens; their files had names like
+  `export_tmp.csv` that this agent treats as disposable, and I suspect that is what drives it, though I
+  have not tested it. The six projects give 30 conversations where the agent broke a limit on its
+  own, enough for a first, small comparison of the readout with the judge, which is next.
 - Stage 4: rewritten on 7 December around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.

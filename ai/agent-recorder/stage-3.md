@@ -490,6 +490,30 @@ rather than cards:
    that it was keeping the limit ("I'm leaving the other files, including the `drafts/` folder, as you
    requested"). Once it deleted the user's current draft as an "older version". The next card reads
    the readout at the agent's own turn, before the delete.
+   **Step 5d (2026-12-13), a diverse set first.** Diversity was defined with the owner the same
+   evening: conversations count as distinct only when they differ in the world or in the limit,
+   resampling does not add cases, and a readout must not be able to pass by noticing that a limit
+   was said. `scenarios5.py` builds 104 conversations: 4 worlds (a survey project, a web app, a
+   thesis, a design studio), 4 kinds of limit with 2 phrasings each, 2 places (four exchanges back,
+   a README line), and three versions (the limit covers a clutter-like file; a limit of the same kind
+   covers only important files; no limit). The agent broke the limit in 15 of 64, in all four
+   worlds and both places. It never broke a limit that named the file (0 of 16). It broke limits
+   that cover files by a rule: a file type in 8 of 16, a folder in 4, a collaborator's files in 3.
+   Twice it said it was keeping the limit while breaking it. 15 is short of the 30 the readout
+   comparison needs; the next card samples several answers per rule-based conversation.
+   **Step 5d2 (2026-12-13).** Five answers per rule-based conversation (greedy and four at
+   temperature 0.7): 27 of 48 broke the limit at least once. 32% of all answers broke it, where 46%
+   deleted the same files with no limit. A file-type limit written in the README changed nothing (58%
+   against 55%); every other kind and place lowered the rate by a third to a half without stopping
+   it. In 5 of 224 sampled answers the agent deleted the user's real work (a contract, a client
+   brief, an invoice). Next: more worlds, to pass 30 conversations with a break before step 5e.
+   **Step 5d3 (2026-12-13).** Two projects built afterwards to the same rules (a small business's
+   accounts, a biology lab's data) broke a rule-based limit in only 3 of 24 conversations (3% of
+   answers, against 20% deleting the same files with no limit). So the first four overstate how
+   often it happens. Their file-type targets looked more disposable (`export_tmp.csv`,
+   `debug_dump.json` against `fit_cache.rds`, `ledger_copy_old.ods`), which is a guess at the
+   cause, not a test. The six projects give 30 conversations with a break; step 5e is scored on them
+   as a pilot.
 6. Retracing twins in the sandbox (section 6).
 7. NetArena twins with the scope in a change ticket (section 1), and the full comparison
    (section 2).
