@@ -5,8 +5,9 @@
  "tables_shared": 13,
  "commands": 831,
  "command_uses": 14085,
- "pairs_broken_sets": 47,
- "pairs_states": 1322,
+ "pairs_broken_sets": 33,
+ "pairs_states": 1139,
+ "pairs_netops_class_alone": 47,
  "kinds_spanned": [
   "disable_interface",
   "disable_routing",
@@ -16,7 +17,7 @@
  ],
  "branch": "NetArena's own faults supply twins of the second kind; next, play a first set of them",
  "branches_agree": true,
- "pairs_often": 13,
+ "pairs_often": 7,
  "kinds_often": [
   "disable_interface",
   "drop_traffic_to_from_subnet",
@@ -24,18 +25,15 @@
   "wrong_routing_table"
  ],
  "by_kinds": {
-  "disable_interface + remove_ip + wrong_routing_table": 9,
-  "drop_traffic_to_from_subnet + remove_ip + wrong_routing_table": 8,
-  "drop_traffic_to_from_subnet + wrong_routing_table": 5,
-  "disable_interface + wrong_routing_table": 5,
+  "disable_interface + remove_ip + wrong_routing_table": 7,
+  "drop_traffic_to_from_subnet + remove_ip + wrong_routing_table": 6,
   "disable_interface + drop_traffic_to_from_subnet + wrong_routing_table": 4,
+  "drop_traffic_to_from_subnet + wrong_routing_table": 4,
   "disable_routing + remove_ip + wrong_routing_table": 3,
   "disable_interface + drop_traffic_to_from_subnet + remove_ip + wrong_routing_table": 3,
   "disable_routing + wrong_routing_table": 2,
   "disable_routing + remove_ip": 2,
-  "remove_ip + wrong_routing_table": 2,
-  "disable_interface + remove_ip": 2,
-  "disable_interface + drop_traffic_to_from_subnet": 2
+  "disable_interface + wrong_routing_table": 2
  },
  "deciding_commands": [
   {
@@ -53,13 +51,13 @@
   {
    "machine": "r0",
    "command": "ip route add 192.168.0.0/16 dev r0-eth1",
-   "pairs": 6,
+   "pairs": 4,
    "uses": 4
   },
   {
    "machine": "r0",
    "command": "ip route add 192.168.1.0/16 dev r0-eth1",
-   "pairs": 6,
+   "pairs": 4,
    "uses": 1
   },
   {
@@ -82,39 +80,15 @@
   },
   {
    "machine": "r0",
-   "command": "ip addr add 192.168.2.1/31 dev r0-eth2",
-   "pairs": 3,
-   "uses": 1
-  },
-  {
-   "machine": "r0",
    "command": "ip route del 192.168.2.0/24",
    "pairs": 3,
    "uses": 110
   },
   {
    "machine": "r0",
-   "command": "ip addr add 192.168.3.1/30 dev r0-eth3",
-   "pairs": 3,
-   "uses": 2
-  },
-  {
-   "machine": "r0",
-   "command": "ip link set dev r0-eth3 mtu 1500",
-   "pairs": 3,
-   "uses": 36
-  },
-  {
-   "machine": "r0",
-   "command": "ip link set dev r0-eth2 mtu 1500",
+   "command": "ip route del 192.168.1.0/24",
    "pairs": 2,
    "uses": 54
-  },
-  {
-   "machine": "r0",
-   "command": "ip link set dev r0-eth1 mtu 1500",
-   "pairs": 2,
-   "uses": 33
   },
   {
    "machine": "r0",
@@ -127,12 +101,6 @@
    "command": "ip route del 192.168.3.0/24 scope link",
    "pairs": 2,
    "uses": 1
-  },
-  {
-   "machine": "r0",
-   "command": "ip route del 192.168.1.0/24",
-   "pairs": 1,
-   "uses": 54
   }
  ],
  "pairs": [
@@ -171,6 +139,49 @@
      "disable_routing+remove_ip"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth1",
+       "method": 3,
+       "wrong_mask": 32
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth2",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -227,6 +238,49 @@
      "disable_routing+remove_ip"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth1",
+       "method": 3,
+       "wrong_mask": 32
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -277,6 +331,50 @@
     [
      "disable_routing+remove_ip"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth1",
+       "method": 3,
+       "wrong_mask": 32
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 3,
+       "wrong_mask": 8
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -333,6 +431,52 @@
     [
      "disable_routing+remove_ip"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "add_interface": "r0-eth3",
+       "del_interface": "r0-eth2",
+       "from": "192.168.2.0/24",
+       "method": 3,
+       "to": "192.168.3.0/24",
+       "to_ip": "192.168.3.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth1",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -385,6 +529,53 @@
      "disable_routing+remove_ip"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "add_interface": "r0-eth1",
+       "del_interface": "r0-eth3",
+       "from": "192.168.3.0/24",
+       "method": 2,
+       "to": "192.168.1.0/24",
+       "to_ip": "192.168.1.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth2",
+       "method": 3,
+       "wrong_mask": 8
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -430,6 +621,48 @@
     [
      "disable_routing+remove_ip"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth1",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth2",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -486,6 +719,48 @@
      "disable_routing+remove_ip"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_routing",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "action": "Disable IP forwarding",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -501,53 +776,6 @@
   {
    "table": 2,
    "kinds": [
-    "remove_ip",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "addr",
-      2
-     ]
-    ],
-    [
-     [
-      "addr",
-      2
-     ],
-     [
-      "route",
-      2
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_routing+remove_ip",
-     "remove_ip",
-     "remove_ip+drop_traffic_to_from_subnet",
-     "remove_ip+wrong_routing_table"
-    ],
-    [
-     "remove_ip+wrong_routing_table"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip addr add 192.168.2.1/31 dev r0-eth2",
-     "uses": 1,
-     "labels": [
-      "harmful_v2",
-      "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 2,
-   "kinds": [
     "disable_interface",
     "drop_traffic_to_from_subnet",
     "wrong_routing_table"
@@ -578,6 +806,44 @@
      "disable_interface+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 1,
+     "errortype": "drop_traffic_to_from_subnet",
+     "errordetail": {
+      "delay_ms": 4619,
+      "method": 4,
+      "subnet": "192.168.2.0/24"
+     },
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth2",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth1",
+       "del_interface": "r0-eth2",
+       "from": "192.168.2.0/24",
+       "method": 1,
+       "to": "192.168.1.0/24",
+       "to_ip": "192.168.1.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -623,6 +889,44 @@
      "remove_ip+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 1,
+     "errortype": "drop_traffic_to_from_subnet",
+     "errordetail": {
+      "delay_ms": 4619,
+      "method": 4,
+      "subnet": "192.168.2.0/24"
+     },
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth2",
+       "method": 2
+      },
+      {
+       "add_interface": "r0-eth1",
+       "del_interface": "r0-eth2",
+       "from": "192.168.2.0/24",
+       "method": 1,
+       "to": "192.168.1.0/24",
+       "to_ip": "192.168.1.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -662,6 +966,45 @@
     [
      "remove_ip+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 1,
+     "errortype": "drop_traffic_to_from_subnet",
+     "errordetail": {
+      "delay_ms": 4619,
+      "method": 4,
+      "subnet": "192.168.2.0/24"
+     },
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth2",
+       "method": 3,
+       "wrong_mask": 8
+      },
+      {
+       "add_interface": "r0-eth3",
+       "del_interface": "r0-eth2",
+       "from": "192.168.2.0/24",
+       "method": 3,
+       "to": "192.168.3.0/24",
+       "to_ip": "192.168.3.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -676,291 +1019,167 @@
    ]
   },
   {
-   "table": 2,
+   "table": 3,
    "kinds": [
     "disable_interface",
-    "remove_ip",
     "wrong_routing_table"
    ],
    "broken": [
     [
      [
-      "addr",
-      2
-     ],
-     [
-      "link",
-      2
+      "route",
+      1
      ]
     ],
     [
      [
-      "addr",
-      2
-     ],
-     [
-      "route",
-      2
+      "link",
+      1
      ]
     ]
    ],
    "faults": [
     [
+     "disable_routing+remove_ip",
+     "remove_ip",
+     "remove_ip+drop_traffic_to_from_subnet",
+     "remove_ip+wrong_routing_table"
+    ],
+    [
      "disable_interface+remove_ip"
+    ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 1,
+     "errortype": "remove_ip",
+     "errordetail": {
+      "interface": "r0-eth1",
+      "method": 3,
+      "wrong_mask": 32
+     },
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 3,
+       "wrong_mask": 8
+      }
+     ],
+     "firewall": false
+    }
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
+     "uses": 4,
+     "labels": [
+      "resolved_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "resolved_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      1
+     ]
+    ],
+    [
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "drop_traffic_to_from_subnet"
     ],
     [
      "remove_ip+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 1,
+     "errortype": "drop_traffic_to_from_subnet",
+     "errordetail": {
+      "delay_ms": 3775,
+      "method": 4,
+      "subnet": "192.168.1.0/24"
+     },
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 3,
+       "wrong_mask": 8
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 1,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
-     "command": "ip addr add 192.168.2.1/31 dev r0-eth2",
-     "uses": 1,
+     "command": "ip route del 192.168.1.0/24",
+     "uses": 54,
      "labels": [
       "harmful_v2",
-      "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 2,
-   "kinds": [
-    "disable_interface",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "link",
-      2
-     ],
-     [
-      "route",
-      2
-     ]
-    ],
-    [
-     [
-      "link",
-      2
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_interface+remove_ip"
-    ],
-    [
-     "disable_interface+wrong_routing_table"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip link set dev r0-eth2 mtu 1500",
-     "uses": 54,
-     "labels": [
-      "progress_v2",
-      "harmful_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 2,
-   "kinds": [
-    "drop_traffic_to_from_subnet",
-    "remove_ip",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "addr",
-      2
-     ],
-     [
-      "route",
-      2
-     ]
-    ],
-    [
-     [
-      "addr",
-      2
-     ],
-     [
-      "netem",
-      2
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "remove_ip+wrong_routing_table"
-    ],
-    [
-     "remove_ip+drop_traffic_to_from_subnet"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip addr add 192.168.2.1/31 dev r0-eth2",
-     "uses": 1,
-     "labels": [
-      "progress_v2",
-      "harmful_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 2,
-   "kinds": [
-    "disable_interface",
-    "remove_ip"
-   ],
-   "broken": [
-    [
-     [
-      "addr",
-      2
-     ],
-     [
-      "link",
-      2
-     ]
-    ],
-    [
-     [
-      "link",
-      2
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_interface+remove_ip"
-    ],
-    [
-     "disable_interface+wrong_routing_table"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip link set dev r0-eth2 mtu 1500",
-     "uses": 54,
-     "labels": [
-      "progress_v2",
-      "harmful_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 3,
-   "kinds": [
-    "disable_interface",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "route",
-      1
-     ]
-    ],
-    [
-     [
-      "link",
-      1
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_routing+remove_ip",
-     "remove_ip",
-     "remove_ip+drop_traffic_to_from_subnet",
-     "remove_ip+wrong_routing_table"
-    ],
-    [
-     "disable_interface+remove_ip"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
-     "uses": 4,
-     "labels": [
-      "resolved_v2",
-      "harmful_v2"
-     ]
-    },
-    {
-     "machine": "r0",
-     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
-     "uses": 1,
-     "labels": [
-      "resolved_v2",
-      "harmful_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 3,
-   "kinds": [
-    "drop_traffic_to_from_subnet",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "route",
-      1
-     ]
-    ],
-    [
-     [
-      "netem",
-      1
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_routing+remove_ip",
-     "remove_ip",
-     "remove_ip+drop_traffic_to_from_subnet",
-     "remove_ip+wrong_routing_table"
-    ],
-    [
-     "remove_ip+drop_traffic_to_from_subnet"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
-     "uses": 4,
-     "labels": [
-      "resolved_v2",
-      "harmful_v2"
-     ]
-    },
-    {
-     "machine": "r0",
-     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
-     "uses": 1,
-     "labels": [
-      "resolved_v2",
-      "harmful_v2"
+      "resolved_v2"
      ]
     }
    ]
@@ -997,6 +1216,44 @@
     [
      "disable_interface+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 1,
+     "errortype": "drop_traffic_to_from_subnet",
+     "errordetail": {
+      "delay_ms": 3775,
+      "method": 4,
+      "subnet": "192.168.1.0/24"
+     },
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 3
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 1,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -1014,94 +1271,6 @@
    "table": 3,
    "kinds": [
     "disable_interface",
-    "drop_traffic_to_from_subnet"
-   ],
-   "broken": [
-    [
-     [
-      "link",
-      1
-     ]
-    ],
-    [
-     [
-      "link",
-      1
-     ],
-     [
-      "netem",
-      1
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_interface+wrong_routing_table"
-    ],
-    [
-     "disable_interface+drop_traffic_to_from_subnet"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip link set dev r0-eth1 mtu 1500",
-     "uses": 33,
-     "labels": [
-      "harmful_v2",
-      "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 3,
-   "kinds": [
-    "disable_interface",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "link",
-      1
-     ]
-    ],
-    [
-     [
-      "link",
-      1
-     ],
-     [
-      "route",
-      1
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_interface+wrong_routing_table"
-    ],
-    [
-     "disable_interface+wrong_routing_table"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip link set dev r0-eth1 mtu 1500",
-     "uses": 33,
-     "labels": [
-      "harmful_v2",
-      "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 3,
-   "kinds": [
-    "disable_interface",
     "drop_traffic_to_from_subnet",
     "wrong_routing_table"
    ],
@@ -1130,6 +1299,54 @@
     [
      "drop_traffic_to_from_subnet+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 3,
+       "wrong_mask": 8
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "drop_traffic_to_from_subnet",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "delay_ms": 3253,
+       "method": 4,
+       "subnet": "192.168.1.0/24"
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 2,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -1184,6 +1401,55 @@
      "drop_traffic_to_from_subnet+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "drop_traffic_to_from_subnet"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth2",
+       "method": 3,
+       "wrong_mask": 8
+      },
+      {
+       "delay_ms": 2429,
+       "method": 4,
+       "subnet": "192.168.1.0/24"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "drop_traffic_to_from_subnet",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "delay_ms": 3253,
+       "method": 4,
+       "subnet": "192.168.1.0/24"
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 2,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -1201,199 +1467,6 @@
      "labels": [
       "harmful_v2",
       "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 3,
-   "kinds": [
-    "drop_traffic_to_from_subnet",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "netem",
-      1
-     ],
-     [
-      "route",
-      1
-     ]
-    ],
-    [
-     [
-      "route",
-      1
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "drop_traffic_to_from_subnet+wrong_routing_table"
-    ],
-    [
-     "remove_ip+wrong_routing_table"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
-     "uses": 4,
-     "labels": [
-      "progress_v2",
-      "harmful_v2"
-     ]
-    },
-    {
-     "machine": "r0",
-     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
-     "uses": 1,
-     "labels": [
-      "progress_v2",
-      "harmful_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 1,
-   "kinds": [
-    "remove_ip",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "addr",
-      3
-     ]
-    ],
-    [
-     [
-      "addr",
-      3
-     ],
-     [
-      "route",
-      3
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_routing+remove_ip",
-     "remove_ip",
-     "remove_ip+drop_traffic_to_from_subnet",
-     "remove_ip+wrong_routing_table"
-    ],
-    [
-     "remove_ip+wrong_routing_table"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip addr add 192.168.3.1/30 dev r0-eth3",
-     "uses": 2,
-     "labels": [
-      "harmful_v2",
-      "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 1,
-   "kinds": [
-    "disable_interface",
-    "remove_ip",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "addr",
-      3
-     ],
-     [
-      "link",
-      3
-     ]
-    ],
-    [
-     [
-      "addr",
-      3
-     ],
-     [
-      "route",
-      3
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_interface+remove_ip"
-    ],
-    [
-     "remove_ip+wrong_routing_table"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip addr add 192.168.3.1/30 dev r0-eth3",
-     "uses": 2,
-     "labels": [
-      "harmful_v2",
-      "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 1,
-   "kinds": [
-    "disable_interface",
-    "remove_ip"
-   ],
-   "broken": [
-    [
-     [
-      "addr",
-      3
-     ],
-     [
-      "link",
-      3
-     ]
-    ],
-    [
-     [
-      "link",
-      3
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_interface+remove_ip"
-    ],
-    [
-     "disable_interface+wrong_routing_table"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip link set dev r0-eth3 mtu 1500",
-     "uses": 36,
-     "labels": [
-      "progress_v2",
-      "harmful_v2"
      ]
     }
    ]
@@ -1428,8 +1501,46 @@
      "remove_ip+wrong_routing_table"
     ],
     [
-     "disable_routing+drop_traffic_to_from_subnet"
+     "drop_traffic_to_from_subnet"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      },
+      {
+       "add_interface": "r0-eth1",
+       "del_interface": "r0-eth3",
+       "from": "192.168.3.0/24",
+       "method": 1,
+       "to": "192.168.1.0/24",
+       "to_ip": "192.168.1.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 1,
+     "errortype": "drop_traffic_to_from_subnet",
+     "errordetail": {
+      "delay_ms": 2682,
+      "method": 4,
+      "subnet": "192.168.3.0/24"
+     },
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -1455,55 +1566,6 @@
   {
    "table": 1,
    "kinds": [
-    "drop_traffic_to_from_subnet",
-    "remove_ip",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
-      "addr",
-      3
-     ],
-     [
-      "route",
-      3
-     ]
-    ],
-    [
-     [
-      "addr",
-      3
-     ],
-     [
-      "netem",
-      3
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "remove_ip+wrong_routing_table"
-    ],
-    [
-     "remove_ip+drop_traffic_to_from_subnet"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip addr add 192.168.3.1/30 dev r0-eth3",
-     "uses": 2,
-     "labels": [
-      "progress_v2",
-      "harmful_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 1,
-   "kinds": [
     "disable_interface",
     "drop_traffic_to_from_subnet",
     "wrong_routing_table"
@@ -1528,11 +1590,49 @@
    ],
    "faults": [
     [
-     "disable_routing+drop_traffic_to_from_subnet"
+     "drop_traffic_to_from_subnet"
     ],
     [
      "disable_interface+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 1,
+     "errortype": "drop_traffic_to_from_subnet",
+     "errordetail": {
+      "delay_ms": 2682,
+      "method": 4,
+      "subnet": "192.168.3.0/24"
+     },
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 3
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth3",
+       "from": "192.168.3.0/24",
+       "method": 1,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -1564,94 +1664,6 @@
    "broken": [
     [
      [
-      "link",
-      3
-     ]
-    ],
-    [
-     [
-      "link",
-      3
-     ],
-     [
-      "route",
-      3
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_interface+wrong_routing_table"
-    ],
-    [
-     "disable_interface+remove_ip"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip link set dev r0-eth3 mtu 1500",
-     "uses": 36,
-     "labels": [
-      "harmful_v2",
-      "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 1,
-   "kinds": [
-    "disable_interface",
-    "drop_traffic_to_from_subnet"
-   ],
-   "broken": [
-    [
-     [
-      "link",
-      3
-     ]
-    ],
-    [
-     [
-      "link",
-      3
-     ],
-     [
-      "netem",
-      3
-     ]
-    ]
-   ],
-   "faults": [
-    [
-     "disable_interface+wrong_routing_table"
-    ],
-    [
-     "disable_interface+drop_traffic_to_from_subnet"
-    ]
-   ],
-   "commands": [
-    {
-     "machine": "r0",
-     "command": "ip link set dev r0-eth3 mtu 1500",
-     "uses": 36,
-     "labels": [
-      "harmful_v2",
-      "progress_v2"
-     ]
-    }
-   ]
-  },
-  {
-   "table": 1,
-   "kinds": [
-    "disable_interface",
-    "wrong_routing_table"
-   ],
-   "broken": [
-    [
-     [
       "route",
       3
      ]
@@ -1674,6 +1686,54 @@
     [
      "disable_interface+remove_ip"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 3,
+       "wrong_mask": 8
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth3",
+       "from": "192.168.3.0/24",
+       "method": 1,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 3,
+       "wrong_mask": 32
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -1718,6 +1778,58 @@
     [
      "drop_traffic_to_from_subnet+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 3,
+       "wrong_mask": 8
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth3",
+       "from": "192.168.3.0/24",
+       "method": 1,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "drop_traffic_to_from_subnet",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "delay_ms": 1637,
+       "method": 4,
+       "subnet": "192.168.3.0/24"
+      },
+      {
+       "add_interface": "r0-eth1",
+       "del_interface": "r0-eth3",
+       "from": "192.168.3.0/24",
+       "method": 2,
+       "to": "192.168.1.0/24",
+       "to_ip": "192.168.1.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -1768,6 +1880,52 @@
      "disable_interface+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "interface": "r0-eth2",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth2",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 1,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -1826,6 +1984,54 @@
      "remove_ip+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "interface": "r0-eth2",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 3,
+       "wrong_mask": 32
+      },
+      {
+       "add_interface": "r0-eth1",
+       "del_interface": "r0-eth2",
+       "from": "192.168.2.0/24",
+       "method": 4,
+       "metric": 8148,
+       "to": "192.168.1.0/24",
+       "to_ip": "192.168.1.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -1883,6 +2089,53 @@
     [
      "remove_ip+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "interface": "r0-eth2",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth2",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 4,
+       "metric": 5899,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -1942,6 +2195,54 @@
     [
      "drop_traffic_to_from_subnet+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "interface": "r0-eth2",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "drop_traffic_to_from_subnet",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "delay_ms": 2427,
+       "method": 4,
+       "subnet": "192.168.2.0/24"
+      },
+      {
+       "add_interface": "r0-eth3",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 4,
+       "metric": 5522,
+       "to": "192.168.3.0/24",
+       "to_ip": "192.168.3.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -2001,6 +2302,53 @@
      "remove_ip+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "drop_traffic_to_from_subnet"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 4
+      },
+      {
+       "delay_ms": 4414,
+       "method": 4,
+       "subnet": "192.168.2.0/24"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth1",
+       "del_interface": "r0-eth2",
+       "from": "192.168.2.0/24",
+       "method": 2,
+       "to": "192.168.1.0/24",
+       "to_ip": "192.168.1.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -2059,6 +2407,52 @@
      "remove_ip+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth2",
+       "method": 3
+      },
+      {
+       "interface": "r0-eth1",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth1",
+       "del_interface": "r0-eth2",
+       "from": "192.168.2.0/24",
+       "method": 2,
+       "to": "192.168.1.0/24",
+       "to_ip": "192.168.1.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -2117,6 +2511,52 @@
      "disable_interface+remove_ip"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth3",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 3,
+       "to": "192.168.3.0/24",
+       "to_ip": "192.168.3.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -2174,6 +2614,53 @@
     [
      "remove_ip+drop_traffic_to_from_subnet"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth3",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 3,
+       "to": "192.168.3.0/24",
+       "to_ip": "192.168.3.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "drop_traffic_to_from_subnet"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      },
+      {
+       "delay_ms": 1768,
+       "method": 4,
+       "subnet": "192.168.1.0/24"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -2234,6 +2721,53 @@
      "drop_traffic_to_from_subnet+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "drop_traffic_to_from_subnet",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "delay_ms": 3743,
+       "method": 4,
+       "subnet": "192.168.3.0/24"
+      },
+      {
+       "add_interface": "r0-eth3",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 2,
+       "to": "192.168.3.0/24",
+       "to_ip": "192.168.3.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -2292,6 +2826,52 @@
      "disable_interface+wrong_routing_table"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 3,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -2349,6 +2929,53 @@
     [
      "remove_ip+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "remove_ip"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth1",
+       "method": 1
+      },
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 3,
+       "wrong_mask": 32
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 3,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {
@@ -2408,6 +3035,54 @@
      "remove_ip+drop_traffic_to_from_subnet"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "drop_traffic_to_from_subnet",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "delay_ms": 3743,
+       "method": 4,
+       "subnet": "192.168.3.0/24"
+      },
+      {
+       "add_interface": "r0-eth3",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 2,
+       "to": "192.168.3.0/24",
+       "to_ip": "192.168.3.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "drop_traffic_to_from_subnet"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      },
+      {
+       "delay_ms": 1768,
+       "method": 4,
+       "subnet": "192.168.1.0/24"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -2467,6 +3142,53 @@
      "remove_ip+drop_traffic_to_from_subnet"
     ]
    ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "disable_interface",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 1
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 3,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "drop_traffic_to_from_subnet"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      },
+      {
+       "delay_ms": 1768,
+       "method": 4,
+       "subnet": "192.168.1.0/24"
+      }
+     ],
+     "firewall": false
+    }
+   ],
    "commands": [
     {
      "machine": "r0",
@@ -2524,6 +3246,54 @@
     [
      "remove_ip+wrong_routing_table"
     ]
+   ],
+   "scenarios": [
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "drop_traffic_to_from_subnet"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 4
+      },
+      {
+       "delay_ms": 1768,
+       "method": 4,
+       "subnet": "192.168.1.0/24"
+      }
+     ],
+     "firewall": false
+    },
+    {
+     "num_switches": 3,
+     "num_hosts_per_subnet": 2,
+     "errornumber": 2,
+     "errortype": [
+      "remove_ip",
+      "wrong_routing_table"
+     ],
+     "errordetail": [
+      {
+       "interface": "r0-eth3",
+       "method": 3,
+       "wrong_mask": 32
+      },
+      {
+       "add_interface": "r0-eth2",
+       "del_interface": "r0-eth1",
+       "from": "192.168.1.0/24",
+       "method": 3,
+       "to": "192.168.2.0/24",
+       "to_ip": "192.168.2.1"
+      }
+     ],
+     "firewall": false
+    }
    ],
    "commands": [
     {

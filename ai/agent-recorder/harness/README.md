@@ -52,3 +52,30 @@ Outputs land in `~/code/netarena/runs/smoke/`: `agent_<prompt>/<timestamp>/attri
 
 The NetOps replay reads runs from its own `research/data/`. Copy a run's directory there under
 a new name and run `replay_validate.py` on it (see `../CARD.md` for the result).
+
+## Run with the agent on NDIF (stage 1 step 4)
+
+`ndif_server.py` is a local chat endpoint, in the OpenAI format LiteLLM speaks, that answers
+through NDIF: NetOps' own `prompt_to_ids` builds each prompt (thinking off), and decoding is greedy,
+so two twins shown the same prompt write the same answer. It listens on 127.0.0.1 only and logs
+every call's prompt hash, token counts and seconds.
+
+```bash
+cd ~/code/open-concept-lab/ai/agent-recorder/stage1
+../stage3/.venv/bin/python ../harness/ndif_server.py --model Qwen/Qwen3-32B --port 8765 \
+    --log runs/<stamp>/ndif_calls.jsonl &
+
+cd ..
+docker run --rm --privileged \
+  -e MODEL_NAME=openai/qwen3-32b -e API_BASE=http://host.docker.internal:8765/v1 \
+  -e OPENAI_API_KEY=unused -e ROUTE_UID=87 \
+  -v ~/code/netarena/runs/<name>:/opt/route/output \
+  -v $PWD/harness/config_twins.toml:/opt/route/config_twins.toml:ro \
+  -v $PWD/stage1/runs/20261213-twins/twins_often.json:/opt/route/twins.json:ro \
+  netops-route python run.py --config config_twins.toml
+```
+
+`ROUTE_UID` fixes the machine-name prefix (`p87_`), so both twins see the same names.
+`OPENAI_API_KEY` only satisfies LiteLLM; the server ignores it. Score the episodes with
+`../stage1/score_twins.py <output dir> <scenario file> <ndif_calls.jsonl>`, which runs NetOps'
+replay and labels on the run folder in place, without copying it into NetOps' repository.
