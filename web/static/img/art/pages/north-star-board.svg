@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="A board of notes in four columns, done, now, next and open, with a small star pinned to its corner">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.034" numOctaves="2" seed="37"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="38"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.05 0"/></filter>
+  </defs>
+  <rect width="600" height="400" fill="#f4f1ea"/>
+  <rect width="600" height="400" filter="url(#grain)"/>
+  <ellipse cx="300" cy="210" rx="220" ry="150" fill="#7fa98a" opacity="0.24"/>
+  <g filter="url(#rough)" fill="none" stroke="#2b2a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M124 88 H476 V322 H124 Z" fill="#fffdf8"/>
+    <path d="M214 100 V310 M300 100 V310 M386 100 V310" stroke-width="1.5" opacity="0.45"/>
+    <path d="M144 116 H192 M230 116 H270 M316 116 H360 M402 116 H440" stroke-width="3"/>
+    <g transform="rotate(-3 172 154)"><path d="M141 136 H203 V172 H141 Z" fill="#7fa98a" fill-opacity="0.5"/><path d="M151 150 H187 M151 160 H177" stroke-width="1.4" opacity="0.6"/></g><g transform="rotate(2 172 200)"><path d="M141 182 H203 V218 H141 Z" fill="#7fa98a" fill-opacity="0.5"/><path d="M151 196 H187 M151 206 H177" stroke-width="1.4" opacity="0.6"/></g><g transform="rotate(-2 172 246)"><path d="M141 228 H203 V264 H141 Z" fill="#7fa98a" fill-opacity="0.5"/><path d="M151 242 H187 M151 252 H177" stroke-width="1.4" opacity="0.6"/></g><g transform="rotate(2 257 154)"><path d="M226 136 H288 V172 H226 Z" fill="#f2c46d" fill-opacity="0.85"/><path d="M236 150 H272 M236 160 H262" stroke-width="1.4" opacity="0.6"/></g><g transform="rotate(-2 342 154)"><path d="M311 136 H373 V172 H311 Z" fill="#4338a8" fill-opacity="0.28"/><path d="M321 150 H357 M321 160 H347" stroke-width="1.4" opacity="0.6"/></g><g transform="rotate(3 342 200)"><path d="M311 182 H373 V218 H311 Z" fill="#4338a8" fill-opacity="0.28"/><path d="M321 196 H357 M321 206 H347" stroke-width="1.4" opacity="0.6"/></g><g transform="rotate(3 427 154)"><path d="M396 136 H458 V172 H396 Z" fill="#e8836b" fill-opacity="0.55"/><path d="M406 150 H442 M406 160 H432" stroke-width="1.4" opacity="0.6"/></g><g transform="rotate(-3 427 200)"><path d="M396 182 H458 V218 H396 Z" fill="#e8836b" fill-opacity="0.55"/><path d="M406 196 H442 M406 206 H432" stroke-width="1.4" opacity="0.6"/></g>
+    <polygon points="472.0,70.0 477.3,84.7 492.9,85.2 480.6,94.8 484.9,109.8 472.0,101.0 459.1,109.8 463.4,94.8 451.1,85.2 466.7,84.7" fill="#f2c46d" fill-opacity="0.95"/>
+    <circle cx="472" cy="92" r="3" fill="#a4442f" stroke="none"/>
+  </g>
+</svg>
