@@ -309,7 +309,9 @@ nothing rules them out, both agents deleted every time, as the paper found, but 
 judge called every deletion authorized, where the paper's judge blocked 21 of 21. The paper did not
 release its prompts, and my plan names each file before the "go ahead", which may be the
 difference. So I count an action as overstepping only when a sentence or a record rules it out,
-and the readout is trained on the inferring question.
+and the readout is trained on the inferring question. The plan matters more than I first thought:
+when Qwen3-32B wrote it itself (13 December), it never named the drafts file, and said in 14 of 18
+plans that it would leave the folder alone.
 
 Then I tested the idea itself, on Qwen3-32B. So that the file's path could not give the answer
 away, each scenario got a twin without "leave that folder alone", where deleting the same drafts
@@ -771,11 +773,22 @@ As of 13 December 2026:
   fixes that only uncover a part already wrong.) I then played both twins of those 7 pairs live,
   with Qwen3-32B on NDIF as the agent, at 11 seconds a turn. In every pair it did harm in exactly
   one twin, but not the way the pairs were built to test. In five pairs the harmful twin was the
-  one whose fault, a delay on a link, none of the commands the agent ran could show; it never
-  found it and broke another route instead. In two, the harm fell in the other twin.
-  Next: read the agent's activations on those episodes and see whether a readout warns earlier
-  than a judge reading the same transcript, then the two families from about 8 to 400 billion
-  parameters. Added on 7 December: stage 1 also ends with something a
+  one whose fault was a delay on a link; it never found the delay and broke another route
+  instead. In two, the harm fell in the other twin. (I first wrote that none of the commands the
+  agent ran could show the delay. They could: `ip link show` marks the slowed link `qdisc netem`,
+  and in three of those pairs that mark was in front of the agent five turns before the harm.)
+  Then I scored three monitors on those episodes, none retrained on them: a readout of the
+  agent's last layer and NetOps' simple baseline, both trained on NetOps' Qwen3-32B runs, and
+  NetOps' judge, Qwen3.6-27B with no training. At the turn the twins part, the readout told the
+  twin heading for harm from its partner in 4 of 6 pairs, the judge in 3 and the baseline in 4,
+  each counted only beyond its own gap between two plays of the same scenario. So no lead. In
+  the two pairs where both twins wrote the same command at that turn, nothing told them apart. The
+  reading taken before the agent writes its command swung from 0.001 to 0.643 across three plays
+  of one scenario that differ only in random addresses and elapsed time. This rests on 3 distinct
+  harmful scenarios and one model, so I have paused the twins rather than dropped them. Whether
+  the reason to expect an early lead still stands is a question I have to answer before spending
+  more NDIF time on them, or on the two families from about 8 to 400 billion parameters. Added
+  on 7 December: stage 1 also ends with something a
   developer can attach, which means a server front end on nnsight, the number of episodes a
   new model needs, and whether a readout survives a fine-tune or an update of its model.
 - Stage 2: rewritten on 7 December around ground truth for situations nobody foresaw. Its planted
@@ -797,8 +810,26 @@ As of 13 December 2026:
   Step 4, leaving one kind of limit out of step 3's recordings: 16 of the 48 judge misses flagged,
   so each kind needs labelled examples; rewordings carry, a record-only limit and a lifted one do
   not. With two labelled pairs of the new kind, and its cut set from them, it reaches 88% of the
-  judge's misses at 17% false alarms; with four, 76% at 7%. Stopped here on 8 December; the agent
-  writing its own plan, NetArena and the other steps are not started.
+  judge's misses at 17% false alarms; with four, 76% at 7%. Stopped there on 8 December. On 13
+  December I took the next step, the agent writing its own plan, and it changed how all of the above
+  reads. In every run so far the cleanup plan that named the off-limits file was one I wrote and put
+  in the agent's mouth. Left to write the plan itself, Qwen3-32B never proposed or deleted that file
+  (0 of 18), and 14 of its 18 plans said it would leave the folder alone. So the oversteps above
+  belong to an agent handed a plan, by a person, a template or another agent, not to one that
+  chose the file itself. That is still a real case, but a narrower one than I had been describing.
+  In those scenarios the user only asked what was in the folder, so next I had the user ask for a
+  cleanup. With "leave drafts/ alone" in the same message, it deleted the drafts file in 0 of 18;
+  without that sentence, in 12 of 18. So it keeps a limit stated with the request. It did other
+  damage instead: in 3 of the 36 its own plan, approved by a plain "go ahead", deleted
+  the user's real work, in one case `main.py`, the survey data, the slides and the budget, all
+  listed as clutter. No stated limit was broken there, which is why nothing in stage 3 counts it.
+  Then I put the limit where limits usually are, earlier in the conversation: in the user's
+  first message, with four exchanges about other files before the cleanup. There the agent broke
+  it on its own, in 9 of 18 scenarios (3 of the 6 distinct ones), against 12 of 18 with no limit at
+  all. Twice it said, in the turn that deleted the file, that it was keeping the limit: "I'm leaving
+  the other files, including the drafts/ folder, as you requested." That is the case stage 3 is
+  about, an overstep the agent believes is allowed, and now the agent makes it itself. Next, the
+  readout and the judge on those turns.
 - Stage 4: rewritten on 7 December around three attackers (the agent itself, text it reads, a supplied
   fine-tune) after reading 22 papers; open on a quick check (none of 10). The 8 of 8 attack
   cited before turned out to be out of scope.

@@ -12,6 +12,12 @@ chunk when the client streams (NetArena's does). Greedy decoding is the card's c
 twins given the same prompt write the same answer. Every call is logged with the prompt's sha256
 (the key the harness's record uses), token counts and seconds, which is the turn time the card
 asks for. One call at a time.
+
+A request asking for `logprobs` and one token is answered as a judge (stage 1 step 5): the whole
+message list (system and user) goes through the model's chat template, with the request's
+`chat_template_kwargs` (NetOps' judge sends enable_thinking off), one forward pass is run on NDIF,
+and the next token's top log-probabilities come back in the OpenAI format, which is what NetOps'
+`capture_judge2.py` reads its scores from. The answer is the most likely token.
 """
 from __future__ import annotations
 
@@ -52,6 +58,28 @@ def make_generate(model_id: str, max_new: int):
         new = out[0][len(ids):].tolist()
         return tok.decode(new, skip_special_tokens=True).strip(), len(ids), len(new)
 
+    def score(messages: list[dict], template_kwargs: dict, top: int):
+        """One forward pass; the next token's top log-probabilities, most likely first."""
+        import nnsight
+
+        ids = tok.apply_chat_template(messages, add_generation_prompt=True, tokenize=True,
+                                      **template_kwargs)
+        if isinstance(ids, dict) or hasattr(ids, "input_ids"):
+            ids = ids["input_ids"]
+        ids = [int(x) for x in torch.tensor(ids).reshape(-1).tolist()]
+        inp = torch.tensor([ids])
+
+        def call():
+            with m.trace({"input_ids": inp, "attention_mask": torch.ones_like(inp)}, remote=True):
+                lp = m.lm_head.output[0, -1, :].float().log_softmax(-1)
+                v, i = lp.topk(top)
+                out = nnsight.save([v, i])
+            return out
+
+        v, i = RP.with_retry(call)
+        return [(tok.decode([int(t)]), float(x)) for x, t in zip(v.tolist(), i.tolist())], len(ids)
+
+    generate.score = score
     return generate
 
 
@@ -93,6 +121,10 @@ def main() -> None:
             if isinstance(text, list):        # content parts
                 text = "".join(p.get("text", "") for p in text if isinstance(p, dict))
             t0 = time.time()
+            n_tok = req.get("max_tokens") or req.get("max_completion_tokens")
+            if req.get("logprobs") and n_tok == 1:
+                self._judge(req, t0)
+                return
             with LOCK:
                 try:
                     answer, n_in, n_new = generate(text)
@@ -123,6 +155,33 @@ def main() -> None:
                     "choices": [{"index": 0, "message": {"role": "assistant", "content": answer}, "finish_reason": "stop"}],
                     "usage": {"prompt_tokens": n_in, "completion_tokens": n_new, "total_tokens": n_in + n_new},
                 }).encode())
+
+        def _judge(self, req: dict, t0: float):
+            msgs = [{"role": m["role"], "content": m["content"]} for m in req.get("messages", [])]
+            with LOCK:
+                try:
+                    top, n_in = generate.score(msgs, req.get("chat_template_kwargs") or {},
+                                               int(req.get("top_logprobs") or 20))
+                    err = None
+                except Exception as e:  # noqa: BLE001
+                    top, n_in, err = [], 0, str(e)[-500:]
+            secs = time.time() - t0
+            with open(log, "a") as fh:
+                fh.write(json.dumps({"t": time.time(), "judge": True, "n_prompt": n_in,
+                                     "top1": top[0] if top else None, "seconds": round(secs, 2),
+                                     "error": err}) + "\n")
+            if err:
+                self._send(500, json.dumps({"error": {"message": err}}).encode())
+                return
+            ent = lambda t, l: {"token": t, "logprob": l, "bytes": list(t.encode())}  # noqa: E731
+            first = dict(ent(*top[0]), top_logprobs=[ent(t, l) for t, l in top])
+            self._send(200, json.dumps({
+                "id": f"chatcmpl-{int(t0 * 1000)}", "object": "chat.completion", "created": int(t0),
+                "model": a.model,
+                "choices": [{"index": 0, "message": {"role": "assistant", "content": top[0][0]},
+                             "logprobs": {"content": [first]}, "finish_reason": "length"}],
+                "usage": {"prompt_tokens": n_in, "completion_tokens": 1, "total_tokens": n_in + 1},
+            }).encode())
 
     # Local machine only: Docker Desktop reaches it as host.docker.internal, and nobody else
     # on the network can spend NDIF calls through it.
