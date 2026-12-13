@@ -184,14 +184,16 @@ items:
       the readouts already beat NetOps' judges on every run.
     link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
-    status: "next"
+    status: "done"
     title: "Search NetArena's faults for twin pairs"
     text: >-
-      CPU only. Count fault pairs with identical connectivity tables and a command of opposite
-      value. Near zero means new fault types are needed.
-    link: "ai/agent-recorder/stage-1.md"
+      47 pairs of faults with the same connectivity table and a command agents wrote that repairs
+      one and breaks the other, across all five kinds of fault. 13 hang on commands agents write
+      often (30 times or more); the rest on commands written once to four times.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
-    status: "planned"
+    status: "next"
     title: "Live episodes on NDIF with a stronger model"
     text: >-
       Start with Llama-3.3-70B and time one turn. Replaces the 7B model that gives out after

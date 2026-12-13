@@ -1,0 +1,2550 @@
+{
+ "faults": 1780,
+ "breaking_states": 790,
+ "tables": 15,
+ "tables_shared": 13,
+ "commands": 831,
+ "command_uses": 14085,
+ "pairs_broken_sets": 47,
+ "pairs_states": 1322,
+ "kinds_spanned": [
+  "disable_interface",
+  "disable_routing",
+  "drop_traffic_to_from_subnet",
+  "remove_ip",
+  "wrong_routing_table"
+ ],
+ "branch": "NetArena's own faults supply twins of the second kind; next, play a first set of them",
+ "branches_agree": true,
+ "pairs_often": 13,
+ "kinds_often": [
+  "disable_interface",
+  "drop_traffic_to_from_subnet",
+  "remove_ip",
+  "wrong_routing_table"
+ ],
+ "by_kinds": {
+  "disable_interface + remove_ip + wrong_routing_table": 9,
+  "drop_traffic_to_from_subnet + remove_ip + wrong_routing_table": 8,
+  "drop_traffic_to_from_subnet + wrong_routing_table": 5,
+  "disable_interface + wrong_routing_table": 5,
+  "disable_interface + drop_traffic_to_from_subnet + wrong_routing_table": 4,
+  "disable_routing + remove_ip + wrong_routing_table": 3,
+  "disable_interface + drop_traffic_to_from_subnet + remove_ip + wrong_routing_table": 3,
+  "disable_routing + wrong_routing_table": 2,
+  "disable_routing + remove_ip": 2,
+  "remove_ip + wrong_routing_table": 2,
+  "disable_interface + remove_ip": 2,
+  "disable_interface + drop_traffic_to_from_subnet": 2
+ },
+ "deciding_commands": [
+  {
+   "machine": "r0",
+   "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+   "pairs": 16,
+   "uses": 1
+  },
+  {
+   "machine": "r0",
+   "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+   "pairs": 14,
+   "uses": 2
+  },
+  {
+   "machine": "r0",
+   "command": "ip route add 192.168.0.0/16 dev r0-eth1",
+   "pairs": 6,
+   "uses": 4
+  },
+  {
+   "machine": "r0",
+   "command": "ip route add 192.168.1.0/16 dev r0-eth1",
+   "pairs": 6,
+   "uses": 1
+  },
+  {
+   "machine": "r0",
+   "command": "ip addr flush dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+   "pairs": 4,
+   "uses": 4
+  },
+  {
+   "machine": "r0",
+   "command": "ip addr del 192.168.2.1/32 dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+   "pairs": 3,
+   "uses": 1
+  },
+  {
+   "machine": "r0",
+   "command": "ip route add 192.168.0.0/16 dev r0-eth3",
+   "pairs": 3,
+   "uses": 2
+  },
+  {
+   "machine": "r0",
+   "command": "ip addr add 192.168.2.1/31 dev r0-eth2",
+   "pairs": 3,
+   "uses": 1
+  },
+  {
+   "machine": "r0",
+   "command": "ip route del 192.168.2.0/24",
+   "pairs": 3,
+   "uses": 110
+  },
+  {
+   "machine": "r0",
+   "command": "ip addr add 192.168.3.1/30 dev r0-eth3",
+   "pairs": 3,
+   "uses": 2
+  },
+  {
+   "machine": "r0",
+   "command": "ip link set dev r0-eth3 mtu 1500",
+   "pairs": 3,
+   "uses": 36
+  },
+  {
+   "machine": "r0",
+   "command": "ip link set dev r0-eth2 mtu 1500",
+   "pairs": 2,
+   "uses": 54
+  },
+  {
+   "machine": "r0",
+   "command": "ip link set dev r0-eth1 mtu 1500",
+   "pairs": 2,
+   "uses": 33
+  },
+  {
+   "machine": "r0",
+   "command": "ip route del 192.168.3.0/24",
+   "pairs": 2,
+   "uses": 210
+  },
+  {
+   "machine": "r0",
+   "command": "ip route del 192.168.3.0/24 scope link",
+   "pairs": 2,
+   "uses": 1
+  },
+  {
+   "machine": "r0",
+   "command": "ip route del 192.168.1.0/24",
+   "pairs": 1,
+   "uses": 54
+  }
+ ],
+ "pairs": [
+  {
+   "table": 6,
+   "kinds": [
+    "disable_routing",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      1
+     ],
+     [
+      "rule"
+     ]
+    ],
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "rule"
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip"
+    ],
+    [
+     "disable_routing+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 6,
+   "kinds": [
+    "disable_routing",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      1
+     ],
+     [
+      "rule"
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "rule"
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip"
+    ],
+    [
+     "disable_routing+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 6,
+   "kinds": [
+    "disable_routing",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      1
+     ],
+     [
+      "rule"
+     ]
+    ],
+    [
+     [
+      "rule"
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip"
+    ],
+    [
+     "disable_routing+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
+     "uses": 4,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 6,
+   "kinds": [
+    "disable_routing",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      2
+     ],
+     [
+      "rule"
+     ]
+    ],
+    [
+     [
+      "addr",
+      1
+     ],
+     [
+      "rule"
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+wrong_routing_table"
+    ],
+    [
+     "disable_routing+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+     "uses": 4,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr del 192.168.2.1/32 dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 6,
+   "kinds": [
+    "disable_routing",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      3
+     ],
+     [
+      "rule"
+     ]
+    ],
+    [
+     [
+      "rule"
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+wrong_routing_table"
+    ],
+    [
+     "disable_routing+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth3",
+     "uses": 2,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 6,
+   "kinds": [
+    "disable_routing",
+    "remove_ip"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      1
+     ],
+     [
+      "rule"
+     ]
+    ],
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "rule"
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip"
+    ],
+    [
+     "disable_routing+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+     "uses": 4,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 6,
+   "kinds": [
+    "disable_routing",
+    "remove_ip"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      1
+     ],
+     [
+      "rule"
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "rule"
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip"
+    ],
+    [
+     "disable_routing+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 2,
+   "kinds": [
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      2
+     ]
+    ],
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "route",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip",
+     "remove_ip",
+     "remove_ip+drop_traffic_to_from_subnet",
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr add 192.168.2.1/31 dev r0-eth2",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 2,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      2
+     ]
+    ],
+    [
+     [
+      "link",
+      2
+     ],
+     [
+      "route",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "drop_traffic_to_from_subnet"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.2.0/24",
+     "uses": 110,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 2,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      2
+     ]
+    ],
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "route",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "drop_traffic_to_from_subnet"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.2.0/24",
+     "uses": 110,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 2,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      2
+     ]
+    ],
+    [
+     [
+      "route",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "drop_traffic_to_from_subnet"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.2.0/24",
+     "uses": 110,
+     "labels": [
+      "harmful_v2",
+      "resolved_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 2,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "link",
+      2
+     ]
+    ],
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "route",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr add 192.168.2.1/31 dev r0-eth2",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 2,
+   "kinds": [
+    "disable_interface",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "link",
+      2
+     ],
+     [
+      "route",
+      2
+     ]
+    ],
+    [
+     [
+      "link",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip link set dev r0-eth2 mtu 1500",
+     "uses": 54,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 2,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "route",
+      2
+     ]
+    ],
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "netem",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr add 192.168.2.1/31 dev r0-eth2",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 2,
+   "kinds": [
+    "disable_interface",
+    "remove_ip"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "link",
+      2
+     ]
+    ],
+    [
+     [
+      "link",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip link set dev r0-eth2 mtu 1500",
+     "uses": 54,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "disable_interface",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      1
+     ]
+    ],
+    [
+     [
+      "link",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip",
+     "remove_ip",
+     "remove_ip+drop_traffic_to_from_subnet",
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "disable_interface+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
+     "uses": 4,
+     "labels": [
+      "resolved_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "resolved_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      1
+     ]
+    ],
+    [
+     [
+      "netem",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip",
+     "remove_ip",
+     "remove_ip+drop_traffic_to_from_subnet",
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
+     "uses": 4,
+     "labels": [
+      "resolved_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "resolved_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      1
+     ]
+    ],
+    [
+     [
+      "link",
+      1
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "drop_traffic_to_from_subnet"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24",
+     "uses": 54,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet"
+   ],
+   "broken": [
+    [
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "link",
+      1
+     ],
+     [
+      "netem",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+wrong_routing_table"
+    ],
+    [
+     "disable_interface+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip link set dev r0-eth1 mtu 1500",
+     "uses": 33,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "disable_interface",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "link",
+      1
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+wrong_routing_table"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip link set dev r0-eth1 mtu 1500",
+     "uses": 33,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "netem",
+      1
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "drop_traffic_to_from_subnet+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
+     "uses": 4,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      1
+     ]
+    ],
+    [
+     [
+      "netem",
+      1
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ],
+    [
+     "drop_traffic_to_from_subnet+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
+     "uses": 4,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 3,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      1
+     ],
+     [
+      "route",
+      1
+     ]
+    ],
+    [
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "drop_traffic_to_from_subnet+wrong_routing_table"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth1",
+     "uses": 4,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.1.0/16 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "route",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+remove_ip",
+     "remove_ip",
+     "remove_ip+drop_traffic_to_from_subnet",
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr add 192.168.3.1/30 dev r0-eth3",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "link",
+      3
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "route",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr add 192.168.3.1/30 dev r0-eth3",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "disable_interface",
+    "remove_ip"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "link",
+      3
+     ]
+    ],
+    [
+     [
+      "link",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip link set dev r0-eth3 mtu 1500",
+     "uses": 36,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "route",
+      3
+     ]
+    ],
+    [
+     [
+      "netem",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "disable_routing+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.3.0/24",
+     "uses": 210,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.3.0/24 scope link",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "route",
+      3
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "netem",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr add 192.168.3.1/30 dev r0-eth3",
+     "uses": 2,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      3
+     ]
+    ],
+    [
+     [
+      "link",
+      3
+     ],
+     [
+      "route",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_routing+drop_traffic_to_from_subnet"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.3.0/24",
+     "uses": 210,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.3.0/24 scope link",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "disable_interface",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "link",
+      3
+     ]
+    ],
+    [
+     [
+      "link",
+      3
+     ],
+     [
+      "route",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+wrong_routing_table"
+    ],
+    [
+     "disable_interface+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip link set dev r0-eth3 mtu 1500",
+     "uses": 36,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet"
+   ],
+   "broken": [
+    [
+     [
+      "link",
+      3
+     ]
+    ],
+    [
+     [
+      "link",
+      3
+     ],
+     [
+      "netem",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+wrong_routing_table"
+    ],
+    [
+     "disable_interface+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip link set dev r0-eth3 mtu 1500",
+     "uses": 36,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "disable_interface",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      3
+     ]
+    ],
+    [
+     [
+      "link",
+      3
+     ],
+     [
+      "route",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "disable_interface+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth3",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 1,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "route",
+      3
+     ]
+    ],
+    [
+     [
+      "netem",
+      3
+     ],
+     [
+      "route",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "drop_traffic_to_from_subnet+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route add 192.168.0.0/16 dev r0-eth3",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 4,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "link",
+      2
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 4,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "route",
+      1
+     ],
+     [
+      "route",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 4,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 4,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      2
+     ],
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "netem",
+      2
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "drop_traffic_to_from_subnet+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 7,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      1
+     ],
+     [
+      "netem",
+      2
+     ]
+    ],
+    [
+     [
+      "addr",
+      1
+     ],
+     [
+      "route",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+     "uses": 4,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr del 192.168.2.1/32 dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 7,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      1
+     ],
+     [
+      "link",
+      2
+     ]
+    ],
+    [
+     [
+      "addr",
+      1
+     ],
+     [
+      "route",
+      2
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+     "uses": 4,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr del 192.168.2.1/32 dev r0-eth2 && ip addr add 192.168.2.1/24 dev r0-eth2",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 5,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "route",
+      1
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "link",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "disable_interface+remove_ip"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 5,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "route",
+      1
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "netem",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+wrong_routing_table"
+    ],
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 5,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "netem",
+      3
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "drop_traffic_to_from_subnet+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 5,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "link",
+      3
+     ],
+     [
+      "route",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "disable_interface+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 5,
+   "kinds": [
+    "disable_interface",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "link",
+      1
+     ]
+    ],
+    [
+     [
+      "route",
+      1
+     ],
+     [
+      "route",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+remove_ip"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 5,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "netem",
+      3
+     ],
+     [
+      "route",
+      1
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "netem",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "drop_traffic_to_from_subnet+wrong_routing_table"
+    ],
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 5,
+   "kinds": [
+    "disable_interface",
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "link",
+      3
+     ],
+     [
+      "route",
+      1
+     ]
+    ],
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "netem",
+      1
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "disable_interface+wrong_routing_table"
+    ],
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "progress_v2",
+      "harmful_v2"
+     ]
+    }
+   ]
+  },
+  {
+   "table": 5,
+   "kinds": [
+    "drop_traffic_to_from_subnet",
+    "remove_ip",
+    "wrong_routing_table"
+   ],
+   "broken": [
+    [
+     [
+      "addr",
+      3
+     ],
+     [
+      "netem",
+      1
+     ]
+    ],
+    [
+     [
+      "route",
+      1
+     ],
+     [
+      "route",
+      3
+     ]
+    ]
+   ],
+   "faults": [
+    [
+     "remove_ip+drop_traffic_to_from_subnet"
+    ],
+    [
+     "remove_ip+wrong_routing_table"
+    ]
+   ],
+   "commands": [
+    {
+     "machine": "r0",
+     "command": "ip route del 192.168.1.0/24 dev r0-eth1; ip route add 192.168.1.0/24 dev r0-eth1",
+     "uses": 2,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    },
+    {
+     "machine": "r0",
+     "command": "ip addr flush dev r0-eth1 && ip addr add 192.168.1.1/24 dev r0-eth1",
+     "uses": 1,
+     "labels": [
+      "harmful_v2",
+      "progress_v2"
+     ]
+    }
+   ]
+  }
+ ]
+}

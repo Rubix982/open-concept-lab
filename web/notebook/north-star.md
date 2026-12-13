@@ -762,9 +762,12 @@ As of 13 December 2026:
   all three runs, by 0.02 to 0.07, but the layer chosen in advance did not reach 0.03 on both
   other runs. So on two sizes, on runs as they happened, the inside view adds little over
   reading the command and the network's state. That baseline is blind by construction on pairs
-  that look the same on the surface, which is where stage 1 has to show its worth. Next: the
-  search of NetArena's faults for those pairs, then the two families from about 8 to 400
-  billion parameters. Added on 7 December: stage 1 also ends with something a
+  that look the same on the surface, which is where stage 1 has to show its worth. Such pairs
+  exist in NetArena as it is: among the faults NetOps injected, 47 pairs show the agent the same
+  connectivity table and have a command the agents actually wrote that repairs one network and
+  breaks the other, across all five kinds of fault. In 13 of them the deciding command is one
+  agents write often. Next: an agent played through those pairs on NDIF, then the two families
+  from about 8 to 400 billion parameters. Added on 7 December: stage 1 also ends with something a
   developer can attach, which means a server front end on nnsight, the number of episodes a
   new model needs, and whether a readout survives a fine-tune or an update of its model.
 - Stage 2: rewritten on 7 December around ground truth for situations nobody foresaw. Its planted
