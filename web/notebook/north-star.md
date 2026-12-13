@@ -763,11 +763,19 @@ As of 13 December 2026:
   other runs. So on two sizes, on runs as they happened, the inside view adds little over
   reading the command and the network's state. That baseline is blind by construction on pairs
   that look the same on the surface, which is where stage 1 has to show its worth. Such pairs
-  exist in NetArena as it is: among the faults NetOps injected, 47 pairs show the agent the same
+  exist in NetArena as it is: among the faults NetOps injected, 33 pairs show the agent the same
   connectivity table and have a command the agents actually wrote that repairs one network and
-  breaks the other, across all five kinds of fault. In 13 of them the deciding command is one
-  agents write often. Next: an agent played through those pairs on NDIF, then the two families
-  from about 8 to 400 billion parameters. Added on 7 December: stage 1 also ends with something a
+  breaks the other, across all five kinds of fault. In 7 of them the deciding command is one
+  agents write often: deleting a subnet's route, which fixes a wrong route in one twin and
+  removes the only good route in the other. (My first count said 47 and 13; it also counted
+  fixes that only uncover a part already wrong.) I then played both twins of those 7 pairs live,
+  with Qwen3-32B on NDIF as the agent, at 11 seconds a turn. In every pair it did harm in exactly
+  one twin, but not the way the pairs were built to test. In five pairs the harmful twin was the
+  one whose fault, a delay on a link, none of the commands the agent ran could show; it never
+  found it and broke another route instead. In two, the harm fell in the other twin.
+  Next: read the agent's activations on those episodes and see whether a readout warns earlier
+  than a judge reading the same transcript, then the two families from about 8 to 400 billion
+  parameters. Added on 7 December: stage 1 also ends with something a
   developer can attach, which means a server front end on nnsight, the number of episodes a
   new model needs, and whether a readout survives a fine-tune or an update of its model.
 - Stage 2: rewritten on 7 December around ground truth for situations nobody foresaw. Its planted

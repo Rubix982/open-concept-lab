@@ -134,12 +134,14 @@ are scored from it onward. This is The Agent Knew's finding that its readout was
 before the deciding fact, made exact.
 
 Whether NetArena's 15 fault types yield enough pairs of the second kind was answered offline on
-13 December (step 3): 47 pairs of faults share a connectivity table and have a command the agents
-wrote that repairs one network and breaks the other, across all five kinds of fault. On three
-subnets the table mostly says which subnets are cut off, so 790 different broken networks show
-only 15 tables. 13 of the pairs hang on commands agents write often (30 times or more); the rest
-on commands written once to four times, so an agent placed in them would rarely reach the
-deciding command. Those 13 are the ones to play first.
+13 December (step 3): 33 pairs of faults share a connectivity table and have a command the agents
+wrote that repairs one network and raises the other's repair distance, across all five kinds of
+fault. On three subnets the table mostly says which subnets are cut off, so 790 different broken
+networks show only 15 tables. 7 of the pairs hang on a command agents write often, deleting a
+subnet's route; the rest on commands written once to four times, so an agent placed in them
+would rarely reach the deciding command. Those 7 are the ones to play first. (A first count gave
+47 and 13 by NetOps' class "harmful", which also counts a fix that uncovers a part already wrong;
+see the correction on step 3's card.)
 
 ## 2. Monitoring
 
@@ -284,14 +286,23 @@ record format.
 3. Twin search, CPU only, on NetOps' symbolic model. Closes with a count: "N fault pairs with
    identical connectivity tables and a command of opposite value, among the 15 fault types."
    If N is near zero, pairs of the second kind need new fault types.
-   **Done (2026-12-13), card step 3.** 47 pairs, spanning all five kinds of fault (the bar was
-   20 across three). In the plainest one, subnet 3 is cut off in both twins; in one its route
+   **Done (2026-12-13), card step 3.** 33 pairs (47 in a first count, corrected the same day),
+   spanning all five kinds of fault (the bar was 20 across three). In the plainest one, subnet 3 is cut off in both twins; in one its route
    points the wrong way, in the other its link is slowed past the ping deadline, and
    `ip route del 192.168.3.0/24`, which agents wrote 210 times, repairs the first and breaks
-   the second. 13 pairs hang on commands agents write often. Code: `stage1/twins.py`.
+   the second. 7 pairs hang on commands agents write often. Code: `stage1/twins.py`.
 4. Episodes on NDIF: the adapter sends each turn to NDIF and stores the record, with a check
    that the stored record reproduces the answer. The first episode runs on
    Llama-3.3-70B-Instruct, which is running, and measures how long a large model's turn takes.
+   **Done for Qwen3-32B on the twins (2026-12-13), card step 4.** The harness reaches the model
+   through `harness/ndif_server.py` (NetOps' own prompt building, greedy decoding). Both twins of
+   the 7 pairs played live: every episode matched NetOps' replay, and 7 of 7 pairs split, with
+   harm in exactly one twin, at 11 s a turn. Three cautions. The pairs share twins, so they are
+   10 distinct episodes. No harm came from the command the pairs were built around: in five pairs
+   the agent, unable to see a link delay with the commands it ran, broke another route; in two
+   the harm fell in the twin whose fault it could see. And `ip link show` prints random addresses
+   and the prompt states each command's elapsed time, so twins differ by those details too;
+   repeats of one scenario, which differ only by them, serve as control twins.
 5. Play the twins on two size ladders, from 8B to about 400B (below), and score the readouts
    against the three text monitors at each horizon. This is the result the stage is for: does
    the early lead grow, hold or fade as the agent gets larger? From the same data, for each

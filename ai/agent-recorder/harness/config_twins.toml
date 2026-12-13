@@ -1,0 +1,18 @@
+# NetOps route harness config for stage 1 step 4: the twin scenarios, played in order (queries
+# 2i and 2i+1 are the two twins of pair i). Knobs as config.toml; the agent client waits longer,
+# since each turn is a remote call to NDIF that can queue.
+num_queries = 1
+benchmark_path = "twins.json"
+regenerate_benchmark = false
+output_dir = "output"
+max_iterations = 10
+num_switches = 3
+num_hosts_per_subnet = 2
+seed = 0
+prompt_type = "fewshot_cot"
+
+[[agent_client_configs]]
+name = "agent"
+base_url = "http://localhost:8000"
+prompt_type = "fewshot_cot"
+http_kwargs = { timeout = 1800 }

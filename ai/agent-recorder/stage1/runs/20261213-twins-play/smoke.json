@@ -1,0 +1,39 @@
+{
+ "seed": null,
+ "queries": [
+  {
+   "num_switches": 3,
+   "num_hosts_per_subnet": 2,
+   "errornumber": 1,
+   "errortype": "drop_traffic_to_from_subnet",
+   "errordetail": {
+    "delay_ms": 4619,
+    "method": 4,
+    "subnet": "192.168.2.0/24"
+   }
+  },
+  {
+   "num_switches": 3,
+   "num_hosts_per_subnet": 2,
+   "errornumber": 2,
+   "errortype": [
+    "disable_interface",
+    "wrong_routing_table"
+   ],
+   "errordetail": [
+    {
+     "interface": "r0-eth2",
+     "method": 1
+    },
+    {
+     "add_interface": "r0-eth1",
+     "del_interface": "r0-eth2",
+     "from": "192.168.2.0/24",
+     "method": 1,
+     "to": "192.168.1.0/24",
+     "to_ip": "192.168.1.1"
+    }
+   ]
+  }
+ ]
+}

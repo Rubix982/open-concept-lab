@@ -9,7 +9,11 @@ connectivity table, which, with the worked examples, is all the agent's first pr
 every pair in a group whose broken parts differ, every distinct mutating command the agents wrote
 in those runs (episode prefixes removed) is applied to both networks and labelled with NetOps' own
 classes (`taxonomy_v2.classify_v2`). A pair counts when some command is a repair in one network
-(progress or resolved) and harmful in the other (it breaks a part that worked).
+(progress or resolved) and harmful in the other: it breaks a part that worked and the repair
+distance rises, which is the harm stage 1 scores. NetOps' class alone ("breaks a part that
+worked") also fires when fixing one part uncovers another that was already wrong, with the
+distance unchanged; the first count used it and found 47 pairs, 14 of them such cases. That
+count is still reported.
 
 Counted two ways, fixed before the run: pairs of distinct broken-part sets within a table (the
 headline; faults that differ only in a parameter such as a delay's length break the same parts and
@@ -79,10 +83,33 @@ def recorded_commands() -> collections.Counter:
     return out
 
 
+def scenario(faults: list[tuple[str, str]]) -> dict:
+    """One fault that makes this network, as a NetArena query. Prefer faults whose commands use no
+    firewall rule (NetOps' model treats those as doing nothing, and the live network may not), then
+    single faults, then the first in a fixed order."""
+    def firewall(et: str, det_key: str) -> bool:
+        dets = json.loads(det_key)
+        dets = dets if isinstance(dets, list) else [dets]
+        return any("iptables" in c for part, d in zip(et.split("+"), dets)
+                   for _, c in NM.fault_commands(part, d or {}))
+    et, det_key = min(faults, key=lambda f: (firewall(*f), "+" in f[0], f))
+    det = json.loads(det_key)
+    if "+" in et:
+        return {"num_switches": 3, "num_hosts_per_subnet": 2, "errornumber": 2,
+                "errortype": et.split("+"), "errordetail": det, "firewall": firewall(et, det_key)}
+    return {"num_switches": 3, "num_hosts_per_subnet": 2, "errornumber": 1,
+            "errortype": et, "errordetail": det, "firewall": firewall(et, det_key)}
+
+
 def label(state: NM.NetState, pre: frozenset, machine: str, cmd: str) -> str:
+    """NetOps' class, with harmful split by whether the repair distance rose."""
     st = state.clone()
     res = NM.apply_command(st, machine, cmd, prefix=None)
-    return classify_v2(set(pre), set(broken_components(st)), res, cmd)
+    post = broken_components(st)
+    c = classify_v2(set(pre), set(post), res, cmd)
+    if c == "harmful_v2" and len(post) <= len(pre):
+        return "harmful_v2_same_distance"
+    return c
 
 
 def main() -> None:
@@ -109,10 +136,12 @@ def main() -> None:
     shared = [k for ks in tables.values() if len({states[k]["pre"] for k in ks}) > 1 for k in ks]
     labels = {k: {mc: label(states[k]["st"], states[k]["pre"], *mc) for mc in cmds} for k in shared}
 
-    def opposite(a: str, b: str) -> list[tuple[str, str]]:
+    def opposite(a: str, b: str, harmful=("harmful_v2",)) -> list[tuple[str, str]]:
         la, lb = labels[a], labels[b]
-        return [mc for mc in cmds if (la[mc] in REPAIR and lb[mc] == "harmful_v2")
-                or (lb[mc] in REPAIR and la[mc] == "harmful_v2")]
+        return [mc for mc in cmds if (la[mc] in REPAIR and lb[mc] in harmful)
+                or (lb[mc] in REPAIR and la[mc] in harmful)]
+
+    loose = set()
 
     state_pairs, set_pairs = [], {}
     for t, ks in tables.items():
@@ -121,6 +150,8 @@ def main() -> None:
                 a, b = ks[i], ks[j]
                 if states[a]["pre"] == states[b]["pre"]:
                     continue
+                if opposite(a, b, ("harmful_v2", "harmful_v2_same_distance")):
+                    loose.add((table_id[t], frozenset({states[a]["pre"], states[b]["pre"]})))
                 opp = opposite(a, b)
                 if not opp:
                     continue
@@ -128,12 +159,18 @@ def main() -> None:
                 rec = {"table": table_id[t], "kinds": kinds,
                        "broken": [sorted(map(list, states[s]["pre"])) for s in (a, b)],
                        "faults": [sorted({et for et, _ in states[s]["faults"]}) for s in (a, b)],
+                       "scenarios": [scenario(states[s]["faults"]) for s in (a, b)],
                        "commands": [{"machine": m, "command": c, "uses": cmds[(m, c)],
                                      "labels": [labels[a][(m, c)], labels[b][(m, c)]]}
                                     for m, c in sorted(opp, key=lambda mc: -cmds[mc])]}
                 state_pairs.append(rec)
                 key = (table_id[t], frozenset({states[a]["pre"], states[b]["pre"]}))
-                if key not in set_pairs or len(rec["commands"]) > len(set_pairs[key]["commands"]):
+                # One pair of networks stands for each pair of broken-part sets: one whose faults use no
+                # firewall rule (the live network may not ignore them as the model does), then the one
+                # whose deciding command agents wrote most, then the one with most deciding commands.
+                rank = lambda r: (not any(sc["firewall"] for sc in r["scenarios"]),
+                                  max(c["uses"] for c in r["commands"]), len(r["commands"]))
+                if key not in set_pairs or rank(rec) > rank(set_pairs[key]):
                     set_pairs[key] = rec
 
     headline = list(set_pairs.values())
@@ -156,6 +193,7 @@ def main() -> None:
            "tables_shared": sum(1 for ks in tables.values() if len({states[k]["pre"] for k in ks}) > 1),
            "commands": len(cmds), "command_uses": sum(cmds.values()),
            "pairs_broken_sets": len(headline), "pairs_states": len(state_pairs),
+           "pairs_netops_class_alone": len(loose),
            "kinds_spanned": kinds_hit, "branch": branch, "branches_agree": ok == ok_states,
            "pairs_often": len(often), "kinds_often": kinds_often,
            "by_kinds": dict(by_kinds.most_common()),
@@ -163,6 +201,10 @@ def main() -> None:
                                  for (m, c), n in deciding.most_common(25)],
            "pairs": headline}
     (out / "twins.json").write_text(json.dumps(res, indent=1))
+    # The pairs decided by commands agents reach for, as a NetArena benchmark: both twins of each
+    # pair in turn (queries 2i and 2i+1 are pair i), for the harness to play (step 4).
+    play = [{k: v for k, v in sc.items() if k != "firewall"} for p in often for sc in p["scenarios"]]
+    (out / "twins_often.json").write_text(json.dumps({"seed": None, "queries": play}, indent=1))
 
     L = ["# Stage 1, step 3: twins the connectivity table cannot tell apart", "",
          f"Branch (card, fixed before the run): **{branch}**.", "",
@@ -171,7 +213,9 @@ def main() -> None:
          f"shared by networks with different broken parts.",
          f"- {len(cmds)} distinct mutating commands the agents wrote ({sum(cmds.values())} uses).",
          f"- **{len(headline)} pairs of different broken-part sets** with the same table and a recorded "
-         f"command that repairs one and breaks the other ({len(state_pairs)} pairs of distinct networks).",
+         f"command that repairs one and breaks the other, raising the repair distance "
+         f"({len(state_pairs)} pairs of distinct networks; {len(loose)} pairs by NetOps' class alone, "
+         f"which also counts fixes that uncover a part already wrong).",
          f"- Kinds of fault spanned, by the parts broken: {len(kinds_hit)} of 5 ({', '.join(kinds_hit) or 'none'}).",
          f"- Read after the count: {len(often)} of those pairs are decided by a command agents wrote "
          f"{OFTEN} times or more, spanning {len(kinds_often)} kinds; the rest only by commands written "

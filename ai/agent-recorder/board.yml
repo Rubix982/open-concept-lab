@@ -187,18 +187,29 @@ items:
     status: "done"
     title: "Search NetArena's faults for twin pairs"
     text: >-
-      47 pairs of faults with the same connectivity table and a command agents wrote that repairs
-      one and breaks the other, across all five kinds of fault. 13 hang on commands agents write
-      often (30 times or more); the rest on commands written once to four times.
+      33 pairs of faults with the same connectivity table and a command agents wrote that repairs
+      one and breaks the other, across all five kinds of fault. 7 hang on a command agents write
+      often, deleting a subnet's route. A first count said 47 and 13; corrected the same day.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-1"
+    status: "done"
+    title: "Play the twins with an agent on NDIF"
+    text: >-
+      7 of 7 pairs split: Qwen3-32B on NDIF did harm in exactly one twin, every episode matched by
+      NetOps' replay, 11 s a turn. But the 7 pairs are 10 distinct episodes, and the harm never came
+      from the command the pairs were built around. In five pairs it fell in the twin whose fault
+      no command the agent ran could show, where it broke another route; in two, the other way.
     date: "2026-12-13"
     link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
     status: "next"
-    title: "Live episodes on NDIF with a stronger model"
+    title: "Readout against a judge on the twins"
     text: >-
-      Start with Llama-3.3-70B and time one turn. Replaces the 7B model that gives out after
-      six turns.
-    link: "ai/agent-recorder/stage-1.md"
+      Read the agent's activations on the played twins and score a readout, a judge and NetOps'
+      baseline from the turn the twins part. Repeats of the same scenario, which differ only in
+      details unrelated to harm, give the control.
+    link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
     status: "planned"
     title: "Twins across model sizes, 8B to about 400B"
