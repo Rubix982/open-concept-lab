@@ -86,6 +86,7 @@ export default function Research(): ReactNode {
   const written = withWriteup(projects);
   const unwritten = projects.filter((p) => p.kind === "research" && !p.writeup);
   const fieldArt = useBaseUrl("/img/art/pages/mech-interp-2026.svg");
+  const starArt = useBaseUrl("/img/art/pages/north-star.svg");
 
   return (
     <Layout
@@ -141,6 +142,21 @@ export default function Research(): ReactNode {
                     <span className="ocl-garden__summary">
                       Where work on model internals was judged this year, what each
                       venue asked for, and which of those asks nothing here answers.
+                    </span>
+                  </span>
+                </Link>
+              </article>
+              <article className="ocl-garden__card">
+                <Link to="/notebook/north-star" className="ocl-garden__link">
+                  <span className="ocl-garden__picture">
+                    <img src={starArt} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="ocl-garden__body">
+                    <span className="ocl-garden__title">North star</span>
+                    <span className="ocl-garden__summary">
+                      Where the research is headed: an instrument that reads an agent on an
+                      open model from the inside and warns before it does harm or oversteps,
+                      and the six stages on the road to it.
                     </span>
                   </span>
                 </Link>
