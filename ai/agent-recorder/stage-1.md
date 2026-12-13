@@ -266,6 +266,17 @@ record format.
    taken on whole prompts (up to 5,485 tokens on these runs); cutting the prompt moved the
    final-norm reading to cosine 0.34 to 0.40 of the whole-prompt one. Details and the four
    checks that found it are on `CARD.md`; the code and runs are in `stage1/`.
+   **Done for Qwen3-14B (2026-12-13), card step 2b.** Step 2a's branch named Qwen3.6-27B, but
+   its three runs have 1, 13 and 6 harmful turns three commands ahead, so NetOps scored none of
+   them; Gemma-4-31B is short too (10, 10, 20). Qwen3-14B was the scoreable model whose test
+   could go either way. Whole prompts again (checked first on six long turns: cosine 0.9999
+   against 0.976 to 0.986 for the last 3,072 tokens). The replay matched NetOps within 0.014
+   on every run. The layer chosen on the one-fault run (answer tokens, layer 35) beat the
+   baseline by +0.040 and +0.007 on the other two, so no lead by the card's rule. The final
+   norm beats the baseline on all three runs (+0.069, +0.052, +0.023), more than on Qwen3-32B,
+   and no layer clears 0.03 on all three. The reading before the command stays under the
+   baseline here too. Next by the card: the twin search, with a question to the owner on
+   whether stage 1's reason to expect an early lead still stands.
 3. Twin search, CPU only, on NetOps' symbolic model. Closes with a count: "N fault pairs with
    identical connectivity tables and a command of opposite value, among the 15 fault types."
    If N is near zero, pairs of the second kind need new fault types.
@@ -343,9 +354,10 @@ the core.
 - Why the inside view leads early is a guess, with one result against it.
 - Nothing in sections 2 to 4 has run.
 - Reading NetOps' turns on NDIF assumes NDIF's copy of each model behaves as the one NetOps
-  ran. For Qwen3-32B it does: with the recorded answers fed in, the readings agree with NetOps'
-  released ones at cosine 0.998 or more on all 2,626 turns. The other models are unchecked.
-- Step 2's result on Qwen3-32B rests on three runs of one model with one seed. Between two of
+  ran. For Qwen3-32B and Qwen3-14B it does: with the recorded answers fed in, the readings
+  agree with NetOps' released ones at cosine 0.998 or more on all 2,626 and 2,644 turns. The
+  other models are unchecked.
+- Step 2's results rest on three runs per model with one seed. Between two of
   those runs, layer 47's margin over the baseline went from +0.091 to −0.000, three times the
   0.03 the card used, and no interval was computed.
 - Twins of the second kind may not exist among NetArena's fault types.

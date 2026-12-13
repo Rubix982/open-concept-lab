@@ -71,6 +71,15 @@ const sidebars: SidebarsConfig = {
     // written. Two flat rows bracketing the project tree read as a dumping
     // ground; one at each end reads as a frame.
     { type: "doc", id: "mech-interp-2026", label: "The field in 2026" },
+    // Where the projects are headed, and its board of every stage and step. Next to the field
+    // because it is context too: what the projects below are for.
+    {
+      type: "category",
+      label: "North star",
+      collapsed: true,
+      link: { type: "doc", id: "north-star" },
+      items: [{ type: "doc", id: "north-star-board", label: "Board" }],
+    },
     project("edit-slice", "what edits disturb", [
       { label: "Paper", doc: "review" },
       { label: "Evidence", doc: "ledger" },

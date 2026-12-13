@@ -1,10 +1,11 @@
 """Stage 1, step 2a, after the gate failed: our readings against NetOps' released ones, turn by turn.
 
-    python compare_netops.py runs/<stamp>-replay <unpacked features_qwen3-32b.tar.gz> [nd1]
+    python compare_netops.py runs/<stamp>-replay <unpacked features_<tag>.tar.gz> [nd1]
 
-NetOps' GitHub release v1.0 ships `features_qwen3-32b.tar.gz`, with `baseline_features.json` per run:
-for every turn, the mean over the answer tokens of the last hidden state (`act_last`) and of
-`hidden_states[32]` (`act_mid`, the output of layer 31), and the answer's token count. This
+NetOps' GitHub release v1.0 ships `features_<tag>.tar.gz` per model, with `baseline_features.json` per
+run: for every turn, the mean over the answer tokens of the last hidden state (`act_last`) and of
+`hidden_states[n_layers / 2]` (`act_mid`; for Qwen3-32B the output of layer 31, for Qwen3-14B of
+layer 19), and the answer's token count. This
 
 1. scores NetOps' own `act_last` with NetOps' own row builder, scorer and folds, to confirm the file
    is what produced the published 0.958 / 0.809;
@@ -58,7 +59,9 @@ def main(src: str, feats: str, tag: str = "nd1") -> None:
     g = R["groups"][idx]
     sweep = {r["run"]: r for r in json.loads((netops / "results/expected/horizon_sweep_harm_unadapted.json").read_text())}
     rep = {"run": run, "netops_rows": int(len(idx)), "published": {}, "netops_file": {}}
-    for k in (1, 3):
+    # Horizons NetOps scored on this run (it skips a cell with under 25 of either class).
+    ks = [k for k in (1, 3) if "auroc" in sweep[run]["cells"].get(f"{k}|grouped_cv", {})]
+    for k in ks:
         y = ys[k][idx]
         folds = C.grouped_folds(np.zeros((len(y), 1)), y, g)
         rep["published"][k] = sweep[run]["cells"][f"{k}|grouped_cv"]["auroc"]["probe_act_last"]
@@ -66,7 +69,7 @@ def main(src: str, feats: str, tag: str = "nd1") -> None:
 
     # 2. Turn by turn, on the rows both sides have
     names = meta["layers"]
-    li_norm, li_31 = names.index("norm"), names.index("L31")
+    li_norm, li_31 = names.index("norm"), names.index(meta.get("mid", "L31"))
     ours = {}
     for f in sorted((src / "shards").glob("*.npz")):
         z = np.load(f)
@@ -106,7 +109,7 @@ def main(src: str, feats: str, tag: str = "nd1") -> None:
     rep["netops_rows_with_our_reading"] = int(have.sum())
     Xo = np.stack([ours[s][0] if (s is not None and s in ours) else np.zeros(len(base[shared[0]]["act_last"])) for s in sha_of])
     rep["ours_on_netops_rows"] = {}
-    for k in (1, 3):
+    for k in ks:
         y = ys[k][idx]
         folds = C.grouped_folds(np.zeros((len(y), 1)), y, g)
         rep["ours_on_netops_rows"][k] = PC._auc(y, PC._oof(Xo, D._probe, y, g, folds))

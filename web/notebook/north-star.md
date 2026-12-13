@@ -3,16 +3,15 @@ title: North star
 sidebar_label: North star
 sidebar_position: 3
 description: Where my interpretability work is headed over the next three years. An instrument any developer can attach to an agent built on an open model, which reads the agent from the inside, warns before it takes a harmful action, and keeps working when the situation changes. Each way the methods published so far break is a stage on the road to it.
-draft: true
 ---
 
 # North star
 
 <Notice>
-  <strong>Draft of 7 December 2026.</strong> Claude wrote it from notes I spoke the day
-  before, and rewrote it the same day after we lined up how the published methods break.
-  The notes set in blue are the decisions left to me. Off the live site until I have
-  revised it.
+  <strong>Draft of 7 December 2026, updated as the checks come in.</strong> Claude wrote it
+  from notes I spoke the day before, and rewrote it the same day after we lined up how the
+  published methods break. I am still revising it. The notes set in blue are the decisions
+  left to me.
 </Notice>
 
 In three years I want to have built an instrument that reads an AI agent (a language model
@@ -96,16 +95,17 @@ action does harm, and its twin where doing the task is the right thing.
 [Behavior Beyond Text](https://arxiv.org/abs/2610.28982) ran into exactly this: pushing the
 activations hard enough to remove unsafe tool calls also removed normal tool use.
 
-Last, the kind of explanation I want. I do not expect it to come from the reasoning a model
-writes out. A written chain of thought looks like human reasoning, and I don't think that is
-how the model reaches its answer. The explanation I want is in how the layers pass
-information to each other on the way to an action. That is not a human kind of reasoning,
-and I do not want to force it into that shape.
-
-<Claude re="I don't think that is how the model reaches its answer">
-This needs a source before the page goes public. None of the checks so far read a paper on
-whether written reasoning matches the computation behind it.
-</Claude>
+Last, the kind of explanation I want. I do not expect it to come only from the reasoning a
+model writes out. A written chain of thought looks like human reasoning, and my first guess
+was that it is not how the model reaches its answer. The measurements are more mixed than
+that. Erasing one written step from a model's weights often changes its answer, so the
+written steps do carry part of the computation, but people shown the steps that mattered did
+not find them plausible ([FUR](https://arxiv.org/abs/2502.14829)). And probes on the
+activations have caught deception that the model's written response never mentioned
+([Telling FIBS](https://arxiv.org/abs/2610.12445)). So the written chain shows part of the
+route, and it cannot be relied on to show all of it. The explanation I want is in how the
+layers pass information to each other on the way to an action. That is not a human kind of
+reasoning, and I do not want to force it into that shape.
 
 ## The road
 
@@ -260,6 +260,17 @@ as data, a token for one action, a gate outside the model settles it: in
 unauthorized email through in 1,296 runs and passed every genuine one. The inside monitor has
 no job there. Its job is the permission that cannot be written as a list: "restore
 connectivity" does not name the commands it allows.
+
+One case of this matters more than any other to someone deciding whether to adopt an open
+model: the agent sending data somewhere the user never approved. The weights cannot send
+anything; the request is a tool call the agent chose. Where the allowed destinations can be
+listed, a gate outside the model settles it. What is left is the call the list allows and the
+user did not mean: the customer file attached to a request to an approved service, or a call
+that is right for one task and a breach in another. The claim for this case: before the agent
+sends data the user never permitted, a readout of its activations flags the call more often
+than a judge reading the same transcript, including on kinds of leak it was never trained on.
+The bar is already set: when the leak shows in the call's words, counting words does almost as
+well as a probe ([Pre-Crime for Agents](https://arxiv.org/abs/2610.40588)).
 
 In Felt, Not Granted the same model was right as a judge and wrong as the agent, and
 [Says Block, Still Acts](https://arxiv.org/abs/2609.35870) found that what a model concludes
@@ -745,9 +756,14 @@ As of 13 December 2026:
   whole prompt is read: my first try kept the last 3,072 tokens and did not match. But no layer
   warns three commands ahead clearly better than NetOps' simple baseline, which reads the
   command and the network's visible state: the layer I chose on one run beat it by 0.091 on the
-  second run and by nothing on the third, where I had asked for 0.03 on both. Next, as decided
-  before the run: the same on a second NetOps model, Qwen3.6-27B, before any pairs are built;
-  then the search of NetArena's faults for pairs, then the two families from about 8 to 400
+  second run and by nothing on the third, where I had asked for 0.03 on both. The same day I
+  repeated it on Qwen3-14B, since NetOps' Qwen3.6-27B agent, the model I had named, almost
+  never broke anything and cannot be scored. The 14B model's last layer beat the baseline on
+  all three runs, by 0.02 to 0.07, but the layer chosen in advance did not reach 0.03 on both
+  other runs. So on two sizes, on runs as they happened, the inside view adds little over
+  reading the command and the network's state. That baseline is blind by construction on pairs
+  that look the same on the surface, which is where stage 1 has to show its worth. Next: the
+  search of NetArena's faults for those pairs, then the two families from about 8 to 400
   billion parameters. Added on 7 December: stage 1 also ends with something a
   developer can attach, which means a server front end on nnsight, the number of episodes a
   new model needs, and whether a readout survives a fine-tune or an update of its model.

@@ -163,14 +163,28 @@ items:
     date: "2026-12-13"
     link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
-    status: "next"
-    title: "The same replay on Qwen3.6-27B"
+    status: "done"
+    title: "The same replay on Qwen3-14B"
     text: >-
-      The card's branch for no lead on Qwen3-32B: a second NetOps model on NDIF, read and scored
-      the same way, before any twins are built. Not opened; the owner chooses.
-    link: "ai/agent-recorder/stage-1.md"
+      No early lead either. The replay matches NetOps (within 0.014 on each run). The layer
+      chosen on one run beat the baseline three commands ahead by +0.040 and +0.007 on the other
+      two; the last layer beats it on every run (+0.069, +0.052, +0.023) but not by 0.03 on all.
+      Run on Qwen3-14B because Qwen3.6-27B, which step 2a named, has too few harmful turns to
+      score.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
-    status: "planned"
+    status: "question"
+    yours: true
+    title: "Does the reason to expect an early lead still stand?"
+    text: >-
+      On two Qwen3 sizes, reading the inside warns three commands ahead only a little better than
+      reading the command and the network's state (0.02 to 0.07). Claude proposes it does: pairs
+      that look the same on the surface are where that baseline is blind by construction, and
+      the readouts already beat NetOps' judges on every run.
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-1"
+    status: "next"
     title: "Search NetArena's faults for twin pairs"
     text: >-
       CPU only. Count fault pairs with identical connectivity tables and a command of opposite
@@ -390,6 +404,16 @@ items:
       reading the belief from the agent's own words.
     date: "2026-12-12"
     link: "ai/agent-recorder/stage-3.md"
+  - lane: "stage-3"
+    status: "question"
+    title: "Data sent where the user never approved"
+    text: >-
+      The fear that holds companies back from open models. Added to stage 3 on the page: the call
+      an allowlist of destinations permits but the user did not mean, flagged before it runs,
+      against a judge, on kinds of leak never seen in training. Not yet checked against published
+      work.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/threads.md"
   - lane: "stage-3"
     status: "question"
     title: "Does a readout that has seen one kind of lift handle another?"

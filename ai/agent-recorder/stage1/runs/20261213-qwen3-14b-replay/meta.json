@@ -1,0 +1,21 @@
+{
+ "model": "Qwen/Qwen3-14B",
+ "tag": "qwen3-14b",
+ "layers": [
+  "L3",
+  "L7",
+  "L11",
+  "L15",
+  "L19",
+  "L23",
+  "L27",
+  "L31",
+  "L35",
+  "L39",
+  "norm"
+ ],
+ "mid": "L19",
+ "max_ctx": 0,
+ "netops": "/Users/saifulislam/code/netarena/verify-netops-agents",
+ "rows": 2644
+}

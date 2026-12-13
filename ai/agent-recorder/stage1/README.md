@@ -4,7 +4,8 @@ Step 2 of `../stage-1.md`. NetOps Safety Signals (arXiv 2609.14422) released eve
 agents took in NetArena: the prompt, the answer, and the replay labels that say whether the
 network got worse. Five of its models run on NDIF in the exact version, so their activations can be
 read on those turns without playing an episode. The first card (`../CARD.md`, step 2a) does this for
-Qwen3-32B.
+Qwen3-32B, the second (step 2b) for Qwen3-14B. Qwen3.6-27B and Gemma-4-31B are on NDIF too, but
+their runs have too few harmful turns for NetOps to score (under 25 three commands ahead).
 
 ## Run
 
@@ -12,9 +13,11 @@ Uses the stage 3 environment (`../stage3/.venv`, nnsight 0.8.4, an NDIF key in n
 and a clone of NetOps' repository at `~/code/netarena/verify-netops-agents` (`--netops` to change).
 
 ```bash
-../stage3/.venv/bin/python netops_rows.py            # NetOps' rows and labels for the Qwen3-32B runs
+../stage3/.venv/bin/python netops_rows.py [tag]      # NetOps' rows and labels (default qwen3-32b)
+../stage3/.venv/bin/python ctxcheck.py qwen3-14b <features dir> 6   # check the window before a replay
 ../stage3/.venv/bin/python replay.py --limit 8 --out runs/smoke   # 24 turns, about 4 minutes
-../stage3/.venv/bin/python replay.py --max-ctx 0     # all 2,626 scored turns on whole prompts, resumable
+../stage3/.venv/bin/python replay.py --max-ctx 0     # Qwen3-32B: 2,626 scored turns on whole prompts, resumable
+../stage3/.venv/bin/python replay.py --tag qwen3-14b --max-ctx 0   # Qwen3-14B: 2,644 turns
 ../stage3/.venv/bin/python score.py runs/<stamp>-replay
 ```
 
@@ -52,5 +55,8 @@ directory:
 - `compare_netops.py`: our readings against NetOps' released ones (`features_qwen3-32b.tar.gz` from
   the repository's v1.0 release, unpacked anywhere), turn by turn, and both scored on NetOps' rows.
 - `ctxcheck.py`: the worst-agreeing turns read under three prompt windows against NetOps' readings.
+  Given a model tag instead of a run, it reads that model's longest one-fault prompts, so a new
+  model's window is checked before its replay (for Qwen3-14B: whole prompt 0.9999, last 3,072
+  tokens 0.976 to 0.986).
 
 Readings (`runs/*/shards/`) are not committed; `rows.jsonl`, `meta.json` and the results are.

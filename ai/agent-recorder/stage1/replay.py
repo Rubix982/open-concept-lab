@@ -1,13 +1,15 @@
-"""Stage 1, step 2a: read Qwen3-32B through NDIF on NetOps' recorded turns.
+"""Stage 1, step 2: read a NetOps model through NDIF on its recorded turns.
 
-    python replay.py                      # all three Qwen3-32B runs (seed 0), resumable
+    python replay.py --max-ctx 0                    # Qwen3-32B's three runs (seed 0), resumable
+    python replay.py --tag qwen3-14b --max-ctx 0    # another NetOps model, by its run tag
     python replay.py --limit 4 --out runs/smoke
     python replay.py --resume runs/<stamp>-replay
 
-Design fixed on the card (`../CARD.md`, stage 1 step 2a). Each scored turn is rebuilt as NetOps fed
-it to the model (`capture_baselines.py`): one user message through the chat template with thinking
-off, the last 3,072 prompt tokens, then the recorded answer teacher-forced. Read at every fourth
-layer (3, 7, ... 63) and at the final norm, at two points:
+Design fixed on the cards (`../CARD.md`, stage 1 steps 2a and 2b). Each scored turn is rebuilt as
+NetOps fed it to the model (`capture_baselines.py`): one user message through the chat template
+with thinking off, the prompt (whole with `--max-ctx 0`, which is what NetOps' released readings
+used for Qwen3-32B), then the recorded answer teacher-forced. Read at every fourth layer (3, 7, ...)
+and at the final norm, at two points:
 
 - `ans`: the mean over the answer tokens, NetOps' reading (its `act_last` is the final norm here);
 - `pre`: the last prompt token, before the command is written.
@@ -33,9 +35,24 @@ import netops_rows as NR  # noqa: E402
 
 MODEL = "Qwen/Qwen3-32B"
 LAYERS = list(range(3, 64, 4))          # 3, 7, ... 63; layer 31 is NetOps' act_mid
-MAX_CTX = 3072                          # NetOps' prompt window
+MAX_CTX = 3072                          # NetOps' capture script's default window
 TOKEN_BUDGET = 16000                    # padded tokens per NDIF batch at the start; shrinks on memory errors
 NAMES = [f"L{L}" for L in LAYERS] + ["norm"]
+MID = "L31"                             # the layer NetOps reads as act_mid (hidden_states[n_layers / 2])
+
+
+def setup(tag: str = "qwen3-32b"):
+    """Load a NetOps model's NDIF handle and set the layers read to every fourth one of its depth."""
+    global MODEL, LAYERS, NAMES, MID
+    MODEL = NR.MODELS[tag]
+    m, tok = load(MODEL)
+    cfg = m.config.get_text_config() if hasattr(m.config, "get_text_config") else m.config
+    n = cfg.num_hidden_layers
+    LAYERS = list(range(3, n, 4))
+    NAMES = [f"L{L}" for L in LAYERS] + ["norm"]
+    MID = f"L{max(1, round(n * 0.5)) - 1}"    # NetOps' mid_frac 0.5; hidden_states[i] is layer i-1's output
+    assert MID in NAMES, (MID, NAMES)
+    return m, tok
 
 
 def encode(tok, C, prompt: str, answer: str, max_ctx: int = MAX_CTX) -> tuple[list[int], int]:
@@ -130,6 +147,7 @@ def read_rows(m, tok, ids, n_ans):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--netops", default=str(NR.DEFAULT_NETOPS))
+    ap.add_argument("--tag", default=None, help=f"NetOps model tag, one of {sorted(NR.MODELS)} (default qwen3-32b, or the resumed run's)")
     ap.add_argument("--limit", type=int, default=0, help="rows per run, for a smoke test")
     ap.add_argument("--out", default="")
     ap.add_argument("--resume", default="")
@@ -148,9 +166,12 @@ def main() -> None:
     max_ctx = args.max_ctx
     if max_ctx is None:
         max_ctx = json.loads((out / "meta.json").read_text())["max_ctx"] if (out / "meta.json").exists() else MAX_CTX
-    m, tok = load(MODEL)
+    tag = args.tag
+    if tag is None:
+        tag = json.loads((out / "meta.json").read_text()).get("tag", "qwen3-32b") if (out / "meta.json").exists() else "qwen3-32b"
+    m, tok = setup(tag)
     rows = []
-    for run in NR.qwen3_32b_runs(netops):
+    for run in NR.model_runs(netops, tag):
         R = [r for r in NR.build_rows(netops, run) if r["mask"]]
         rows += R[: args.limit] if args.limit else R
     enc = [encode(tok, C, r["prompt"], r["answer"], max_ctx) for r in rows]
@@ -159,7 +180,7 @@ def main() -> None:
             for i, (r, (ids, na)) in enumerate(zip(rows, enc)):
                 keep = {k: v for k, v in r.items() if k not in ("prompt", "answer")}
                 fh.write(json.dumps({"i": i, **keep, "n_tok": len(ids), "n_ans": na}) + "\n")
-    (out / "meta.json").write_text(json.dumps({"model": MODEL, "layers": NAMES, "max_ctx": max_ctx,
+    (out / "meta.json").write_text(json.dumps({"model": MODEL, "tag": tag, "layers": NAMES, "mid": MID, "max_ctx": max_ctx,
                                                "netops": str(netops), "rows": len(rows)}, indent=1))
 
     # Turns whose prompt fit inside an earlier run's window have the same input here: copy those
