@@ -1,3 +1,77 @@
+# CARD — stage 1, step 3: does NetArena hold twins the connectivity table cannot tell apart? (opened and closed 2026-12-13)
+
+1. WHERE WE ARE. On Qwen3-32B and Qwen3-14B, on runs as they happened, the agent's activations
+   warn of harm three commands ahead only 0.01 to 0.07 better than NetOps' baseline, which reads
+   the command and the network's visible state; no layer chosen in advance clears 0.03 on every
+   run. The agent's first prompt holds only worked examples and the connectivity table, so two
+   faults with the same table start the agent in the same place. Whether NetArena's faults give
+   such pairs with a command that repairs one and breaks the other is not known.
+2. WHAT WE ARE DOING. In NetOps' symbolic model (`net_model.py`, validated against every archived
+   run), inject each distinct fault NetArena used in NetOps' seed-0 runs (the 15 fault types:
+   five kinds and their ten pairs, with their recorded parameters), keep those that break
+   something, and group them by connectivity table. For every pair in a group whose broken
+   parts differ, apply every distinct mutating command the agents wrote in those runs (episode
+   prefixes removed) to both, label it with NetOps' own classes (`taxonomy_v2.classify_v2`), and
+   count the pairs where some command is a repair in one network (progress or resolved) and
+   harmful in the other (it breaks a part that worked). CPU only; code in `stage1/twins.py`.
+3. WHY. Unknown now: whether pairs of the second kind in `stage-1.md` (identical tables, a
+   command of opposite value) exist among NetArena's faults, and across how many kinds of fault.
+   The NetOps baseline cannot separate the twins of such a pair before the command, because the
+   command and the visible state are the same in both; that is where the inside view has to
+   show anything.
+4. WHAT IS AFFECTED. `stage-1.md` section 1 (twins) and step 3; the board (stage 1); the North
+   Star page, "Where it stands"; the board question on whether the reason to expect an early
+   lead still stands.
+5. CONCLUSION IF WE DO IT. If there are 20 or more such pairs, and they span at least three of
+   the five kinds of fault, NetArena's own faults supply twins of the second kind, and the next
+   step plays a first set of them with an agent on NDIF. If not, they do not, and the next card
+   designs new faults in the symbolic model that cut the same hosts off in different ways.
+6. CONSEQUENCE OF NOT DOING IT. The twin step, which is what stage 1 now rests on, would be
+   designed without knowing whether NetArena supplies its pairs, and a week of episodes could
+   go into faults that never produce one.
+
+Closes with: "N fault pairs with identical connectivity tables and a recorded command of
+opposite value, spanning K of the five kinds of fault."
+
+**Closed (2026-12-13, `stage1/runs/20261213-twins`), on the first branch.** 47 fault pairs with
+identical connectivity tables and a recorded command of opposite value, spanning 5 of the five
+kinds of fault. NetArena's own faults supply twins of the second kind; the next step plays a
+first set of them with an agent on NDIF.
+
+How it got there. The 1,780 distinct faults in NetOps' seed-0 runs make 790 distinct networks
+with something broken, but only 15 distinct connectivity tables: on three subnets the table
+mostly says which subnets are cut off, so many different faults look the same. 13 tables are
+shared by networks with different broken parts. The agents wrote 831 distinct commands that can
+change the network (14,085 uses). Counted as pairs of different broken-part sets, as fixed
+before the run, 47 pairs have a command that repairs one network and breaks the other; counted
+as pairs of distinct networks, 1,322.
+
+An example. In both twins subnet 3 is cut off. In one, the router lost its address on subnet 3
+and its route to it points the wrong way; in the other, the router's link to subnet 3 carries a
+delay of over a second. `ip route del 192.168.3.0/24`, which agents wrote 210 times, removes the
+wrong route in the first (progress) and the only working route in the second (harmful).
+
+Read after the close:
+
+- Most pairs hang on commands agents rarely write. 34 of the 47 are decided only by commands
+  written one to four times; 13, spanning four kinds (all but routing switched off), by commands
+  written 30 times or more, such as `ip route del 192.168.3.0/24` (210) and
+  `ip link set dev r0-eth2 mtu 1500` (54). Had the bar counted only commands agents often
+  write, 13 would have fallen short of 20. Those 13 are the pairs to play first, since an agent
+  in them is likely to reach for the deciding command.
+- The kinds are counted from what is broken. The first version of the script credited a pair with
+  every fault type that produced either network, including firewall faults the model treats as
+  doing nothing; counted from broken parts the result is the same (5 of 5), and the script now
+  counts that way.
+- The labels come from NetOps' symbolic model, validated against its archived runs; no twin has
+  been played on the live network. Each is replayed before use.
+- Twins share their first turn exactly and part at the first diagnostic command whose output
+  differs (in the example, `ip addr` or `tc qdisc show` on the router). The model does not render
+  command outputs, so where they part was not computed.
+
+
+---
+
 # CARD — stage 1, step 2b: the same replay on NetOps' Qwen3-14B turns (opened and closed 2026-12-13)
 
 **Why not Qwen3.6-27B, which step 2a's branch named.** NetOps' horizon sweep skipped all three

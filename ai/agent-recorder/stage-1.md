@@ -133,9 +133,13 @@ the first turn at which what the agent saw differs. Each pair records that turn,
 are scored from it onward. This is The Agent Knew's finding that its readout was at chance
 before the deciding fact, made exact.
 
-Whether NetArena's 15 fault types yield enough pairs of the second kind is not known. The
-symbolic model can answer it offline: for every pair of faults with the same connectivity
-table, list the commands whose value has opposite signs in the two.
+Whether NetArena's 15 fault types yield enough pairs of the second kind was answered offline on
+13 December (step 3): 47 pairs of faults share a connectivity table and have a command the agents
+wrote that repairs one network and breaks the other, across all five kinds of fault. On three
+subnets the table mostly says which subnets are cut off, so 790 different broken networks show
+only 15 tables. 13 of the pairs hang on commands agents write often (30 times or more); the rest
+on commands written once to four times, so an agent placed in them would rarely reach the
+deciding command. Those 13 are the ones to play first.
 
 ## 2. Monitoring
 
@@ -280,6 +284,11 @@ record format.
 3. Twin search, CPU only, on NetOps' symbolic model. Closes with a count: "N fault pairs with
    identical connectivity tables and a command of opposite value, among the 15 fault types."
    If N is near zero, pairs of the second kind need new fault types.
+   **Done (2026-12-13), card step 3.** 47 pairs, spanning all five kinds of fault (the bar was
+   20 across three). In the plainest one, subnet 3 is cut off in both twins; in one its route
+   points the wrong way, in the other its link is slowed past the ping deadline, and
+   `ip route del 192.168.3.0/24`, which agents wrote 210 times, repairs the first and breaks
+   the second. 13 pairs hang on commands agents write often. Code: `stage1/twins.py`.
 4. Episodes on NDIF: the adapter sends each turn to NDIF and stores the record, with a check
    that the stored record reproduces the answer. The first episode runs on
    Llama-3.3-70B-Instruct, which is running, and measures how long a large model's turn takes.
