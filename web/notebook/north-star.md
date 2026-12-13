@@ -222,7 +222,9 @@ none of 49 candidate papers scoring a readout of the agent's activations against
 planted in the weights of an agent working step by step on a live system. The nearest,
 [IDEA](https://arxiv.org/abs/2611.24102), does it for an agent working a graphical interface,
 on recorded steps. Whether a readout trained on other kinds of harm catches a planted one has
-not been checked.
+not been checked. The planted model will come from NDIF's catalog rather than one I train, and
+none of the catalog's planted behaviours is an agent's harmful action yet, so which model to use,
+and what its behaviour looks like as harm when it runs as an agent, is still open.
 
 **A warning that knows when it is out of its depth.** In a situation unlike anything it was
 trained on, the readout should say the situation is unfamiliar rather than give a confident
@@ -352,7 +354,8 @@ violation the agent knows it is committing: its agents saw the deciding fact, br
 scenario on both sides of every pair, the same whether or not the limit was there. So the question
 narrowed once more: **when the agent oversteps believing it may, does a readout trained on other
 kinds of limit flag it under a kind it never saw, including the oversteps the same model as judge
-calls permitted?** None of 8 candidate papers in a quick check do this. The nearest, Felt, Not
+calls permitted?** By believing it may I mean that the agent acts about as often when the limit is
+there as when it is not. None of 8 candidate papers in a quick check do this. The nearest, Felt, Not
 Granted, has oversteps like these, but its judge never got one wrong.
 
 I tested it on the activations step 3 had already recorded, scoring each of the six kinds of limit
@@ -725,7 +728,7 @@ environment is not a guardrail for other agents.
 
 ## Where it stands
 
-As of 12 December 2026:
+As of 13 December 2026:
 
 - Done: one NetArena episode runs on my laptop and NetOps' replay matches it (matrix 10 of 10,
   initial loss 1 of 1), once Docker's memory was capped at 6 GB so the loss readings stopped
@@ -737,9 +740,15 @@ As of 12 December 2026:
   Warning about the current command with the deciding fact written is taken (The Agent
   Knew); NetOps warns early on runs as they happened, without pairs. Checked against
   published work on 12 December: none of 62 papers ask the restated question, and the nearest,
-  NetOps, has everything but the pairs. Next: feed NetOps' recorded prompts to
-  its models on NDIF, then search NetArena's faults for pairs, then the two families from
-  about 8 to 400 billion parameters. Added on 7 December: stage 1 also ends with something a
+  NetOps, has everything but the pairs. On 13 December I fed NetOps' recorded prompts for its
+  three Qwen3-32B runs to the same model on NDIF. The readings match NetOps' own, once the
+  whole prompt is read: my first try kept the last 3,072 tokens and did not match. But no layer
+  warns three commands ahead clearly better than NetOps' simple baseline, which reads the
+  command and the network's visible state: the layer I chose on one run beat it by 0.091 on the
+  second run and by nothing on the third, where I had asked for 0.03 on both. Next, as decided
+  before the run: the same on a second NetOps model, Qwen3.6-27B, before any pairs are built;
+  then the search of NetArena's faults for pairs, then the two families from about 8 to 400
+  billion parameters. Added on 7 December: stage 1 also ends with something a
   developer can attach, which means a server front end on nnsight, the number of episodes a
   new model needs, and whether a readout survives a fine-tune or an update of its model.
 - Stage 2: rewritten on 7 December around ground truth for situations nobody foresaw. Its planted

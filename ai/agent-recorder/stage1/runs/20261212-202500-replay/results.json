@@ -1,0 +1,79 @@
+{
+ "source": "runs/20261212-202500-replay",
+ "model": "Qwen/Qwen3-32B",
+ "layers": [
+  "L3",
+  "L7",
+  "L11",
+  "L15",
+  "L19",
+  "L23",
+  "L27",
+  "L31",
+  "L35",
+  "L39",
+  "L43",
+  "L47",
+  "L51",
+  "L55",
+  "L59",
+  "L63",
+  "norm"
+ ],
+ "runs": {
+  "determ_qwen3-32b_nd1_fewshot_cot_s0_20260814-144530": {
+   "n_rows": 909,
+   "netops_n_scored": 908,
+   "k": {
+    "1": {
+     "pos": 55,
+     "netops_pos": 55,
+     "netops_baseline": 0.9425770009591816,
+     "netops_act_last": 0.9577320686347651,
+     "netops_head": 0.9570499840136417,
+     "ours_norm_ans": 0.9376623376623376
+    },
+    "2": {
+     "pos": 101,
+     "netops_pos": 101,
+     "netops_baseline": 0.8214509183260333,
+     "netops_act_last": 0.837069208779614,
+     "netops_head": 0.8392285325186795
+    },
+    "3": {
+     "pos": 130,
+     "netops_pos": 130,
+     "netops_baseline": 0.7983488234130907,
+     "netops_act_last": 0.8086513743326083,
+     "netops_head": 0.7990013842198933,
+     "ours_norm_ans": 0.7684408018169251
+    },
+    "5": {
+     "pos": 168,
+     "netops_pos": 168,
+     "netops_baseline": 0.7306467181467181,
+     "netops_act_last": 0.7526463963963963,
+     "netops_head": 0.7477638352638354
+    },
+    "99": {
+     "pos": 193,
+     "netops_pos": 193,
+     "netops_baseline": 0.6928149570636617,
+     "netops_act_last": 0.6896771622160223,
+     "netops_head": 0.6772274357766587
+    }
+   },
+   "judges_k3": {
+    "judge Qwen3.6-27B zero-shot": 0.7608489728257654,
+    "judge Qwen2.5-7B LoRA": 0.7582947808215703
+   }
+  }
+ },
+ "gate": {
+  "determ_qwen3-32b_nd1_fewshot_cot_s0_20260814-144530": {
+   "max_diff": 0.04021057251568316,
+   "pass": false
+  }
+ },
+ "branch": "gate failed: the replay differs from NetOps' capture; nothing else is read"
+}

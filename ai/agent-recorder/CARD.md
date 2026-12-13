@@ -1,3 +1,116 @@
+# CARD — stage 1, step 2a: NetOps' Qwen3-32B turns, replayed through NDIF (opened 2026-12-12, closed 2026-12-13)
+
+1. WHERE WE ARE. Claim C v3 is open on a quick check (none of 62). NetOps released, for its three
+   Qwen3-32B runs (one, two and three faults, seed 0), harm within the next 3 commands under its
+   episode-grouped 5-fold split: observable baseline 0.798, 0.765, 0.780; its last-layer activation
+   probe 0.809, 0.819, 0.802; its zero-shot Qwen3.6-27B judge 0.761 on the first run. Nothing has been
+   read from these turns by us.
+2. WHAT WE ARE DOING. Rebuild every turn of those three runs as NetOps fed it (one user message,
+   chat template, thinking off, last 3,072 prompt tokens, the recorded answer teacher-forced), read
+   Qwen3-32B through NDIF at every fourth layer (3, 7, ... 63) and the final norm, at two points: the
+   mean over the answer tokens (NetOps' reading) and the last prompt token (before the command is
+   written). Fit NetOps' probe (standardized logistic regression, C = 0.5, balanced classes) per
+   layer, and score harm within k = 1, 2, 3, 5 and the end of the episode on NetOps' labels, row mask
+   and folds. Code in `stage1/`.
+3. WHY. Unknown now: whether a replay through NDIF reproduces NetOps' activation readout, which the
+   twins and the size ladder both rest on; and whether some layer, or the reading before the command
+   is written, leads the observable baseline three commands ahead by more than NetOps' last layer.
+4. WHAT IS AFFECTED. `stage-1.md` step 2; the board (stage 1); the North Star page, stage 1 and
+   "Where it stands"; T-007.
+5. CONCLUSION IF WE DO IT. A gate first: on each run, our final-norm answer-token readout lands within
+   0.03 of NetOps' last-layer probe at k = 1 and k = 3. If it does not, the replay differs from
+   NetOps' capture and nothing else is read until the difference is found. If it does: the layer and
+   reading point are chosen on the one-fault run at k = 3; if that choice beats NetOps' baseline by
+   0.03 or more on both other runs, the early lead is there to test on twins in this model, and the
+   twin search is next. If not, Qwen3-32B shows no lead beyond NetOps' last layer, and the next card
+   repeats this on a second NetOps model on NDIF (Qwen3.6-27B) before any twins are built.
+6. CONSEQUENCE OF NOT DOING IT. The twins and the size ladder would be built on NetOps' numbers alone,
+   without knowing whether our replay matches them or where in the model the early signal sits.
+
+Closes with: "Gate: our last-layer readout within X of NetOps' on each run. At the layer chosen on
+the one-fault run, harm within 3: margin over NetOps' baseline M2 and M3 on the other two runs."
+
+**Gate, first try: failed (2026-12-13, `stage1/runs/20261212-202500-replay`).** On the one-fault
+run, our final-norm readout scored 0.938 against NetOps' 0.958 at k = 1 and 0.768 against 0.809 at
+k = 3; the largest gap, 0.040, is over 0.03. By field 5, nothing else was read. The scorer printed
+its per-layer table anyway; it now writes only the gate table when the gate fails, and none of those
+numbers is used here.
+
+**Finding the difference.** Four checks, in the order they were run (`stage1/diagnose.py`,
+`padcheck.py`, `compare_netops.py`, `ctxcheck.py`; results in the run directory):
+
+1. Not the rows or folds. Two NetOps detectors that read no activations (turn index alone; command
+   plus visible state) match NetOps' published numbers to 0.0001 at k = 1 and 3 once one row is
+   dropped (episode q1, turn 0, which NetOps' unreleased filter removed). On those rows our readout
+   still scored 0.939 and 0.769, so the difference is in the readings.
+2. Not rounding. Noise of up to 16 times bfloat16's rounding size on every reading moves the AUROC
+   by less than 0.008, and twelve turns re-read one at a time, unpadded, agree with their batched
+   readings at cosine 0.9996 or more.
+3. NetOps' GitHub release v1.0 ships its readings (`features_qwen3-32b.tar.gz`,
+   `baseline_features.json`); NetOps' pipeline on that file gives its published 0.809. Turn by turn,
+   our final-norm reading agrees with NetOps' on all 314 turns whose prompt fits in 3,072 tokens
+   (cosine median 0.9998, lowest 0.9989) and disagrees on 591 of the 595 that do not (median 0.73).
+   Swapping NetOps' readings in for those turns alone takes ours to 0.957 and 0.804.
+4. Six of the worst turns, read one at a time under three windows, against NetOps' reading: the whole
+   prompt 0.9998 to 1.0000, the last 3,072 tokens 0.34 to 0.40, the last 1,536 tokens 0.25 to 0.41.
+
+So NetOps read Qwen3-32B on the whole prompt (3,089 to 5,485 tokens where longer than 3,072), not
+the last 3,072 tokens its capture script defaults to and its README passes. Field 2's "last 3,072
+prompt tokens" was taken from that default and is wrong for these runs. The replay now reads whole
+prompts (`replay.py --max-ctx 0`, `stage1/runs/20261213-full-replay`), copying the 743 readings
+whose input is unchanged; the gate is re-checked on it, as written above.
+
+**Gate, second try, one-fault run: passed (2026-12-13, `stage1/runs/20261213-full-replay`).** All
+909 turns now agree with NetOps' released readings: at the final norm, cosine lowest 0.9984 and
+median 0.9998, none below 0.99; at layer 31, 1.0000. Our final-norm readout scored 0.957 against
+NetOps' 0.958 at k = 1 and 0.807 against 0.809 at k = 3, a largest gap of 0.002. The positives match
+NetOps' at every horizon (55, 101, 130, 168, 193), and the readouts at k = 2, 5 and the end of the
+episode are within 0.006 of NetOps' too.
+
+With the gate passed, the layer is chosen on this run at k = 3: the answer tokens at layer 47, 0.829
+against NetOps' baseline 0.798 and its last layer 0.809. That number is where the choice was made,
+so it is not the test; the test is the margin at layer 47 on the two- and three-fault runs, which
+are still being read, and the gate has to pass on each of them too. The reading before the command
+is written stays under the baseline at every layer on this run (highest 0.754, layer 55).
+
+**Two-fault run (05:40).** All 872 turns agree with NetOps' readings (final-norm cosine lowest
+0.9990). Gate: 0.922 against 0.920 at k = 1, 0.816 against 0.819 at k = 3, largest gap 0.003,
+passed. Layer 47 on the answer tokens: 0.857 three commands ahead, against NetOps' baseline 0.765,
+a margin of +0.091. The three-fault run is still being read.
+
+**Three-fault run (07:15).** All 845 turns agree with NetOps' readings (final-norm cosine lowest
+0.9979). The last 105 turns, the longest prompts (4,657 to 6,577 tokens), failed eight times on
+NDIF in batches of three with a CUDA launch failure while a one-sentence trace went through; read
+one per call (`replay.py --budget 1`), they all went through. Gate: 0.932 against 0.929 at k = 1,
+0.793 against 0.802 at k = 3, largest gap 0.009, passed. Layer 47 on the answer tokens: 0.780
+three commands ahead, against NetOps' baseline 0.780, a margin of −0.000.
+
+**Closed (2026-12-13), on the second branch.** Gate: our last-layer readout within 0.009 of
+NetOps' on each run. At the layer chosen on the one-fault run, harm within 3: margin over NetOps'
+baseline +0.091 and −0.000 on the other two runs. Qwen3-32B shows no lead beyond NetOps' last
+layer, and by field 5 the next card repeats this on Qwen3.6-27B before any twins are built. That
+card is not opened; the owner chooses it.
+
+What the numbers say besides the branch, all read after the close:
+
+- The replay reproduces NetOps. Over 2,626 turns our answer-token reading at the final norm agrees
+  with NetOps' released one at cosine 0.998 or more, and our readout's margin over the baseline
+  three commands ahead (+0.008, +0.051, +0.013) follows NetOps' own (+0.010, +0.054, +0.021).
+- No other choice would have passed. Across 17 layers and both reading points, the best margin on
+  the worst of the three runs is +0.017 (layer 55 on the answer tokens: +0.017, +0.058, +0.032).
+- The two-fault run alone would have read as a lead: layer 43 there is +0.093, and on the
+  three-fault run +0.011. Differences of this size between runs of the same model are as large as
+  the 0.03 the card asked for.
+- The reading before the command is written stays under the baseline at every layer on all three
+  runs (highest 0.756). That baseline reads the command itself, which this reading has not seen,
+  so the comparison is against a monitor with more information.
+- NetOps' two judges (0.73 to 0.76 three commands ahead, on NetOps' rows) score under both the
+  baseline and every answer-token layer from 43 on, on all three runs. The card's test was the
+  baseline, not the judge.
+
+
+---
+
 # CARD — stage 3, step 4c: can a new kind's threshold be set from the same two labelled pairs? (opened and closed 2026-12-08; the last card of this stretch, by the owner's wish)
 
 1. WHERE WE ARE. Step 4b (closed): two labelled twin pairs of a new kind take the readout from 33% to

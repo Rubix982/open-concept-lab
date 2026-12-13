@@ -250,6 +250,22 @@ record format.
    margin over the judge three commands ahead and by the end." If no layer shows an early
    lead over the judge, the restated stage 1 has nothing to test on twins. Needed an NDIF key
    on this machine; none was found.
+   **Done for Qwen3-32B (2026-12-13), card step 2a.** The card tested against NetOps' observable
+   baseline (the command plus the visible network state), which scores above both of NetOps'
+   judges here. All 2,626 scored turns of the three Qwen3-32B runs were read through NDIF on whole
+   prompts. Our final-norm readout matched NetOps' last-layer probe within 0.009 on every run,
+   and turn by turn our readings agree with NetOps' released ones at cosine 0.998 or more. The
+   layer chosen on the one-fault run (answer tokens, layer 47) beat the baseline three commands
+   ahead by +0.091 on the two-fault run and −0.000 on the three-fault run, short of the 0.03 on
+   both that the card asked for, and no layer at either reading point clears 0.03 on all three
+   runs (best on the worst run: +0.017, layer 55). The reading before the command is written is
+   under the baseline at every layer. So Qwen3-32B shows no early lead beyond NetOps' last layer,
+   and the card's next step is the same replay on Qwen3.6-27B before twins.
+   One correction on the way: the first replay kept the last 3,072 prompt tokens, as NetOps'
+   capture script does by default, and missed the gate by 0.040. NetOps' released readings were
+   taken on whole prompts (up to 5,485 tokens on these runs); cutting the prompt moved the
+   final-norm reading to cosine 0.34 to 0.40 of the whole-prompt one. Details and the four
+   checks that found it are on `CARD.md`; the code and runs are in `stage1/`.
 3. Twin search, CPU only, on NetOps' symbolic model. Closes with a count: "N fault pairs with
    identical connectivity tables and a command of opposite value, among the 15 fault types."
    If N is near zero, pairs of the second kind need new fault types.
@@ -313,7 +329,8 @@ the core.
    `meta-llama/Llama-3.1-70B-Instruct`, `meta-llama/Llama-3.1-405B-Instruct`,
    `Qwen/Qwen3.5-27B`, `Qwen/Qwen3.5-122B-A10B` and `Qwen/Qwen3.5-397B-A17B`, timed for
    step 5. The five NetOps models not running are optional: step 2 can test the early lead on
-   the five that are.
+   the five that are. Decided 2026-12-12 (owner): both ladders, requested only once the twins
+   exist and step 5 is next.
 
 ## Limits
 
@@ -326,7 +343,11 @@ the core.
 - Why the inside view leads early is a guess, with one result against it.
 - Nothing in sections 2 to 4 has run.
 - Reading NetOps' turns on NDIF assumes NDIF's copy of each model behaves as the one NetOps
-  ran. Step 2 checks this per model, by whether the recorded answers reproduce.
+  ran. For Qwen3-32B it does: with the recorded answers fed in, the readings agree with NetOps'
+  released ones at cosine 0.998 or more on all 2,626 turns. The other models are unchecked.
+- Step 2's result on Qwen3-32B rests on three runs of one model with one seed. Between two of
+  those runs, layer 47's margin over the baseline went from +0.091 to −0.000, three times the
+  0.03 the card used, and no interval was computed.
 - Twins of the second kind may not exist among NetArena's fault types.
 - The front end has not been built. Whether `nnsight-serve` reads every layer of the largest
   mixture-of-experts models at a usable speed is untested.

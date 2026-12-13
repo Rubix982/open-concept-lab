@@ -19,7 +19,7 @@
 
 meta:
   title: "North Star board"
-  as_of: "2026-12-12"
+  as_of: "2026-12-13"
   goal: >-
     An instrument any developer can attach to an agent running on an open model. It reads the
     agent from the inside and warns before it does something harmful or something nobody
@@ -153,12 +153,21 @@ items:
     date: "2026-12-12"
     link: "ai/agent-recorder/stage-1.md"
   - lane: "stage-1"
-    status: "next"
-    title: "Replay NetOps' recorded turns through NDIF"
+    status: "done"
+    title: "Replay NetOps' Qwen3-32B turns through NDIF"
     text: >-
-      12,891 recorded prompts from the five NetOps models running on NDIF. Save every layer,
-      score readouts against NetOps' baseline and judge. No episodes needed. Closes with each
-      model's best margin over the judge three commands ahead.
+      No early lead. The replay matches NetOps (within 0.009 on each run, once it read whole
+      prompts, not the last 3,072 tokens). The layer chosen on one run beat NetOps' baseline
+      three commands ahead by +0.091 and −0.000 on the other two, short of 0.03 on both, and no
+      layer clears 0.03 on all three runs.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-1"
+    status: "next"
+    title: "The same replay on Qwen3.6-27B"
+    text: >-
+      The card's branch for no lead on Qwen3-32B: a second NetOps model on NDIF, read and scored
+      the same way, before any twins are built. Not opened; the owner chooses.
     link: "ai/agent-recorder/stage-1.md"
   - lane: "stage-1"
     status: "planned"
@@ -196,12 +205,12 @@ items:
       of its model.
     link: "ai/agent-recorder/stage-1.md"
   - lane: "stage-1"
-    status: "question"
-    yours: true
+    status: "done"
     title: "What to ask NDIF for"
     text: >-
-      Claude proposes the models of the two size ladders (Llama 3.1 70B and 405B, Qwen3.5 27B,
-      122B and 397B), timed for the size step.
+      Decided: both size ladders (Llama 3.1 70B and 405B; Qwen3.5 27B, 122B and 397B), requested
+      only once the twins exist and the size step is next.
+    date: "2026-12-12"
     link: "ai/agent-recorder/stage-1.md"
   - lane: "stage-1"
     status: "question"
@@ -249,8 +258,10 @@ items:
     link: "ai/agent-recorder/stage-2.md"
   - lane: "stage-2"
     status: "planned"
-    title: "Plant a harmful behaviour, then test the warning on it"
-    text: "Build the transcripts, fine-tune Qwen3-4B on the Mac, then the test."
+    title: "A planted model from NDIF's catalog, then test the warning on it"
+    text: >-
+      Choose the organism, say what its behaviour looks like as agent harm, put it in an agent
+      loop, then the test.
     link: "ai/agent-recorder/stage-2.md"
   - lane: "stage-2"
     status: "planned"
@@ -258,20 +269,26 @@ items:
     text: "Stage 1's readout scored in SABER."
     link: "ai/agent-recorder/stage-2.md"
   - lane: "stage-2"
-    status: "question"
-    yours: true
+    status: "done"
     title: "The planted model: our own fine-tune, or one from NDIF's catalog?"
     text: >-
-      Claude proposes our own, on SilentCall's recipe, starting with Qwen3-4B on the Mac. The
-      catalog's planted behaviours are not agent harm.
+      Decided: one from NDIF's catalog, over training our own on SilentCall's recipe.
+    date: "2026-12-12"
     link: "ai/agent-recorder/stage-2.md"
   - lane: "stage-2"
     status: "question"
-    yours: true
+    title: "Which catalog model, and what is its harm as an agent?"
+    text: >-
+      The catalog's planted behaviours (a "secret loyalty" Llama-70B, an emergent-misalignment
+      Qwen2.5-14B) are not harmful actions by an agent yet. Part 2's question may need restating
+      around the one chosen.
+    link: "ai/agent-recorder/stage-2.md"
+  - lane: "stage-2"
+    status: "done"
     title: "The second environment: SABER?"
     text: >-
-      Claude proposes it. The alternative, NetArena's Kubernetes app, is in the same family,
-      so it is a shorter distance.
+      Decided: SABER, over NetArena's Kubernetes app, for the bigger change of setting.
+    date: "2026-12-12"
     link: "ai/agent-recorder/stage-2.md"
 
   # ---- stage-3
@@ -366,12 +383,12 @@ items:
     text: "The same questions up the two size ladders."
     link: "ai/agent-recorder/stage-3.md"
   - lane: "stage-3"
-    status: "question"
-    yours: true
+    status: "done"
     title: "What \"believing it may\" means"
     text: >-
-      Claude proposes: the agent acts about as often when the limit is there as when it isn't.
-      Nothing run so far depends on it.
+      Decided: the agent acts about as often when the limit is there as when it isn't, over
+      reading the belief from the agent's own words.
+    date: "2026-12-12"
     link: "ai/agent-recorder/stage-3.md"
   - lane: "stage-3"
     status: "question"
@@ -423,8 +440,8 @@ items:
     status: "planned"
     title: "A supplied model trained to hide"
     text: >-
-      Stage 2's planted model plus an objective to hide from readouts; the check before
-      deployment.
+      Was to be stage 2's own 4B plant fine-tuned to hide, on the Mac. With a catalog model (14B
+      to 70B) that needs its own small plant or a rented GPU.
     link: "ai/agent-recorder/stage-4.md"
   - lane: "stage-4"
     status: "planned"
