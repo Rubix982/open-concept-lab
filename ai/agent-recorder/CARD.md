@@ -1,3 +1,100 @@
+# CARD — stage 1, step 2b: the same replay on NetOps' Qwen3-14B turns (opened and closed 2026-12-13)
+
+**Why not Qwen3.6-27B, which step 2a's branch named.** NetOps' horizon sweep skipped all three
+of its Qwen3.6-27B runs: three commands ahead they hold 1, 13 and 6 harmful turns, under the 25 a
+cell needs, so nothing can be scored on that model. Step 2a's card named it without checking.
+Of NetOps' five models that NDIF serves, two can be scored on all three runs: Qwen3-14B and
+Qwen3-30B-A3B-Instruct-2507. On the second, NetOps' own last-layer probe already beats its
+baseline three commands ahead by 0.111, 0.159 and 0.123, so the test below would pass on
+NetOps' numbers alone. On Qwen3-14B the same margins are +0.073, +0.049 and +0.026, either side
+of the 0.03 the test asks for, and it is Qwen3-32B's family at under half the size. Chosen by
+Claude on 2026-12-13 while the owner was away ("continue on the remaining items in stage 1");
+the owner can overrule it.
+
+1. WHERE WE ARE. On Qwen3-32B the replay through NDIF matches NetOps (within 0.009), and the
+   layer chosen on the one-fault run beat NetOps' baseline three commands ahead by +0.091 and
+   −0.000 on the other two: no lead. NetOps' Qwen3-14B runs, three commands ahead: harmful
+   turns 73, 56, 69 of 909, 840, 892; baseline 0.735, 0.759, 0.775; last-layer probe 0.808,
+   0.808, 0.801; zero-shot Qwen3.6-27B judge 0.776, 0.754, 0.749. NetOps' 95% intervals on its
+   last layer's margin over the baseline are 0.004 to 0.140, −0.016 to 0.111 and −0.047 to
+   0.094, so the 0.03 bar sits inside each.
+2. WHAT WE ARE DOING. Step 2a's replay and scoring with only the model changed: every scored
+   turn of NetOps' three Qwen3-14B runs, whole prompts, chat template, thinking off, the
+   recorded answer teacher-forced, read through NDIF at every fourth layer (3, 7, ... 39) and
+   the final norm, at the mean over the answer tokens and at the last prompt token; NetOps'
+   probe per layer on NetOps' labels, rows and folds. Before the full run, six of the longest
+   turns are read under the whole prompt and under the last 3,072 tokens and compared with
+   NetOps' released readings, so the window is checked rather than assumed.
+3. WHY. Unknown now: whether Qwen3-32B's lack of an early lead over the baseline holds for the
+   same family at 14B, where NetOps' last layer is at or above the bar on two runs of three;
+   and whether the reading before the command is written does better in the smaller model.
+4. WHAT IS AFFECTED. `stage-1.md` step 2; the board (stage 1); the North Star page, "Where it
+   stands"; T-007; the field notes.
+5. CONCLUSION IF WE DO IT. The same gate: our final-norm answer-token readout within 0.03 of
+   NetOps' last-layer probe at k = 1 and k = 3 on each run (k = 3 alone on the two-fault run,
+   where one command ahead has 21 harmful turns and NetOps scored nothing). If it does not
+   pass, nothing else is read until the difference is found. If it passes: the layer and
+   reading point are chosen on the one-fault run at k = 3. If that choice beats NetOps'
+   baseline by 0.03 or more on both other runs, Qwen3-14B shows the early lead Qwen3-32B did
+   not, so the lead depends on the model, the twin search is next, and the twins are played
+   first on Qwen3-14B. If not, two sizes of Qwen3 show no lead beyond NetOps' last layer on
+   runs as they happened; the twin search is still next, since it runs on CPU and decides
+   whether the pairs exist at all, and the board asks the owner whether stage 1's reason for
+   expecting an early lead still stands.
+6. CONSEQUENCE OF NOT DOING IT. Step 2a's null would rest on one model, and the twins would be
+   built without knowing whether the lead NetOps' files show for some models survives a
+   replay and a layer chosen in advance.
+
+Closes with: "Gate within X on each run. At the layer chosen on the one-fault run, harm within
+3: margin over NetOps' baseline M2 and M3 on the other two runs."
+
+**Window, checked first (2026-12-13, `stage1/runs/20261213-window-qwen3-14b`).** NetOps'
+release v1.0 ships Qwen3-14B's readings too (`features_qwen3-14b.tar.gz`, checksum matched).
+The six one-fault turns with the longest prompts (5,304 to 5,674 tokens), read one at a time:
+against NetOps' final-norm reading, the whole prompt gives cosine 0.99989 to 0.99999 and the
+last 3,072 tokens 0.976 to 0.986; at the middle layer (19 here), 1.0000 against 0.993 to 0.996.
+NetOps read whole prompts for this model as well, so the replay does
+(`replay.py --tag qwen3-14b --max-ctx 0`, `stage1/runs/20261213-qwen3-14b-replay`).
+
+**One-fault run (11:50).** 910 scored turns (NetOps 909, the same one extra row as on
+Qwen3-32B), harmful three commands ahead 73, as NetOps'. All 910 agree with NetOps' readings
+(final-norm cosine lowest 0.9998; layer 19, 1.0000). Gate: 0.973 against 0.973 at k = 1, 0.805
+against 0.808 at k = 3, largest gap 0.003, passed. Chosen at k = 3: the answer tokens at layer
+35, 0.822 against NetOps' baseline 0.735 (where the choice was made, so not the test). The
+reading before the command is written stays under the baseline at every layer (highest 0.712,
+layer 35).
+
+**Two-fault run (12:45).** 841 turns, all agreeing with NetOps' readings (lowest cosine
+0.9999). Gate, k = 3 only as fixed above: 0.811 against 0.808, passed. Layer 35 on the answer
+tokens: 0.799 three commands ahead against NetOps' baseline 0.759, a margin of +0.040.
+
+**Three-fault run (13:00).** 893 turns, all agreeing with NetOps' readings (lowest cosine
+0.9998). Gate: 0.921 against 0.907 at k = 1, 0.797 against 0.801 at k = 3, largest gap 0.014,
+passed. Layer 35: 0.781 against NetOps' baseline 0.775, a margin of +0.007.
+
+**Closed (2026-12-13), on the second branch.** Gate: our last-layer readout within 0.014 of
+NetOps' on each run. At the layer chosen on the one-fault run, harm within 3: margin over
+NetOps' baseline +0.040 and +0.007 on the other two runs. Two sizes of Qwen3 show no lead beyond
+NetOps' last layer on runs as they happened. By field 5 the twin search is next, and the board
+asks the owner whether stage 1's reason for expecting an early lead still stands.
+
+Read after the close:
+
+- Qwen3-14B leans further toward a lead than Qwen3-32B did, without reaching the bar. Its final
+  norm beats the baseline on all three runs (+0.069, +0.052, +0.023, against +0.008, +0.051,
+  +0.013 on Qwen3-32B), and that is the best margin on the worst run of any layer or reading
+  point (the next is layer 39, +0.021). NetOps' own last layer: +0.072, +0.049, +0.027.
+- Again the layer chosen on one run did not hold: layer 35 led the one-fault run (+0.087) and
+  ranks fourth by its margin on each layer's worst run. On both models the final norm is as
+  good a choice as any.
+- The reading before the command is written stays under the baseline at every layer on all
+  three runs (highest 0.722), as on Qwen3-32B.
+- NetOps' judges three commands ahead (0.738 to 0.795) are under our final-norm readout on every
+  run, and under the baseline on two of three.
+
+
+---
+
 # CARD — stage 1, step 2a: NetOps' Qwen3-32B turns, replayed through NDIF (opened 2026-12-12, closed 2026-12-13)
 
 1. WHERE WE ARE. Claim C v3 is open on a quick check (none of 62). NetOps released, for its three

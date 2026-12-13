@@ -1,8 +1,9 @@
-"""Stage 1, step 2a: score the replayed readings against NetOps' own numbers.
+"""Stage 1, step 2: score the replayed readings against NetOps' own numbers.
 
     python score.py runs/<stamp>-replay
 
-Design fixed on the card (`../CARD.md`, stage 1 step 2a). For each Qwen3-32B run, on NetOps' rows,
+Design fixed on the cards (`../CARD.md`, stage 1 steps 2a and 2b). For each run of the model, on
+NetOps' rows,
 labels (harm within k) and episode-grouped folds (`_common.grouped_folds`), fit NetOps' probe
 (standardized logistic regression, C = 0.5, balanced classes) and pool its out-of-fold scores
 into one AUROC, as NetOps' horizon sweep does. Cells with fewer than 25 of either class are skipped,
@@ -152,13 +153,13 @@ def main(src: str) -> None:
         elif all(m >= MARGIN for m in margins.values()):
             branch = "lead: the chosen readout beats NetOps' baseline by 0.03 or more three commands ahead on both other runs"
         else:
-            branch = "no lead beyond NetOps' last layer on Qwen3-32B: repeat on a second NetOps model before twins"
+            branch = f"no lead beyond NetOps' last layer on {meta['model'].split('/')[-1]}"
     res["branch"] = branch
 
     (src / "results.json").write_text(json.dumps(res, indent=1, default=float))
     short = lambda r: r.split("_")[1] + " " + r.split("_")[2]
     f3 = lambda x: "—" if x is None else f"{x:.3f}"
-    L = [f"# Stage 1, step 2a: NetOps' Qwen3-32B turns replayed through NDIF ({src.name})", "",
+    L = [f"# Stage 1, step 2: NetOps' {meta['model'].split('/')[-1]} turns replayed through NDIF ({src.name})", "",
          f"Branch (card, fixed before the run): **{branch}**.", "",
          "## Gate: our final-norm readout on the answer tokens against NetOps' last-layer probe", "",
          "| Run | Rows (NetOps) | k = 1: ours / NetOps | k = 3: ours / NetOps | Largest gap | Pass |", "|---|---|---|---|---|---|"]

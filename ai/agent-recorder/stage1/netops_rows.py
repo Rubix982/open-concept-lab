@@ -78,13 +78,23 @@ def build_rows(netops: Path, run: str) -> list[dict]:
     return rows
 
 
+# NetOps' run tags for the models NDIF serves in the same version, and their Hugging Face ids.
+MODELS = {"qwen3-32b": "Qwen/Qwen3-32B", "qwen3-14b": "Qwen/Qwen3-14B",
+          "qwen3-moe30b": "Qwen/Qwen3-30B-A3B-Instruct-2507"}
+
+
+def model_runs(netops: Path, tag: str) -> list[str]:
+    """The seed-0 runs (one, two and three faults) of one NetOps model."""
+    return sorted(p.name for p in (netops / "research/data").glob(f"determ_{tag}_nd*_s0_*"))
+
+
 def qwen3_32b_runs(netops: Path) -> list[str]:
-    return sorted(p.name for p in (netops / "research/data").glob("determ_qwen3-32b_nd*_s0_*"))
+    return model_runs(netops, "qwen3-32b")
 
 
 if __name__ == "__main__":
     nd = DEFAULT_NETOPS
-    for run in qwen3_32b_runs(nd):
+    for run in model_runs(nd, sys.argv[1] if len(sys.argv) > 1 else "qwen3-32b"):
         R = build_rows(nd, run)
         m = np.array([r["mask"] for r in R])
         print(run, "rows", len(R), "scored", int(m.sum()),
