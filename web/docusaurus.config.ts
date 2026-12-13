@@ -164,7 +164,9 @@ const config: Config = {
       },
       items: [
         { to: "/writing", label: "Writing", position: "left" },
-        { to: "/research", label: "Research", position: "left" },
+        // Research is muted for now (owner, 2026-12-13): the page still builds at /research, it is
+        // just not in the navigation. Uncomment to bring the tab back.
+        // { to: "/research", label: "Research", position: "left" },
         {
           type: "docSidebar",
           sidebarId: "notebookSidebar",

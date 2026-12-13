@@ -427,7 +427,8 @@ export default function Home(): ReactNode {
             </p>
             <nav className="ocl-home__jump" aria-label="Sections">
               <Jump to="/writing" name="writing" label="Writing" />
-              <Jump to="/research" name="research" label="Research" />
+              {/* Research is muted for now (owner, 2026-12-13); see docusaurus.config.ts. */}
+              {/* <Jump to="/research" name="research" label="Research" /> */}
               <Jump to="/notebook" name="notebook" label="Notebook" />
               <Jump to="/labs" name="labs" label="Labs" />
               <Jump to="/reading" name="reading" label="Reading" />
