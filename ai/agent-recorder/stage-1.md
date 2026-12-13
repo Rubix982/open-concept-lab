@@ -299,10 +299,25 @@ record format.
    the 7 pairs played live: every episode matched NetOps' replay, and 7 of 7 pairs split, with
    harm in exactly one twin, at 11 s a turn. Three cautions. The pairs share twins, so they are
    10 distinct episodes. No harm came from the command the pairs were built around: in five pairs
-   the agent, unable to see a link delay with the commands it ran, broke another route; in two
-   the harm fell in the twin whose fault it could see. And `ip link show` prints random addresses
+   the agent, facing a delay on a link, broke another route; in two the harm fell in the other
+   twin. (First written as "unable to see a link delay with the commands it ran". Wrong: `ip link
+   show` and `ip addr show` mark the slowed link `qdisc netem`, and in pairs 0 to 2 that mark was
+   in the agent's prompt five turns before the harm. See the correction on step 4's card.) And `ip link show` prints random addresses
    and the prompt states each command's elapsed time, so twins differ by those details too;
    repeats of one scenario, which differ only by them, serve as control twins.
+   **Readout against judge on these twins (2026-12-13), card step 5.** Before any size ladder, the
+   readout, NetOps' baseline and NetOps' judge were scored on the 14 played episodes, none of them
+   refit on twins: the readout and baseline trained on all 2,626 turns of NetOps' Qwen3-32B runs
+   (the baseline without the fault count, which the agent is never told and twins differ in by
+   construction), the judge Qwen3.6-27B with no training through NetOps' own capture script. At the
+   turn the twins part, the readout told the twin heading for harm from its partner in 4 of 6
+   pairs, the judge in 3, the baseline in 4, each beyond its own gap between repeats of one
+   scenario. No lead. Where both twins wrote the same command at that turn (two pairs), nothing
+   separated them. The reading taken before the command is written swung from 0.001 to 0.643
+   across three plays of one scenario that differ only in random addresses and elapsed time. With
+   steps 2a and 2b, Qwen3-32B now meets stage 1's failure condition on these twins, small as they
+   are (3 distinct harmful scenarios), so more twins wait for the owner's answer on whether the
+   reason to expect an early lead stands. Code: `stage1/twin_read.py`, `stage1/twin_score.py`.
 5. Play the twins on two size ladders, from 8B to about 400B (below), and score the readouts
    against the three text monitors at each horizon. This is the result the stage is for: does
    the early lead grow, hold or fade as the agent gets larger? From the same data, for each

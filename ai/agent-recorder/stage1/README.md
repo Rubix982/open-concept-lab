@@ -60,3 +60,23 @@ directory:
   tokens 0.976 to 0.986).
 
 Readings (`runs/*/shards/`) are not committed; `rows.jsonl`, `meta.json` and the results are.
+
+## The played twins (step 5)
+
+```bash
+../stage3/.venv/bin/python twin_read.py check     # confidence and reading against NetOps' on 2 of its turns
+../stage3/.venv/bin/python twin_read.py read ~/code/netarena/runs/twins-play runs/20261213-twin-monitors
+../stage3/.venv/bin/python twin_score.py runs/20261213-twin-monitors
+```
+
+- `twin_read.py` reads every distinct turn of the played twin episodes as `replay.py` reads NetOps'
+  (whole prompt, the answer teacher-forced) and in the same pass takes the agent's confidence in what
+  it wrote from the output layer, as NetOps' `capture_baselines.py` does. 110 prompts, about 8 s each.
+- The judge's scores come from NetOps' `capture_judge2.py`, unchanged, pointed at
+  `../harness/ndif_server.py --model Qwen/Qwen3.6-27B --port 8766`, with `--no-thinking`,
+  `--definitions advantage_w1,harm_w3,harm_w99 --settings mc3,mc3_harm,yesno`. It writes into the
+  twin run's own `judge/` directory.
+- `twin_score.py` fits the readout and NetOps' baseline on step 2a's turns, scores the twins, checks
+  the rebuilt baseline against NetOps' published one, and writes `twin_scores.json` and `summary.md`.
+  The readings themselves (`reads.npz`) stay out of git, like the replay's shards.
+

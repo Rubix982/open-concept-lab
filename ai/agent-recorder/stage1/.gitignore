@@ -1,3 +1,5 @@
 __pycache__/
 runs/*/shards/
 *.log
+runs/*/reads.npz
+runs/*/reads.partial.jsonl

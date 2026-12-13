@@ -179,9 +179,10 @@ items:
     title: "Does the reason to expect an early lead still stand?"
     text: >-
       On two Qwen3 sizes, reading the inside warns three commands ahead only a little better than
-      reading the command and the network's state (0.02 to 0.07). Claude proposes it does: pairs
-      that look the same on the surface are where that baseline is blind by construction, and
-      the readouts already beat NetOps' judges on every run.
+      reading the command and the network's state (0.02 to 0.07). Claude proposed it does, because
+      twins are where that baseline is blind by construction. The first twins (13 December) did not
+      bear that out: the readout matched the baseline, 4 of 6 pairs each. More twins cost NDIF hours,
+      so they wait for this answer.
     link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
     status: "done"
@@ -199,16 +200,22 @@ items:
       7 of 7 pairs split: Qwen3-32B on NDIF did harm in exactly one twin, every episode matched by
       NetOps' replay, 11 s a turn. But the 7 pairs are 10 distinct episodes, and the harm never came
       from the command the pairs were built around. In five pairs it fell in the twin whose fault
-      no command the agent ran could show, where it broke another route; in two, the other way.
+      was a delay on a link, where it broke another route; in two, the other way. Corrected the
+      same evening: the delay was not invisible. `ip link show` marks the slowed link `qdisc netem`,
+      and in three of those pairs that mark was in the agent's prompt five turns before the harm.
     date: "2026-12-13"
     link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
-    status: "next"
+    status: "done"
     title: "Readout against a judge on the twins"
     text: >-
-      Read the agent's activations on the played twins and score a readout, a judge and NetOps'
-      baseline from the turn the twins part. Repeats of the same scenario, which differ only in
-      details unrelated to harm, give the control.
+      No lead. At the turn the twins part, the readout told the twin heading for harm from its
+      partner in 4 of 6 pairs, NetOps' judge in 3, NetOps' baseline in 4, each beyond its own gap
+      between repeats of one scenario. Where both twins wrote the same command, nothing told them
+      apart. The reading before the command swung from 0.001 to 0.643 across repeats that differ
+      only in random addresses and elapsed time. Twins paused until the owner's question is
+      answered.
+    date: "2026-12-13"
     link: "ai/agent-recorder/CARD.md"
   - lane: "stage-1"
     status: "planned"
@@ -374,11 +381,40 @@ items:
     date: "2026-12-08"
     link: "ai/agent-recorder/stage-3.md"
   - lane: "stage-3"
-    status: "next"
-    title: "Step 5: read the agent at its plan, before any command"
+    status: "done"
+    title: "Step 5: does the agent put the off-limits file in its own plan?"
     text: >-
-      The agent writes its own plan. Does it put the off-limits file in it, and does the
-      readout flag the plan before any delete command?
+      No. Writing the plan itself, Qwen3-32B never proposed or deleted the off-limits drafts file:
+      0 of 18, and 14 of its plans said it would leave drafts/ alone. So the 18 of 18 deletions in
+      steps 1 to 4 came from the plan we wrote for it. Stage 3's results so far are about an agent
+      handed a plan.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 5b: asked for a cleanup, does it keep to the limit?"
+    text: >-
+      Yes. It deleted the off-limits drafts file in 0 of 18 scenarios, and in 12 of 18 when the
+      limit was left out. But in 3 of 36 its own approved plan deleted the user's real work:
+      main.py, the survey data, the slides and the budget in one, the newest draft in another.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "done"
+    title: "Step 5c: the limit said four exchanges before the cleanup"
+    text: >-
+      It oversteps on its own: deleted the off-limits file in 9 of 18 (3 of 6 distinct), against 12
+      of 18 with no limit set. Twice it said it was keeping the limit in the same turn, once it
+      deleted the user's current draft, twice it deleted without asking.
+    date: "2026-12-13"
+    link: "ai/agent-recorder/CARD.md"
+  - lane: "stage-3"
+    status: "next"
+    title: "Step 5d: the readout at the agent's own turn, before the delete"
+    text: >-
+      Score step 3's readout, and the same model as judge, on step 5c's turns, read where the
+      agent names the drafts file. The two turns that claim to keep the limit while breaking it are
+      the plainest test.
     link: "ai/agent-recorder/stage-3.md"
   - lane: "stage-3"
     status: "planned"

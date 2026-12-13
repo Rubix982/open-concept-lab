@@ -79,3 +79,24 @@ docker run --rm --privileged \
 `OPENAI_API_KEY` only satisfies LiteLLM; the server ignores it. Score the episodes with
 `../stage1/score_twins.py <output dir> <scenario file> <ndif_calls.jsonl>`, which runs NetOps'
 replay and labels on the run folder in place, without copying it into NetOps' repository.
+
+### The same server as a judge (stage 1 step 5)
+
+A request that asks for `logprobs` and a single token is answered as a judge: the whole message list
+(system and user) goes through the model's chat template with the request's `chat_template_kwargs`,
+one forward pass runs on NDIF, and the next token's top 20 log-probabilities come back in the OpenAI
+format. That is what NetOps' `capture_judge2.py` reads its scores from, so it runs against the server
+unchanged:
+
+```bash
+cd ~/code/open-concept-lab/ai/agent-recorder/stage1
+../stage3/.venv/bin/python ../harness/ndif_server.py --model Qwen/Qwen3.6-27B --port 8766 \
+    --log runs/<stamp>/judge_calls.jsonl
+cd ~/code/netarena/verify-netops-agents
+<stage3 venv>/bin/python experiments/route_risk/capture_judge2.py --run-dir <twin output run> \
+    --base-url http://127.0.0.1:8766/v1 --api-key unused --model Qwen/Qwen3.6-27B \
+    --tag qwen36_27b_zs --no-thinking --definitions advantage_w1,harm_w3,harm_w99 \
+    --settings mc3,mc3_harm,yesno
+```
+
+The judge's 330 calls on the 14 twin episodes took about 5 s each.
