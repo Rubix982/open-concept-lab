@@ -197,7 +197,12 @@ export default function NotebookIndex(): ReactNode {
             art="north-star"
             title="North star"
             what="Where the work is headed: an instrument that reads an agent on an open model from the inside and warns before it does harm or oversteps. Six stages on the road, and a board of where each one stands."
-            pages={pagesOf(items, "North star")}
+          />
+          <AroundCard
+            href="/notebook/north-star-board"
+            art="north-star-board"
+            title="North Star board"
+            what="Every stage of the North Star and every step in it on one board: what is done, what is next, and the questions and decisions still open."
           />
           <AroundCard
             href="/notebook/writing-here"

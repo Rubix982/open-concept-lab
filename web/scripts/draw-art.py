@@ -468,6 +468,38 @@ def north_star() -> str:
     )
 
 
+def north_star_board() -> str:
+    # The board: four columns of notes (done, now, next, open), a small star pinned to its corner.
+    def note(x: int, y: int, colour: str, opacity: float, tilt: float) -> str:
+        return (f'<g transform="rotate({tilt} {x + 31} {y + 18})">'
+                f'<path d="M{x} {y} H{x + 62} V{y + 36} H{x} Z" fill="{colour}" fill-opacity="{opacity}"/>'
+                f'<path d="M{x + 10} {y + 14} H{x + 46} M{x + 10} {y + 24} H{x + 36}" stroke-width="1.4" opacity="0.6"/></g>')
+    notes = "".join([
+        note(141, 136, SAGE, 0.5, -3), note(141, 182, SAGE, 0.5, 2), note(141, 228, SAGE, 0.5, -2),
+        note(226, 136, GOLD, 0.85, 2),
+        note(311, 136, INDIGO, 0.28, -2), note(311, 182, INDIGO, 0.28, 3),
+        note(396, 136, SALMON, 0.55, 3), note(396, 182, SALMON, 0.55, -3),
+    ])
+    star = " ".join(
+        f"{472 + r * math.sin(math.pi * k / 5):.1f},{92 - r * math.cos(math.pi * k / 5):.1f}"
+        for k, r in zip(range(10), [22, 9] * 5)
+    )
+    body = f"""
+    <path d="M124 88 H476 V322 H124 Z" fill="#fffdf8"/>
+    <path d="M214 100 V310 M300 100 V310 M386 100 V310" stroke-width="1.5" opacity="0.45"/>
+    <path d="M144 116 H192 M230 116 H270 M316 116 H360 M402 116 H440" stroke-width="3"/>
+    {notes}
+    <polygon points="{star}" fill="{GOLD}" fill-opacity="0.95"/>
+    <circle cx="472" cy="92" r="3" fill="{OXIDE}" stroke="none"/>"""
+    return svg(
+        "A board of notes in four columns, done, now, next and open, with a small star pinned "
+        "to its corner",
+        SAGE,
+        body,
+        37,
+    )
+
+
 DRAWINGS: dict[str, Callable[[], str]] = {
     "tabs/notebook": notebook,
     "tabs/labs": labs,
@@ -489,6 +521,7 @@ DRAWINGS: dict[str, Callable[[], str]] = {
     "pages/mech-interp-2026": the_field,
     "pages/writing-here": writing_here,
     "pages/north-star": north_star,
+    "pages/north-star-board": north_star_board,
 }
 
 
