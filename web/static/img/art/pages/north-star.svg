@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="A road climbing past six marker stones toward a star, a small flag at the first stone">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.034" numOctaves="2" seed="31"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="32"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.05 0"/></filter>
+  </defs>
+  <rect width="600" height="400" fill="#f4f1ea"/>
+  <rect width="600" height="400" filter="url(#grain)"/>
+  <ellipse cx="300" cy="230" rx="220" ry="150" fill="#4338a8" opacity="0.24"/>
+  <g filter="url(#rough)" fill="none" stroke="#2b2a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M86 376 C196 336 128 280 236 258 S350 206 404 150" stroke-width="2.6"/>
+    <path d="M196 380 C300 340 238 290 314 268 S400 214 428 158" stroke-width="2.6"/>
+    <path d="M141 378 C248 338 183 285 275 263 C367 241 375 210 416 154" stroke-width="1.5" stroke-dasharray="7 9" opacity="0.55"/>
+    <circle cx="173" cy="363" r="10" fill="#7fa98a" fill-opacity="0.55"/>
+    <circle cx="214" cy="314" r="9" fill="#4338a8" fill-opacity="0.3"/>
+    <circle cx="256" cy="269" r="8" fill="#7fa98a" fill-opacity="0.55"/>
+    <circle cx="338" cy="240" r="7" fill="#4338a8" fill-opacity="0.3"/>
+    <circle cx="377" cy="208" r="6" fill="#7fa98a" fill-opacity="0.55"/>
+    <circle cx="405" cy="170" r="5" fill="#4338a8" fill-opacity="0.3"/>
+    <path d="M179 355 V318 L204 328 L179 338" stroke="#a4442f" fill="#e8836b" fill-opacity="0.6" stroke-width="2"/>
+    <polygon points="440.0,70.0 448.2,92.7 472.3,93.5 453.3,108.3 460.0,131.5 440.0,118.0 420.0,131.5 426.7,108.3 407.7,93.5 431.8,92.7" fill="#f2c46d" fill-opacity="0.9"/>
+    <path d="M440 48 V30 M494 84 l14 -8 M494 128 l14 8 M386 84 l-14 -8 M386 128 l-14 8" stroke="#f2c46d" stroke-width="2.6"/>
+  </g>
+</svg>

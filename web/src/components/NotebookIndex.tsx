@@ -182,6 +182,12 @@ export default function NotebookIndex(): ReactNode {
             what="Where work on model internals was judged this year, what each venue asked for, and which of those asks nothing here answers. Not a reading list."
           />
           <AroundCard
+            href="/notebook/north-star"
+            art="north-star"
+            title="North star"
+            what="Where the work is headed: an instrument that reads an agent on an open model from the inside and warns before it does harm or oversteps. Six stages on the road, and a board of where each one stands."
+          />
+          <AroundCard
             href="/notebook/writing-here"
             art="writing-here"
             title="Writing here"
