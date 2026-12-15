@@ -407,6 +407,12 @@
 
   .wide-panel .wp-head { grid-column: 1 / -1; }
 
+  /* The phone rule for this panel sits in the media block above, before the
+     base rule, and lost to it; repeated here so one column wins on a phone. */
+  @media (max-width: 640px) {
+    .wide-panel { grid-template-columns: 1fr; padding: 22px 18px 24px; }
+  }
+
   .wp-text p {
     font-size: 0.77rem;
     line-height: 1.88;
@@ -886,6 +892,12 @@
     border-bottom: 2px solid transparent;
   }
   #site-nav a:hover { color: var(--text); }
+  /* On a phone the links are wider than the screen: let the bar scroll sideways
+     rather than widen the page. */
+  @media (max-width: 640px) {
+    #site-nav { justify-content: flex-start; overflow-x: auto; max-width: 100vw; }
+    #site-nav ul { flex-shrink: 0; }
+  }
   #site-nav a.nav-active {
     color: var(--accent);
     border-bottom-color: var(--accent);

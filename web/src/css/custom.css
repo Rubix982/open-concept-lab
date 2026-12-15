@@ -9926,6 +9926,10 @@ a:hover > .ocl-home__featureCover {
   white-space: normal;
   /* The tip must never sit between the cursor and the link it describes. */
   pointer-events: none;
+  /* Not laid out until it is shown. A hidden tip still takes up layout space:
+     a reference near the right edge of a phone's line pushed the page ~240px
+     wider than the screen, so the page slid sideways and Safari zoomed it out. */
+  display: none;
   opacity: 0;
   transform: translateY(2px);
   transition: opacity 0.12s ease, transform 0.12s ease;
@@ -9946,20 +9950,39 @@ a:hover > .ocl-home__featureCover {
   background: var(--ocl-paper-raised);
   transform: rotate(45deg) translateY(2px);
   pointer-events: none;
+  display: none;
   opacity: 0;
   transition: opacity 0.12s ease, transform 0.12s ease;
 }
 
 [data-tip]:hover::after,
 [data-tip]:focus-visible::after {
+  display: block;
   opacity: 1;
   transform: translateY(0);
 }
 
 [data-tip]:hover::before,
 [data-tip]:focus-visible::before {
+  display: block;
   opacity: 1;
   transform: rotate(45deg) translateY(0);
+}
+
+/* The fade in, from the moment the tip is laid out; browsers without
+   @starting-style show it at once. */
+@starting-style {
+  [data-tip]:hover::after,
+  [data-tip]:focus-visible::after {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  [data-tip]:hover::before,
+  [data-tip]:focus-visible::before {
+    opacity: 0;
+    transform: rotate(45deg) translateY(2px);
+  }
 }
 
 /* Near the right edge of a column the bubble would run into the gutter, so a

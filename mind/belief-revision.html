@@ -758,6 +758,12 @@
   .s08-pside{width:96px;flex-shrink:0;border-left:1px solid rgba(111,207,151,.22);padding-left:12px;display:flex;align-items:center;opacity:0;transition:opacity .4s}
   .s08-pside.vis{opacity:1}
   .s08-pside-txt{font-family:'DM Mono',monospace;font-size:.67rem;color:rgba(111,207,151,.52);line-height:1.75}
+  @media (max-width: 680px){
+    .s08-map{flex-wrap:wrap;gap:12px}
+    .s08-axis{width:44px}
+    .s08-worlds{min-width:0}
+    .s08-pside{width:100%;border-left:0;border-top:1px solid rgba(111,207,151,.22);padding:10px 0 0}
+  }
   .s08-dots{display:flex;gap:7px;margin-bottom:16px}
   .s08-dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:background .28s}
   .s08-dot.da{background:var(--accent)}
