@@ -284,9 +284,9 @@ def report(S):
                                  ("object exact", [e["obj_ok_rate"] for e in b], "--s2"),
                                  ("edits that work", [e["edit_ok_rate"] for e in b], "--s3")],
                                 "facts planted in one checkpoint", ylabel="mean over trials"))
-        parts.append("<table><tr><th>N</th><th>trials</th><th>edits that work</th><th>precision@N</th><th>object exact</th><th>perplexity (base)</th></tr>"
+        parts.append('<div class="scroll">' + "<table><tr><th>N</th><th>trials</th><th>edits that work</th><th>precision@N</th><th>object exact</th><th>perplexity (base)</th></tr>"
                      + "".join(f'<tr><td>{e["size"]}</td><td>{e["trials"]}</td><td>{100*e["edit_ok_rate"]:.0f}%</td><td>{100*e["precision_at_N"]:.0f}%</td>'
-                               f'<td>{100*e["obj_ok_rate"]:.0f}%</td><td>{e["ppl"]:.2f} ({e["base_ppl"]:.2f})</td></tr>' for e in b) + "</table>")
+                               f'<td>{100*e["obj_ok_rate"]:.0f}%</td><td>{e["ppl"]:.2f} ({e["base_ppl"]:.2f})</td></tr>' for e in b) + "</table></div>")
     if "batch2" in S:
         b = S["batch2"]
         parts.append('<h3>5b · Held-out re-run with the subspace score</h3>'
@@ -297,12 +297,12 @@ def report(S):
                                 [("subspace score", [e["precision_subspace"] for e in b], "--s1"),
                                  ("fire strength", [e["precision_fire"] for e in b], "--s2")],
                                 "facts planted in one checkpoint", ylabel="mean over trials"))
-        parts.append("<table><tr><th>N</th><th>trials</th><th>precision@N fire (worst)</th><th>precision@N subspace (worst)</th>"
+        parts.append('<div class="scroll">' + "<table><tr><th>N</th><th>trials</th><th>precision@N fire (worst)</th><th>precision@N subspace (worst)</th>"
                      "<th>object right | found</th><th>perplexity (base)</th></tr>"
                      + "".join(f'<tr><td>{e["size"]}</td><td>{e["trials"]}</td>'
                                f'<td>{100*e["precision_fire"]:.0f}% ({100*e["precision_fire_min"]:.0f}%)</td>'
                                f'<td>{100*e["precision_subspace"]:.0f}% ({100*e["precision_subspace_min"]:.0f}%)</td>'
-                               f'<td>{100*e["obj_given_found_subspace"]:.0f}%</td><td>{e["ppl"]:.2f} ({e["base_ppl"]:.2f})</td></tr>' for e in b) + "</table>")
+                               f'<td>{100*e["obj_given_found_subspace"]:.0f}%</td><td>{e["ppl"]:.2f} ({e["base_ppl"]:.2f})</td></tr>' for e in b) + "</table></div>")
     if "basefree" in S:
         s = S["basefree"]
         parts.append('<h2>8 · No clean base at all</h2>'
