@@ -9955,11 +9955,16 @@ a:hover > .ocl-home__featureCover {
   transition: opacity 0.12s ease, transform 0.12s ease;
 }
 
+/* A tip coming out of display: none cannot transition, so the fade in is an
+   animation. It fades opacity only: some tips (the Unfinished calendar) place
+   themselves with their own transform, which a moving keyframe would fight.
+   @starting-style would do this too, but the site's CSS minifier drops it. */
 [data-tip]:hover::after,
 [data-tip]:focus-visible::after {
   display: block;
   opacity: 1;
   transform: translateY(0);
+  animation: ocl-tip-in 0.12s ease-out;
 }
 
 [data-tip]:hover::before,
@@ -9967,21 +9972,12 @@ a:hover > .ocl-home__featureCover {
   display: block;
   opacity: 1;
   transform: rotate(45deg) translateY(0);
+  animation: ocl-tip-in 0.12s ease-out;
 }
 
-/* The fade in, from the moment the tip is laid out; browsers without
-   @starting-style show it at once. */
-@starting-style {
-  [data-tip]:hover::after,
-  [data-tip]:focus-visible::after {
+@keyframes ocl-tip-in {
+  from {
     opacity: 0;
-    transform: translateY(2px);
-  }
-
-  [data-tip]:hover::before,
-  [data-tip]:focus-visible::before {
-    opacity: 0;
-    transform: rotate(45deg) translateY(2px);
   }
 }
 
