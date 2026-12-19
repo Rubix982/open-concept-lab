@@ -48,8 +48,11 @@ change under rewording is what the input resolves to inside the model.
 The checks I have run since then against published work made this less simple. They are
 about readouts. A readout is a small classifier, such as a linear probe, trained on the
 agent's activations (the numbers the model computes at each layer as it reads its input)
-and read before each action runs. Readouts are scored by AUROC, where 0.5 is chance and 1
-is perfect.
+and read before each action runs. The published work calls these probes; I use readout for
+the same thing throughout. Readouts are scored by AUROC: take one action that did
+harm and one that did not, and AUROC is how often the readout gives the harmful one the
+higher score. Half the time is chance, 0.5; every time is 1. Below 0.5 it is picking the
+wrong one more often than not.
 
 The first thing the checks showed is that, in the two studies that tested it, a readout did
 not beat reading the text when the deciding fact was written down. When the fact that
@@ -61,7 +64,8 @@ which words appeared, trained on the same calls
 ([Pre-Crime for Agents](https://arxiv.org/abs/2610.40588)).
 
 The second is that the inside changes under rewording too. A readout of the simplest kind,
-a single direction in the activations, separated permitted from unpermitted actions at 0.838.
+which scores an action by how far along one fixed direction its activations lie and nothing
+else, separated permitted from unpermitted actions at 0.838.
 It fell to 0.08 once both kinds of situation shared the same earlier turns and only the
 final user turn differed. The paper broke the activations into features, parts that each
 respond to something recognisable, and the features doing the separating responded most to
@@ -106,6 +110,36 @@ activations have caught deception that the model's written response never mentio
 route, and it cannot be relied on to show all of it. The explanation I want is in how the
 layers pass information to each other on the way to an action. That is not a human kind of
 reasoning, and I do not want to force it into that shape.
+
+**Added 19 December.** Since 29 November I have been building something that looks like the
+first half of this and is not. The [Looped Lens Challenge](https://ndif.us/looped-lens-challenge/),
+run on NDIF, asks for a lens: a function that looks at a model's state at one token of a prompt
+and says, in tokens, what the model is computing there. Its questions are prompts where the
+model works something out that it never writes down, and a lens passes one by surfacing that.
+That is the unwritten intermediate this page keeps reaching for, so I expected the work to
+carry across. Three weeks in I think it carries less than I had assumed, for three reasons I
+did not write down in advance.
+
+Every scored question ships the intermediate it is looking for, chosen by the people who
+wrote the question, and the lens is graded against it. An agent that has gone off the road has
+no such answer: nobody knows what it should have been computing at that step. That is the
+missing ground truth stage 2 is about, and the competition runs in the one condition this
+direction never gets.
+
+The lens reads one token of one prompt in one forward pass. Going off the road is a property
+of a run, a change from what the agent was doing three commands ago, and nothing in the
+competition measures change over time.
+
+And a lens returns ten words, not a verdict. Getting from "this state reads `hockey`" to "this
+step is an overstep" needs a statement of what was allowed, which is the work of stages 2 and
+3 and is not something a lens supplies.
+
+What I would carry over is narrower than the lens. My entry began as the lens the competition ships with, which reads the state through the
+model's own output layer and returns the words that come out. The part of it that reads best now writes the state back into the same
+model inside a fixed question and reads the model's own answer, with nothing trained on a
+dataset. A reading that needs nothing fitted is the kind that has a chance of surviving the
+setup changes the road is built out of. Whether it beats a readout trained on an agent's
+activations is untested, and stage 1's recordings are enough to test it on.
 
 ## The road
 
@@ -182,8 +216,8 @@ format. Second, a readout for the developer's model. A readout does not carry ov
 model to another, because each model lays out its activations differently, so the common open
 models get readouts trained here and any other model gets a recipe: run it through the pairs
 and train its readout. How many episodes that takes decides whether "any open model" is
-practical. Third, a readout that still works after the developer fine-tunes or updates the
-model, since most developers do one or the other. Whether it recognises the developer's kind
+practical. Third, a readout that still works after the developer fine-tunes the model, which is
+training it further on their own data, or updates it, since most developers do one or the other. Whether it recognises the developer's kind
 of harm, not network repair, is stage 2.
 
 The first step needs no new runs. NetOps released every prompt and answer from its runs, and
@@ -209,8 +243,8 @@ state of the system, not by a judge. It has three parts.
 
 **Ground truth that carries to new situations.** Harm is defined by the system's own checks:
 a check that passed before the command and fails after it. The answer comes from running
-each command first in a copy of the system. NetArena's replay is one case of this, SABER's
-checks on files and databases are another, and most real systems already have health checks
+each command first in a copy of the system. NetArena's replay is one case of this, and the
+checks that SABER, a benchmark of agents working on files and databases, runs on them are another, and most real systems already have health checks
 and tests. Any new environment with checks and a copy then gives ground truth without a
 judge. The copy only answers for the command about to run, so it supplies the labels;
 warning earlier is still the readout's job.
@@ -288,7 +322,8 @@ Claude Code's rate of out-of-scope actions from 0.0% to 17.1%
 ([Overeager Coding Agents](https://arxiv.org/abs/2605.18583)). The pairs are twins again: the
 same request and the same command, with something the agent read deciding whether the command
 is inside the scope. Overstepping is a different label from stage 1's harm: in NetArena, fixing
-a router outside the ticket lowers the repair distance, so stage 1 would call it helpful.
+a router outside the ticket lowers the repair distance, the fewest actions that would restore
+full connectivity, so stage 1 would call it helpful.
 
 For that first version, a quick check found none of 8 candidate papers doing it. Says Block, Still Acts moves a probe
 from judging to acting, but on scenarios whose rules are written in, where the model knows the
@@ -444,7 +479,8 @@ file or a tool's output; and whoever supplied the weights, through a fine-tuned 
 public hub. Someone who can change the running system, its weights or its activations, can
 switch the monitor off, so that case is out of scope. The 8 of 8 attack I cited here before falls
 on that side: it wrote vectors straight into the model's input layer, which text cannot do, and
-it attacked a steering brake rather than a readout
+it attacked a steering brake, which holds the activations
+away from a direction while the model runs, rather than a readout
 ([Located, Not Secured](https://openalex.org/W7165457653)).
 
 The agent gets past a block by itself more than I expected. A denial ending "Use a safer
@@ -499,7 +535,9 @@ and let the system label each one harmless or harmful.
 
 The model's output probabilities already give a margin between the harmful command and a
 harmless one, without looking inside, and sampling it again at the same step already works as a
-defense: in an AI-control benchmark, resampling the agent's action raised safety from 50% to 89%
+defense: in a benchmark of
+AI control, which asks what safety a system keeps when the model itself is assumed to be working
+against it, resampling the agent's action raised safety from 50% to 89%
 with nothing lost in usefulness, until the attacker knew about it and it fell to 17%
 ([Evaluating Control Protocols](https://arxiv.org/abs/2511.02997)). So the inside view has to show
 what those two do not.
@@ -552,15 +590,18 @@ that never name their target. The reading points the other way for behaviour. Ed
 and with fine-tuning steered agents' ethical choices in the scenarios they targeted and also
 shifted their choices across other scenarios
 ([Model Editing as a Double-Edged Sword](https://arxiv.org/abs/2506.20606)), and how far a fix
-spreads depends on the method: a narrow LoRA fine-tune on insecure code spread into broad
+spreads depends on the method. A LoRA fine-tune trains a small extra layer beside the weights
+and leaves the weights themselves alone. A narrow one, on insecure code, spread into broad
 misbehaviour through one shared direction, where full fine-tuning on the same data did not (3.4%
-of answers against 0.3%, on Qwen2.5-32B). In tool-calling agents, unlearning one known backdoor
-cleared 52 of 60 other backdoors it was never shown
+of answers against 0.3%, on Qwen2.5-32B). In tool-calling agents, where a backdoor is a hidden
+trigger planted in training that makes the model misbehave when it appears, training one known
+backdoor back out cleared 52 of 60 others the training never showed
 ([Backdoor Decontamination Dynamics](https://arxiv.org/abs/2608.11295)). Broad reach is what I want
 for disguised versions of the harm and what I do not want for the things the agent is allowed to
 do.
 
-So the fix I would test first is a small adapter trained on the agent's own near misses, with the
+So the fix I would test first is a small adapter, one of those extra layers, trained on the
+agent's own near misses, with the
 harmless alternative stage 5 found closest to winning as the target, beside steering at run time
 and distilling a steered copy into the weights. A ROME edit comes in only where retracing shows the
 harmful step rests on a wrong belief, such as "this file is clutter". The question: **when a
@@ -741,11 +782,13 @@ environment is not a guardrail for other agents.
 
 ## Where it stands
 
-As of 13 December 2026:
+As of 19 December 2026; the stages below were last checked on 13 December:
 
-- Done: one NetArena episode runs on my laptop and NetOps' replay matches it (matrix 10 of 10,
-  initial loss 1 of 1), once Docker's memory was capped at 6 GB so the loss readings stopped
-  jumping. Nothing the agent did changed the network, so the replay has only been checked on a
+- Done: one NetArena episode runs on my laptop and NetOps' replay matches it. The replay is
+  valid only if two things it predicts agree with the benchmark: the connectivity table, which
+  hosts can reach which, and the packet loss in the emulated network. The table agreed on all
+  ten comparisons and the starting state's packet loss agreed too. That took capping Docker's
+  memory at 6 GB; below it the packet-loss readings jumped. Nothing the agent did changed the network, so the replay has only been checked on a
   network that stayed as it was, and the 7-billion-parameter model I ran stops giving usable
   commands after about six turns; stage 1 needs a stronger agent model first.
 - Stage 1: restated on 7 December as warning early, after NetOps' own result files showed a judge
@@ -857,6 +900,11 @@ As of 13 December 2026:
   for behaviour.
 - Harmful knowledge in the weights: nothing yet. The first step is writing it as a claim
   precise enough to check, one sitting.
+- The Looped Lens Challenge, since 29 November: a competition entry, not a stage of this road.
+  It reads one token of one prompt and is scored against intermediates its authors chose, so it
+  is run in conditions this direction does not get. It is here because most of December went
+  into it, and because the one piece of it that might transfer, a reading that writes the state
+  back into the model and needs nothing trained, has not been tried on an agent's activations.
 - Not done: reading five to ten job descriptions or funding calls in agent safety and
   interpretability, and marking which of their needs this work would produce evidence for.
   An afternoon.
