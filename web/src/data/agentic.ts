@@ -91,6 +91,45 @@ export const AGENTIC: Agentic[] = [
 !!  What did you price and then not do?
       about a week — rewriting the probes is the work, scoring is hours.`,
   },
+  {
+    name: "scooping",
+    title: "scooping",
+    what:
+      "A method, a command-line tool and a skill for deciding whether a research direction " +
+      "has already been done. It writes the idea down as the claim a paper would make, in " +
+      "four parts, before any search; judges each close paper from its methods section; and " +
+      "ends with a count rather than a verdict. Three of its ten checks came back taken, which " +
+      "is the outcome it exists to produce as readily as the other one.",
+    blurb:
+      "Decides whether a research direction has already been done, and ends with a count " +
+      "anyone can rerun rather than an opinion.",
+    where: "github.com/Rubix982/scooping",
+    since: "27 November 2026",
+    kind: "Checks prior art",
+    plain:
+      "Tells me whether my research idea has already been published, with the searches and " +
+      "the reasoning left on disk so someone can disagree with them.",
+    agent:
+      "Writes the claim in four parts before searching, runs and logs every query across five " +
+      "paper sources, reads the methods section of each close paper, and asks the owner when a " +
+      "verdict turns on how a part was worded.",
+    forYou:
+      "An answer with its working attached. Instead of \u201cI think this is novel\u201d you get " +
+      "\u201cof 62 candidates judged, 0 meet all four parts\u201d, and the 62 are on disk.",
+    use: "git clone https://github.com/Rubix982/scooping ~/code/scooping\ncd ~/code/scooping\npython3 -m venv .venv && .venv/bin/pip install -r requirements.txt\nln -s ~/code/scooping/skill/scoop-check ~/.claude/skills/scoop-check",
+    useNote:
+      "The skill calls the CLI at ~/code/scooping/bin/scope, so clone it there. No API keys.",
+    sample: `$ bin/scope status destructive-action-probe
+
+'destructive-action-probe': 52 queries (1045 results), 1005 papers seen,
+  62 judged, 943 not judged; KB holds 10333 papers
+  v1: overlaps 3
+  v1: same 2
+  v2: different 25
+  v2: overlaps 23
+  v3: different 8
+  v3: overlaps 10`,
+  },
 ];
 
 // Files an agent reads before it starts work. They live in their own public repos, so

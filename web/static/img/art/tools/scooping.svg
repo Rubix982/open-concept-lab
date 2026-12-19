@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="A claim card with four slots, three ticked and the fourth crossed: a paper takes a claim only on all four">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.034" numOctaves="2" seed="73"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="74"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.05 0"/></filter>
+  </defs>
+  <rect width="600" height="400" fill="#f4f1ea"/>
+  <rect width="600" height="400" filter="url(#grain)"/>
+  <ellipse cx="300" cy="210" rx="220" ry="150" fill="#4338a8" opacity="0.24"/>
+  <g filter="url(#rough)" fill="none" stroke="#2b2a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M176 112 H402 V330 H176 Z" fill="#fffdf8"/>
+    <path d="M190 100 H416 V318" opacity="0.4"/>
+    <path d="M204 150 H228 V174 H204 Z M204 196 H228 V220 H204 Z M204 242 H228 V266 H204 Z M204 288 H228 V312 H204 Z" stroke-width="2"/>
+    <path d="M248 162 H372 M248 208 H356 M248 254 H378 M248 300 H340" stroke-width="1.6" opacity="0.55"/>
+    <path d="M208 162 l6 7 l11 -13 M208 208 l6 7 l11 -13 M208 254 l6 7 l11 -13" stroke="#7fa98a" stroke-width="2.8"/>
+    <circle cx="216" cy="300" r="20" fill="#a4442f" fill-opacity="0.18"/>
+    <path d="M207 291 l18 18 M225 291 l-18 18" stroke="#a4442f" stroke-width="3.2"/>
+  </g>
+</svg>

@@ -659,6 +659,21 @@ def tool_bearing() -> str:
     return svg("A compass whose needle points a little off the dashed course: a measured direction, and the drift from it", GOLD, body, 61)
 
 
+def tool_scooping() -> str:
+    # Four slots, three matched and one not, is the whole verdict rule in one shape: a paper
+    # takes the claim only on all four. The crossed slot is drawn LAST and largest so the eye
+    # lands on the reason this paper did not take it, which is what a reader of a check wants.
+    body = f"""
+    <path d="M176 112 H402 V330 H176 Z" fill="#fffdf8"/>
+    <path d="M190 100 H416 V318" opacity="0.4"/>
+    <path d="M204 150 H228 V174 H204 Z M204 196 H228 V220 H204 Z M204 242 H228 V266 H204 Z M204 288 H228 V312 H204 Z" stroke-width="2"/>
+    <path d="M248 162 H372 M248 208 H356 M248 254 H378 M248 300 H340" stroke-width="1.6" opacity="0.55"/>
+    <path d="M208 162 l6 7 l11 -13 M208 208 l6 7 l11 -13 M208 254 l6 7 l11 -13" stroke="{SAGE}" stroke-width="2.8"/>
+    <circle cx="216" cy="300" r="20" fill="{OXIDE}" fill-opacity="0.18"/>
+    <path d="M207 291 l18 18 M225 291 l-18 18" stroke="{OXIDE}" stroke-width="3.2"/>"""
+    return svg("A claim card with four slots, three ticked and the fourth crossed: a paper takes a claim only on all four", INDIGO, body, 73)
+
+
 def tool_harness() -> str:
     body = f"""
     <path d="M70 280 H530" stroke-width="3"/>
@@ -781,6 +796,7 @@ DRAWINGS.update({
     "steps/who-loop": who_loop,
     "steps/who-person": who_person,
     "tools/bearing": tool_bearing,
+    "tools/scooping": tool_scooping,
     "tools/harness": tool_harness,
     "tools/practice": tool_practice,
     "tools/dotclaude": tool_dotclaude,
