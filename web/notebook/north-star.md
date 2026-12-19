@@ -27,6 +27,44 @@ what it is allowed to do, when someone is trying to get past it.
 That last part is where the methods published so far break. Each way they break is a stage
 on the road to the instrument, and the road below is made of them.
 
+## In short
+
+I am building an instrument that reads an AI agent, a language model that acts on a system
+through tools, from the inside while it works, and warns before it does something harmful or
+something nobody permitted. Any developer running an agent on an open model, one whose weights
+anyone can download and run, should be able to attach it without changing the agent.
+
+Why read the inside rather than the text the agent reads. A readout, a small classifier trained
+on the numbers the model computes as it goes, its activations, knows nothing the transcript
+does not contain, because those numbers are computed from that text. Its one advantage over a
+separate model reading the same transcript is that it knows what *this* model, with these
+weights, is about to do. That is a narrow advantage, and finding where it is real is most of
+the work.
+
+The road is six stages, in the order the published methods break. Warn a few commands early
+(1). Get ground truth where nobody built any (2). Catch an overstep the agent believes is
+allowed (3). Survive someone pushing back (4). Name the harmless thing it could have done
+instead (5). Fix it without breaking what the agent is allowed to do (6). Each stage says in
+advance what would kill it, so each can fail on its own and still leave something behind.
+
+Where it stands on 19 December 2026, and the two results point opposite ways. **Stage 1 came
+back null:** on two model sizes, warning three commands ahead did almost nothing that reading
+the command and the network's state did not already do, including on the pairs of
+near-identical situations built so that the baseline is blind. **Stage 3 came back positive:**
+a readout on the agent's acting activations was right on 35 of the 48 oversteps that the same
+model, asked as a judge, waved through, and reached 88% of the judge's misses at 17% false
+alarms once each kind of limit had two labelled examples.
+
+The guess that joins them, written down on 19 December and not yet checked against published
+work: **the inside view pays where the deciding fact needs inference that a text monitor has to
+redo and gets wrong, and not where that fact is written plainly enough for a monitor to read
+it.** Stage 1's emulated network shows a monitor everything it needs. Stage 3's file sandbox
+makes it work out whether a limit said four exchanges ago covers this file, and the judge gets
+that wrong more than half the time.
+
+What would end the whole direction: stage 1 showing the inside adds nothing to the alert, stage
+5 finding no harmless option inside the model, and stage 6 finding no fix that holds.
+
 ## Where it came from
 
 For the past two weeks I kept circling one idea: an analysis of what a model does when a
