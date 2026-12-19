@@ -3,11 +3,6 @@ knowledge-editing:
   permalink: /knowledge-editing
   description: Weight-level edits to what a model believes — ROME, MEMIT, and what they disturb.
 
-edit-slice:
-  label: edit-slice
-  permalink: /edit-slice
-  description: Measuring directional propagation of weight edits against a decidable oracle.
-
 method:
   label: Method
   permalink: /method

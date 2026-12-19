@@ -3,10 +3,10 @@ import path from "node:path";
 import { load as parseYaml } from "js-yaml";
 import {
   DEFAULT_PARSE_FRONT_MATTER,
-  createExcerpt,
   parseMarkdownFile,
 } from "@docusaurus/utils";
 import type { LoadContext, Plugin } from "@docusaurus/types";
+import { proseExcerpt } from "./excerpt";
 
 export type PaperStatus = "read" | "skimmed" | "to-read";
 export type Relevance = "high" | "medium" | "low";
@@ -520,7 +520,7 @@ async function loadWriting(
           summary:
             (typeof fm.standfirst === "string" && fm.standfirst) ||
             (typeof fm.description === "string" && fm.description) ||
-            createExcerpt(content) ||
+            proseExcerpt(content) ||
             "",
           status: typeof fm.status === "string" ? fm.status : undefined,
           project: typeof fm.project === "string" ? fm.project : undefined,

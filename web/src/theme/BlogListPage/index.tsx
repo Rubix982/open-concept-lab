@@ -63,8 +63,8 @@ function BlogListPageMetadata(props: Props): ReactNode {
 }
 
 // Cards are shown a batch at a time; the next batch appears as the reader nears the end of
-// the grid, so nothing has to be pressed. Three rows of three on a wide screen.
-const BATCH = 9;
+// the grid, so nothing has to be pressed. Twelve fills whole rows at three columns or four.
+const BATCH = 12;
 
 /** How many of `total` to show, growing by a batch whenever `sentinel` comes near the screen. */
 function useGrowing(total: number, resetKey: string): [number, React.RefObject<HTMLDivElement>] {

@@ -5337,6 +5337,25 @@ body,
   max-width: 76rem;
 }
 
+/* The writing index is a grid of cards, not a column of prose, so on a wide
+   screen it takes the width the reading pages leave as margin: up to 120rem,
+   and from 1500px a fourth column, each card still at least 18rem wide. Below
+   that the grid keeps its three-column rule. Scoped to this page; the notebook
+   index wears the same shell at its own width. */
+html.blog-list-page .ocl-article {
+  max-width: 120rem;
+}
+
+html.blog-list-page .ocl-index.ocl-garden {
+  max-width: none;
+}
+
+@media (min-width: 1500px) {
+  html.blog-list-page .ocl-garden__grid {
+    columns: 4 18rem;
+  }
+}
+
 .ocl-garden__head {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -11719,6 +11738,20 @@ a:hover > .ocl-home__featureCover {
 
   .ocl-making__line {
     font-size: 0.8rem;
+  }
+}
+
+/* Just above the width where the bar collapses into its menu button, the tab
+   sits far enough right that even the narrower panel, centred on it, ran past
+   the window: hidden, it still pushed the page about 55px wider than a
+   1024px screen, and open, it was cut off. Here it hangs left of its tab. */
+@media (min-width: 997px) and (max-width: 1100px) {
+  .ocl-making__panel {
+    transform: translate(-70%, 6px);
+  }
+
+  .ocl-making__panel[data-open="true"] {
+    transform: translate(-70%, 0);
   }
 }
 
