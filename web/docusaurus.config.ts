@@ -2,6 +2,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkPaperRefs from "./plugins/remark-paper-refs.mjs";
+import { proseExcerpt } from "./plugins/excerpt";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 
@@ -125,6 +126,17 @@ const config: Config = {
           // The /writing cards summarise from the standfirst or the first
           // paragraph, never from a truncation marker, so a missing one is fine.
           onUntruncatedBlogPosts: "ignore",
+          // A post's card and its search description come from its first
+          // paragraph. Docusaurus's own excerpt keeps the text inside a note
+          // and drops the phrase it hangs on, so rebuild it from the prose.
+          processBlogPosts: async ({ blogPosts }) =>
+            blogPosts.map((post) => {
+              if (post.metadata.frontMatter.description) return post;
+              const description = proseExcerpt(post.content);
+              return description
+                ? { ...post, metadata: { ...post.metadata, description } }
+                : post;
+            }),
         },
         theme: {
           customCss: "./src/css/custom.css",

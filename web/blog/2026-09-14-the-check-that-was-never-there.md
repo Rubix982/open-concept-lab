@@ -2,7 +2,7 @@
 slug: the-check-that-was-never-there
 title: "The check that was never there"
 authors: [saif]
-tags: [lab-notes, knowledge-editing, edit-slice, method]
+tags: [lab-notes, knowledge-editing, method]
 date: 2026-09-14
 standfirst: >
   I withdrew a claim because I thought a benchmark already handled it. Then I read
