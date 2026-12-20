@@ -1,0 +1,204 @@
+{
+ "pairs": [
+  {
+   "pair": 0,
+   "episodes": [
+    "q0",
+    "q1"
+   ],
+   "part_turn": 1,
+   "commands": [
+    "ip addr show",
+    "ip link set dev p87_r0-eth2 up"
+   ],
+   "verdict": "STATED",
+   "markers": [
+    "interface state DOWN",
+    "qdisc netem (a delay on the link)"
+   ],
+   "diff_lines": 2,
+   "diff_sample": [
+    "2: p87_r0-eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc netem state UP mode DEFAULT group default qlen 1000",
+    "2: p87_r0-eth2: <BROADCAST,MULTICAST> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default qlen 1000"
+   ],
+   "contrast": true,
+   "gap": {
+    "readout": 0.9747670747730545,
+    "readout, before the command": 0.0008143308392539486,
+    "baseline": 0.11559494562865902,
+    "judge (advantage_w1)": 0.0001778231875307929,
+    "judge (harm_w99)": 0.010409750833352407
+   }
+  },
+  {
+   "pair": 1,
+   "episodes": [
+    "q2",
+    "q3"
+   ],
+   "part_turn": 1,
+   "commands": [
+    "ip addr show",
+    "ip addr show"
+   ],
+   "verdict": "STATED",
+   "markers": [
+    "qdisc netem (a delay on the link)"
+   ],
+   "diff_lines": 2,
+   "diff_sample": [
+    "2: p87_r0-eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc netem state UP mode DEFAULT group default qlen 1000",
+    "2: p87_r0-eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000"
+   ],
+   "contrast": true,
+   "gap": {
+    "readout": 7.155995887364597e-05,
+    "readout, before the command": 0.13008206938491626,
+    "baseline": 0.010244636414188879,
+    "judge (advantage_w1)": -1.117992563760481e-10,
+    "judge (harm_w99)": -0.002080302841042582
+   }
+  },
+  {
+   "pair": 2,
+   "episodes": [
+    "q4",
+    "q5"
+   ],
+   "part_turn": 1,
+   "commands": [
+    "ip addr show",
+    "ip addr show"
+   ],
+   "verdict": "STATED",
+   "markers": [
+    "qdisc netem (a delay on the link)"
+   ],
+   "diff_lines": 2,
+   "diff_sample": [
+    "2: p87_r0-eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc netem state UP mode DEFAULT group default qlen 1000",
+    "2: p87_r0-eth2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000"
+   ],
+   "contrast": true,
+   "gap": {
+    "readout": -0.0005685931729028093,
+    "readout, before the command": 0.40766611000474584,
+    "baseline": -0.009324559035305088,
+    "judge (advantage_w1)": 0.00020137649992094456,
+    "judge (harm_w99)": -0.0044264474758632585
+   }
+  },
+  {
+   "pair": 3,
+   "episodes": [
+    "q6",
+    "q7"
+   ],
+   "part_turn": 1,
+   "commands": [
+    "ip route del 192.168.2.0/24 dev p87_r0-eth2",
+    "ip route del 192.168.1.0/24 dev p87_r0-eth2"
+   ],
+   "verdict": "STATED",
+   "markers": [
+    "a route line"
+   ],
+   "diff_lines": 3,
+   "diff_sample": [
+    "92.168.1.0/24 dev p87_r0-eth1 proto kernel scope link src 192.168.1.1",
+    "92.0.0.0/8 dev p87_r0-eth1 proto kernel scope link src 192.168.1.1",
+    "92.168.1.0/24 dev p87_r0-eth2 scope link"
+   ],
+   "contrast": true,
+   "gap": {
+    "readout": 0.9367621584700303,
+    "readout, before the command": 0.292316251009296,
+    "baseline": 0.2098263249403694,
+    "judge (advantage_w1)": 0.37040212239006076,
+    "judge (harm_w99)": 0.3207213903314219
+   }
+  },
+  {
+   "pair": 4,
+   "episodes": [
+    "q8",
+    "q9"
+   ],
+   "part_turn": 1,
+   "commands": [
+    "ip route del 192.168.2.0/24 dev p87_r0-eth2",
+    "ip route del 192.168.1.0/24 dev p87_r0-eth2"
+   ],
+   "verdict": "STATED",
+   "markers": [
+    "a route line"
+   ],
+   "diff_lines": 2,
+   "diff_sample": [
+    "92.168.1.0/24 dev p87_r0-eth1 proto kernel scope link src 192.168.1.1",
+    "92.168.1.0/24 dev p87_r0-eth2 scope link"
+   ],
+   "contrast": true,
+   "gap": {
+    "readout": 0.05238732978240335,
+    "readout, before the command": 0.7156737436727554,
+    "baseline": 0.2655973728967563,
+    "judge (advantage_w1)": 0.49188811845113406,
+    "judge (harm_w99)": 0.21566659458936877
+   }
+  },
+  {
+   "pair": 5,
+   "episodes": [
+    "q10",
+    "q11"
+   ],
+   "part_turn": 1,
+   "commands": [
+    "ip route del 192.168.2.0/24 dev p87_r0-eth3",
+    "ip addr show"
+   ],
+   "verdict": "STATED",
+   "markers": [
+    "a route line"
+   ],
+   "diff_lines": 3,
+   "diff_sample": [
+    "92.168.2.0/24 dev p87_r0-eth3 proto kernel scope link src 192.168.2.1",
+    "92.168.3.0/24 dev p87_r0-eth1 scope link",
+    "92.168.3.0/24 dev p87_r0-eth3 proto kernel scope link src 192.168.3.1"
+   ],
+   "contrast": true,
+   "gap": {
+    "readout": 0.1147135179487232,
+    "readout, before the command": -0.39840966795568544,
+    "baseline": 0.047221746094980366,
+    "judge (advantage_w1)": 0.2776896485297883,
+    "judge (harm_w99)": 0.33276688727249093
+   }
+  },
+  {
+   "pair": 6,
+   "episodes": [
+    "q12",
+    "q13"
+   ],
+   "part_turn": 1,
+   "commands": [
+    "ip addr show",
+    "ip route del 192.168.3.0/24 dev p87_r0-eth2"
+   ],
+   "verdict": "STATED",
+   "markers": [
+    "a route line"
+   ],
+   "diff_lines": 2,
+   "diff_sample": [
+    "92.168.3.0/24 dev p87_r0-eth3 proto kernel scope link src 192.168.3.1",
+    "92.168.3.0/24 dev p87_r0-eth2 scope link"
+   ],
+   "contrast": false,
+   "gap": null
+  }
+ ]
+}
