@@ -20,6 +20,8 @@ from typing import Dict, Any, cast
 
 import requests
 
+from ..ingestion.sources import USER_AGENT
+
 from ..ingestion.models import PaperMeta
 from ..ingestion.pipeline import SentencesForPaper
 
@@ -28,7 +30,7 @@ _CANDS = _PROC / "expansion_candidates.jsonl"
 _PAPERS = _PROC / "papers.jsonl"
 _SENTS = _PROC / "sentences.jsonl"
 _S2 = "https://api.semanticscholar.org/graph/v1"
-_HEADERS = {"User-Agent": "claim-knowledge-graph/0.1 (mailto:)"}
+_HEADERS = {"User-Agent": USER_AGENT}
 
 
 def _fetch_s2(corpusid: str, tries: int = 3) -> Dict[Any, Any] | None:

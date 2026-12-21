@@ -18,11 +18,13 @@ from typing import Any, Dict, cast
 
 import requests
 
+from ..ingestion.sources import USER_AGENT
+
 _PROC = Path(__file__).resolve().parents[2] / "data" / "processed"
 _PAPERS = _PROC / "papers.jsonl"
 _OUT = _PROC / "intra_corpus_citations.jsonl"
 _BASE = "https://api.semanticscholar.org/graph/v1"
-_HEADERS = {"User-Agent": "claim-knowledge-graph/0.1 (mailto:)"}
+_HEADERS = {"User-Agent": USER_AGENT}
 
 
 def _norm_doi(doi: str | None) -> str | None:

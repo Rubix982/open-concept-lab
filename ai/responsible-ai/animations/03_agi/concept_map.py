@@ -79,7 +79,7 @@ def make_edge(
 # Scene
 # ---------------------------------------------------------------------------
 class NarrowAIvsAGI(Scene):
-    """Animated concept map for 'Narrow AI vs. AGI' — Responsible AI.
+    """Animated concept map for 'Narrow AI vs. AGI'.
 
     Three-act structure:
       Act I   — The AI paradigm landscape

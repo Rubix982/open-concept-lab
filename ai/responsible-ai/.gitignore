@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .claude/
 claim_classifier.pt
+# Untouched originals and notes kept off the public repo.
+private/

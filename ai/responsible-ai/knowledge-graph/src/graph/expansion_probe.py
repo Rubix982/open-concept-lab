@@ -18,9 +18,11 @@ from typing import Any, Dict, cast, List
 
 import requests
 
+from ..ingestion.sources import USER_AGENT
+
 _PAPERS = Path(__file__).resolve().parents[2] / "data" / "processed" / "papers.jsonl"
 _BASE = "https://api.semanticscholar.org/graph/v1"
-_HEADERS = {"User-Agent": "claim-knowledge-graph/0.1 (mailto:)"}
+_HEADERS = {"User-Agent": USER_AGENT}
 
 
 def _norm_doi(doi: str | None) -> str | None:

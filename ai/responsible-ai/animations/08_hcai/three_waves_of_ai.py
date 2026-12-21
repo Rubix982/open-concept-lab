@@ -2,7 +2,7 @@
 three_waves_of_ai.py
 
 Animated version of Xu's three-wave AI development table.
-Part of the Human-Centered AI series (Module 08).
+Part of the Human-Centered AI series (topic 08).
 
 Each wave materialises progressively — technology first, then human needs,
 then focus, then characteristics. The third wave is held longest to land

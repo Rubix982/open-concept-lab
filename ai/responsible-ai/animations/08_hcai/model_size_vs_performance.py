@@ -2,7 +2,7 @@
 model_size_vs_performance.py
 
 Animation comparing small efficient models vs large frontier models.
-Part of the Human-Centered AI series (Module 08).
+Part of the Human-Centered AI series (topic 08).
 
 Three-act structure:
   Act I   — Architecture: what a transformer layer is, then stacking layers
