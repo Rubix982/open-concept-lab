@@ -4,7 +4,7 @@ sidebar_label: Evidence
 sidebar_position: 3
 description: Every decision, finding and thread in the edit-slice record, generated from the repository so it cannot drift from it.
 toc_max_heading_level: 2
-source_digest: ef3315779cfec04e
+source_digest: 62a37f11da9c34db
 ---
 
 # Evidence ledger

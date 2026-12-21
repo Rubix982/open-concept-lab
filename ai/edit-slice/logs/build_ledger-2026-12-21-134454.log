@@ -1,0 +1,6 @@
+2026-12-21 13:44:54,085 INFO     build_ledger  run build_ledger -> /Users/saifulislam/code/open-concept-lab/ai/edit-slice/logs/build_ledger-2026-12-21-134454.log
+2026-12-21 13:44:54,085 INFO     build_ledger  config {"output": "/Users/saifulislam/code/open-concept-lab/web/notebook/edit-slice/ledger.md"}
+2026-12-21 13:44:54,102 INFO     build_ledger  parsed 56 decisions, 34 findings, 87 threads
+2026-12-21 13:44:54,102 INFO     build_ledger  anchors: 56 decisions, 34 findings, all unique
+2026-12-21 13:44:54,104 INFO     build_ledger  wrote /Users/saifulislam/code/open-concept-lab/web/notebook/edit-slice/ledger.md (505 lines)
+2026-12-21 13:44:54,104 INFO     build_ledger  wrote /Users/saifulislam/code/open-concept-lab/web/data/evidence.yml (177 records)
