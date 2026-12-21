@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Stanford HAI and CHAI Berkeley \u2014 Two Founding Institutes"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/frameworks-and-guidelines/stanford-hai-and-chai-berkeley.webp
 ---
 
 # Stanford HAI and CHAI Berkeley — Two Founding Institutes
+
+![](/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/stanford-hai-and-chai-berkeley.webp)
 
 _Research notes extracted from official websites May 2026.
 Sources: https://hai.stanford.edu/about and https://humancompatible.ai/_

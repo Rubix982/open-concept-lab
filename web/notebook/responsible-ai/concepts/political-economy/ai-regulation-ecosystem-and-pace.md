@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: AI Regulation \u2014 The Ecosystem Framework and the Question of Pace"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/ai-regulation-ecosystem-and-pace.webp
 ---
 
 # AI Regulation — The Ecosystem Framework and the Question of Pace
+
+![](/img/notebook/responsible-ai/concepts/political-economy/ai-regulation-ecosystem-and-pace.webp)
 
 _Personal study notes — original analysis and synthesis._
 

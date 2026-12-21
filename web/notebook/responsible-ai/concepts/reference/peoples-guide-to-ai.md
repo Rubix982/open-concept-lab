@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: A People's Guide to AI \u2014 Notes"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/reference/peoples-guide-to-ai.webp
 ---
 
 # A People's Guide to AI — Notes
+
+![](/img/notebook/responsible-ai/concepts/reference/peoples-guide-to-ai.webp)
 
 _Mimi Onuoha and Mother Cyborg (Diana Nucera), 2018.
 Open Society Foundation funded. Creative Commons licensed.

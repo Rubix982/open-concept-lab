@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Data Intimacy, Incentive Misalignment, and the Limits of Embedded Ethics"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/data-and-consent/data-intimacy-and-ethics-limits.webp
 ---
 
 # Data Intimacy, Incentive Misalignment, and the Limits of Embedded Ethics
+
+![](/img/notebook/responsible-ai/concepts/data-and-consent/data-intimacy-and-ethics-limits.webp)
 
 Notes drawn from a TEDx talk on AI ethics, the PiE paper, and discussion.
 

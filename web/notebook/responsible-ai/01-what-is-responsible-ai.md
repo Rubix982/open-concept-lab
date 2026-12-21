@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: What Is Responsible AI?"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/what-is-responsible-ai.webp
 ---
 
 # What Is Responsible AI?
+
+![](/img/notebook/responsible-ai/what-is-responsible-ai.webp)
 
 _Personal study notes — original analysis and synthesis drawn from reading, independent research and discussion._
 

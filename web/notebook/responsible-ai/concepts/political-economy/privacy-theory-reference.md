@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Privacy Theory \u2014 Key Scholars and Frameworks"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/privacy-theory-reference.webp
 ---
 
 # Privacy Theory — Key Scholars and Frameworks
+
+![](/img/notebook/responsible-ai/concepts/political-economy/privacy-theory-reference.webp)
 
 *Research notes compiled from web search, primary sources, and academic databases.
 Reference note covering: Rachels, Véliz, Allen, Citron/Franks, Nissenbaum,

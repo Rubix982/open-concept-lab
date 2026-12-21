@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 20
 description: "Notes on responsible AI: Education AI \u2014 Strategic Decision-Making Case Study"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/education-ai-case-study.webp
 ---
 
 # Education AI — Strategic Decision-Making Case Study
+
+![](/img/notebook/responsible-ai/education-ai-case-study.webp)
 
 *Based on: "How AI Could Save (Not Destroy) Education" — Sal Khan, TED*
 *Personal study notes — analysis and synthesis.*

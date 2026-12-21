@@ -1,0 +1,385 @@
+{
+ "about": "The responsible-AI notes for the overview's picture cards; written from notebook/responsible-ai.",
+ "sections": [
+  {
+   "title": "Topics",
+   "groups": [
+    {
+     "label": "Definitions and regulation",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/what-is-responsible-ai",
+       "img": "/img/notebook/responsible-ai/what-is-responsible-ai.webp",
+       "title": "What Is Responsible AI?"
+      },
+      {
+       "href": "/notebook/responsible-ai/what-is-intelligence",
+       "img": "/img/notebook/responsible-ai/what-is-intelligence.webp",
+       "title": "What Is Intelligence?"
+      },
+      {
+       "href": "/notebook/responsible-ai/narrow-ai-vs-agi",
+       "img": "/img/notebook/responsible-ai/narrow-ai-vs-agi.webp",
+       "title": "Narrow AI vs. AGI"
+      },
+      {
+       "href": "/notebook/responsible-ai/normativity-and-regulation",
+       "img": "/img/notebook/responsible-ai/normativity-and-regulation.webp",
+       "title": "Normativity and Regulation"
+      },
+      {
+       "href": "/notebook/responsible-ai/why-regulation",
+       "img": "/img/notebook/responsible-ai/why-regulation.webp",
+       "title": "Why Regulation?"
+      },
+      {
+       "href": "/notebook/responsible-ai/operationalisation-and-the-venn-diagram",
+       "img": "/img/notebook/responsible-ai/operationalisation-and-the-venn-diagram.webp",
+       "title": "Operationalisation and the Venn Diagram"
+      }
+     ]
+    },
+    {
+     "label": "Fairness, design and privacy",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/fairness-and-bias",
+       "img": "/img/notebook/responsible-ai/fairness-and-bias.webp",
+       "title": "Fairness and Bias in AI"
+      },
+      {
+       "href": "/notebook/responsible-ai/human-centered-ai-and-systems",
+       "img": "/img/notebook/responsible-ai/human-centered-ai-and-systems.webp",
+       "title": "Human-Centered AI and Broken Systems"
+      },
+      {
+       "href": "/notebook/responsible-ai/value-sensitive-design",
+       "img": "/img/notebook/responsible-ai/value-sensitive-design.webp",
+       "title": "Value Sensitive Design",
+       "summary": "Embedding Values in AI Development"
+      },
+      {
+       "href": "/notebook/responsible-ai/privacy-transparency-and-accountability",
+       "img": "/img/notebook/responsible-ai/privacy-transparency-and-accountability.webp",
+       "title": "Privacy, Transparency, and the Accountability Asymmetry"
+      },
+      {
+       "href": "/notebook/responsible-ai/ai-model-taxonomy-and-tradeoffs",
+       "img": "/img/notebook/responsible-ai/ai-model-taxonomy-and-tradeoffs.webp",
+       "title": "AI Model Taxonomy and the Design Tradeoff Matrix"
+      }
+     ]
+    },
+    {
+     "label": "Tools and strategy",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/ai-tool-comparison",
+       "img": "/img/notebook/responsible-ai/ai-tool-comparison.webp",
+       "title": "AI Tool Comparison"
+      },
+      {
+       "href": "/notebook/responsible-ai/enterprise-ai-strategy-mitr-boomi",
+       "img": "/img/notebook/responsible-ai/enterprise-ai-strategy-mitr-boomi.webp",
+       "title": "Enterprise AI Strategy",
+       "summary": "The Real State of Deployment"
+      },
+      {
+       "href": "/notebook/responsible-ai/ai-opportunity-multi-article-synthesis",
+       "img": "/img/notebook/responsible-ai/ai-opportunity-multi-article-synthesis.webp",
+       "title": "AI Opportunity Identification",
+       "summary": "Multi-Article Critical Synthesis"
+      }
+     ]
+    },
+    {
+     "label": "Industry case studies",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/healthcare-ai-case-study",
+       "img": "/img/notebook/responsible-ai/healthcare-ai-case-study.webp",
+       "title": "Healthcare AI",
+       "summary": "Strategic Decision-Making Case Study"
+      },
+      {
+       "href": "/notebook/responsible-ai/finance-ai-case-study",
+       "img": "/img/notebook/responsible-ai/finance-ai-case-study.webp",
+       "title": "Generative AI in Finance",
+       "summary": "Strategic Decision-Making Case Study"
+      },
+      {
+       "href": "/notebook/responsible-ai/retail-ai-case-study",
+       "img": "/img/notebook/responsible-ai/retail-ai-case-study.webp",
+       "title": "Retail AI",
+       "summary": "Strategic Decision-Making Case Study"
+      },
+      {
+       "href": "/notebook/responsible-ai/manufacturing-ai-case-study",
+       "img": "/img/notebook/responsible-ai/manufacturing-ai-case-study.webp",
+       "title": "Manufacturing AI",
+       "summary": "Strategic Decision-Making Case Study"
+      },
+      {
+       "href": "/notebook/responsible-ai/education-ai-case-study",
+       "img": "/img/notebook/responsible-ai/education-ai-case-study.webp",
+       "title": "Education AI",
+       "summary": "Strategic Decision-Making Case Study"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Concepts",
+   "groups": [
+    {
+     "label": "Frameworks and guidelines",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/concepts/frameworks-and-guidelines/google-ai-principles",
+       "img": "/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/google-ai-principles.webp",
+       "title": "Google's AI Principles (2026)",
+       "summary": "Critical Analysis"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/frameworks-and-guidelines/google-pair-guidebook",
+       "img": "/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/google-pair-guidebook.webp",
+       "title": "Google PAIR Guidebook",
+       "summary": "People + AI Research (2019)"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/frameworks-and-guidelines/ibm-ai-design-fundamentals",
+       "img": "/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/ibm-ai-design-fundamentals.webp",
+       "title": "IBM AI Design Fundamentals"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/frameworks-and-guidelines/microsoft-18-guidelines-hcai",
+       "img": "/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/microsoft-18-guidelines-hcai.webp",
+       "title": "Guidelines for Human-AI Interaction",
+       "summary": "Microsoft Research (2019)"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/frameworks-and-guidelines/pie-model",
+       "img": "/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/pie-model.webp",
+       "title": "The PiE Model",
+       "summary": "Puzzle-solving in Ethics"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/frameworks-and-guidelines/prediction-machines-agrawal-gans-goldfarb",
+       "img": "/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/prediction-machines-agrawal-gans-goldfarb.webp",
+       "title": "Prediction Machines",
+       "summary": "The Simple Economics of AI"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/frameworks-and-guidelines/stanford-hai-and-chai-berkeley",
+       "img": "/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/stanford-hai-and-chai-berkeley.webp",
+       "title": "Stanford HAI and CHAI Berkeley",
+       "summary": "Two Founding Institutes"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/frameworks-and-guidelines/xu-hcai-framework-and-application",
+       "img": "/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/xu-hcai-framework-and-application.webp",
+       "title": "Wei Xu's HCAI Framework",
+       "summary": "Detailed Notes and Application"
+      }
+     ]
+    },
+    {
+     "label": "Technical AI",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/concepts/technical-ai/biosecurity-risk",
+       "img": "/img/notebook/responsible-ai/concepts/technical-ai/biosecurity-risk.webp",
+       "title": "AI & Biosecurity Risk"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/technical-ai/dataset-geography-and-cultural-representation",
+       "img": "/img/notebook/responsible-ai/concepts/technical-ai/dataset-geography-and-cultural-representation.webp",
+       "title": "Dataset Geography and Cultural Representation"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/technical-ai/explainability-gap-and-mechanistic-interpretability",
+       "img": "/img/notebook/responsible-ai/concepts/technical-ai/explainability-gap-and-mechanistic-interpretability.webp",
+       "title": "Explainability, the Mechanistic Gap, and Why the Right Question Was Always Harder"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/technical-ai/iam-access-control-gap",
+       "img": "/img/notebook/responsible-ai/concepts/technical-ai/iam-access-control-gap.webp",
+       "title": "The IAM / Access Control Gap in AI"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/technical-ai/safety-as-mimicry",
+       "img": "/img/notebook/responsible-ai/concepts/technical-ai/safety-as-mimicry.webp",
+       "title": "AI Safety As Mimicry, Not Values"
+      }
+     ]
+    },
+    {
+     "label": "Political economy",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/ai-on-social-media-and-children",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/ai-on-social-media-and-children.webp",
+       "title": "AI on Social Media and Children",
+       "summary": "The Case for Prohibition"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/ai-regulation-ecosystem-and-pace",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/ai-regulation-ecosystem-and-pace.webp",
+       "title": "AI Regulation",
+       "summary": "The Ecosystem Framework and the Question of Pace"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/categorical-data-exclusion",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/categorical-data-exclusion.webp",
+       "title": "Categorical Data Exclusion",
+       "summary": "Addiction-Based Products"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/employer-monitoring-and-workplace-surveillance",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/employer-monitoring-and-workplace-surveillance.webp",
+       "title": "Employer Monitoring and Workplace Surveillance"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/environmental-cost-of-ai",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/environmental-cost-of-ai.webp",
+       "title": "The Environmental Cost of AI",
+       "summary": "Polluter Pays Applied to Tech"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/ethics-as-defanging",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/ethics-as-defanging.webp",
+       "title": "Ethics as Defanging",
+       "summary": "How \"AI Ethics\" Neutralises Accountability"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/gdpr-and-generative-ai-eight-questions",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/gdpr-and-generative-ai-eight-questions.webp",
+       "title": "Eight GDPR Questions When Adopting Generative AI"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/goodharts-law-and-the-prestige-trap",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/goodharts-law-and-the-prestige-trap.webp",
+       "title": "Goodhart's Law, the Prestige Trap, and the FANG Arc"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/human-safety-in-ai-landscape",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/human-safety-in-ai-landscape.webp",
+       "title": "Human Safety in AI",
+       "summary": "The Landscape of Companies, Incidents, and Regulation"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/independent-accountability-institutions",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/independent-accountability-institutions.webp",
+       "title": "Independent Accountability Institutions",
+       "summary": "The Fourth Branch Problem"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/neoliberalism-as-operating-system",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/neoliberalism-as-operating-system.webp",
+       "title": "Neoliberalism as Operating System"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/platform-surveillance-consent-fiction",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/platform-surveillance-consent-fiction.webp",
+       "title": "Platform Surveillance and the Consent Fiction"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/privacy-permanent-record-and-social-media",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/privacy-permanent-record-and-social-media.webp",
+       "title": "Privacy, the Permanent Record, and Social Media"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/privacy-theory-reference",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/privacy-theory-reference.webp",
+       "title": "Privacy Theory",
+       "summary": "Key Scholars and Frameworks"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/rawls-and-distributive-justice",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/rawls-and-distributive-justice.webp",
+       "title": "Rawls and Distributive Justice"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/political-economy/technology-and-authoritarianism",
+       "img": "/img/notebook/responsible-ai/concepts/political-economy/technology-and-authoritarianism.webp",
+       "title": "Technology and Authoritarianism",
+       "summary": "Do Artifacts Have Politics?"
+      }
+     ]
+    },
+    {
+     "label": "Data and consent",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/concepts/data-and-consent/data-intimacy-and-ethics-limits",
+       "img": "/img/notebook/responsible-ai/concepts/data-and-consent/data-intimacy-and-ethics-limits.webp",
+       "title": "Data Intimacy, Incentive Misalignment, and the Limits of Embedded Ethics"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/data-and-consent/data-permission-and-litigation",
+       "img": "/img/notebook/responsible-ai/concepts/data-and-consent/data-permission-and-litigation.webp",
+       "title": "Data Permission, Fair Use, and the Coming Litigation Wave"
+      }
+     ]
+    },
+    {
+     "label": "Design and HCI",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/concepts/design-and-hci/honest-build-sequence",
+       "img": "/img/notebook/responsible-ai/concepts/design-and-hci/honest-build-sequence.webp",
+       "title": "The Honest Build Sequence",
+       "summary": "Plan, Validate, Evaluate, Then Build"
+      }
+     ]
+    },
+    {
+     "label": "Building responsibly",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/concepts/building-responsibly/building-a-responsible-ai-company",
+       "img": "/img/notebook/responsible-ai/concepts/building-responsibly/building-a-responsible-ai-company.webp",
+       "title": "Building a Responsible AI Company",
+       "summary": "A Framework"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/building-responsibly/employee-care-and-discretionary-investment",
+       "img": "/img/notebook/responsible-ai/concepts/building-responsibly/employee-care-and-discretionary-investment.webp",
+       "title": "Employee Care and the Discretionary Investment Problem"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/building-responsibly/hiring-craft-vs-credential",
+       "img": "/img/notebook/responsible-ai/concepts/building-responsibly/hiring-craft-vs-credential.webp",
+       "title": "Hiring",
+       "summary": "Craft vs Credential, and the Honest Mutual Expectation"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/building-responsibly/the-venn-diagram-person",
+       "img": "/img/notebook/responsible-ai/concepts/building-responsibly/the-venn-diagram-person.webp",
+       "title": "The Venn Diagram Person",
+       "summary": "Who AI Products Actually Need"
+      }
+     ]
+    },
+    {
+     "label": "Reference",
+     "notes": [
+      {
+       "href": "/notebook/responsible-ai/concepts/reference/peoples-guide-to-ai",
+       "img": "/img/notebook/responsible-ai/concepts/reference/peoples-guide-to-ai.webp",
+       "title": "A People's Guide to AI",
+       "summary": "Notes"
+      },
+      {
+       "href": "/notebook/responsible-ai/concepts/reference/recommended-reading",
+       "img": "/img/notebook/responsible-ai/concepts/reference/recommended-reading.webp",
+       "title": "Recommended Reading",
+       "summary": "AI Ethics and Human-Centered AI"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

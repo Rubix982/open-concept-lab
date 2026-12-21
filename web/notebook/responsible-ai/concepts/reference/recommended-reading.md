@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Recommended Reading \u2014 AI Ethics and Human-Centered AI"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/reference/recommended-reading.webp
 ---
 
 # Recommended Reading — AI Ethics and Human-Centered AI
+
+![](/img/notebook/responsible-ai/concepts/reference/recommended-reading.webp)
 
 _Research notes on key texts.
 Sources: web research, confirmed secondary literature, and research agent findings._

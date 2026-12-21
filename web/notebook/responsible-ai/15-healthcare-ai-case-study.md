@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 16
 description: "Notes on responsible AI: Healthcare AI \u2014 Strategic Decision-Making Case Study"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/healthcare-ai-case-study.webp
 ---
 
 # Healthcare AI — Strategic Decision-Making Case Study
+
+![](/img/notebook/responsible-ai/healthcare-ai-case-study.webp)
 
 *Based on: "The future of AI in medicine" — Conor Judge, TEDxGalway*
 *Personal study notes — analysis and synthesis.*

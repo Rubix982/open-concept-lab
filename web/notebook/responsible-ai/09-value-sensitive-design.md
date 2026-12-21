@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 10
 description: "Notes on responsible AI: Value Sensitive Design \u2014 Embedding Values in AI Development"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/value-sensitive-design.webp
 ---
 
 # Value Sensitive Design — Embedding Values in AI Development
+
+![](/img/notebook/responsible-ai/value-sensitive-design.webp)
 
 *Personal study notes — original analysis and synthesis.*
 

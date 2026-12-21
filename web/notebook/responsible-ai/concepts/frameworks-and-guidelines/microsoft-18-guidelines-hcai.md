@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Guidelines for Human-AI Interaction \u2014 Microsoft Research (2019)"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/frameworks-and-guidelines/microsoft-18-guidelines-hcai.webp
 ---
 
 # Guidelines for Human-AI Interaction — Microsoft Research (2019)
+
+![](/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/microsoft-18-guidelines-hcai.webp)
 
 _Detailed research notes on: Amershi et al., "Guidelines for Human-AI Interaction,"
 CHI 2019, May 4–9, Glasgow, Scotland. Microsoft Research + University of Washington._

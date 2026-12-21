@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 12
 description: "Notes on responsible AI: AI Model Taxonomy and the Design Tradeoff Matrix"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/ai-model-taxonomy-and-tradeoffs.webp
 ---
 
 # AI Model Taxonomy and the Design Tradeoff Matrix
+
+![](/img/notebook/responsible-ai/ai-model-taxonomy-and-tradeoffs.webp)
 
 *Personal study notes — original analysis and synthesis.*
 

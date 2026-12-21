@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Google PAIR Guidebook \u2014 People + AI Research (2019)"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/frameworks-and-guidelines/google-pair-guidebook.webp
 ---
 
 # Google PAIR Guidebook — People + AI Research (2019)
+
+![](/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/google-pair-guidebook.webp)
 
 *Research notes compiled from web search, academic analyses, and official sources.
 Primary source: https://pair.withgoogle.com/guidebook/

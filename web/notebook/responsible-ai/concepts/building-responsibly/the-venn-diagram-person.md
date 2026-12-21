@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: The Venn Diagram Person \u2014 Who AI Products Actually Need"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/building-responsibly/the-venn-diagram-person.webp
 ---
 
 # The Venn Diagram Person — Who AI Products Actually Need
+
+![](/img/notebook/responsible-ai/concepts/building-responsibly/the-venn-diagram-person.webp)
 
 *Personal study notes — original analysis and synthesis.*
 

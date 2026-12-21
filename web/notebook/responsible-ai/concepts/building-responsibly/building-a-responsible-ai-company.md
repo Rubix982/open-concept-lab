@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Building a Responsible AI Company \u2014 A Framework"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/building-responsibly/building-a-responsible-ai-company.webp
 ---
 
 # Building a Responsible AI Company — A Framework
+
+![](/img/notebook/responsible-ai/concepts/building-responsibly/building-a-responsible-ai-company.webp)
 
 _Personal study notes — original analysis and synthesis drawn from the full body
 of responsible AI learning in this repository. Not a prescription — a framework

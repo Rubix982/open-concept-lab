@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Eight GDPR Questions When Adopting Generative AI"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/gdpr-and-generative-ai-eight-questions.webp
 ---
 
 # Eight GDPR Questions When Adopting Generative AI
+
+![](/img/notebook/responsible-ai/concepts/political-economy/gdpr-and-generative-ai-eight-questions.webp)
 
 *Research notes on: Avi Gesser, Robert Maddox, Friedrich Popp, and Martha Hirst
 (Debevoise & Plimpton LLP). NYU Compliance & Enforcement Blog, October 11, 2023.*

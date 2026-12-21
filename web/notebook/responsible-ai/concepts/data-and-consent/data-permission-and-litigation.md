@@ -7,9 +7,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Data Permission, Fair Use, and the Coming Litigation Wave"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/data-and-consent/data-permission-and-litigation.webp
 ---
 
 # Data Permission, Fair Use, and the Coming Litigation Wave
+
+![](/img/notebook/responsible-ai/concepts/data-and-consent/data-permission-and-litigation.webp)
 
 _Personal study notes — original analysis and synthesis._
 

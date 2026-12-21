@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Explainability, the Mechanistic Gap, and Why the Right Question Was Always Harder"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/technical-ai/explainability-gap-and-mechanistic-interpretability.webp
 ---
 
 # Explainability, the Mechanistic Gap, and Why the Right Question Was Always Harder
+
+![](/img/notebook/responsible-ai/concepts/technical-ai/explainability-gap-and-mechanistic-interpretability.webp)
 
 *Personal study notes — original analysis and synthesis.*
 

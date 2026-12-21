@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 19
 description: "Notes on responsible AI: Manufacturing AI \u2014 Strategic Decision-Making Case Study"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/manufacturing-ai-case-study.webp
 ---
 
 # Manufacturing AI — Strategic Decision-Making Case Study
+
+![](/img/notebook/responsible-ai/manufacturing-ai-case-study.webp)
 
 *Based on: "Introducing Generative AI for Manufacturing" (C3.ai product demo)*
 *Personal study notes — analysis and synthesis.*

@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 17
 description: "Notes on responsible AI: Generative AI in Finance \u2014 Strategic Decision-Making Case Study"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/finance-ai-case-study.webp
 ---
 
 # Generative AI in Finance — Strategic Decision-Making Case Study
+
+![](/img/notebook/responsible-ai/finance-ai-case-study.webp)
 
 *Based on: "What's Possible? Generative AI and Finance" (industry briefing)*
 *Personal study notes — analysis and synthesis.*

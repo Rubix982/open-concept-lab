@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Employee Care and the Discretionary Investment Problem"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/building-responsibly/employee-care-and-discretionary-investment.webp
 ---
 
 # Employee Care and the Discretionary Investment Problem
+
+![](/img/notebook/responsible-ai/concepts/building-responsibly/employee-care-and-discretionary-investment.webp)
 
 *Personal study notes — original analysis and synthesis.*
 

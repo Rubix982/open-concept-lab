@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 6
 description: "Notes on responsible AI: Why Regulation?"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/why-regulation.webp
 ---
 
 # Why Regulation?
+
+![](/img/notebook/responsible-ai/why-regulation.webp)
 
 _Personal study notes — original analysis and synthesis drawn from reading, independent research and discussion._
 

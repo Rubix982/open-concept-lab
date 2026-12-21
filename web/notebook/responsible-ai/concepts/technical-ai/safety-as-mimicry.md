@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: AI Safety As Mimicry, Not Values"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/technical-ai/safety-as-mimicry.webp
 ---
 
 # AI Safety As Mimicry, Not Values
+
+![](/img/notebook/responsible-ai/concepts/technical-ai/safety-as-mimicry.webp)
 
 ## The Core Problem
 

@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Employer Monitoring and Workplace Surveillance"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/employer-monitoring-and-workplace-surveillance.webp
 ---
 
 # Employer Monitoring and Workplace Surveillance
+
+![](/img/notebook/responsible-ai/concepts/political-economy/employer-monitoring-and-workplace-surveillance.webp)
 
 *Personal study notes — original analysis and synthesis.*
 

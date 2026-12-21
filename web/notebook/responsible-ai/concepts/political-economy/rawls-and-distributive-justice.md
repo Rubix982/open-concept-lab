@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Rawls and Distributive Justice"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/rawls-and-distributive-justice.webp
 ---
 
 # Rawls and Distributive Justice
+
+![](/img/notebook/responsible-ai/concepts/political-economy/rawls-and-distributive-justice.webp)
 
 _Personal study notes — original analysis and synthesis._
 

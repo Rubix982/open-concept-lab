@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 7
 description: "Notes on responsible AI: Operationalisation and the Venn Diagram"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/operationalisation-and-the-venn-diagram.webp
 ---
 
 # Operationalisation and the Venn Diagram
+
+![](/img/notebook/responsible-ai/operationalisation-and-the-venn-diagram.webp)
 
 _Personal study notes — original analysis and synthesis._
 

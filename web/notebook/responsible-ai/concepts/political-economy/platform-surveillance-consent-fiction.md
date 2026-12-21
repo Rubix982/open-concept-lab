@@ -7,9 +7,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Platform Surveillance and the Consent Fiction"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/platform-surveillance-consent-fiction.webp
 ---
 
 # Platform Surveillance and the Consent Fiction
+
+![](/img/notebook/responsible-ai/concepts/political-economy/platform-surveillance-consent-fiction.webp)
 
 *Personal study notes — original analysis and synthesis covering:
 bundled consent, cross-site tracking, screenshot surveillance,

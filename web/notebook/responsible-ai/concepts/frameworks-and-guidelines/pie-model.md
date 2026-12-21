@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: The PiE Model \u2014 Puzzle-solving in Ethics"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/frameworks-and-guidelines/pie-model.webp
 ---
 
 # The PiE Model — Puzzle-solving in Ethics
+
+![](/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/pie-model.webp)
 
 _Personal study notes on the PiE model and the paper that describes it, "Operationalizing AI Ethics Principles" (Communications of the ACM, 2020)._
 

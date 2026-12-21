@@ -12412,3 +12412,29 @@ a:hover > .ocl-home__featureCover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The responsible-AI overview (notebook/responsible-ai): picture cards in the notebook index's grid, two to a row on a
+   phone with smaller titles, so 57 notes are not 57 screens of scrolling. */
+.ocl-notes-gallery__group {
+  margin-bottom: 1.6rem;
+}
+
+@media (max-width: 640px) {
+  .ocl-notes-gallery .ocl-garden__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+  }
+
+  .ocl-notes-gallery .ocl-garden__card .ocl-garden__body {
+    padding: 0.6rem 0.7rem 0.7rem;
+  }
+
+  .ocl-notes-gallery .ocl-garden__title {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .ocl-notes-gallery .ocl-garden__summary {
+    display: none;
+  }
+}

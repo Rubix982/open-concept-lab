@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Categorical Data Exclusion \u2014 Addiction-Based Products"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/categorical-data-exclusion.webp
 ---
 
 # Categorical Data Exclusion — Addiction-Based Products
+
+![](/img/notebook/responsible-ai/concepts/political-economy/categorical-data-exclusion.webp)
 
 ## The Core Argument
 

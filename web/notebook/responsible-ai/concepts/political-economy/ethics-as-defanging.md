@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Ethics as Defanging \u2014 How \"AI Ethics\" Neutralises Accountability"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/ethics-as-defanging.webp
 ---
 
 # Ethics as Defanging — How "AI Ethics" Neutralises Accountability
+
+![](/img/notebook/responsible-ai/concepts/political-economy/ethics-as-defanging.webp)
 
 _Personal study notes — original analysis and synthesis._
 

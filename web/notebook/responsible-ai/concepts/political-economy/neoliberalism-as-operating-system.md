@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Neoliberalism as Operating System"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/neoliberalism-as-operating-system.webp
 ---
 
 # Neoliberalism as Operating System
+
+![](/img/notebook/responsible-ai/concepts/political-economy/neoliberalism-as-operating-system.webp)
 
 _Personal study notes — original analysis and synthesis._
 

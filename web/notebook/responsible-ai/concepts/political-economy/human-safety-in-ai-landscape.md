@@ -7,9 +7,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Human Safety in AI \u2014 The Landscape of Companies, Incidents, and Regulation"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/human-safety-in-ai-landscape.webp
 ---
 
 # Human Safety in AI — The Landscape of Companies, Incidents, and Regulation
+
+![](/img/notebook/responsible-ai/concepts/political-economy/human-safety-in-ai-landscape.webp)
 
 _Personal study notes — original analysis and synthesis based on web research, May 2026.
 Sources cited throughout._

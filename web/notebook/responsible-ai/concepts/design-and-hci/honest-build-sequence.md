@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: The Honest Build Sequence \u2014 Plan, Validate, Evaluate, Then Build"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/design-and-hci/honest-build-sequence.webp
 ---
 
 # The Honest Build Sequence — Plan, Validate, Evaluate, Then Build
+
+![](/img/notebook/responsible-ai/concepts/design-and-hci/honest-build-sequence.webp)
 
 *Personal study notes — applies to any AI product that affects people who did not ask to be affected.*
 

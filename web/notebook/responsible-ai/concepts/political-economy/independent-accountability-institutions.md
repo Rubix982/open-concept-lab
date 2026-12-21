@@ -7,9 +7,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Independent Accountability Institutions \u2014 The Fourth Branch Problem"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/independent-accountability-institutions.webp
 ---
 
 # Independent Accountability Institutions — The Fourth Branch Problem
+
+![](/img/notebook/responsible-ai/concepts/political-economy/independent-accountability-institutions.webp)
 
 *Personal study notes — original analysis and synthesis.*
 

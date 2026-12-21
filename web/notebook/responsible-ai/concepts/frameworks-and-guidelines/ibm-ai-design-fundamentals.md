@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: IBM AI Design Fundamentals"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/frameworks-and-guidelines/ibm-ai-design-fundamentals.webp
 ---
 
 # IBM AI Design Fundamentals
+
+![](/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/ibm-ai-design-fundamentals.webp)
 
 *Research notes compiled from web search, IBM documentation, and published sources.
 Primary source: https://www.ibm.com/design/ai/fundamentals*

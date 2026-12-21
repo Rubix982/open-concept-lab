@@ -7,9 +7,13 @@
 format: md
 sidebar_position: 8
 description: "Notes on responsible AI: Fairness and Bias in AI"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/fairness-and-bias.webp
 ---
 
 # Fairness and Bias in AI
+
+![](/img/notebook/responsible-ai/fairness-and-bias.webp)
 
 _Personal study notes — original analysis and synthesis._
 

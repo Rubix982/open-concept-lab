@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: The Environmental Cost of AI \u2014 Polluter Pays Applied to Tech"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/environmental-cost-of-ai.webp
 ---
 
 # The Environmental Cost of AI — Polluter Pays Applied to Tech
+
+![](/img/notebook/responsible-ai/concepts/political-economy/environmental-cost-of-ai.webp)
 
 _Personal study notes — original analysis and synthesis._
 

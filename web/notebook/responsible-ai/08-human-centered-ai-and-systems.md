@@ -7,9 +7,13 @@
 format: md
 sidebar_position: 9
 description: "Notes on responsible AI: Human-Centered AI and Broken Systems"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/human-centered-ai-and-systems.webp
 ---
 
 # Human-Centered AI and Broken Systems
+
+![](/img/notebook/responsible-ai/human-centered-ai-and-systems.webp)
 
 _Personal study notes — original analysis and synthesis._
 

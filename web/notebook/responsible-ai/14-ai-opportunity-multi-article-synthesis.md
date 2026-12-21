@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 15
 description: "Notes on responsible AI: AI Opportunity Identification \u2014 Multi-Article Critical Synthesis"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/ai-opportunity-multi-article-synthesis.webp
 ---
 
 # AI Opportunity Identification — Multi-Article Critical Synthesis
+
+![](/img/notebook/responsible-ai/ai-opportunity-multi-article-synthesis.webp)
 
 *Seven sources; two fully retrieved (MIT Sloan, HBR);
 five blocked by paywalls or access restrictions (Forbes x2, BuiltIn, MIT News, Nature).

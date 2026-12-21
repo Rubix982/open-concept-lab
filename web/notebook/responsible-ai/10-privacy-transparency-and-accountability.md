@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 11
 description: "Notes on responsible AI: Privacy, Transparency, and the Accountability Asymmetry"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/privacy-transparency-and-accountability.webp
 ---
 
 # Privacy, Transparency, and the Accountability Asymmetry
+
+![](/img/notebook/responsible-ai/privacy-transparency-and-accountability.webp)
 
 *Personal study notes — original analysis and synthesis.*
 

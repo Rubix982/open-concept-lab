@@ -7,9 +7,13 @@
 format: md
 sidebar_position: 14
 description: "Notes on responsible AI: Enterprise AI Strategy \u2014 The Real State of Deployment"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/enterprise-ai-strategy-mitr-boomi.webp
 ---
 
 # Enterprise AI Strategy — The Real State of Deployment
+
+![](/img/notebook/responsible-ai/enterprise-ai-strategy-mitr-boomi.webp)
 
 *Notes from: "A Playbook for Crafting AI Strategy," MIT Technology Review Insights
 in partnership with Boomi, July 2024. Survey of 205 C-suite executives across

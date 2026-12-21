@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Wei Xu's HCAI Framework \u2014 Detailed Notes and Application"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/frameworks-and-guidelines/xu-hcai-framework-and-application.webp
 ---
 
 # Wei Xu's HCAI Framework — Detailed Notes and Application
+
+![](/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/xu-hcai-framework-and-application.webp)
 
 _Personal study notes — synthesis of Wei Xu, "Toward Human-Centered AI: A Perspective
 from Human-Computer Interaction," ACM Interactions, July-August 2019._

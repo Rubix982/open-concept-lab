@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Technology and Authoritarianism \u2014 Do Artifacts Have Politics?"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/political-economy/technology-and-authoritarianism.webp
 ---
 
 # Technology and Authoritarianism — Do Artifacts Have Politics?
+
+![](/img/notebook/responsible-ai/concepts/political-economy/technology-and-authoritarianism.webp)
 
 ## The Starting Point
 

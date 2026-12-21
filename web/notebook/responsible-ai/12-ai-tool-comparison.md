@@ -7,9 +7,13 @@
 format: md
 sidebar_position: 13
 description: "Notes on responsible AI: AI Tool Comparison"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/ai-tool-comparison.webp
 ---
 
 # AI Tool Comparison
+
+![](/img/notebook/responsible-ai/ai-tool-comparison.webp)
 
 _Comparing generative AI tools across five kinds of task._
 

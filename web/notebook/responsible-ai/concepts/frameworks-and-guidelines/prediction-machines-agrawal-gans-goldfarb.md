@@ -6,9 +6,13 @@
 format: md
 sidebar_position: 2
 description: "Notes on responsible AI: Prediction Machines \u2014 The Simple Economics of AI"
+# The picture: the note's sections as a squarified treemap through parchin-kari, drawn by patternbook (C-058).
+image: /img/notebook/responsible-ai/concepts/frameworks-and-guidelines/prediction-machines-agrawal-gans-goldfarb.webp
 ---
 
 # Prediction Machines — The Simple Economics of AI
+
+![](/img/notebook/responsible-ai/concepts/frameworks-and-guidelines/prediction-machines-agrawal-gans-goldfarb.webp)
 
 *Research notes on: Agrawal, Gans, and Goldfarb, "Prediction Machines: The Simple
 Economics of Artificial Intelligence" (HBR Press, 2018) and "Power and Prediction:
