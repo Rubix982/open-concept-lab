@@ -2574,8 +2574,14 @@ a.ocl-desk__day:focus-visible {
 /*
  * The notebook index wears the writing index's shell, so on that one page the
  * article stops being an article: no measure, no contents column (turned off in
- * its front matter), and the window's width for the grid. The prose that
- * follows the grid takes the measure back.
+ * its front matter), and the window's width for the grid, up to the same
+ * 120rem the writing index takes. The prose that follows the grid takes the
+ * measure back.
+ *
+ * Its cards fill rows rather than columns. There are few of them, so on a wide
+ * screen the projects make one row and the pages around the work the next,
+ * where columns had stacked them three high and left the "around the work"
+ * cards two to a row.
  */
 @media (min-width: 997px) {
   [class*="docItemCol"]:has(.ocl-garden) {
@@ -2583,8 +2589,25 @@ a.ocl-desk__day:focus-visible {
   }
 
   [class*="docMainContainer"]:has(.ocl-garden) > .container {
-    max-width: 84rem;
+    max-width: 120rem;
   }
+}
+
+.markdown .ocl-index.ocl-garden {
+  max-width: none;
+}
+
+.markdown .ocl-garden__grid {
+  columns: auto;
+  display: grid;
+  /* at most six to a row, one for each project, and never under 12rem */
+  grid-template-columns: repeat(auto-fill, minmax(max(12rem, (100% - 6 * 1.25rem) / 6), 1fr));
+  column-gap: 1.25rem;
+  align-items: start;
+}
+
+.markdown .ocl-garden__desk {
+  max-width: none;
 }
 
 .markdown:has(> .ocl-garden) {
