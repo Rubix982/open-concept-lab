@@ -27,6 +27,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
 import time
 import urllib.parse
 import urllib.request
@@ -36,7 +37,9 @@ from pathlib import Path
 from typing import Any, Final
 
 API: Final[str] = "https://www.wikidata.org/w/api.php"
-UA: Final[str] = "edit-slice-research/0.1 ()"
+# Wikidata asks clients to name a contact. The address comes from the environment
+# so it is never committed: set WIKIDATA_CONTACT before running.
+UA: Final[str] = f"edit-slice-research/0.1 ({os.environ.get('WIKIDATA_CONTACT', 'contact not set')})"
 ROOT: Final[Path] = Path(__file__).resolve().parent.parent / "data" / "wikidata"
 THROTTLE_S: Final[float] = 0.12
 
