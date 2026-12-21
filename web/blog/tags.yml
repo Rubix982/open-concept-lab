@@ -22,3 +22,8 @@ graphics:
   label: Graphics
   permalink: /graphics
   description: The computation behind images — rendering, simulation, geometry — and the work it can avoid redoing.
+
+responsible-ai:
+  label: Responsible AI
+  permalink: /responsible-ai
+  description: Ethics, regulation, fairness and privacy in AI systems.

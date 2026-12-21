@@ -205,6 +205,12 @@ export default function NotebookIndex(): ReactNode {
             what="Every stage of the North Star and every step in it on one board: what is done, what is next, and the questions and decisions still open."
           />
           <AroundCard
+            href="/notebook/responsible-ai"
+            art="responsible-ai"
+            title="Responsible AI"
+            what="Notes on responsible AI: what the terms mean, regulation, fairness, privacy and design, the frameworks and papers behind them, and five industry case studies."
+          />
+          <AroundCard
             href="/notebook/writing-here"
             art="writing-here"
             title="Writing here"

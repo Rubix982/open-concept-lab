@@ -500,6 +500,34 @@ def north_star_board() -> str:
     )
 
 
+def responsible_ai() -> str:
+    # An open notebook with four coloured tabs, one per group of notes, and a small balance scale beside it.
+    body = f"""
+    <path d="M110 112 Q190 96 270 112 V318 Q190 302 110 318 Z" fill="#fffdf8"/>
+    <path d="M270 112 Q350 96 430 112 V318 Q350 302 270 318 Z" fill="#fffdf8"/>
+    <path d="M270 112 V318" stroke-width="1.6" opacity="0.6"/>
+    <path d="M132 146 H246 M132 168 H232 M132 190 H244 M132 212 H222 M132 234 H240 M132 256 H210" stroke-width="1.5" opacity="0.55"/>
+    <path d="M292 146 H404 M292 168 H386 M292 190 H398" stroke-width="1.5" opacity="0.55"/>
+    <path d="M296 214 H392 V274 H296 Z" fill="{SAGE}" fill-opacity="0.22"/>
+    <path d="M430 128 h16 v26 h-16" fill="{INDIGO}" fill-opacity="0.35"/>
+    <path d="M430 164 h16 v26 h-16" fill="{SAGE}" fill-opacity="0.6"/>
+    <path d="M430 200 h16 v26 h-16" fill="{GOLD}" fill-opacity="0.9"/>
+    <path d="M430 236 h16 v26 h-16" fill="{SALMON}" fill-opacity="0.7"/>
+    <path d="M512 330 V150 M486 330 H538" stroke-width="2.8"/>
+    <circle cx="512" cy="142" r="6" fill="{GOLD}" fill-opacity="0.9"/>
+    <path d="M470 164 L554 148" stroke-width="2.6"/>
+    <path d="M470 164 L456 226 M470 164 L484 226 M554 148 L540 210 M554 148 L568 210" stroke-width="1.4" opacity="0.75"/>
+    <path d="M450 226 H490 Q486 244 470 244 Q454 244 450 226 Z" fill="{OXIDE}" fill-opacity="0.35"/>
+    <path d="M534 210 H574 Q570 228 554 228 Q538 228 534 210 Z" fill="{OXIDE}" fill-opacity="0.35"/>"""
+    return svg(
+        "An open notebook with four coloured tabs at its edge, and a small balance scale "
+        "beside it, tipped to one side",
+        GOLD,
+        body,
+        41,
+    )
+
+
 DRAWINGS: dict[str, Callable[[], str]] = {
     "tabs/notebook": notebook,
     "tabs/labs": labs,
@@ -522,6 +550,7 @@ DRAWINGS: dict[str, Callable[[], str]] = {
     "pages/writing-here": writing_here,
     "pages/north-star": north_star,
     "pages/north-star-board": north_star_board,
+    "pages/responsible-ai": responsible_ai,
 }
 
 

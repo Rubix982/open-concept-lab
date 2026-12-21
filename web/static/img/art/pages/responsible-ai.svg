@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="An open notebook with four coloured tabs at its edge, and a small balance scale beside it, tipped to one side">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.034" numOctaves="2" seed="41"/>
+      <feDisplacementMap in="SourceGraphic" scale="3"/>
+    </filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="42"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.05 0"/></filter>
+  </defs>
+  <rect width="600" height="400" fill="#f4f1ea"/>
+  <rect width="600" height="400" filter="url(#grain)"/>
+  <ellipse cx="300" cy="210" rx="220" ry="150" fill="#f2c46d" opacity="0.24"/>
+  <g filter="url(#rough)" fill="none" stroke="#2b2a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M110 112 Q190 96 270 112 V318 Q190 302 110 318 Z" fill="#fffdf8"/>
+    <path d="M270 112 Q350 96 430 112 V318 Q350 302 270 318 Z" fill="#fffdf8"/>
+    <path d="M270 112 V318" stroke-width="1.6" opacity="0.6"/>
+    <path d="M132 146 H246 M132 168 H232 M132 190 H244 M132 212 H222 M132 234 H240 M132 256 H210" stroke-width="1.5" opacity="0.55"/>
+    <path d="M292 146 H404 M292 168 H386 M292 190 H398" stroke-width="1.5" opacity="0.55"/>
+    <path d="M296 214 H392 V274 H296 Z" fill="#7fa98a" fill-opacity="0.22"/>
+    <path d="M430 128 h16 v26 h-16" fill="#4338a8" fill-opacity="0.35"/>
+    <path d="M430 164 h16 v26 h-16" fill="#7fa98a" fill-opacity="0.6"/>
+    <path d="M430 200 h16 v26 h-16" fill="#f2c46d" fill-opacity="0.9"/>
+    <path d="M430 236 h16 v26 h-16" fill="#e8836b" fill-opacity="0.7"/>
+    <path d="M512 330 V150 M486 330 H538" stroke-width="2.8"/>
+    <circle cx="512" cy="142" r="6" fill="#f2c46d" fill-opacity="0.9"/>
+    <path d="M470 164 L554 148" stroke-width="2.6"/>
+    <path d="M470 164 L456 226 M470 164 L484 226 M554 148 L540 210 M554 148 L568 210" stroke-width="1.4" opacity="0.75"/>
+    <path d="M450 226 H490 Q486 244 470 244 Q454 244 450 226 Z" fill="#a4442f" fill-opacity="0.35"/>
+    <path d="M534 210 H574 Q570 228 554 228 Q538 228 534 210 Z" fill="#a4442f" fill-opacity="0.35"/>
+  </g>
+</svg>
