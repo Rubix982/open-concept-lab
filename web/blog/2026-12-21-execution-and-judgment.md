@@ -4,7 +4,6 @@ title: "Execution and Judgment: Two Ways to Build With AI"
 authors: [saif]
 tags: [method]
 date: 2026-12-21
-draft: true
 ---
 
 There are two ways to build something with AI, and confusing them is expensive in both directions.
