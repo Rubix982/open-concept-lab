@@ -309,4 +309,3 @@ Intimate privacy violations are instruments of power: men use intimate imagery t
 - *Categorical data exclusion* — Véliz's data broker ban and opt-in requirement applied specifically
 - *Human safety in AI landscape* — Citron/Franks on image-based abuse and AI-generated intimate imagery
 - *Data and consent notes* — Nissenbaum's critique of consent frameworks grounds the three-tier data strategy
-- *Home AI privacy product* — Véliz's power argument is the political case for local inference as a democratic tool

@@ -341,7 +341,7 @@ most needs it to work. Overall accuracy hides differential accuracy.
 moderator reviewing 300 decisions per hour is not reviewing — they are rubber-stamping.
 Speed that eliminates genuine oversight is not a neutral tradeoff.
 
-**Privacy optimisation** — whose privacy? The home AI product protects the user's
+**Privacy optimisation** — whose privacy? A local AI product at home protects the user's
 privacy from corporations. An on-premise enterprise system protects the company's
 data from competitors. These are different kinds of privacy serving different interests.
 

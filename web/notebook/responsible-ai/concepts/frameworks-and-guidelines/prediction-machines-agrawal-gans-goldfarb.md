@@ -203,7 +203,7 @@ to the people with the judgment to act on it.
 
 ---
 
-## Connections to What We Have Built
+## Connections
 
 **The understanding problem (topic 11):**
 The prediction/judgment distinction is the economic version of the reckoning/judgment
@@ -215,14 +215,6 @@ two are complementary, and improving one raises the value of the other.
 High automation + high human control is the design aspiration. The Agrawal/Gans/Goldfarb
 trade-off (more autonomy = less control) is the economic constraint. The gap between
 the aspiration and the constraint is where responsible AI design happens.
-
-**The exclusion problem:**
-"Prediction" in the economic sense requires data. Data reflects who was observed,
-when, and under what conditions. The dataset geography problem (Ibn Rushd, the
-cultural dataset business) is the economic entry point: if AI is cheap prediction,
-and prediction requires data, and data systematically underrepresents certain
-populations, then cheap prediction is cheap prediction for some people and unavailable
-or wrong prediction for others.
 
 **The responsible AI accountability argument:**
 The three trade-offs (data/privacy, speed/accuracy, autonomy/control) make explicit

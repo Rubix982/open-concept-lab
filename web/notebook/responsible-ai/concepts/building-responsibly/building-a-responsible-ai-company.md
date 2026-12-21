@@ -238,7 +238,7 @@ The conditions that let the Venn diagram person function are:
 
 - Time for the planning phase without velocity pressure
 - Permission to say "we need more conversations before we build"
-- Explicit recognition that the researcher outreach, the stakeholder mapping, and the
+- Explicit recognition that the stakeholder mapping and the
   values investigation are the work — not the overhead before the work
 - Leadership that models intellectual honesty over confident wrongness
 

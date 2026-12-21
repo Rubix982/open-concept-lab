@@ -79,5 +79,5 @@ people outside the mainstream.
 - Data violence → dataset geography problem, excluded perspectives
 - Salt metaphor → AI as entry point (topic 08)
 - Predictive policing → more data fallacy, COMPAS, Ofqual
-- Za'irajah lineage → cultural dataset business, Ibn Rushd problem
+- Za'irajah lineage → Ibn Rushd problem
 - Boggs quote → underconsumption argument, neoliberalism note

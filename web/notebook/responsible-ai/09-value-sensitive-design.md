@@ -80,8 +80,6 @@ ethical issues or concerns that arise in the design process.
 by the technology, and how those people relate to it from a values perspective — before
 any empirical work begins.
 
-**Connection to what we have built:**
-
 This is what the Venn diagram exercise does — identifying whose interests are in the
 overlap and whose are not. It is what the excluded perspectives analysis does — asking
 who is not in the room and whose values are therefore absent from the design. It is
@@ -104,14 +102,6 @@ that looks at what actually happens when a technology is placed in a human conte
 **What it produces:** Real evidence about which values are actually implicated in practice,
 as opposed to which values designers assumed would matter. Some value tensions are only
 visible in actual interaction — not in the conceptual phase.
-
-**Connection to what we have built:**
-
-This is the Wizard of Oz testing phase from Xu's framework and the honest build sequence.
-It is the researcher outreach — showing researchers how their work appears in the graph
-and watching what they flag, question, or appreciate. It is what the Microsoft 18
-guidelines validation study did: 49 practitioners interacting with real products to find
-where the guidelines applied and were violated.
 
 The empirical investigation does not replace the conceptual one — it extends it by finding
 value tensions that were invisible in the abstract. The researcher who seemed fine with
@@ -139,8 +129,6 @@ technical choices.
 **What it produces:** A direct connection between technical decisions and values outcomes —
 showing that the way a technology is built is not neutral, but encodes specific value
 priorities that may or may not align with what was intended.
-
-**Connection to what we have built:**
 
 This is the Shneiderman two-dimensional framework applied at the technical level — asking
 whether the architecture maintains genuine human control or just nominal control. It is

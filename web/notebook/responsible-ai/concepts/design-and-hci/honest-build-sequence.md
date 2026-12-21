@@ -86,19 +86,6 @@ method. Show researchers what the output might look like before any ML runs.
 - What would make them comfortable having their work in the graph?
 - What would make them uncomfortable?
 
-**Why this phase is simultaneous with consent:**
-
-The researcher outreach designed for this project — showing researchers how their
-work appears, asking if it accurately represents their contribution, giving opt-out
-— is Wizard of Oz UX testing and ethical consent simultaneously. You are:
-
-1. Testing whether the output is comprehensible (UX)
-2. Testing whether the connection is accurate (quality)
-3. Getting permission to keep it (consent)
-4. Building a relationship (community)
-
-All four happen in one honest conversation. This is not overhead. This is the product.
-
 **The Microsoft G9 connection:**
 Making correction easy — before the system even exists — is how you build a system
 where correction is easy by design rather than retrofitted as an afterthought.
