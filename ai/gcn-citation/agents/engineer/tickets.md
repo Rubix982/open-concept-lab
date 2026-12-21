@@ -789,7 +789,7 @@ rather than of the close.
 - src/knowledge/query.py
 - agents/shared/decisions.md → "[E-016] Decision: query.py — numpy cosine search
   and model caching" (dated 2026-03-29 — the design, ahead of the code)
-- Landed in commit `081af233e`, 2026-04-12, "Knowledge Infrastructure Phase 1:
+- Landed in commit `5cef19345`, 2026-04-12, "Knowledge Infrastructure Phase 1:
   SQLite schema, L1/L2 pipeline, query interface"
 - CHANGELOG.md → 2026-04-12 · Session 6
 
@@ -846,7 +846,7 @@ Validate: from 10K papers, filtered set should have:
 **Artifacts:**
 
 - src/knowledge/filter_corpus.py
-- Landed in commit `081af233e`, 2026-04-12
+- Landed in commit `5cef19345`, 2026-04-12
 - CHANGELOG.md → 2026-04-12 · Session 6
 
 **Closed:** 2026-04-12
@@ -1150,7 +1150,7 @@ These edges go into the existing `claim_edges` table using paper-level IDs
 
 - src/knowledge/derive_edges.py
 - 321 edges (shares_method + co_domain) in data/knowledge/knowledge.db
-- Landed in commit `d77881395`, 2026-04-12
+- Landed in commit `11bf444a5`, 2026-04-12
 - CHANGELOG.md → 2026-04-12 · Session 6
 
 **Closed:** 2026-03-29
@@ -1317,7 +1317,7 @@ correctly.
 **Artifacts:**
 
 - data/pipeline/embeddings_10k.npy — re-embedded with the SPECTER2 adhoc_query adapter; the proximity-adapter vectors it replaced are kept beside it as data/pipeline/embeddings_10k_proximity.npy
-- Landed in commit `7274e9569`, 2026-04-12, "E-025: Re-embed with SPECTER2 adhoc_query adapter; Phase 1 PASSES"
+- Landed in commit `92ff44bba`, 2026-04-12, "E-025: Re-embed with SPECTER2 adhoc_query adapter; Phase 1 PASSES"
 - CHANGELOG.md → 2026-04-12 · Session 6 — score std 0.03 against 0.01 before
 
 **Closed:** 2026-04-12

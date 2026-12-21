@@ -3571,7 +3571,7 @@ The structural reason: edit-slice's scripts are run, not imported by one another
     ValueError: '.../ai/edit-slice/logs/run_e049-x.log' is not in the subpath of
                 '.../ai/edit-reach'
 
-Every script here calls `setup()` at import. **All 79 would have raised on their first line.** Verified against the pre-fix module at commit `310fab84e`, and against the real `ROOT` and a real log path.
+Every script here calls `setup()` at import. **All 79 would have raised on their first line.** Verified against the pre-fix module at commit `ebf02e315`, and against the real `ROOT` and a real log path.
 
 **Why nobody hit it.** The newest log in this repo is dated **2026-10-30**. No edit-slice script has been run since the infrastructure moved to `editreach`, so the breakage has been latent the whole time. It was found by a dry-run written for an unrelated reason — testing `EDITREACH_LOGS`, a documented option that turned out to crash `setup()` for exactly the same reason and that nobody had ever used.
 

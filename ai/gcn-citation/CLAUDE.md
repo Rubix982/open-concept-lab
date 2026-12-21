@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Manual graph neural network experiments for node classification on citation graphs (Cora) and arXiv paper similarity graphs. The project implements multiple GNN architectures (GCN, GraphSAGE, GAT, Graph Transformer) with different backends (NumPy, JAX, PyTorch) for research and learning purposes.
 
-**Last meaningful commit**: `8c1488c` — "Add compare-run tooling and GT tracing support"
+**Last meaningful commit**: `d7040af` — "Add compare-run tooling and GT tracing support"
 
 ## Common Commands
 
