@@ -250,7 +250,7 @@ It held exactly. On GPT-J-6B, Llama-3.1-8B and Llama-3.1-70B, each read at four 
 
 <Lead>The floor does not travel the way the pinned value does.</Lead> It is a prompt naming a different person, and it moves everywhere the pinned value stays put. Over those same twelve readings it runs from **0.031 to 0.388**, a factor of twelve, and it is not ordered by model size or by depth: at 16% of depth the largest model returns the highest floor of the three, and at 30% the middle one does. Llama-3.1-70B alone reads 0.031, 0.140, 0.046 and 0.161 as the layer descends.<Prov id="E-040" />
 
-<Lead>The structure the premise rests on is not a transformer artifact.</Lead> <Cite id="sharma2024locating" narrative /> runs causal tracing in Mamba, a state space model rather than a transformer, and finds the strong causal effect at the last token of the subject in middle layers, with rank-one edits inserting facts there — the same place and the same shape. That is the best outside support the prefix-sharing premise has, and it is support for the premise rather than for anything measured here.
+<Lead>The structure the premise rests on is not a transformer artifact.</Lead> [A 2024 study](https://arxiv.org/abs/2404.03646) runs causal tracing in Mamba, a state space model rather than a transformer, and finds the strong causal effect at the last token of the subject in middle layers, with rank-one edits inserting facts there — the same place and the same shape. That is the best outside support the prefix-sharing premise has, and it is support for the premise rather than for anything measured here.
 
 So the floor is a property of a model at a layer and of nothing more general. Every excess reported in §5 is measured against one, which is what limitation 6 is about.
 

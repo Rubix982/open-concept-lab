@@ -962,20 +962,6 @@ das2024larimar:
   projects: [edit-slice, rome-neighbors]
   gives_me: "Read at the abstract. An external episodic memory for fast updates rather than a weight edit, so it sits outside what this project measures. Filed as examined."
 
-sharma2024locating:
-  title: "Locating and Editing Factual Associations in Mamba"
-  authors: ""
-  year: 2024
-  venue: "arXiv.org"
-  url: https://arxiv.org/abs/2404.03646
-  status: read
-  relevance: high
-  field: "Knowledge editing"
-  area: "Rank-one edits and their structure"
-  verified: true
-  projects: [edit-slice, rome-neighbors]
-  gives_me: "Read from its method sections. Causal tracing in Mamba puts the strong causal effect at the last token of the subject in middle layers, and rank-one edits insert facts there, matching the transformer findings. So the subject's-last-token structure the near field depends on is not a transformer artifact \u2014 which is the best outside support \u00a73.2's premise has."
-
 dherin2025learning:
   title: "Learning without training: The implicit dynamics of in-context learning"
   authors: "Benoit Dherin, Michael Munn, Hanna Mazzawi, M. Wunder, J. Gonzalvo"
