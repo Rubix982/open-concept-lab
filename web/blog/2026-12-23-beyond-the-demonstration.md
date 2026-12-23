@@ -4,7 +4,6 @@ title: "Beyond the Demonstration"
 authors: [saif]
 tags: [journal]
 date: 2026-12-23
-draft: true
 ---
 
 Today I was thinking about how much graphical technology has become available to us, particularly with the recent developments in AI. There is an extraordinary amount of creative potential sitting in front of us, but I don't think we're making nearly enough use of it.
