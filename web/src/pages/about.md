@@ -16,6 +16,16 @@ change actually took hold and how far it travelled.
 
 </div>
 
+## What I do for work
+
+I'm a backend infrastructure engineer. Most of my work is in Go: scanning very large
+amounts of data, working out who can access it, and running that on Kubernetes. My CV
+covers the job, the research here and the side projects in one document.
+
+<p>
+  <a className="ocl-profile__btn ocl-profile__btn--primary" href="/open-concept-lab/pdf/saif-ul-islam-cv.pdf" target="_blank" rel="noreferrer">Read my CV (PDF) ↗</a>
+</p>
+
 ## What this site is
 
 A working notebook, published:
