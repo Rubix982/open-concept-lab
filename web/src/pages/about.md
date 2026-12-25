@@ -19,11 +19,12 @@ change actually took hold and how far it travelled.
 ## What I do for work
 
 I'm a backend infrastructure engineer. Most of my work is in Go: scanning very large
-amounts of data, working out who can access it, and running that on Kubernetes. My CV
-covers the job, the research here and the side projects in one document.
+amounts of data, working out who can access it, and running that on Kubernetes. My resume
+is one page. My CV covers the job, the research here and the side projects in full.
 
 <p>
-  <a className="ocl-profile__btn ocl-profile__btn--primary" href="/open-concept-lab/pdf/saif-ul-islam-cv.pdf" target="_blank" rel="noreferrer">Read my CV (PDF) ↗</a>
+  <a className="ocl-profile__btn ocl-profile__btn--primary" href="/open-concept-lab/pdf/saif-ul-islam-resume.pdf" target="_blank" rel="noreferrer">Resume (PDF) ↗</a>{" "}
+  <a className="ocl-profile__btn" href="/open-concept-lab/pdf/saif-ul-islam-cv.pdf" target="_blank" rel="noreferrer">Full CV (PDF) ↗</a>
 </p>
 
 ## What this site is
