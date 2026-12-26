@@ -50,4 +50,18 @@ export const SHIPPED: Shipped[] = [
     since: "21 October 2026",
     image: "/img/shipped/vox/shape.jpg",
   },
+  {
+    name: "scout",
+    title: "Scout",
+    url: "https://github.com/Rubix982/scout",
+    what:
+      "A watch over research and hiring that runs on your own Mac. Each day it reads what labs and " +
+      "researchers publish in interpretability, knowledge editing, AI safety and AI ethics, drafts a " +
+      "short note, and lists everything on a local page where you pick what is worth writing up. It " +
+      "also tracks what a list of companies is hiring for, run over run.",
+    since: "8 September 2026",
+    image: "/img/shipped/scout/page.jpg",
+    runs: "Runs on your own Mac, from a public repository",
+    open: "Code on GitHub",
+  },
 ];
