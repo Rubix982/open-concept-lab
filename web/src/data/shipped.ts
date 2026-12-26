@@ -51,6 +51,21 @@ export const SHIPPED: Shipped[] = [
     image: "/img/shipped/vox/shape.jpg",
   },
   {
+    name: "agentic-crafter",
+    title: "Agentic Crafter",
+    url: "https://github.com/Rubix982/agentic-crafter",
+    what:
+      "Claude Code skills, called brains, that check work against the books and public sources of a field: " +
+      "system design (433 cards), company building (55), coding (38) and diagrams (6). Each card is one " +
+      "question worth asking, with its branches, a failure story and a quote checked against its page. Crafter " +
+      "puts several brains on one problem at once, and can cut a full design down to what a small team should " +
+      "build first.",
+    since: "28 November 2026",
+    image: "/img/shipped/agentic-crafter/search.jpg",
+    runs: "Runs in Claude Code, on your own machine; MIT-licensed",
+    open: "Code on GitHub",
+  },
+  {
     name: "scout",
     title: "Scout",
     url: "https://rubix982.github.io/scout/",
