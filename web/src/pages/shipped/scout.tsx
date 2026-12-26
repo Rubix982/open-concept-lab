@@ -3,6 +3,7 @@ import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 
+const SITE = "https://rubix982.github.io/scout/";
 const REPO = "https://github.com/Rubix982/scout";
 // Read from the Scout README and its database as of 26 December 2026. Nothing here
 // checks them against that repo, so they are a snapshot.
@@ -56,16 +57,19 @@ export default function Scout(): ReactNode {
             knowledge editing, AI safety, model safety and AI ethics, drafts a
             short note, and keeps everything on a local page where you pick what
             is worth writing up. It also tracks what a list of companies is
-            hiring for.
+            hiring for. A read-only copy of both, rebuilt from each new snapshot
+            of its data, is online.
           </p>
           <p className="ocl-ship__actions">
-            <a href={REPO} target="_blank" rel="noreferrer" className="ocl-ship__primary">Code on GitHub ↗</a>
+            <a href={SITE} target="_blank" rel="noreferrer" className="ocl-ship__primary">Open the public copy ↗</a>
+            <a href={REPO} target="_blank" rel="noreferrer">Code on GitHub ↗</a>
             <a href={`${REPO}#readme`} target="_blank" rel="noreferrer">README ↗</a>
           </p>
           <dl className="ocl-ship__facts">
             <div><dt>Hiring watch since</dt><dd>8 September 2026</dd></div>
             <div><dt>Research watch since</dt><dd>25 December 2026</dd></div>
             <div><dt>Runs</dt><dd>On your own Mac</dd></div>
+            <div><dt>Public copy since</dt><dd>26 December 2026</dd></div>
           </dl>
         </header>
 
@@ -150,7 +154,7 @@ export default function Scout(): ReactNode {
             Everything lives in one DuckDB file on your machine. A compressed
             copy, under a megabyte, is kept in the repository and restores with
             one command; it leaves out your private notes and the text of job
-            ads.
+            ads. The public copy is built from it.
           </p>
         </section>
 
@@ -245,6 +249,13 @@ export default function Scout(): ReactNode {
         <section className="ocl-ship__section ocl-ship__prose">
           <h2 className="ocl-page__sectionTitle">Try it</h2>
           <p>
+            To look before installing anything, open{" "}
+            <a href={SITE} target="_blank" rel="noreferrer">the public copy</a>: the
+            research watch from the latest snapshot, with the same filters, and a
+            Hiring tab with every company, its open roles and what changed in the
+            last run. It is read-only, and your picks show without your reasons.
+          </p>
+          <p>
             Clone the repository on a Mac with Python 3.11 or later, then run{" "}
             <code>make venv</code>, <code>make watch</code> for the first day's
             fetch and note, and <code>make ui</code> for the page at{" "}
@@ -254,7 +265,8 @@ export default function Scout(): ReactNode {
             not only these. <code>make run</code> is the hiring watch.
           </p>
           <p className="ocl-ship__actions">
-            <a href={REPO} target="_blank" rel="noreferrer" className="ocl-ship__primary">Code on GitHub ↗</a>
+            <a href={SITE} target="_blank" rel="noreferrer" className="ocl-ship__primary">Open the public copy ↗</a>
+            <a href={REPO} target="_blank" rel="noreferrer">Code on GitHub ↗</a>
           </p>
         </section>
 
