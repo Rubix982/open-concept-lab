@@ -53,7 +53,7 @@ export const SHIPPED: Shipped[] = [
   {
     name: "scout",
     title: "Scout",
-    url: "https://github.com/Rubix982/scout",
+    url: "https://rubix982.github.io/scout/",
     what:
       "A watch over research and hiring that runs on your own Mac. Each day it reads what labs and " +
       "researchers publish in interpretability, knowledge editing, AI safety and AI ethics, drafts a " +
@@ -61,7 +61,7 @@ export const SHIPPED: Shipped[] = [
       "also tracks what a list of companies is hiring for, run over run.",
     since: "8 September 2026",
     image: "/img/shipped/scout/page.jpg",
-    runs: "Runs on your own Mac, from a public repository",
-    open: "Code on GitHub",
+    runs: "Runs on your own Mac, with a read-only copy online since 26 December 2026",
+    open: "Open the public copy",
   },
 ];
