@@ -39,7 +39,7 @@ nnsight==0.8.4
 numpy==2.5.5
 openai==3.68.0
 packaging==26.4
-parso==0.8.7
+parso==0.8.8
 pexpect==4.9.0
 pillow==13.0.0
 prompt_toolkit==3.0.53

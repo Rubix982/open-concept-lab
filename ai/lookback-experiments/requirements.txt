@@ -57,7 +57,7 @@ nodeenv==1.10.0
 numpy==2.5.0
 packaging==26.2
 pandas==3.0.3
-parso==0.8.7
+parso==0.8.8
 pexpect==4.9.0
 pillow==12.3.0
 platformdirs==4.10.0

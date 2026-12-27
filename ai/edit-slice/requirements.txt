@@ -33,7 +33,7 @@ networkx==3.6.1
 nnsight==0.8.1
 numpy==2.5.3
 packaging==26.3
-parso==0.8.7
+parso==0.8.8
 pexpect==4.9.0
 pillow==12.3.0
 prompt_toolkit==3.0.53
