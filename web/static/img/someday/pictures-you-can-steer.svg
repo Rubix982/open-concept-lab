@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="A framed picture of green hills under a very large sun. A speech bubble says: love the hills, the sun is too much. A dotted line runs from the bubble to a panel of sliders, where a new slider named sun has just been added below hills and sky. Underneath, three earlier versions of the picture are kept in a row, with an arrow leading back to them.">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.033" numOctaves="2" seed="51"/>
+      <feDisplacementMap in="SourceGraphic" scale="3.1"/>
+    </filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="52"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.05 0"/></filter>
+  </defs>
+  <rect width="800" height="560" fill="#f4f1ea"/>
+  <rect width="800" height="560" filter="url(#grain)"/>
+
+  <!-- a warm wash behind the picture, a cool one behind the settings -->
+  <ellipse cx="235" cy="205" rx="215" ry="165" fill="#f2c46d" opacity="0.16"/>
+  <ellipse cx="610" cy="290" rx="170" ry="115" fill="#4338a8" opacity="0.06"/>
+
+  <g filter="url(#rough)" fill="none" stroke="#2b2a28" stroke-linecap="round" stroke-linejoin="round">
+    <!-- the picture, in its frame, with a sun that is too big -->
+    <path d="M62 62 L402 62 L402 334 L62 334 Z" fill="#e8836b" fill-opacity="0.8" stroke-width="2.6"/>
+    <g opacity="1">
+      <path d="M80 80 L384 82.4 L384 316 L80 313.6 Z" fill="#fffdf8" stroke="none"/>
+      <circle cx="286.7" cy="157.9" r="57" fill="#f2c46d" stroke-width="2.4"/>
+      <path d="M80 235.8 C 128.6 174.4, 177.3 174.4, 225.9 226.3 S 329.3 226.3, 384 202.7 L384 316 L80 316 Z" fill="#a9c4ae" stroke-width="2.4"/>
+      <path d="M80 283.0 C 156.0 245.2, 232.0 254.6, 286.7 283.0 S 359.7 283.0, 384 268.8 L384 316 L80 316 Z" fill="#7fa98a" stroke-width="2.4"/>
+      <path d="M80 80 L384 82.4 L384 316 L80 313.6 Z" stroke-width="3.0"/>
+    </g>
+
+    <!-- what the person says about it -->
+    <path d="M470 60 L730 60 Q744 60 744 74 L744 136 Q744 150 730 150 L500 150 L426 164 L456 128 L456 74 Q456 60 470 60 Z" fill="#fffdf8" stroke-width="2.4"/>
+
+    <!-- the settings made for this picture; the last one came from the complaint -->
+    <path d="M484 208 L736 208 L736 372 L484 372 Z" fill="#fffdf8" stroke-width="2.4"/>
+    <g stroke-width="2.2">
+      <path d="M560 240 L714 240 M560 284 L714 284"/>
+      <circle cx="668" cy="240" r="9" fill="#7fa98a"/>
+      <circle cx="622" cy="284" r="9" fill="#e8836b"/>
+    </g>
+    <path d="M496 308 L724 308 L724 358 L496 358 Z" stroke="#4338a8" stroke-width="1.8" stroke-dasharray="3 7"/>
+    <path d="M560 333 L710 333" stroke="#4338a8" stroke-width="2.4"/>
+    <circle cx="592" cy="333" r="10" fill="#f2c46d" stroke="#4338a8" stroke-width="2.4"/>
+    <path d="M744 112 C 786 150, 786 300, 734 333" stroke="#4338a8" stroke-width="2.2" stroke-dasharray="1 8"/>
+
+    <!-- earlier versions, kept, and the way back to them -->
+    <g opacity="1">
+      <path d="M84 388 L168 388.6 L168 452 L84 451.4 Z" fill="#fffdf8" stroke="none"/>
+      <circle cx="141.1" cy="409.1" r="7" fill="#f2c46d" stroke-width="1.6"/>
+      <path d="M84 430.2 C 97.4 413.6, 110.9 413.6, 124.3 427.7 S 152.9 427.7, 168 421.3 L168 452 L84 452 Z" fill="#a9c4ae" stroke-width="1.6"/>
+      <path d="M84 443.0 C 105.0 432.8, 126.0 435.4, 141.1 443.0 S 161.3 443.0, 168 439.2 L168 452 L84 452 Z" fill="#7fa98a" stroke-width="1.6"/>
+      <path d="M84 388 L168 388.6 L168 452 L84 451.4 Z" stroke-width="2.2"/>
+    </g>
+    <g opacity="1">
+      <path d="M190 388 L274 388.6 L274 452 L190 451.4 Z" fill="#fffdf8" stroke="none"/>
+      <circle cx="247.1" cy="409.1" r="16" fill="#e8836b" stroke-width="1.6"/>
+      <path d="M190 430.2 C 203.4 413.6, 216.9 413.6, 230.3 427.7 S 258.9 427.7, 274 421.3 L274 452 L190 452 Z" fill="#a9c4ae" stroke-width="1.6"/>
+      <path d="M190 443.0 C 211.0 432.8, 232.0 435.4, 247.1 443.0 S 267.3 443.0, 274 439.2 L274 452 L190 452 Z" fill="#7fa98a" stroke-width="1.6"/>
+      <path d="M190 388 L274 388.6 L274 452 L190 451.4 Z" stroke-width="2.2"/>
+    </g>
+    <g opacity="1">
+      <path d="M296 388 L380 388.6 L380 452 L296 451.4 Z" fill="#fffdf8" stroke="none"/>
+      <circle cx="353.1" cy="409.1" r="11" fill="#fffdf8" stroke-width="1.6"/>
+      <path d="M296 430.2 C 309.4 413.6, 322.9 413.6, 336.3 427.7 S 364.9 427.7, 380 421.3 L380 452 L296 452 Z" fill="#a9c4ae" stroke-width="1.6"/>
+      <path d="M296 443.0 C 317.0 432.8, 338.0 435.4, 353.1 443.0 S 373.3 443.0, 380 439.2 L380 452 L296 452 Z" fill="#7fa98a" stroke-width="1.6"/>
+      <path d="M296 388 L380 388.6 L380 452 L296 451.4 Z" stroke-width="2.2"/>
+    </g>
+    <path d="M432 318 C 452 372, 436 416, 396 421 M407 411 L395 421 L408 430" stroke-width="2.2"/>
+  </g>
+
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2b2a28">
+    <text x="600" y="99" font-size="21" text-anchor="middle">love the hills,</text>
+    <text x="600" y="128" font-size="21" text-anchor="middle">the sun is too much</text>
+    <text x="504" y="246" font-size="18">hills</text>
+    <text x="504" y="290" font-size="18">sky</text>
+    <text x="504" y="339" font-size="18" font-style="italic" fill="#4338a8">sun</text>
+    <text x="610" y="396" font-size="16" text-anchor="middle" font-style="italic" fill="#4338a8">a new one, made for this picture</text>
+    <text x="232" y="477" font-size="15" text-anchor="middle" font-style="italic" opacity="0.6">earlier versions, kept</text>
+    <text x="400" y="516" font-size="20" font-style="italic" text-anchor="middle" opacity="0.85">right in one way, wrong in another</text>
+  </g>
+</svg>
