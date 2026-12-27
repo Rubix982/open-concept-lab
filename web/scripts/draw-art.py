@@ -703,6 +703,25 @@ def tool_scooping() -> str:
     return svg("A claim card with four slots, three ticked and the fourth crossed: a paper takes a claim only on all four", INDIGO, body, 73)
 
 
+def tool_mapbox() -> str:
+    # A map with one procedural building on it, and the index card the agent read first.
+    body = f"""
+    <path d="M90 150 L200 118 L310 150 L420 118 V292 L310 324 L200 292 L90 324 Z" fill="#fffdf8"/>
+    <path d="M200 118 V292 M310 150 V324" stroke-width="1.5" opacity="0.5"/>
+    <path d="M92 250 C 150 220, 190 262, 250 236 S 360 200, 418 214" stroke="{SAGE}" stroke-width="5"/>
+    <path d="M222 190 V236 L268 252 L314 232 V186 L268 206 Z" fill="{PAPER}"/>
+    <path d="M268 206 V252"/>
+    <path d="M214 188 L246 150 L292 144 L322 184 L268 206 Z" fill="{SALMON}" fill-opacity="0.85"/>
+    <path d="M246 150 L268 206"/>
+    <path d="M392 176 H524 V286 H392 Z" fill="{GOLD}" fill-opacity="0.9"/>
+    <path d="M392 176 V160 H440 L450 176" fill="{GOLD}" fill-opacity="0.9"/>
+    <path d="M410 204 H470" stroke-width="3.4"/>
+    <path d="M410 226 H504 M410 244 H490 M410 262 H500" stroke-width="1.6" opacity="0.6"/>
+    <path d="M388 230 C 360 236, 344 226, 326 212" stroke="{INDIGO}" stroke-width="2.4" stroke-dasharray="3 8"/>
+    <path d="M340 210 L325 211 L329 226" stroke="{INDIGO}" stroke-width="2.4"/>"""
+    return svg("A folded map with one red-roofed building standing on it, and an index card pointing at the building: the fact looked up before the map is drawn", SAGE, body, 77)
+
+
 def tool_harness() -> str:
     body = f"""
     <path d="M70 280 H530" stroke-width="3"/>
@@ -826,6 +845,7 @@ DRAWINGS.update({
     "steps/who-person": who_person,
     "tools/bearing": tool_bearing,
     "tools/scooping": tool_scooping,
+    "tools/mapbox": tool_mapbox,
     "tools/harness": tool_harness,
     "tools/practice": tool_practice,
     "tools/dotclaude": tool_dotclaude,

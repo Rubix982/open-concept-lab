@@ -68,19 +68,20 @@ function ProjectCard({ card }: { card: Card }): ReactNode {
 
 export default function AgenticIndex(): ReactNode {
   const { practice } = usePluginData("ocl-lab-data") as LabData;
-  const unattended = AGENTIC.length;
+  const unattended = AGENTIC.filter((a) => a.unattended).length;
   return (
     <Layout
       title="Agentic"
-      description="Four things built for working with AI agents: what each does, and how to use it."
+      description="Six things built for working with AI agents: what each does, and how to use it."
     >
       <div className="ocl-page">
         <header className="ocl-page__head ocl-page__head--art">
           <PageArt name="agentic" />
           <h1 className="ocl-page__title">Agentic</h1>
           <p className="ocl-page__lede">
-            Four things I built for working with AI agents. Two run work while
-            nobody is at the desk; two are files an agent reads before it starts.
+            Six things I built for working with AI agents. Two run while nobody is
+            at the desk, two are called on when a question comes up, and two are
+            files an agent reads before it starts.
             Each card says what it does and how to try it.
           </p>
           <dl className="ocl-tally">
@@ -93,8 +94,12 @@ export default function AgenticIndex(): ReactNode {
               <dd>{unattended}</dd>
             </div>
             <div>
+              <dt>Called on</dt>
+              <dd>{AGENTIC.length - unattended}</dd>
+            </div>
+            <div>
               <dt>Read first</dt>
-              <dd>{CARDS.length - unattended}</dd>
+              <dd>{GUIDES.length}</dd>
             </div>
             {practice && (
               <div>

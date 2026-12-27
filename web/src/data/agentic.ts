@@ -14,6 +14,7 @@ export type Agentic = {
   blurb: string; // one line, for the home-page card — not a truncation of `what`
   where: string; // path in this repository
   since: string;
+  unattended: boolean; // runs on a schedule or a queue, rather than when someone asks
   sample: string; // real output, pasted — not a mock
   // The four questions every card on /agentic answers, in plain words.
   kind: string; // a two- or three-word label for what sort of thing it is
@@ -38,6 +39,7 @@ export const AGENTIC: Agentic[] = [
       "failures by cause, and a loop that escalates on exactly four things.",
     where: "ai/edit-slice/tools/",
     since: "14 October 2026",
+    unattended: true,
     kind: "Runs overnight",
     plain: "A queue that runs my experiments overnight and leaves a report for the morning.",
     agent:
@@ -69,6 +71,7 @@ export const AGENTIC: Agentic[] = [
       "It measures drift, and has no taste.",
     where: "github.com/Rubix982/bearing",
     since: "14 October 2026",
+    unattended: true,
     kind: "Checks direction",
     plain: "A command-line checker that asks whether a research project is drifting off course.",
     agent:
@@ -105,6 +108,7 @@ export const AGENTIC: Agentic[] = [
       "anyone can rerun rather than an opinion.",
     where: "github.com/Rubix982/scooping",
     since: "27 November 2026",
+    unattended: false,
     kind: "Checks prior art",
     plain:
       "Tells me whether my research idea has already been published, with the searches and " +
@@ -129,6 +133,47 @@ export const AGENTIC: Agentic[] = [
   v2: overlaps 23
   v3: different 8
   v3: overlaps 10`,
+  },
+  {
+    name: "mapbox",
+    title: "agentic-mapbox",
+    what:
+      "A skill and a searchable knowledge base for agents that write Mapbox maps. The skill " +
+      "covers three 3D features the model was unsure of. The knowledge base is read out of the " +
+      "library itself, so a property's name, default and range can be looked up. " +
+      "Both came out of testing what the model gets wrong with no help, which was less than expected.",
+    blurb:
+      "Mapbox facts an agent can look up before it writes a map: one skill, a search over the " +
+      "library's own definitions, and the tests that decided what went in.",
+    where: "github.com/Rubix982/agentic-mapbox",
+    since: "24 November 2026",
+    unattended: false,
+    kind: "Checks the facts",
+    plain:
+      "A skill and a searchable reference that give a coding agent the Mapbox details it would " +
+      "otherwise guess or go and download.",
+    agent:
+      "Opens the skill when a map needs 3D models, cleared buildings or custom roofs, and can " +
+      "search every layer, property and method in Mapbox GL JS from the command line.",
+    forYou:
+      "The same maps for less. Three 3D map tasks cost $0.80 to $0.87 with the skill and $2.25 " +
+      "to $2.94 without it. All of them came out right either way.",
+    use:
+      "git clone https://github.com/Rubix982/agentic-mapbox\ncd agentic-mapbox\n" +
+      "cp -R evals/skills/gl-js-3d-layers ~/.claude/skills/\n" +
+      "npm install --ignore-scripts\nnode tools/inventory.mjs\nnode tools/kb.mjs find roof",
+    useNote:
+      "Written for GL JS 3.35.2. The search needs no Mapbox account; the Standard style's " +
+      "settings and running a map need a free token.",
+    sample: `$ node tools/kb.mjs config showHdRoads
+
+config · showHdRoads
+  type: boolean   default: false
+  in: standard
+  Lane details: Show or hide detailed lanes.
+  a model with no help (C-004) wrote
+  showLaneMarkings instead; GL JS ignores an
+  unknown name without a warning`,
   },
 ];
 
