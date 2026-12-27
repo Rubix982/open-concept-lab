@@ -51,6 +51,19 @@ export const SHIPPED: Shipped[] = [
     image: "/img/shipped/vox/shape.jpg",
   },
   {
+    name: "prmap",
+    title: "prmap",
+    url: "https://rubix982.github.io/prmap/",
+    what:
+      "A map of a pull request, for whoever has to review it. A diff shows what changed; prmap also draws " +
+      "the code that calls it, on one page, and marks the calls that no longer fit. It reads Python, " +
+      "JavaScript, TypeScript, Go, Java, Rust and C#, and an AI agent can ask it the same questions.",
+    since: "13 December 2026",
+    image: "/img/shipped/prmap/map-breaks.jpg",
+    runs: "Runs on your own computer, public since 13 December 2026; MIT-licensed",
+    open: "Try the demo",
+  },
+  {
     name: "agentic-crafter",
     title: "Agentic Crafter",
     url: "https://github.com/Rubix982/agentic-crafter",
