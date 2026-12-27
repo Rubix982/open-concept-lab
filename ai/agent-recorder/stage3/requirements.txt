@@ -51,7 +51,7 @@ pydantic_core==2.50.5
 Pygments==2.21.0
 python-engineio==4.15.2
 python-socketio==5.19.0
-PyYAML==6.0.4
+PyYAML==6.0.5
 regex==2026.12.6
 requests==2.34.2
 rich==15.0.0
