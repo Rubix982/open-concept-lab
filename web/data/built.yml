@@ -123,6 +123,20 @@ built:
     ratio: 1.6
     image: /img/built/bending-spoons-check.jpg
 
+  - name: epistatic-circuits-check
+    added: 2026-12-30
+    title: Checking Epistasis in GPT-2's Circuit Search
+    from: ai/epistatic-circuits-check
+    topic: AI
+    what: >
+      A new paper evolves circuits one edge swap at a time, replays the swaps
+      on the circuit it started from, and finds some make it worse. On GPT-2
+      small, three seeds, 81 of 197 do (41%). But the starting circuit gives
+      too little logit difference on 91% of prompts, and the loss counts the
+      gap without its sign, so most of each reversal comes from the loss.
+    ratio: 1.6
+    image: /img/built/epistatic-circuits-check.jpg
+
   - name: edit-forensics
     added: 2026-10-25
     title: Edit Forensics
