@@ -97,6 +97,12 @@ one starts from them. Each lesson says which writeup it came from.
 
 ## 5. The page
 
+- **For an interpretability writeup, use the interp-writeup skill** (patternbook
+  `skill/interp-writeup/`, learned from a survey of Goodfire's research posts) for its rules on
+  numbers: the denominator and comparison beside each number, and n and the interval method in each
+  caption. Its first version lost a blind test (C-062) to a draft that followed this section: the
+  reader wanted headings, findings at once and the figure right under its heading, not "a wall of
+  text". The skill was revised to put structure before prose. (12-29)
 - **For data and machine-learning claims, show, don't tell.** The reader steps, clicks, drags or slides on the real
   data, and the prose shrinks to captions. Autofit's first draft met every 12-06 rule and was still "too much text and
   not interactive". What replaced it: a stepper moving pieces along the leaderboards, a table whose rows open the
