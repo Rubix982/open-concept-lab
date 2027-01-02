@@ -4,8 +4,6 @@ title: "How Stripe Moves Money When Any Step Can Fail"
 authors: [saif]
 tags: [security]
 date: 2027-01-02
-draft: true
-status: draft
 standfirst: >
   One payment followed from the checkout page to the shop's bank, with what protects it at each step,
   who says so, and what Stripe doesn't say.
