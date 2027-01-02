@@ -1,8 +1,10 @@
 /*
  * Breaks each rule of <Plan> and <Exchange> once and checks that the diagram is
- * refused for that reason, and that two sound diagrams are accepted.
+ * refused for that reason, and that two sound diagrams are accepted. Then tries
+ * every diagram in the articles, so all the refused ones are listed at once; the
+ * build alone stops at the first.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,12 +15,13 @@ const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "../src/components/diagram");
 
+const compile = (source) => ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+}).outputText;
 const loaded = {};
 function load(name) {
   if (loaded[name]) return loaded[name];
-  const { outputText } = ts.transpileModule(readFileSync(path.join(dir, `${name}.tsx`), "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
-  });
+  const outputText = compile(readFileSync(path.join(dir, `${name}.tsx`), "utf8"));
   const exports = (loaded[name] = {});
   const need = (id) => {
     if (id === "./kit") return load("kit");
@@ -51,6 +54,7 @@ const cases = [
   ["too many parts", plan({ parts: Array.from({ length: 10 }, (_, i) => part(`p${i}`, (i % 5) + 1, Math.floor(i / 5) + 1)) }), /too many/],
   ["arrow through a part", plan({ parts: [part("a", 1, 1), part("b", 3, 1), part("c", 2, 1)], arrows: [{ from: "a", to: "b", says: "hi" }, { from: "a", to: "c", says: "hi" }] }), /runs through/],
   ["two arrows on one line", plan({ parts: [part("a", 1, 1), part("b", 3, 1), part("c", 2, 2)], arrows: [{ from: "a", to: "b", says: "hi" }, { from: "a", to: "c", says: "ho" }] }), /cross or share/],
+  ["no way to fit a phone", plan({ parts: [part("a", 1, 1), part("b", 2, 1), part("c", 3, 1), part("d", 1, 2), part("e", 1, 3)], arrows: [["a", "b"], ["b", "c"], ["a", "d"], ["d", "e"]].map(([from, to]) => ({ from, to, says: "hi" })) }), /fit a phone/],
   ["word wider than its arrow", plan({ parts: [1, 2, 3, 4, 5].map((n) => part(`p${n}`, n, 1)), arrows: [1, 2, 3, 4].map((n) => ({ from: `p${n}`, to: `p${n + 1}`, says: "authentication" })) }), /too wide/],
   ["long part name", plan({ parts: [part("a", 1, 1, { name: "a very long name that will never fit on two lines" }), part("b", 2, 1)] }), /two lines/],
   ["long wall name", plan({ walls: [wall("a wall with a name far longer than itself", [1, 1, 1, 1])] }), /longer than the wall/],
@@ -69,4 +73,18 @@ for (const [name, [type, props], expected] of cases) {
   if (!ok) { wrong++; console.error(`test-diagrams: "${name}" gave ${message ?? "no error"}`); }
 }
 console.log(`test-diagrams: ${cases.length - wrong} of ${cases.length} as expected.`);
+
+const blog = path.join(dir, "../../../blog");
+let count = 0;
+for (const file of readdirSync(blog).filter((f) => /\.mdx?$/.test(f))) {
+  for (const [source] of readFileSync(path.join(blog, file), "utf8").matchAll(/^<(?:Plan|Exchange)\b[\s\S]*?^\/>/gm)) {
+    count++;
+    try {
+      const made = {};
+      new Function("require", "exports", "Plan", "Exchange", compile(`export const it = ${source}`))(require, made, Plan, Exchange);
+      renderToStaticMarkup(made.it);
+    } catch (e) { wrong++; console.error(`test-diagrams: ${file}: ${e.message}`); }
+  }
+}
+console.log(`test-diagrams: ${count} diagrams in the articles tried.`);
 process.exit(wrong ? 1 : 0);

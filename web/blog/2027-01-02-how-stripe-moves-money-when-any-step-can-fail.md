@@ -98,7 +98,7 @@ This matters for trust. Visa's rules make the acquirer answer for everything a c
   caption="The card number sits behind several walls, and most of Stripe is outside them. Drawn as a Persian miniature."
 />
 
-The customer types a card number into the lamp shop's page. The box they type into isn't really the shop's. It is a small window onto Stripe's own site, placed inside the page, so the number [goes to Stripe without touching the shop's servers](https://stripe.com/guides/pci-compliance). The shop gets a token, a stand-in for the number. A thief who steals the shop's database finds no card numbers in it.
+The customer types a card number into the lamp shop's page. The box they type into isn't really the shop's. It is a small window onto Stripe's own site, placed inside the page, so the number [goes to Stripe without touching the shop's servers](https://stripe.com/guides/pci-compliance). The shop gets a token, a stand-in for the number. In one setup Stripe describes, the customer's browser receives it and [passes it to the shop's server](https://docs.stripe.com/payments/build-a-two-step-confirmation). A thief who steals the shop's database finds no card numbers in it.
 
 Inside Stripe, most of the company can't read the number either. Stripe says card numbers sit in a separate vault, with its own team and [no passwords or keys shared with the rest of its systems](https://docs.stripe.com/security). The numbers are encrypted, which means scrambled so that only a key can turn them back, and the keys are on different machines. Stripe's other servers can't ask to see a number. They can only ask the vault to send it to a company on a fixed list.
 
@@ -108,7 +108,7 @@ Inside Stripe, most of the company can't read the number either. Stripe says car
   legend={{ ours: "The shop", them: "Stripe", outside: "Other companies" }}
   walls={[
     { name: "Stripe", around: [2, 1, 2, 2], owner: "them" },
-    { name: "The vault", around: [2, 1, 2, 1], owner: "them" },
+    { name: "Vault", around: [2, 1, 2, 1], owner: "them" },
   ]}
   parts={[
     { id: "box", name: "Stripe's box on the shop's page", icon: "page", owner: "them", at: [1, 1] },

@@ -87,16 +87,18 @@ export function Pictogram({ icon, x, y, size = 48 }: { icon: Icon; x: number; y:
 }
 
 /** Somebody or something, as a printed tile: pictogram above, name below. */
-export function Tile({ x, y, w, h, owner, icon, name }: {
+export function Tile({ x, y, w, h, owner, icon, name, room, size = 15 }: {
   x: number; y: number; w: number; h: number; owner: Owner; icon: Icon; name: string[];
+  /** Lines of name the tile has space for. A shorter name sits lower, so no empty band is left. */
+  room: number; size?: number;
 }): ReactNode {
-  const drop = name.length === 1 ? 8 : 0;
+  const drop = (room - name.length) * 8;
   return (
     <g className={`ocl-dg__tile ocl-dg--${owner}`}>
       <rect className="ocl-dg__print" x={x + 4} y={y + 4} width={w} height={h} rx="5" />
       <rect className="ocl-dg__paper" x={x} y={y} width={w} height={h} rx="5" />
       <Pictogram icon={icon} x={x + w / 2 - 22} y={y + 9 + drop} size={44} />
-      <Lines lines={name} x={x + w / 2} y={y + 71 + drop} size={15} className="ocl-dg__name" />
+      <Lines lines={name} x={x + w / 2} y={y + 71 + drop} size={size} className="ocl-dg__name" />
     </g>
   );
 }
@@ -122,46 +124,59 @@ export function arrowHead(x: number, y: number, dir: "l" | "r" | "u" | "d"): str
 
 const STRIP = 14;
 
+/** One drawing of a diagram. Every diagram has two: a wide one, and a tall one for phones. */
+export type View = { width: number; height: number; body: ReactNode };
+
 /** The sheet every diagram is printed on: patterned strips, drawing, then the key. */
-export function Sheet({ title, caption, width, height, owners, legend, words, children }: {
-  title: string; caption: string; width: number; height: number;
-  owners: Owner[]; legend: Key; words: string[]; children: ReactNode;
+export function Sheet({ title, caption, owners, legend, words, wide, tall }: {
+  title: string; caption: string; owners: Owner[]; legend: Key; words: string[]; wide: View; tall: View;
 }): ReactNode {
   const id = `dg${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   if (!title?.trim()) fail("(untitled)", "give it a title that says what it shows.");
   if (!caption?.trim()) fail(title, "give it a caption with the one thing to take away.");
   const used = [...new Set(owners)];
   for (const o of used) if (!legend[o]) fail(title, `the colour "${o}" is used but the legend doesn't say whose it is. Add legend={{ ${o}: "…" }}.`);
-
-  const head = STRIP + 40;
-  const total = head + height + STRIP;
   return (
     <Figure plain wide caption={caption}>
       <div className="ocl-dg">
-        <svg viewBox={`0 0 ${width} ${total}`} role="img" aria-labelledby={`${id}t ${id}d`} style={{ ["--dg-w" as string]: `${width}px` }}>
-          <title id={`${id}t`}>{title}</title>
-          <desc id={`${id}d`}>{words.join(" ")}</desc>
-          <defs>
-            <pattern id={`${id}p`} width="28" height={STRIP} patternUnits="userSpaceOnUse">
-              <rect width="28" height={STRIP} className="ocl-dg__strip-a" />
-              <path d={`M0 ${STRIP}L7 2L14 ${STRIP}z`} className="ocl-dg__strip-b" />
-              <path d={`M14 ${STRIP}L21 2L28 ${STRIP}z`} className="ocl-dg__strip-c" />
-            </pattern>
-            <filter id={`${id}r`} x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="1" seed="7" />
-              <feDisplacementMap in="SourceGraphic" scale="2.4" />
-            </filter>
-          </defs>
-          <rect className="ocl-dg__sheet" width={width} height={total} />
-          <rect width={width} height={STRIP} fill={`url(#${id}p)`} />
-          <g transform={`translate(0 ${total - STRIP})`}><rect width={width} height={STRIP} fill={`url(#${id}p)`} /></g>
-          <text className="ocl-dg__title" x="24" y={STRIP + 31} fontSize="20">{title}</text>
-          <g transform={`translate(0 ${head})`} style={{ ["--dg-rough" as string]: `url(#${id}r)` }}>{children}</g>
-        </svg>
+        <Drawing id={`${id}w`} kind="wide" title={title} words={words} view={wide} />
+        <Drawing id={`${id}t`} kind="tall" title={title} words={words} view={tall} />
       </div>
       <ul className="ocl-dg__key" aria-label="What the colours mean">
         {used.map((o) => <li key={o} className={`ocl-dg--${o}`}><span aria-hidden="true" />{legend[o]}</li>)}
       </ul>
     </Figure>
+  );
+}
+
+/* The stylesheet shows one of the two, by the width the figure really has. The
+   hidden one is hidden from screen readers too. */
+function Drawing({ id, kind, title, words, view: { width, height, body } }: {
+  id: string; kind: "wide" | "tall"; title: string; words: string[]; view: View;
+}): ReactNode {
+  const heading = wrap(title, (width - 48) * 1.12, 20);
+  const head = STRIP + 16 + heading.length * 24.8;
+  const total = head + height + STRIP;
+  return (
+    <svg className={`ocl-dg__${kind}`} viewBox={`0 0 ${width} ${total}`} role="img" aria-labelledby={`${id}t ${id}d`}>
+      <title id={`${id}t`}>{title}</title>
+      <desc id={`${id}d`}>{words.join(" ")}</desc>
+      <defs>
+        <pattern id={`${id}p`} width="28" height={STRIP} patternUnits="userSpaceOnUse">
+          <rect width="28" height={STRIP} className="ocl-dg__strip-a" />
+          <path d={`M0 ${STRIP}L7 2L14 ${STRIP}z`} className="ocl-dg__strip-b" />
+          <path d={`M14 ${STRIP}L21 2L28 ${STRIP}z`} className="ocl-dg__strip-c" />
+        </pattern>
+        <filter id={`${id}r`} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="1" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale="2.4" />
+        </filter>
+      </defs>
+      <rect className="ocl-dg__sheet" width={width} height={total} />
+      <rect width={width} height={STRIP} fill={`url(#${id}p)`} />
+      <g transform={`translate(0 ${total - STRIP})`}><rect width={width} height={STRIP} fill={`url(#${id}p)`} /></g>
+      <Lines className="ocl-dg__title" lines={heading} x={24} y={STRIP + 31} size={20} anchor="start" />
+      <g transform={`translate(0 ${head})`} style={{ ["--dg-rough" as string]: `url(#${id}r)` }}>{body}</g>
+    </svg>
   );
 }

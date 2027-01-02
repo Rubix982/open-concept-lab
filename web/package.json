@@ -26,6 +26,7 @@
     "related": "node scripts/related.mjs",
     "related:themes": "node scripts/related.mjs --themes",
     "test:diagrams": "node scripts/test-diagrams.mjs",
+    "check:diagrams": "node scripts/check-diagrams.mjs",
     "check:anchors": "node scripts/check-anchors.mjs",
     "postbuild": "npm run check:anchors"
   },
@@ -48,6 +49,7 @@
     "@docusaurus/module-type-aliases": "3.8.1",
     "@docusaurus/tsconfig": "3.8.1",
     "@docusaurus/types": "3.8.1",
+    "playwright-core": "1.63.0",
     "typescript": "~5.9.0"
   },
   "browserslist": {

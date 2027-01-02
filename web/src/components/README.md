@@ -85,7 +85,15 @@ The build stops, and names the fix, when an arrow has no words, a colour isn't i
 legend, a part is connected to nothing, there is too much to follow, or words land on a
 part, a wall or other words.
 `lost: true` on an arrow in either kind stops it short with a cross.
- `npm run test:diagrams` breaks each rule on purpose.
+ `npm run test:diagrams` breaks each rule on purpose,
+and lists every refused diagram in the articles.
+
+Each diagram is drawn twice from the same data: wide, and turned on its side for a phone.
+The page shows whichever fits. A `<Plan>` can only be turned if it has at most two rows or
+two columns.
+
+`npm run check:diagrams` opens the built pages and looks at the result on desktop, tablet
+and phone. The deploy runs it, and a fault stops the site from going out.
 
 ## `<Claim>`
 

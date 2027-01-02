@@ -6,8 +6,9 @@
   --dg-soft: #5a4c40;
   --dg-gold: #e3a42f;
   --dg-bad: #a92a1c;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--dg-sheet);
   border: 2px solid var(--dg-ink);
   border-radius: var(--ocl-radius-sm);
 }
@@ -31,8 +32,17 @@
 [data-theme="dark"] .ocl-dg--outside { --dg-own: #9c9a58; --dg-wash: #2d3640; }
 [data-theme="dark"] .ocl-dg--danger { --dg-own: #d4583f; --dg-wash: #46293a; }
 
-/* Below this the labels get too small to read, so the sheet scrolls instead. */
-.ocl-dg svg { display: block; width: 100%; min-width: 46rem; height: auto; }
+/* Below 740px the wide sheet's labels get too small to read, so the tall one takes over. */
+.ocl-dg svg { display: block; width: 100%; height: auto; }
+.ocl-dg .ocl-dg__tall { display: none; }
+/* A phone's margins would take a fifth of the width, so a diagram goes nearly to the edges. */
+@media (max-width: 640px) {
+  .ocl-figure__frame:has(> .ocl-dg) { margin-inline: calc(50% - 50vw + 10px); }
+}
+@container (max-width: 740px) {
+  .ocl-dg .ocl-dg__wide { display: none; }
+  .ocl-dg .ocl-dg__tall { display: block; max-width: 34rem; margin-inline: auto; }
+}
 .ocl-dg text { font-family: var(--ocl-apparatus); fill: var(--dg-ink); font-variant-numeric: lining-nums; }
 
 .ocl-dg__sheet { fill: var(--dg-sheet); }

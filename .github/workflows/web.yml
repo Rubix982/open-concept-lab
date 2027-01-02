@@ -118,6 +118,14 @@ jobs:
       # rather than shipping. sync-demos runs first via the prebuild hook.
       - run: npm run build
 
+      # Opens the built pages and looks at the technical diagrams as drawn. A
+      # fault stops the site from going out; the log names the diagram and the
+      # words.
+      - name: Fetch the browser that looks at the diagrams
+        run: npx playwright-core install --with-deps --only-shell chromium
+
+      - run: npm run check:diagrams
+
       - name: Upload the site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
