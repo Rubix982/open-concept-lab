@@ -6,8 +6,10 @@ import BlogPostItemContainer from "@theme/BlogPostItem/Container";
 import BlogPostItemHeader from "@theme/BlogPostItem/Header";
 import BlogPostItemContent from "@theme/BlogPostItem/Content";
 import BlogPostItemFooter from "@theme/BlogPostItem/Footer";
+import TOCCollapsible from "@theme/TOCCollapsible";
 import type { Props } from "@theme/BlogPostItem";
 import ReadingProgress from "@site/src/components/writing/ReadingProgress";
+import Related from "@site/src/components/writing/Related";
 import { isJournal } from "@site/src/components/writing/dates";
 import { VoicesContext } from "@site/src/components/writing/voices";
 import Stage from "@site/src/components/writing/Stage";
@@ -121,7 +123,7 @@ function BlogPostEntry(): ReactNode {
 }
 
 export default function BlogPostItem({ children, className }: Props): ReactNode {
-  const { isBlogPostPage, metadata } = useBlogPost();
+  const { isBlogPostPage, metadata, toc, frontMatter } = useBlogPost();
   const [mineOnly, setMineOnly] = useState(false);
 
   if (!isBlogPostPage) {
@@ -140,8 +142,18 @@ export default function BlogPostItem({ children, className }: Props): ReactNode 
     >
       <ReadingProgress />
       <BlogPostItemHeader />
+      {/* Below 997px there is no rail, so the contents fold out here instead. */}
+      {!frontMatter.hide_table_of_contents && toc.length > 0 ? (
+        <TOCCollapsible
+          toc={toc}
+          minHeadingLevel={frontMatter.toc_min_heading_level}
+          maxHeadingLevel={frontMatter.toc_max_heading_level}
+          className="ocl-contents--narrow"
+        />
+      ) : null}
       <BlogPostItemContent>{children}</BlogPostItemContent>
       <BlogPostItemFooter />
+      <Related />
     </BlogPostItemContainer>
     </VoicesContext.Provider>
   );

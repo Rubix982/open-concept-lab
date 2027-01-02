@@ -1,34 +1,46 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
 import Layout from "@theme/Layout";
-import WritingSwitcher from "@site/src/components/WritingSwitcher";
+import { useLocation } from "@docusaurus/router";
+import { usePluginData } from "@docusaurus/useGlobalData";
+import type { LabData } from "@site/plugins/lab-data";
+import ContentsRail from "@site/src/components/writing/ContentsRail";
+import { SideRail } from "@site/src/components/writing/Related";
 import type { Props } from "@theme/BlogLayout";
 
 /**
- * Two columns: the article, and a contents rail.
+ * The article, and the rails beside it.
  *
- * The stock layout is article + "recent posts" rail + contents, built from
- * Infima's offset grid. That rail duplicates /writing, and it squeezed the
- * contents column to 184px, which wrapped every heading to three lines. More
- * importantly the article column ended up narrow enough that a wide figure had
- * nowhere to go but on top of the contents.
+ * Up to 1700px there are two columns: the article, then its contents. Past
+ * that there are three, because two left half of a large screen empty: contents
+ * on the left, the article, and where to go next on the right. A piece with no
+ * headings has no contents, so it gets the last two. The prose keeps
+ * its line length at every width; the type, the pictures and the rails grow.
  *
- * Here the article gets its own column and figures are bounded by it, so an
- * overlap is not expressible rather than merely avoided.
+ * The article has its own column and figures are bounded by it, so a figure
+ * landing on a rail is not expressible rather than merely avoided.
+ *
+ * The list and tag pages use this layout too, without rails. The rails read the
+ * post's context, which only exists on a post, hence the check.
  */
 export default function BlogLayout(props: Props): ReactNode {
   const { toc, children, ...layoutProps } = props;
+  const { pathname } = useLocation();
+  const { writing } = usePluginData("ocl-lab-data") as LabData;
+  const here = pathname.replace(/\/$/, "");
+  const post = writing.some((e) => here.endsWith(e.permalink));
 
   return (
     <Layout {...layoutProps}>
-      <div className={clsx("ocl-article", { "ocl-article--toc": Boolean(toc) })}>
+      <div
+        className={clsx("ocl-article", {
+          "ocl-article--toc": Boolean(toc),
+          "ocl-article--post": post,
+        })}
+      >
         <main className="ocl-article__body">{children}</main>
-        {toc ? (
-          <aside className="ocl-article__toc">
-            <WritingSwitcher />
-            {toc}
-          </aside>
-        ) : null}
+        {post && toc ? <ContentsRail toc={toc} /> : null}
+        {post ? <SideRail /> : null}
       </div>
     </Layout>
   );

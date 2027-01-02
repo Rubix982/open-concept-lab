@@ -1,0 +1,63 @@
+# What each piece of writing is about, for the bar on /writing. The form of a
+# piece (journal, essay, lab note) is a tag in its own front matter; this is the
+# subject. Kept here so that regrouping doesn't edit the pieces, which would
+# change the "last edited" date on every one of them.
+#
+# The groups began as `npm run related:themes` on 2 January 2027 and were then
+# named and adjusted by hand. A piece that isn't listed still publishes, and the
+# build says which theme it is closest to.
+
+- id: love
+  label: Love and people
+  pieces:
+    - on-love
+    - attachment
+    - after-meeting-you
+    - why-wait
+    - when-is-a-gift-not-a-gift
+    - learning-to-tell-a-story
+
+- id: checking
+  label: Checking the work
+  pieces:
+    - the-check-that-was-never-there
+    - five-days
+    - three-checks-that-could-not-have-failed
+    - when-is-the-old-answer-good-enough
+    - reading-inkling-where-the-question-ends
+    - how-stripe-moves-money-when-any-step-can-fail
+
+- id: ai
+  label: Working with AI
+  pieces:
+    - steering-knowledge
+    - execution-and-judgment
+    - notes-on-responsible-ai
+    - what-2027-is-for
+    - surge-of-thoughts
+
+- id: learning
+  label: Learning and making
+  pieces:
+    - what-school-is-for
+    - bringing-out-the-best-in-people
+    - beyond-the-demonstration
+
+- id: volition
+  label: Volition
+  pieces:
+    - the-long-path
+    - the-nothingness
+    - its-impossible-to-not-lose
+
+- id: business
+  label: Business
+  pieces:
+    - one-stranger-who-pays
+    - the-whole-sell
+
+- id: days
+  label: Days
+  pieces:
+    - a-flash-of-life
+    - unstructured-time

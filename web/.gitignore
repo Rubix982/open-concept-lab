@@ -19,6 +19,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Worked out from data/related-vectors.json before every build
+/data/related.json
+
 # Synced by scripts/sync-demos.mjs
 /static/demos
 

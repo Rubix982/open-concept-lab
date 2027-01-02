@@ -95,6 +95,25 @@ jobs:
 
       - run: npm run typecheck
 
+      # The build works out related pieces from data/related-vectors.json. A
+      # piece published without running the site locally first has no vector
+      # there, and only then is the model fetched to read it. If that fails the
+      # site still deploys, without a Related list on that one piece.
+      - id: related
+        run: echo "needed=$(node scripts/related.mjs --needs-model)" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch the model that reads new pieces
+        if: steps.related.outputs.needed == 'true'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          mkdir -p "$RUNNER_TEMP/ollama"
+          curl -fsSL https://github.com/ollama/ollama/releases/download/v0.13.0/ollama-linux-amd64.tgz \
+            | tar xz -C "$RUNNER_TEMP/ollama" --exclude="lib/ollama/cuda*"
+          nohup "$RUNNER_TEMP/ollama/bin/ollama" serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for _ in $(seq 30); do curl -fs http://127.0.0.1:11434/api/version && break; sleep 1; done
+          "$RUNNER_TEMP/ollama/bin/ollama" pull bge-m3
+
       # `onBrokenLinks: "throw"` means a broken internal link fails here
       # rather than shipping. sync-demos runs first via the prebuild hook.
       - run: npm run build

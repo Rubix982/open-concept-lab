@@ -13,9 +13,9 @@ function shortDate(iso: string): string {
 }
 
 /**
- * Moving between pieces without leaving the one you're reading. Sits above the
- * contents in the same rail, so it costs no horizontal space and stays in view
- * while you scroll.
+ * Moving between pieces without leaving the one you're reading. Sits under the
+ * contents in the same rail, folded, so a growing list never hides the page's
+ * own sections.
  */
 export default function WritingSwitcher(): ReactNode {
   const { writing } = usePluginData("ocl-lab-data") as LabData;
@@ -29,24 +29,26 @@ export default function WritingSwitcher(): ReactNode {
 
   return (
     <nav className="ocl-switcher" aria-label="Other writing">
-      <p className="ocl-switcher__title">Writing</p>
-      <ul className="ocl-switcher__list">
-        {writing.map((entry) => {
-          const current = here.endsWith(`/${entry.slug}`);
-          return (
-            <li key={entry.permalink}>
-              <Link
-                className={`ocl-switcher__link${current ? " ocl-switcher__link--current" : ""}`}
-                to={entry.permalink}
-                aria-current={current ? "page" : undefined}
-              >
-                <span className="ocl-switcher__date">{shortDate(entry.date)}</span>
-                {entry.title}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <details>
+        <summary className="ocl-switcher__title">Other writing ({writing.length - 1})</summary>
+        <ul className="ocl-switcher__list">
+          {writing.map((entry) => {
+            const current = here.endsWith(`/${entry.slug}`);
+            return (
+              <li key={entry.permalink}>
+                <Link
+                  className={`ocl-switcher__link${current ? " ocl-switcher__link--current" : ""}`}
+                  to={entry.permalink}
+                  aria-current={current ? "page" : undefined}
+                >
+                  <span className="ocl-switcher__date">{shortDate(entry.date)}</span>
+                  {entry.title}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
     </nav>
   );
 }

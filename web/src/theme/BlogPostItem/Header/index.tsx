@@ -44,6 +44,13 @@ function formatLongDate(iso: string): string {
   }).format(new Date(iso));
 }
 
+/** "edit-slice" is one word, so a large title shouldn't break it over two lines. */
+function keepHyphenated(title: string): ReactNode[] {
+  return title
+    .split(/(\S+-\S+)/)
+    .map((part, i) => (i % 2 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{part}</span> : part));
+}
+
 type OclFrontMatter = {
   /** One or two sentences under the title: what the piece argues. */
   standfirst?: string;
@@ -111,7 +118,7 @@ export default function BlogPostItemHeader(): ReactNode {
           </>
         ) : null}
       </p>
-      <h1 className="ocl-frontmatter__title">{title}</h1>
+      <h1 className="ocl-frontmatter__title">{keepHyphenated(title)}</h1>
 
       {fm.standfirst ? (
         <p className="ocl-frontmatter__standfirst">{fm.standfirst}</p>

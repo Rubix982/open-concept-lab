@@ -2047,11 +2047,11 @@ a.ocl-desk__day:focus-visible {
     display: none;
   }
 
-  /* Stacked, it has the width to sit flush with the prose. */
-  .ocl-switcher {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: 0;
+  /* Stacked, the rail's own rule is enough. */
+  .ocl-article__toc .ocl-switcher {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 }
 
@@ -3924,11 +3924,44 @@ a[class*="tagWithCount"] span::after {
    Writing switcher — move between pieces without leaving this one
    ========================================================================== */
 
-.ocl-switcher {
+.ocl-switcher,
+.ocl-contents {
   font-family: var(--ocl-apparatus);
-  margin-bottom: 1.25rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--ocl-rule);
+}
+
+.ocl-switcher {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ocl-rule);
+}
+
+.ocl-switcher summary {
+  cursor: pointer;
+}
+
+.ocl-switcher summary:hover {
+  color: var(--ocl-link);
+}
+
+/* The rail is what sticks and scrolls. The theme gives the list inside it the
+   same two jobs, and two scrolling boxes trap the wheel. */
+.ocl-contents__list > div {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+.ocl-contents .table-of-contents__link--active {
+  color: var(--ocl-ink);
+  font-weight: 600;
+}
+
+@media (min-width: 997px) {
+  .ocl-contents--narrow { display: none; }
+}
+
+@media (max-width: 996px) {
+  .ocl-contents { display: none; }
 }
 
 .ocl-switcher__title {
@@ -11260,6 +11293,7 @@ a:hover > .ocl-home__featureCover {
   }
 
   .ocl-hero--cover .ocl-journal {
+    container-type: inline-size;
     margin: 0;
     display: flex;
     flex-direction: column;
@@ -11269,7 +11303,8 @@ a:hover > .ocl-home__featureCover {
   }
 
   .ocl-hero--cover .ocl-journal__title {
-    font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+    /* From the card, not the window: the card narrows when the rails appear. */
+    font-size: clamp(1.9rem, 11.5cqi, 3.4rem);
     line-height: 1.05;
   }
 
@@ -12437,4 +12472,539 @@ a:hover > .ocl-home__featureCover {
   .ocl-notes-gallery .ocl-garden__summary {
     display: none;
   }
+}
+
+/* ==========================================================================
+   The writing index as a magazine front — one lead, two beside it, a list,
+   then even rows. Structure comes from columns and hairlines; the pictures are
+   the only boxes. Every cover is 1100×770, so rows line up by themselves.
+   ========================================================================== */
+
+html.blog-list-page .ocl-index.ocl-gazette {
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+.ocl-gazette__head {
+  margin: 0 0 1.25rem;
+  text-align: center;
+}
+
+.ocl-gazette__name {
+  margin: 0;
+  font-family: var(--ocl-prose);
+  font-size: clamp(3.2rem, 2rem + 5vw, 5.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.ocl-gazette__lede {
+  max-width: 40rem;
+  margin: 0.8rem auto 0;
+  font-family: var(--ocl-prose);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ocl-ink-muted);
+}
+
+.ocl-gazette .ocl-garden__filters {
+  justify-content: center;
+  margin-bottom: 1.75rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--ocl-ink);
+  border-bottom: 1px solid var(--ocl-rule-strong);
+}
+
+.ocl-gazette .ocl-garden__select select {
+  min-width: 0;
+  padding-block: 0.3rem;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.ocl-gazette .ocl-garden__select select:hover {
+  border-color: var(--ocl-rule-strong);
+}
+
+.ocl-front {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr) minmax(0, 1.1fr);
+  grid-template-areas: "beside lead listed";
+  margin-bottom: 2.5rem;
+}
+
+.ocl-front__lead {
+  grid-area: lead;
+  padding-inline: 1.75rem;
+  border-inline: 1px solid var(--ocl-rule);
+}
+
+.ocl-front__beside {
+  grid-area: beside;
+  padding-right: 1.75rem;
+}
+
+.ocl-front__listed {
+  grid-area: listed;
+  padding-left: 1.75rem;
+}
+
+.ocl-front__beside .ocl-story + .ocl-story {
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--ocl-rule);
+}
+
+.ocl-front__label {
+  margin: 0 0 0.9rem;
+  font-family: var(--ocl-prose);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ocl-ink);
+}
+
+.ocl-gazette__rows {
+  padding-top: 1rem;
+  border-top: 1px solid var(--ocl-ink);
+}
+
+.ocl-gazette__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 1.75rem;
+}
+
+/* --- one story --------------------------------------------------------- */
+.ocl-story {
+  animation: ocl-rise 520ms var(--ocl-ease) backwards;
+}
+
+.ocl-story__link {
+  display: block;
+  color: inherit;
+  text-decoration: none !important;
+}
+
+.ocl-story__link:focus-visible {
+  outline: 2px solid var(--ocl-link);
+  outline-offset: 4px;
+}
+
+.ocl-story__picture {
+  display: block;
+  overflow: hidden;
+  background: var(--ocl-paper-sunken);
+}
+
+.ocl-story__picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+  transition: opacity var(--ocl-slow) var(--ocl-ease);
+}
+
+.ocl-story__link:hover img {
+  opacity: 0.88;
+}
+
+.ocl-story__text {
+  display: block;
+}
+
+.ocl-story__picture + .ocl-story__text {
+  padding-top: 0.75rem;
+}
+
+.ocl-story__kind {
+  display: block;
+  font-family: var(--ocl-apparatus);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ocl-link);
+}
+
+.ocl-story__title {
+  margin: 0.3rem 0 0;
+  font-family: var(--ocl-prose);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  color: var(--ocl-ink);
+}
+
+.ocl-story__link:hover .ocl-story__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.ocl-story__summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 0.45rem;
+  font-family: var(--ocl-prose);
+  font-size: 0.98rem;
+  line-height: 1.42;
+  color: var(--ocl-ink-muted);
+}
+
+.ocl-story__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.35rem;
+  margin-top: 0.55rem;
+  font-family: var(--ocl-apparatus);
+  font-size: 0.75rem;
+  color: var(--ocl-ink-faint);
+}
+
+.ocl-story__meta .ocl-stage__icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.ocl-story--lead .ocl-story__title {
+  font-size: clamp(2rem, 1.1rem + 2.3vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.ocl-story--lead .ocl-story__summary {
+  -webkit-line-clamp: 4;
+  margin-top: 0.7rem;
+  font-size: 1.16rem;
+}
+
+.ocl-story--beside .ocl-story__summary {
+  -webkit-line-clamp: 2;
+}
+
+/* The list: words first, a small picture at the far edge. */
+.ocl-story--listed {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--ocl-rule);
+}
+
+.ocl-story--listed .ocl-story__link {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.ocl-story--listed .ocl-story__text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0;
+}
+
+.ocl-story--listed .ocl-story__picture {
+  flex: 0 0 4.5rem;
+  align-self: start;
+}
+
+.ocl-story--listed .ocl-story__picture img {
+  aspect-ratio: 1;
+}
+
+.ocl-story--listed .ocl-story__title {
+  font-size: 1.06rem;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
+@media (max-width: 1100px) {
+  .ocl-front {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "lead lead" "beside listed";
+    gap: 2rem 0;
+  }
+
+  .ocl-front__lead {
+    padding-inline: 0;
+    border-inline: 0;
+  }
+
+  .ocl-front__listed {
+    border-left: 1px solid var(--ocl-rule);
+  }
+
+  .ocl-gazette__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ocl-front {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "lead" "beside" "listed";
+  }
+
+  .ocl-front__beside,
+  .ocl-front__listed {
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .ocl-gazette__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocl-story {
+    animation: none;
+  }
+}
+
+/* --- related pieces, under an article ---------------------------------- */
+.ocl-related {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ocl-ink);
+}
+
+.ocl-related__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ocl-related .ocl-story__title {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 640px) {
+  .ocl-related__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Reading on a wide screen — and knowing where you are at any width
+   ========================================================================== */
+
+.ocl-contents__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.7rem;
+  padding-left: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--ocl-ink-faint);
+}
+
+.ocl-contents__head > :first-child {
+  font-weight: 500;
+}
+
+.ocl-contents__left {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ocl-link);
+}
+
+/* The line beside the contents fills down to the section being read. */
+.ocl-contents__list {
+  position: relative;
+  --read-to: 0px;
+}
+
+.ocl-contents__list::before,
+.ocl-contents__list::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+}
+
+.ocl-contents__list::before {
+  bottom: 0;
+  background: var(--ocl-rule);
+}
+
+.ocl-contents__list::after {
+  height: var(--read-to);
+  background: var(--ocl-link);
+  transition: height var(--ocl-slow) var(--ocl-ease);
+}
+
+.ocl-contents .table-of-contents__link--active {
+  color: var(--ocl-link);
+}
+
+.ocl-article__side {
+  display: none;
+}
+
+/* An essay opens the way a journal entry does: words and picture side by side. */
+@media (min-width: 1400px) {
+  .ocl-frontmatter:has(> .ocl-cover) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    gap: 0 2rem;
+    max-width: none;
+  }
+
+  .ocl-frontmatter__title {
+    hyphens: manual;
+  }
+
+  .ocl-frontmatter:has(> .ocl-cover) > * {
+    grid-column: 1;
+  }
+
+  .ocl-frontmatter > .ocl-cover {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: start;
+    max-width: none;
+    margin: 0;
+  }
+
+  .ocl-frontmatter:has(> .ocl-cover) > .ocl-frontmatter__record {
+    align-self: end;
+  }
+
+  .ocl-frontmatter:has(> .ocl-cover) > .ocl-audience,
+  .ocl-frontmatter:has(> .ocl-cover) > .ocl-voices {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+@media (min-width: 1700px) {
+  .navbar__inner {
+    max-width: 112rem;
+  }
+
+  .ocl-article--post {
+    --ocl-measure: 41rem;
+    --ocl-measure-wide: 54rem;
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr) 14rem;
+    grid-template-areas: "contents body side";
+    gap: 0 3rem;
+    align-items: start;
+    max-width: 112rem;
+  }
+
+  .ocl-article--post:not(.ocl-article--toc) {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    grid-template-areas: "body side";
+    max-width: 78rem;
+  }
+
+  .ocl-article--post .ocl-article__body { grid-area: body; }
+  .ocl-article--post .ocl-article__toc { grid-area: contents; display: block; }
+  .ocl-article--post .ocl-article__toc .ocl-switcher { display: none; }
+  .ocl-article--post .ocl-related { display: none; }
+
+  .ocl-article__side {
+    grid-area: side;
+    display: block;
+    position: sticky;
+    top: calc(var(--ifm-navbar-height) + 1.75rem);
+    max-height: calc(100vh - var(--ifm-navbar-height) - 3.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ocl-article__side > .ocl-switcher:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .ocl-article--post .markdown {
+    font-size: 1.06em;
+  }
+
+  /* Pictures and tables take the gutter too. They start below any note already
+     in it, so a picture can't cover one. */
+  .ocl-article--post .markdown > .ocl-figure,
+  .ocl-article--post .markdown > table {
+    clear: right;
+    max-width: var(--ocl-measure-wide);
+  }
+
+  .ocl-hero {
+    max-width: none;
+  }
+
+  .ocl-frontmatter:has(> .ocl-cover) .ocl-frontmatter__title {
+    font-size: clamp(2.6rem, 2.3vw, 3.4rem);
+    line-height: 1.08;
+  }
+}
+
+/* The type and the line grow together, so a line holds as many words as before.
+   What is left beside it is the gutter a margin note needs, and no more. */
+@media (min-width: 1850px) {
+  .ocl-article--post {
+    --ocl-measure: 48rem;
+    --ocl-measure-wide: 62rem;
+    grid-template-columns: 15rem minmax(0, 1fr) 15rem;
+    gap: 0 3.5rem;
+  }
+
+  .ocl-article--post:not(.ocl-article--toc) {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    max-width: 87rem;
+  }
+
+  .ocl-article--post .markdown {
+    font-size: 1.2em;
+  }
+
+  .ocl-article--post .ocl-gloss__note {
+    font-size: 0.86rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .ocl-article--post {
+    --ocl-measure: 51rem;
+    --ocl-measure-wide: 66rem;
+    grid-template-columns: 18rem minmax(0, 1fr) 18rem;
+    gap: 0 4rem;
+    max-width: 116rem;
+  }
+
+  .ocl-article--post:not(.ocl-article--toc) {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    max-width: 94rem;
+  }
+
+  .navbar__inner {
+    max-width: 116rem;
+  }
+
+  .ocl-article--post .markdown {
+    font-size: 1.28em;
+  }
+}
+
+.ocl-story--aside + .ocl-story--aside {
+  margin-top: 1.4rem;
+}
+
+.ocl-story--aside .ocl-story__title {
+  font-size: 1.08rem;
 }
