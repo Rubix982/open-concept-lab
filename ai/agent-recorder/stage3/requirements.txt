@@ -23,7 +23,7 @@ huggingface_hub==2.6.0
 idna==3.21
 ipython==9.19.1
 ipython_pygments_lexers==1.2.0
-jedi==0.20.1
+jedi==0.20.2
 Jinja2==3.1.6
 jiter==0.19.0
 joblib==1.6.0
