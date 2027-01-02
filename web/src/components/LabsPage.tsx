@@ -83,16 +83,34 @@ function describe({ done, built, total }: Counts): string {
   return `${done} solved, ${built - done} ready to solve, ${total - built} not built yet`;
 }
 
-function Item({ item }: { item: ChecklistItem }): ReactNode {
+/** A line's own address: /labs#lab-06, or the section and title while it has no lab. */
+function idOf(item: ChecklistItem, section: ChecklistSection): string {
+  if (item.lab) return `lab-${item.lab.number}`;
+  return `${section.id}-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
+function Item({ item, id, onJump, here }: { item: ChecklistItem; id: string; onJump: (id: string) => void; here: string }): ReactNode {
   const kind = kindOf(item);
   return (
-    <li className={`ocl-labs__item is-${item.status}${item.done ? " is-done" : ""}`}>
+    <li id={id} className={`ocl-labs__item is-${item.status}${item.done ? " is-done" : ""}${here === id ? " is-here" : ""}`}>
       <span className="ocl-labs__mark" aria-label={STATUS_LABEL[item.status]} title={STATUS_LABEL[item.status]}>
         {item.done ? "✓" : ""}
       </span>
       <div className="ocl-labs__body">
         <p className="ocl-labs__head">
-          <span className="ocl-labs__title">{item.title}</span>
+          <a
+            className="ocl-labs__title"
+            href={`#${id}`}
+            title="Link to this line"
+            onClick={(e) => {
+              // leave "open in a new tab" and "copy link" to the browser
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+              e.preventDefault();
+              onJump(id);
+            }}
+          >
+            {item.title}
+          </a>
           {kind !== "lab" ? (
             <span className={`ocl-pill ocl-labs__kind ocl-labs__kind--${kind}`}>{kind}</span>
           ) : null}
@@ -130,11 +148,15 @@ function Section({
   shown,
   open,
   onToggle,
+  onJump,
+  here,
 }: {
   section: ChecklistSection;
   shown: ChecklistItem[];
   open: boolean;
   onToggle: () => void;
+  onJump: (id: string) => void;
+  here: string;
 }): ReactNode {
   const c = count(section.items);
   return (
@@ -160,7 +182,7 @@ function Section({
         ) : null}
         <ul className="ocl-labs__list">
           {shown.map((item) => (
-            <Item key={item.title} item={item} />
+            <Item key={item.title} item={item} id={idOf(item, section)} onJump={onJump} here={here} />
           ))}
         </ul>
       </div>
@@ -275,13 +297,13 @@ function Field({ checklist, onJump }: { checklist: Checklist; onJump: (id: strin
                 s.items.map((item) => (
                   <a
                     key={`${s.id}-${item.title}`}
-                    href={`#${s.id}`}
+                    href={`#${idOf(item, s)}`}
                     className={`ocl-field__cell is-${item.status}${item.done ? " is-done" : ""}`}
                     title={`${s.title.replace(/\s*\(.*\)$/, "")} — ${item.title}${item.lab ? ` (lab ${item.lab.number}, ${STATUS_LABEL[item.status]})` : ""}`}
                     aria-label={`${item.title}, ${STATUS_LABEL[item.status]}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      onJump(s.id);
+                      onJump(idOf(item, s));
                     }}
                   />
                 )),
@@ -296,10 +318,10 @@ function Field({ checklist, onJump }: { checklist: Checklist; onJump: (id: strin
             <a
               key={`${section.id}-${item.title}`}
               className="ocl-stamp"
-              href={`#${section.id}`}
+              href={`#${idOf(item, section)}`}
               onClick={(e) => {
                 e.preventDefault();
-                onJump(section.id);
+                onJump(idOf(item, section));
               }}
             >
               <span className="ocl-stamp__code">{section.id.toUpperCase()}</span>
@@ -335,6 +357,16 @@ export default function LabsPage({ checklist }: { checklist: Checklist }): React
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [navOpen, setNavOpen] = useState(true);
+  /** The line last jumped to, marked so it can be told from its neighbours. */
+  const [target, setTarget] = useState<{ id: string; inside: string; smooth: boolean } | null>(null);
+  const here = target?.id ?? "";
+  // after the render that opens the section: a line in a closed one has no place to scroll to
+  useEffect(() => {
+    if (!target) return;
+    // a filter may be hiding the line itself; its section is always there
+    const el = document.getElementById(target.id) ?? document.getElementById(target.inside);
+    el?.scrollIntoView({ behavior: target.smooth ? "smooth" : "auto" });
+  }, [target]);
 
   /* The track sections carry their own ids, so the links to them work — but
      Docusaurus collects anchors from components that register one, never from the
@@ -342,6 +374,9 @@ export default function LabsPage({ checklist }: { checklist: Checklist }): React
   useAnchors(checklist.tracks.map((t) => `track-${t.id}`));
 
   const sections = checklist.tracks.flatMap((t) => t.sections);
+  useAnchors(sections.flatMap((s) => s.items.map((i) => idOf(i, s))));
+  /** The section an address is in, whether it names the section or one line of it. */
+  const sectionOf = (id: string) => sections.find((s) => s.id === id || s.items.some((i) => idOf(i, s) === id))?.id;
   const items = sections.flatMap((s) => s.items);
   const totals = count(items);
 
@@ -353,16 +388,17 @@ export default function LabsPage({ checklist }: { checklist: Checklist }): React
     (q === "" || textOf(item).includes(q));
   const shown = items.filter(keep).length;
 
-  // a link to /labs#c4 lands on that section, opened
+  // a link to /labs#c4 or /labs#lab-06 lands there, with its section opened
   useEffect(() => {
     if (window.matchMedia("(max-width: 996px)").matches) setNavOpen(false);
     // arriving from site search: carry the terms into this page's own filter
     const terms = new URLSearchParams(window.location.search).getAll("_highlight");
     if (terms.length > 0) setQuery(terms.join(" "));
     const id = window.location.hash.slice(1);
-    if (sections.some((s) => s.id === id)) {
-      setOpen(new Set([id]));
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    const inside = sectionOf(id);
+    if (inside) {
+      setOpen(new Set([inside]));
+      setTarget({ id, inside, smooth: false });
     }
   }, []);
 
@@ -375,9 +411,10 @@ export default function LabsPage({ checklist }: { checklist: Checklist }): React
     });
 
   const jump = (id: string) => {
-    setOpen((prev) => new Set(prev).add(id));
+    const inside = sectionOf(id) ?? id;
+    setOpen((prev) => new Set(prev).add(inside));
+    setTarget({ id, inside, smooth: true });
     history.replaceState(null, "", `#${id}`);
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }));
   };
 
   // while filtering, every section with a match is shown open
@@ -578,6 +615,8 @@ export default function LabsPage({ checklist }: { checklist: Checklist }): React
                       shown={shown}
                       open={isOpen(s.id)}
                       onToggle={() => toggle(s.id)}
+                      onJump={jump}
+                      here={here}
                     />
                   ))}
                 </section>

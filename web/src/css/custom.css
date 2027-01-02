@@ -4364,7 +4364,10 @@ a[class*="tagWithCount"] span::after {
   padding: 0.9rem 0;
   border-top: 1px solid var(--ocl-rule);
   max-width: 50rem;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 7rem);
 }
+/* the line a link or a stamp landed on */
+.ocl-labs__item.is-here { background: var(--ocl-paper-raised); box-shadow: -0.6rem 0 0 var(--ocl-paper-raised), -0.75rem 0 0 var(--ocl-held); }
 
 .ocl-labs__mark {
   flex: none;
@@ -4382,8 +4385,9 @@ a[class*="tagWithCount"] span::after {
 
 .ocl-labs__body { min-width: 0; }
 .ocl-labs__head { margin: 0; font-size: 1rem; line-height: 1.5; }
-.ocl-labs__title { font-weight: 500; }
-.ocl-labs__item.is-done .ocl-labs__title { color: var(--ocl-held-ink); }
+.ocl-labs__title { font-weight: 500; color: inherit; }
+.ocl-labs__title:hover { color: var(--ocl-link-hover); text-decoration: underline; text-underline-offset: 3px; }
+.ocl-labs__item.is-done .ocl-labs__title:not(:hover) { color: var(--ocl-held-ink); }
 .ocl-labs__kind { margin-left: 0.45rem; vertical-align: 0.1em; }
 .ocl-labs__kind--cloud { border-color: color-mix(in srgb, var(--ocl-oxide) 55%, transparent); color: var(--ocl-oxide); }
 .ocl-labs__rest { margin-left: 0.5rem; font-family: var(--ocl-apparatus); font-size: 0.78rem; color: var(--ocl-ink-faint); }
