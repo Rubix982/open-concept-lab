@@ -87,7 +87,7 @@ rich-rst==2.2.0
 rpds-py==2026.9.1
 s3transfer==0.19.5
 scantree==0.0.4
-semver==3.2.0
+semver==3.2.2
 shellingham==1.5.4
 shortuuid==1.0.13
 six==1.17.0
