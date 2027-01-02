@@ -1,7 +1,8 @@
 ---
 title: "How Stripe handles millions of financial requests securely"
 kind: learn
-status: spark
+status: tried
+link: /writing/how-stripe-moves-money-when-any-step-can-fail
 why: "I am unsure how a multi-million dollar company like Stripe handles such security issues on an international level."
 references:
   - title: "Stripe docs: Receive events in your webhook endpoint"
@@ -18,9 +19,9 @@ references:
     note: "The small version: one shop, one payment message."
 ---
 
-To do: a detailed, heavily researched writeup on this site. It came out of opz lab 06, where one payment shipped an order three times.
+Written on 2 January 2027 and linked from this page. It came out of opz lab 06, where one payment shipped an order three times.
 
-**Questions to answer.**
+**Questions I started with.**
 
 - What happens to one payment, step by step, from the shop's request to the bank and back?
 - How does a retried request avoid charging a card twice?
@@ -30,4 +31,4 @@ To do: a detailed, heavily researched writeup on this site. It came out of opz l
 - What changes between countries: card networks, data rules, extra customer checks?
 - What has gone wrong in public, and what did they change afterwards?
 
-**How to research it.** Stripe's docs and engineering blog first, then talks, incident reports and the card industry's own standard (PCI DSS). Every claim gets a source. Keep what Stripe states apart from what outsiders infer, since most of the internal design isn't public.
+**The plan for researching it.** Stripe's docs and engineering blog first, then talks, incident reports and the card industry's own standard (PCI DSS). Every claim gets a source. Keep what Stripe states apart from what outsiders infer, since most of the internal design isn't public.
