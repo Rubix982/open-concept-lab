@@ -60,7 +60,7 @@ pydub==0.25.1
 pyflakes==3.4.0
 pyglet==2.1.14
 pyglm==2.8.3
-Pygments==2.20.0
+Pygments==2.21.1
 pyobjc-core==12.1
 pyobjc-framework-Cocoa==12.1
 python-dateutil==2.9.0.post0
