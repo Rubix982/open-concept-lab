@@ -70,7 +70,7 @@ pure_eval==0.2.4
 pyarrow==24.0.0
 pydantic==2.13.4
 pydantic_core==2.46.4
-Pygments==2.20.0
+Pygments==2.21.1
 pyparsing==3.3.4
 pyright==1.1.414
 python-dateutil==2.9.0.post0

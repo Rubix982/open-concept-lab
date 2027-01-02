@@ -20,7 +20,7 @@ pillow==11.3.0
 protobuf==6.32.1
 pyarrow==21.0.0
 pydeck==0.9.1
-Pygments==2.19.2
+Pygments==2.21.1
 python-dateutil==2.9.0.post0
 pytz==2025.2
 referencing==0.36.2

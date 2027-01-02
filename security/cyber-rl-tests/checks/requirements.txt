@@ -72,7 +72,7 @@ pycparser==3.12
 pydantic==2.14.4
 pydantic-core==2.50.5
 pydantic-settings==2.16.4
-pygments==2.21.0
+pygments==2.21.1
 pyjwt==2.15.1
 pyperclip==1.11.0
 python-dateutil==2.9.0.post0
