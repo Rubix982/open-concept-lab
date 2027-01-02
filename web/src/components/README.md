@@ -48,6 +48,45 @@ the prose.
 Numbered automatically by CSS counter, so numbering survives reordering. Captions render
 below the frame. Do **not** write "Figure 1 —" into the caption; it is added.
 
+## `<Plan>` and `<Exchange>`: technical diagrams
+
+Drawn from data, in the colours and heavy ink of the craft pictures, so nobody places a
+box by hand. `<Plan>` shows who and what there is, what passes between them, and which
+trust boundaries it crosses: a boundary is a wall, and an arrow through one gets a gate.
+`<Plan inOrder>` is a row of numbered steps. `<Exchange>` is messages over time.
+
+```jsx
+<Plan
+  title="What it shows" caption="The one thing to take away."
+  legend={{ ours: "The shop", them: "Stripe" }}
+  walls={[{ name: "Stripe", around: [2, 1, 2, 1], owner: "them" }]}
+  parts={[
+    { id: "shop", name: "Lamp shop", icon: "shop", owner: "ours", at: [1, 1] },
+    { id: "api", name: "Stripe", icon: "servers", owner: "them", at: [2, 1] },
+  ]}
+  arrows={[{ from: "shop", to: "api", says: "asks for $40" }]}
+/>
+
+<Exchange title="…" caption="…" legend={{ … }} lanes={[{ id, name, icon, owner }]}
+  moments={[
+    { from: "shop", to: "api", says: "charge $40" },   /* lost: true, or bad: true */
+    { at: "api", does: "saves the answer" },
+    { then: "A minute later" },
+  ]}
+/>
+```
+
+`at` is column, row. `around` is first column, first row, last column, last row. Owners
+(`person`, `ours`, `them`, `outside`, `danger`) are the colours; icons are listed in
+`diagram/kit.tsx`. Start a system with one overview `<Plan>`, then a close-up or an
+`<Exchange>` only where the flow is easy to get wrong.
+
+The build stops, and names the fix, when an arrow has no words, a colour isn't in the
+legend, a part is connected to nothing, there is too much to follow, or words land on a
+part, a wall or other words.
+`lost: true` on an arrow in either kind stops it short with a cross.
+ `npm run test:diagrams` breaks each rule on purpose.
+
 ## `<Claim>`
 
 The claim-and-its-fate block. Existing API, used in 5 files:

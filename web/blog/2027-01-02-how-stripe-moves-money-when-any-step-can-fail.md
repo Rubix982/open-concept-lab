@@ -41,40 +41,19 @@ So "millions" is true of the databases and not of the payments. One payment caus
 
 Now take one of those payments. Someone is buying a \$40 lamp.
 
-<Figure
-  plain
-  caption="One payment, left to right, with what protects each step underneath."
->
-  <svg viewBox="0 0 760 190" role="img" aria-label="Five steps of a payment. Checkout page: the shop never holds the card number. Risk score: the riskiest payments are stopped. The bank's answer: late approvals are reversed and retries are not charged twice. Message to the shop: signed, dated and numbered. The books: leftover money raises an alarm.">
-    <g fill="none" stroke="#8798a5" strokeWidth="1.2">
-      <rect x="8" y="20" width="128" height="54" rx="3" />
-      <rect x="162" y="20" width="128" height="54" rx="3" />
-      <rect x="316" y="20" width="128" height="54" rx="3" />
-      <rect x="470" y="20" width="128" height="54" rx="3" />
-      <rect x="624" y="20" width="128" height="54" rx="3" />
-    </g>
-    <g stroke="#56697a" strokeWidth="1.2" fill="#56697a">
-      <path d="M136 47 H156" /><path d="M155 43 L162 47 L155 51 z" />
-      <path d="M290 47 H310" /><path d="M309 43 L316 47 L309 51 z" />
-      <path d="M444 47 H464" /><path d="M463 43 L470 47 L463 51 z" />
-      <path d="M598 47 H618" /><path d="M617 43 L624 47 L617 51 z" />
-    </g>
-    <g fontFamily="IBM Plex Sans, sans-serif" fontSize="13" fontWeight="600" fill="#16283c" textAnchor="middle">
-      <text x="72" y="52">Checkout page</text>
-      <text x="226" y="52">Risk score</text>
-      <text x="380" y="52">Bank's answer</text>
-      <text x="534" y="52">Message to shop</text>
-      <text x="688" y="52">The books</text>
-    </g>
-    <g fontFamily="IBM Plex Sans, sans-serif" fontSize="12" fill="#56697a" textAnchor="middle">
-      <text x="72" y="104">The shop never</text><text x="72" y="121">holds the</text><text x="72" y="138">card number</text>
-      <text x="226" y="104">The riskiest</text><text x="226" y="121">payments are</text><text x="226" y="138">stopped here</text>
-      <text x="380" y="104">A late yes is undone.</text><text x="380" y="121">A retry doesn't</text><text x="380" y="138">charge twice</text>
-      <text x="534" y="104">Signed, dated</text><text x="534" y="121">and numbered</text>
-      <text x="688" y="104">Money left over</text><text x="688" y="121">raises the alarm</text>
-    </g>
-  </svg>
-</Figure>
+<Plan
+  inOrder
+  title="One payment, and what protects each step"
+  caption="What protects each step is written under it. The rest of this page takes them in this order."
+  legend={{ ours: "On the shop's side", them: "Stripe", outside: "The banks" }}
+  parts={[
+    { id: "page", name: "Checkout page", icon: "page", owner: "ours", at: [1, 1], note: "The shop never holds the card number" },
+    { id: "risk", name: "Risk score", icon: "scale", owner: "them", at: [2, 1], note: "The riskiest payments are stopped here" },
+    { id: "bank", name: "Bank's answer", icon: "bank", owner: "outside", at: [3, 1], note: "A late yes is undone. A retry doesn't charge twice" },
+    { id: "letter", name: "Message to shop", icon: "letter", owner: "them", at: [4, 1], note: "Signed, dated and numbered" },
+    { id: "books", name: "The books", icon: "book", owner: "them", at: [5, 1], note: "Money left over raises the alarm" },
+  ]}
+/>
 
 ## Who is in the room
 
@@ -84,6 +63,28 @@ It looks like two people are involved, the customer and the shop. There are at l
 - **The card network**, such as Visa or Mastercard, carries messages between banks and sets the rules.
 - **The shop's side has a bank too**, one that is a member of the network and can collect the money. The trade calls it the acquirer.
 - **Stripe** stands between the shop and all of them.
+
+<Plan
+  title="Six parties to one sale"
+  caption="The request goes once around the room before the customer's bank is asked. In most of Europe a Stripe company is also the shop's bank here, so step 3 stays inside Stripe."
+  legend={{ person: "The customer", ours: "The shop", them: "Stripe", outside: "Banks and the card network" }}
+  parts={[
+    { id: "customer", name: "Customer", icon: "person", owner: "person", at: [1, 1] },
+    { id: "shop", name: "Lamp shop", icon: "shop", owner: "ours", at: [2, 1] },
+    { id: "stripe", name: "Stripe", icon: "servers", owner: "them", at: [3, 1] },
+    { id: "acquirer", name: "Shop's bank (the acquirer)", icon: "bank", owner: "outside", at: [4, 1] },
+    { id: "network", name: "Card network", icon: "network", owner: "outside", at: [4, 2] },
+    { id: "issuer", name: "Customer's bank", icon: "bank", owner: "outside", at: [1, 2] },
+  ]}
+  arrows={[
+    { from: "customer", to: "shop", says: "buys a lamp" },
+    { from: "shop", to: "stripe", says: "asks for $40" },
+    { from: "stripe", to: "acquirer", says: "passes it on" },
+    { from: "acquirer", to: "network", says: "sends it to the network" },
+    { from: "network", to: "issuer", says: "asks: will you pay $40 for this card?" },
+    { from: "issuer", to: "customer", says: "holds $40 of their money" },
+  ]}
+/>
 
 What Stripe is, legally, depends on where you are. In most of Europe, a Stripe company is the acquirer. In the US, [Stripe's own legal page](https://stripe.com/legal/acquirer-disclosure) says it works under six of them. Five are outside banks. The sixth is a special-purpose bank in Georgia with Stripe's name on it, which can [collect card payments but can't take deposits or issue cards](https://www.icba.org/newsroom/news-and-articles/2025/07/08/georgia-approves-stripe-application-to-form-malpb).
 
@@ -100,6 +101,30 @@ This matters for trust. Visa's rules make the acquirer answer for everything a c
 The customer types a card number into the lamp shop's page. The box they type into isn't really the shop's. It is a small window onto Stripe's own site, placed inside the page, so the number [goes to Stripe without touching the shop's servers](https://stripe.com/guides/pci-compliance). The shop gets a token, a stand-in for the number. A thief who steals the shop's database finds no card numbers in it.
 
 Inside Stripe, most of the company can't read the number either. Stripe says card numbers sit in a separate vault, with its own team and [no passwords or keys shared with the rest of its systems](https://docs.stripe.com/security). The numbers are encrypted, which means scrambled so that only a key can turn them back, and the keys are on different machines. Stripe's other servers can't ask to see a number. They can only ask the vault to send it to a company on a fixed list.
+
+<Plan
+  title="Where the card number goes"
+  caption="The vault has its own team and shares no keys with the rest of Stripe. Stripe's other servers can ask it to send the number on, but not to show it to them."
+  legend={{ ours: "The shop", them: "Stripe", outside: "Other companies" }}
+  walls={[
+    { name: "Stripe", around: [2, 1, 2, 2], owner: "them" },
+    { name: "The vault", around: [2, 1, 2, 1], owner: "them" },
+  ]}
+  parts={[
+    { id: "box", name: "Stripe's box on the shop's page", icon: "page", owner: "them", at: [1, 1] },
+    { id: "vault", name: "Card vault", icon: "vault", owner: "them", at: [2, 1] },
+    { id: "list", name: "A company on the fixed list", icon: "bank", owner: "outside", at: [3, 1] },
+    { id: "shop", name: "The shop's servers", icon: "shop", owner: "ours", at: [1, 2] },
+    { id: "servers", name: "Stripe's other servers", icon: "servers", owner: "them", at: [2, 2] },
+  ]}
+  arrows={[
+    { from: "box", to: "vault", says: "the card number" },
+    { from: "box", to: "shop", says: "a token that stands in for it" },
+    { from: "shop", to: "servers", says: "charge $40 to this token" },
+    { from: "servers", to: "vault", says: "send the number on" },
+    { from: "vault", to: "list", says: "the card number" },
+  ]}
+/>
 
 This isn't a new idea. [Stripe's security page from January 2013](https://web.archive.org/web/20130119182719/https://stripe.com/help/security) describes nearly the same arrangement.
 
@@ -167,6 +192,28 @@ This is my lab's problem from the other side. There, someone repeated a message 
 
 Stripe's answer is a label. The shop makes up a unique one for the purchase and sends it with the request. If the same label comes again, Stripe [doesn't charge again and sends back the answer it saved the first time](https://docs.stripe.com/api/idempotent_requests). The technical name is an idempotency key.
 
+<Exchange
+  title="The answer is lost, and the shop asks again"
+  caption="The second request has the same label as the first, so the customer's bank is asked only once."
+  legend={{ ours: "The shop", them: "Stripe", outside: "The customer's bank" }}
+  lanes={[
+    { id: "shop", name: "Lamp shop", icon: "shop", owner: "ours" },
+    { id: "stripe", name: "Stripe", icon: "servers", owner: "them" },
+    { id: "bank", name: "Customer's bank", icon: "bank", owner: "outside" },
+  ]}
+  moments={[
+    { from: "shop", to: "stripe", says: "charge $40, label lamp-001" },
+    { from: "stripe", to: "bank", says: "will you pay $40?" },
+    { from: "bank", to: "stripe", says: "yes" },
+    { at: "stripe", does: "saves the answer next to the label" },
+    { from: "stripe", to: "shop", says: "it worked", lost: true },
+    { then: "The shop has heard nothing, so it asks again" },
+    { from: "shop", to: "stripe", says: "charge $40, label lamp-001" },
+    { at: "stripe", does: "knows this label, so it doesn't ask the bank" },
+    { from: "stripe", to: "shop", says: "it worked (the saved answer)" },
+  ]}
+/>
+
 Two details are easy to miss:
 
 - **Errors are saved too.** If the first answer was "something went wrong on our side", the retry gets the same error, even though the charge may have gone through. Stripe tells shops to [treat that as "unknown"](https://docs.stripe.com/error-low-level) and find out what happened before trying with a new label.
@@ -213,6 +260,29 @@ Now Stripe sends the lamp shop a message: this payment succeeded. This is the ex
 2. **A time.** The time is part of what gets signed. By default, Stripe's own code for shops refuses anything more than 5 minutes old.
 3. **A number.** Each event has its own ID. The shop writes down the ones it has handled and skips repeats. Stripe warns that repeats happen even when nobody is attacking, because it keeps trying for up to three days if a shop doesn't answer.
 
+<Exchange
+  title="What each of the three checks catches"
+  caption="A forged message fails on the signature. An exact copy passes that check, so it takes the number or the time to stop it."
+  legend={{ them: "Stripe", ours: "The shop", danger: "An attacker" }}
+  lanes={[
+    { id: "stripe", name: "Stripe", icon: "servers", owner: "them" },
+    { id: "shop", name: "Lamp shop", icon: "shop", owner: "ours" },
+    { id: "thief", name: "Attacker", icon: "person", owner: "danger" },
+  ]}
+  moments={[
+    { from: "stripe", to: "shop", says: "paid: signed, 12:00, event 41" },
+    { at: "shop", does: "All three checks pass. It writes down 41 and ships the lamp" },
+    { from: "thief", to: "shop", says: "a forged “paid” message", bad: true },
+    { at: "shop", does: "The signature is wrong. Refused" },
+    { then: "Two minutes later, at 12:02" },
+    { from: "thief", to: "shop", says: "an exact copy of event 41", bad: true },
+    { at: "shop", does: "The signature is right, but 41 is already written down. Skipped" },
+    { then: "An hour later, at 13:00" },
+    { from: "thief", to: "shop", says: "the same copy again", bad: true },
+    { at: "shop", does: "More than 5 minutes old. Refused" },
+  ]}
+/>
+
 There is more in those instructions that my lab didn't cover. Messages can arrive in the wrong order, so a shop can't assume "refunded" comes after "paid". And when the shared secret is changed, the old and new ones can both work for up to 7 days, so that nothing breaks during the switch.
 
 One of my own ideas was to accept messages only from the payment company's network. Stripe does publish [the addresses it sends from](https://docs.stripe.com/ips), but it says to check the signature as well, and [a talk by its staff in 2026](https://stripe.com/en-cz/sessions/2026/building-security-first-stripe) explains why. An attacker can open their own Stripe account, make a real payment there, and tell Stripe to send the message to *your* shop. It comes from Stripe's real address, and it isn't about your money.
@@ -243,6 +313,27 @@ The shop has been told it was paid, and it ships the lamp. Two months later the 
 
 [The money is taken first](https://docs.stripe.com/disputes/how-disputes-work). The card network takes the \$40 from Stripe, and Stripe takes it from the shop along with a fee. Only then does anyone argue. The shop can send evidence, such as a delivery record, and the customer's bank decides. Stripe passes the papers along and has no vote.
 
+<Exchange
+  title="In a dispute, the money moves before the argument"
+  caption="The shop has lost the $40 before it can say anything. Stripe passes the evidence on and has no vote."
+  legend={{ person: "The customer", outside: "Banks and the card network", them: "Stripe", ours: "The shop" }}
+  lanes={[
+    { id: "customer", name: "Customer", icon: "person", owner: "person" },
+    { id: "bank", name: "Customer's bank and network", icon: "bank", owner: "outside" },
+    { id: "stripe", name: "Stripe", icon: "servers", owner: "them" },
+    { id: "shop", name: "Lamp shop", icon: "shop", owner: "ours" },
+  ]}
+  moments={[
+    { from: "customer", to: "bank", says: "I never bought this" },
+    { from: "bank", to: "stripe", says: "takes back $40" },
+    { from: "stripe", to: "shop", says: "takes back $40, plus a fee" },
+    { then: "Only now does anyone argue" },
+    { from: "shop", to: "stripe", says: "here is the delivery record" },
+    { from: "stripe", to: "bank", says: "passes it on" },
+    { at: "bank", does: "the customer's bank decides" },
+  ]}
+/>
+
 It can take months. Customers usually have 120 days to complain, shops get one to three weeks to answer, and the bank may take another 60 to 75 days. Outside Mexico, the fee is generally not returned even if the shop wins.
 
 Through all of this, Stripe's record of the original payment [still says "succeeded"](https://docs.stripe.com/payments/payment-intents/verifying-status). The dispute is recorded separately. So "succeeded" means the payment went through. It doesn't mean the shop gets to keep the money.
@@ -266,6 +357,26 @@ This is also how it spots trouble. The \$40 passes through holding accounts on i
 Stripe's own picture for this is plumbing: when everything has settled the tanks are full and the pipes are empty, and "if there is water stuck in the pipes, then you have a problem".
 
 Take the lamp. When the payment is made, \$40 goes into an account for money not yet passed on. When it is released, \$40 comes out and goes to the shop's balance. If the second entry never arrives, or arrives with the wrong label on it, the first account is stuck at \$40. Nobody has to know what went wrong to see that something did.
+
+<Plan
+  title="A holding account that should end up empty"
+  caption="Both rows start with the same $40. In the second, the last entry never arrives, and the account that should be empty shows it."
+  legend={{ person: "The customer", them: "Stripe's holding account", ours: "The shop's balance", danger: "Something is wrong here" }}
+  parts={[
+    { id: "pay1", name: "Payment", icon: "person", owner: "person", at: [1, 1] },
+    { id: "hold1", name: "Holding account", icon: "pot", owner: "them", at: [2, 1], note: "$40 in, $40 out. Empty" },
+    { id: "shop1", name: "Shop's balance", icon: "shop", owner: "ours", at: [3, 1] },
+    { id: "pay2", name: "Payment", icon: "person", owner: "person", at: [1, 2] },
+    { id: "hold2", name: "Holding account", icon: "pot", owner: "danger", at: [2, 2], note: "$40 in, nothing out. Stuck at $40" },
+    { id: "shop2", name: "Shop's balance", icon: "shop", owner: "ours", at: [3, 2] },
+  ]}
+  arrows={[
+    { from: "pay1", to: "hold1", says: "$40" },
+    { from: "hold1", to: "shop1", says: "$40" },
+    { from: "pay2", to: "hold2", says: "$40" },
+    { from: "hold2", to: "shop2", says: "$40", lost: true },
+  ]}
+/>
 
 Empty accounts can still hide a problem. If a payment never reached Ledger at all, nothing would be left over. So Stripe also checks that every record in the systems feeding Ledger has a matching entry, and notices when records it expects don't turn up.
 
@@ -307,6 +418,26 @@ Most people think of security as stopping things getting in. Stripe also control
 
 The reason goes back to the message in my lab. A shop tells Stripe where to send its messages, and can type any address it likes. A malicious one could type an address *inside* Stripe, and have Stripe's own servers knock on Stripe's own internal doors. Smokescreen looks up where each request is really going and refuses if the answer is inside.
 
+<Plan
+  title="A guard on the way out"
+  caption="Smokescreen looks up where the address really leads. One outside Stripe goes through, and one inside is refused."
+  legend={{ danger: "A malicious shop", them: "Stripe", outside: "The internet" }}
+  walls={[{ name: "Stripe", around: [2, 1, 3, 2], owner: "them" }]}
+  parts={[
+    { id: "shop", name: "A malicious shop", icon: "person", owner: "danger", at: [1, 1] },
+    { id: "sender", name: "Servers that send messages", icon: "letter", owner: "them", at: [2, 1] },
+    { id: "guard", name: "Smokescreen", icon: "scale", owner: "them", at: [2, 2] },
+    { id: "web", name: "An address outside", icon: "network", owner: "outside", at: [1, 2] },
+    { id: "inside", name: "Stripe's internal systems", icon: "servers", owner: "them", at: [3, 2] },
+  ]}
+  arrows={[
+    { from: "shop", to: "sender", says: "send my messages here", bad: true },
+    { from: "sender", to: "guard", says: "every request on its way out" },
+    { from: "guard", to: "web", says: "outside: let through" },
+    { from: "guard", to: "inside", says: "inside: refused", lost: true },
+  ]}
+/>
+
 It has had a hole of its own. In 2022 someone found that [putting square brackets around an address](https://github.com/advisories/GHSA-qwrf-gfpj-qvj6) got past its list of blocked sites. That was fixed, and I found nothing saying it was ever used against Stripe.
 
 ### The same fence for AI
@@ -323,6 +454,20 @@ Stripe changes its own software all day, and a mistake there could stop payments
 
 Its [annual letter from March 2024](https://stripe.com/annual-updates/2023) describes the routine. A change is tried with fake traffic first. Then it goes to one machine and then to 0.5% of real traffic, and the share grows in steps from there. Software watches 55,000 measurements, and if something looks wrong it takes the new code out without waiting for a person. In [2022](https://stripe.com/annual-updates/2022), 1,100 of the 5,978 updates to its main payment system were pulled back this way. That's about 18%, and it counts the safety system working, not outages.
 
+<Plan
+  inOrder
+  title="How a change reaches everyone"
+  caption="At any point, software can take the new code out again without waiting for a person."
+  legend={{ outside: "No real payments yet", them: "Real payments" }}
+  parts={[
+    { id: "fake", name: "Fake traffic", icon: "box", owner: "outside", at: [1, 1] },
+    { id: "one", name: "One machine", icon: "servers", owner: "them", at: [2, 1] },
+    { id: "half", name: "0.5% of traffic", icon: "scale", owner: "them", at: [3, 1] },
+    { id: "more", name: "A growing share", icon: "clock", owner: "them", at: [4, 1] },
+    { id: "all", name: "All of it", icon: "network", owner: "them", at: [5, 1] },
+  ]}
+/>
+
 It doesn't catch everything. The same 2024 letter describes a bad change that reached 1% of the most important traffic for six minutes that February. The shop hit hardest had 39 payments fail.
 
 Testing has the same problem of size. Stripe has more than a million small tests for its main programming language, and running them one after another [would take four months](https://stripe.dev/blog/selective-test-execution-at-stripe-fast-ci-for-a-50m-line-ruby-monorepo). So it records which files each test touches, and when a file changes it runs only the tests that touched it. A typical change runs about half a percent of them.
@@ -334,6 +479,26 @@ More of that code is now written by AI. In February 2026 Stripe said [more than 
 Stripe's data is split into more than 2,000 pieces, each on its own group of machines. Pieces sometimes have to move, and payments can't stop while they do.
 
 So it copies the piece, then replays everything that changed during the copying, then compares the two. Only then does it switch over, and [the switch takes less than two seconds](https://stripe.dev/blog/how-stripes-document-databases-supported-99.999-uptime-with-zero-downtime-data-migrations). Stripe calls this "zero downtime". More exactly, requests in that moment are refused and succeed when they are tried again. The retry from earlier in this story is what makes the move invisible.
+
+<Exchange
+  title="Moving a piece of data while payments use it"
+  caption="Requests keep going to the old machines until the copy matches. The ones refused during the switch succeed when they are tried again."
+  legend={{ ours: "Requests from shops", outside: "Where the data was", them: "Where it is going" }}
+  lanes={[
+    { id: "requests", name: "Requests", icon: "letter", owner: "ours" },
+    { id: "old", name: "Old machines", icon: "pot", owner: "outside" },
+    { id: "new", name: "New machines", icon: "pot", owner: "them" },
+  ]}
+  moments={[
+    { from: "requests", to: "old", says: "reads and changes, as usual" },
+    { from: "old", to: "new", says: "a copy of the piece" },
+    { from: "old", to: "new", says: "everything that changed during the copying" },
+    { at: "new", does: "compared with the old copy" },
+    { then: "The switch, in less than two seconds" },
+    { from: "requests", to: "old", says: "refused", lost: true },
+    { from: "requests", to: "new", says: "the same request, tried again" },
+  ]}
+/>
 
 In December 2026 it described going further and [testing database changes on a copy that receives real requests](https://stripe.dev/blog/database-mirroring-how-stripe-tests-database-changes-with-production-traffic), while the answers still come from the original.
 
@@ -369,6 +534,23 @@ On 10 July 2019, [most requests to Stripe failed](https://stripe.com/rcas/2019-0
 The update had worked for three months. Going back to the version they trusted is what broke it the second time. And when it broke, the team first assumed it was the same fault again.
 
 One broken piece out of many took down most of Stripe because so many requests were stuck waiting for it. They used up the computers that everything else needed.
+
+<Plan
+  title="How one broken piece stops the healthy ones"
+  caption="Most requests never reached the healthy pieces, because the computers they all share were busy waiting for the broken one."
+  legend={{ ours: "Requests from shops", them: "Working", danger: "Broken" }}
+  parts={[
+    { id: "requests", name: "Requests", icon: "letter", owner: "ours", at: [1, 1] },
+    { id: "shared", name: "Shared computers", icon: "servers", owner: "them", at: [2, 1] },
+    { id: "healthy", name: "Healthy pieces of data", icon: "pot", owner: "them", at: [3, 1] },
+    { id: "broken", name: "The broken piece", icon: "pot", owner: "danger", at: [2, 2] },
+  ]}
+  arrows={[
+    { from: "requests", to: "shared", says: "requests of every kind" },
+    { from: "shared", to: "broken", says: "asks, and waits", bad: true },
+    { from: "shared", to: "healthy", says: "most never get this far", lost: true },
+  ]}
+/>
 
 It had happened in a simpler way before. In October 2015 someone asked for an old database index to be replaced with a new one. [The tool split that into two jobs, "add" and "remove", and the remove ran first](https://web.archive.org/web/20160426180240/https://support.stripe.com/questions/outage-postmortem-2015-10-08-utc). About two thirds of requests failed for around 90 minutes.
 

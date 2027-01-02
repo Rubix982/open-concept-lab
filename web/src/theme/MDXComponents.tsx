@@ -1,5 +1,7 @@
 import MDXComponents from "@docusaurus/theme-classic/lib/theme/MDXComponents";
 import Figure from "@site/src/components/Figure";
+import Plan from "@site/src/components/diagram/Plan";
+import Exchange from "@site/src/components/diagram/Exchange";
 import Cite from "@site/src/components/Cite";
 import Evidence from "@site/src/components/Evidence";
 import Anchor from "@site/src/components/Anchor";
@@ -31,6 +33,8 @@ import { AboutRooms, AboutQuestions, AboutElsewhere, AboutCorrections } from "@s
 export default {
   ...MDXComponents,
   Figure,
+  Plan,
+  Exchange,
   Cite,
   Evidence,
   Anchor,

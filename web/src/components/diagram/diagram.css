@@ -1,0 +1,87 @@
+/* Technical diagrams (see kit.tsx). Colours are taken from the craft pictures. */
+.ocl-dg {
+  --dg-sheet: #faf3e1;
+  --dg-tile: #fffaf0;
+  --dg-ink: #241c17;
+  --dg-soft: #5a4c40;
+  --dg-gold: #e3a42f;
+  --dg-bad: #a92a1c;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 2px solid var(--dg-ink);
+  border-radius: var(--ocl-radius-sm);
+}
+.ocl-dg--person { --dg-own: #d9782f; --dg-wash: #f8e2c8; }
+.ocl-dg--ours { --dg-own: #1f7f8c; --dg-wash: #d8ebe6; }
+.ocl-dg--them { --dg-own: #27438f; --dg-wash: #dfe4f0; }
+.ocl-dg--outside { --dg-own: #6d6b38; --dg-wash: #ebe8cd; }
+.ocl-dg--danger { --dg-own: #b9321f; --dg-wash: #f6d9cd; }
+
+[data-theme="dark"] .ocl-dg {
+  --dg-sheet: #17203a;
+  --dg-tile: #202c4c;
+  --dg-ink: #f2e6cb;
+  --dg-soft: #cbbfa7;
+  --dg-gold: #e8b04a;
+  --dg-bad: #ff9a80;
+}
+[data-theme="dark"] .ocl-dg--person { --dg-own: #e08a45; --dg-wash: #3a3240; }
+[data-theme="dark"] .ocl-dg--ours { --dg-own: #2f98a3; --dg-wash: #1a3a4b; }
+[data-theme="dark"] .ocl-dg--them { --dg-own: #6c87d6; --dg-wash: #223164; }
+[data-theme="dark"] .ocl-dg--outside { --dg-own: #9c9a58; --dg-wash: #2d3640; }
+[data-theme="dark"] .ocl-dg--danger { --dg-own: #d4583f; --dg-wash: #46293a; }
+
+/* Below this the labels get too small to read, so the sheet scrolls instead. */
+.ocl-dg svg { display: block; width: 100%; min-width: 46rem; height: auto; }
+.ocl-dg text { font-family: var(--ocl-apparatus); fill: var(--dg-ink); font-variant-numeric: lining-nums; }
+
+.ocl-dg__sheet { fill: var(--dg-sheet); }
+.ocl-dg__strip-a { fill: #27438f; }
+.ocl-dg__strip-b { fill: #e3a42f; }
+.ocl-dg__strip-c { fill: #b9321f; }
+.ocl-dg .ocl-dg__title { font-family: var(--ocl-prose); font-weight: 600; }
+
+.ocl-dg__print { fill: var(--dg-own); }
+.ocl-dg__paper { fill: var(--dg-tile); stroke: var(--dg-ink); stroke-width: 2.2; }
+.ocl-dg .ocl-dg__name { font-weight: 700; }
+.ocl-dg .ocl-dg__note { fill: var(--dg-soft); }
+
+.ocl-dg__rough { filter: var(--dg-rough); }
+.ocl-dg__icon path, .ocl-dg__icon circle { stroke: var(--dg-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.ocl-dg__icon .f { fill: var(--dg-own); }
+.ocl-dg__icon .p { fill: var(--dg-tile); }
+.ocl-dg__icon .g { fill: var(--dg-gold); }
+.ocl-dg__icon .l { fill: none; }
+
+.ocl-dg__ground { fill: var(--dg-wash); }
+.ocl-dg__brick { fill: none; stroke: var(--dg-ink); stroke-width: 10; }
+.ocl-dg__mortar { fill: none; stroke: var(--dg-own); stroke-width: 6; stroke-dasharray: 15 2.5; }
+.ocl-dg .ocl-dg__wallname { font-weight: 700; }
+.ocl-dg__gate rect { fill: var(--dg-sheet); }
+.ocl-dg__gate path { fill: var(--dg-gold); stroke: var(--dg-ink); stroke-width: 1.8; }
+
+.ocl-dg__arrow .line, .ocl-dg__arrow .cross { fill: none; stroke: var(--dg-ink); stroke-width: 2.4; }
+.ocl-dg__arrow .head { fill: var(--dg-ink); }
+.ocl-dg__arrow--bad .line { stroke: var(--dg-bad); stroke-dasharray: 7 4; }
+.ocl-dg__arrow--bad .cross { stroke: var(--dg-bad); stroke-width: 4; }
+.ocl-dg__arrow--bad .head { fill: var(--dg-bad); }
+/* A halo of paper, for a label that a lane's thread passes behind. */
+.ocl-dg .ocl-dg__says { paint-order: stroke; stroke: var(--dg-sheet); stroke-width: 6px; stroke-linejoin: round; }
+.ocl-dg__wall ~ g .ocl-dg__says { stroke: none; }
+.ocl-dg .ocl-dg__says--bad { fill: var(--dg-bad); }
+
+.ocl-dg__seal circle { fill: var(--dg-gold); stroke: var(--dg-ink); stroke-width: 1.8; }
+.ocl-dg .ocl-dg__seal text { fill: #241c17; font-weight: 700; }
+.ocl-dg__seal--bad circle { fill: var(--dg-bad); }
+.ocl-dg .ocl-dg__seal--bad text { fill: var(--dg-sheet); }
+
+.ocl-dg__thread { fill: none; stroke: var(--dg-own); stroke-width: 3; stroke-dasharray: 9 5; }
+.ocl-dg__does .ocl-dg__paper { stroke-width: 1.6; }
+.ocl-dg__then rect { fill: var(--dg-ink); }
+.ocl-dg .ocl-dg__then text { fill: var(--dg-sheet); font-weight: 700; }
+
+.ocl-article__body .markdown .ocl-dg__key,
+.ocl-dg__key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0.6rem 0 0; padding: 0; list-style: none; font-family: var(--ocl-apparatus); font-size: 0.76rem; color: var(--ocl-ink-muted); }
+.ocl-dg__key li { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+.ocl-dg__key li::before { content: none; }
+.ocl-dg__key span { width: 0.8rem; height: 0.8rem; background: var(--dg-own); border: 1.5px solid var(--ocl-ink); border-radius: 2px; }
